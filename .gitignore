@@ -1,0 +1,21 @@
+# personal material: kept out of the public repo
+private/
+
+# Python
+__pycache__/
+*.pyc
+*_cache.pkl
+
+# outputs written next to the scripts (keep copies in results/)
+model/*.png
+model/*_results.txt
+
+# website
+site/node_modules/
+site/.svelte-kit/
+site/build/
+site/static/figures/
+
+# misc
+.DS_Store
+.env

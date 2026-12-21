@@ -1,0 +1,81 @@
+Structural coupling v0.6.1 — 10 seeds; 120 months after burn-in; recovering labour market with demand-led hiring;
+plural responses; real resources and money on; functional finance; commons on (open access, no seeding:
+built only by volunteers and the job guarantee); no automation. Simulated.
+
+CHECKS
+  v0.2.2 regression (all layers off):          0.0e+00 -> PASS
+  v0.6 regression (jg_commons = 0):            0.0e+00 -> PASS
+  price neutrality (all nominal values x2):    0.0e+00 -> PASS
+  stock-flow consistency (relative error):     8.9e-16 -> PASS
+  conservation (goods used <= produced):        1.0e-12 -> PASS
+
+Starting tax = the flat earnings tax that balances normal times (countercyclical calibration, commons on, no JG):
+  lean     Conditional: 0%   Top-up: 0%!   Basic income: 80%!
+  affluent Conditional: 0%   Top-up: 6%   Basic income: 41%
+
+===============================================================================================================================================
+LEAN ECONOMY
+===============================================================================================================================================
+  NORMAL TIMES (undisturbed twin, 10 years): infl = average annual inflation; seek = seeking work without any job;
+  JG = share in the job guarantee; tax = tax at the end; commons = commons provision at the end, % of need;
+  c.lab = commons labour, FTE per person; secure = physically secure, 10-year average; yr10 = in year 10;
+  free = disposable free time (share of a full-time week); necess = labour (paid + commons, FTE) per unit of need met.
+  SHOCKS: slump d.secure = change in the share physically secure caused by a demand slump (10-year average).
+  Supply shocks cap private essential production at 75% for 12 months, at once or in year 8 (late);
+  nearly everyone then falls below the security threshold, so they are measured by short = extra average
+  essentials shortfall (% of need) over the 12 shock months; peak = highest 12-month inflation in the shocked world.
+  configuration variant           infl   seek    JG   tax  commons  c.lab  secure  yr10  free  necess  | slump: d.secure     | supply: short   peak     | late: short   peak
+  Conditional   no JG            -1.2%  14.6%  0.0%    0%       4%  0.023     86%   81%  0.11    0.75              -1.5%              +22.0%  15.0%            +19.7%  27.2%
+  Conditional   JG essentials    -0.6%   0.0%  5.1%    1%       5%  0.026     99%   99%  0.03    0.75              -0.1%              +22.3%  14.1%            +22.4%  26.5%
+  Conditional   JG split         -0.0%   0.0%  4.6%    1%       7%  0.039     99%   99%  0.03    0.75              -0.1%              +23.3%  16.8%            +22.4%  27.6%
+  Conditional   JG commons        0.6%   0.0%  4.4%    2%       9%  0.050     99%   99%  0.03    0.75              -0.1%              +24.1%  19.2%            +22.6%  28.7%
+
+  Top-up        no JG           100.1%  74.3%  0.0%   95%       2%  0.008      0%    0%  0.62    0.73              +0.0%               +6.1% 101.2%             +3.1% 101.2%
+  Top-up        JG essentials   100.1%   0.0% 47.0%   95%       3%  0.014      0%    0%  0.31    0.74              +0.0%               +8.5% 101.2%             +9.4% 101.2%
+  Top-up        JG split        100.1%   0.0% 49.5%   95%      24%  0.130      0%    0%  0.31    0.79              +0.0%               +8.1% 101.2%             +9.6% 101.2%
+  Top-up        JG commons      100.1%   0.0% 59.1%   95%      44%  0.239      0%    0%  0.28    0.87              +0.0%               +6.9% 101.2%             +8.7% 101.2%
+
+  Basic income  no JG           100.1%  57.5%  0.0%   95%       2%  0.010      0%    0%  0.54    0.74              +0.0%              +10.2% 101.2%             +7.7% 101.2%
+  Basic income  JG essentials   100.1%   0.0% 37.6%   95%       3%  0.015      0%    0%  0.30    0.75              +0.0%              +12.2% 101.2%            +12.5% 101.2%
+  Basic income  JG split        100.1%   0.0% 38.7%   95%      21%  0.113      0%    0%  0.29    0.77              +0.0%              +11.8% 101.2%            +12.9% 101.2%
+  Basic income  JG commons      100.1%   0.0% 42.5%   95%      39%  0.212      0%    3%  0.29    0.82              +0.0%              +10.9% 101.2%            +13.2% 101.2%
+
+===============================================================================================================================================
+AFFLUENT ECONOMY
+===============================================================================================================================================
+  NORMAL TIMES (undisturbed twin, 10 years): infl = average annual inflation; seek = seeking work without any job;
+  JG = share in the job guarantee; tax = tax at the end; commons = commons provision at the end, % of need;
+  c.lab = commons labour, FTE per person; secure = physically secure, 10-year average; yr10 = in year 10;
+  free = disposable free time (share of a full-time week); necess = labour (paid + commons, FTE) per unit of need met.
+  SHOCKS: slump d.secure = change in the share physically secure caused by a demand slump (10-year average).
+  Supply shocks cap private essential production at 75% for 12 months, at once or in year 8 (late);
+  nearly everyone then falls below the security threshold, so they are measured by short = extra average
+  essentials shortfall (% of need) over the 12 shock months; peak = highest 12-month inflation in the shocked world.
+  configuration variant           infl   seek    JG   tax  commons  c.lab  secure  yr10  free  necess  | slump: d.secure     | supply: short   peak     | late: short   peak
+  Conditional   no JG             0.2%  14.4%  0.0%    0%       6%  0.030     87%   83%  0.15    0.39              -3.5%              +21.6%  17.7%            +20.0%  25.3%
+  Conditional   JG essentials     0.4%   0.0%  5.5%    0%       6%  0.034     99%   99%  0.07    0.39              -0.7%              +22.0%  16.9%            +22.1%  24.7%
+  Conditional   JG split          0.8%   0.0%  5.1%    0%       9%  0.048     99%   99%  0.07    0.40              -0.6%              +22.9%  19.3%            +22.1%  25.4%
+  Conditional   JG commons        1.0%   0.0%  4.9%    1%      12%  0.062     99%   99%  0.07    0.41              -0.6%              +23.8%  21.7%            +22.1%  26.2%
+
+  Top-up        no JG             2.4%   3.4%  0.0%    5%       9%  0.047     99%   99%  0.16    0.40              +0.0%              +24.1%  25.5%            +23.2%  25.8%
+  Top-up        JG essentials     2.1%   0.0%  3.3%    5%       9%  0.046     99%   99%  0.14    0.40              -0.0%              +18.4%  16.2%            +17.7%  17.8%
+  Top-up        JG split          2.2%   0.0%  3.2%    5%      10%  0.056     99%   99%  0.14    0.40              -0.0%              +21.0%  20.6%            +19.5%  21.1%
+  Top-up        JG commons        2.3%   0.0%  3.2%    5%      12%  0.066     99%   99%  0.14    0.41              -0.0%              +23.7%  25.2%            +21.8%  25.1%
+
+  Basic income  no JG             3.1%   2.9%  0.0%   39%       9%  0.048    100%  100%  0.16    0.40              -0.0%              +24.2%  31.9%            +23.2%  25.3%
+  Basic income  JG essentials     3.1%   0.0%  2.8%   39%       9%  0.048    100%  100%  0.14    0.40              +0.0%              +19.2%  25.4%            +18.4%  18.9%
+  Basic income  JG split          3.0%   0.0%  2.7%   39%      11%  0.056    100%  100%  0.14    0.40              +0.0%              +21.5%  29.2%            +19.9%  21.7%
+  Basic income  JG commons        2.9%   0.0%  2.7%   39%      12%  0.065    100%  100%  0.14    0.41              +0.0%              +23.9%  33.3%            +21.9%  25.2%
+
+===============================================================================================================================================
+LONG RUN: lean economy, Basic income, 20 years (undisturbed world)
+===============================================================================================================================================
+  commons = provision, % of need; secure = physically secure; infl = inflation over the year; JG = share in the job guarantee
+  variant          commons y5 commons y10 commons y15 commons y20  secure y5 secure y10 secure y15 secure y20   infl y5  infl y10  infl y15  infl y20  JG y20
+  no JG                    2%          2%          2%          2%         0%         0%         0%         0%      101%      101%      101%      101%      0%
+  JG essentials            2%          3%          3%          3%         0%         0%         0%         0%      101%      101%      101%      101%     37%
+  JG split                13%         21%         25%         26%         0%         0%         2%         5%      101%      101%      101%      101%     37%
+  JG commons              24%         39%         44%         43%         0%         3%        38%        36%      101%      101%      101%      101%     33%
+  (JG y20 is the 20-year average share.)
+
+Saved v061_results.txt, v061_commons.png

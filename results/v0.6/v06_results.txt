@@ -1,0 +1,64 @@
+Structural coupling v0.6 — 10 seeds; 60 months after burn-in; recovering labour market with demand-led hiring;
+plural responses; moderate labour-supply response; real resources on; no commons or automation. Simulated.
+
+CHECKS
+  v0.2.2 regression (all layers off):          0.0e+00 -> PASS
+  v0.5.2 regression (money off):               0.0e+00 -> PASS
+  price neutrality (all nominal values x2):    0.0e+00 -> PASS
+  stock-flow consistency (relative error):     1.0e-15 -> PASS
+  conservation (goods used <= produced):        1.6e-12 -> PASS
+
+Starting tax = the flat earnings tax that balances normal times (countercyclical calibration):
+  lean     Conditional: 0%   Top-up: 0%!   Basic income: 80%!
+  affluent Conditional: 0%   Top-up: 7%   Basic income: 44%
+
+============================================================================================================================
+LEAN ECONOMY
+============================================================================================================================
+  NORMAL TIMES (undisturbed twin): infl = average annual inflation; seek = share seeking work without any job;
+  JG = share in the job guarantee; secure = physically secure; ess = essentials received; deficit = average
+  deficit as share of output; debt = debt / annual output at the end; tax = tax at the end.
+  SHOCKS: d.secure = change in the share physically secure (whole population, 5-year average) caused by
+  the shock; peak infl = highest 12-month inflation in the shocked world; d.debt = extra debt / annual output.
+  configuration fiscal regime       infl   seek    JG  secure   ess  deficit   debt   tax realwage  | slump: d.secure peak infl  d.debt  | supply: d.secure peak infl  d.debt
+  Conditional   balanced           -3.2%  11.5%  0.0%     89%  100%    -0.0%  -0.00    0%     0.98              -1.4%      3.7%   -0.00              -19.0%     15.1%   -0.00
+  Conditional   countercyclical    -3.2%  11.5%  0.0%     89%  100%    -0.0%  -0.00    0%     0.98              -1.4%      3.7%   +0.00              -19.0%     15.1%   +0.00
+  Conditional   functional         -3.2%  11.5%  0.0%     89%  100%    -0.1%  -0.00    1%     0.98              -1.3%      1.2%   -0.02              -19.0%     15.2%   -0.01
+  Conditional   functional + JG    -2.6%   0.0%  5.6%     99%  100%    +3.8%   0.23    2%     0.98              -0.2%      1.7%   +0.02              -20.0%     14.4%   -0.02
+
+  Top-up        balanced           98.9%  67.8%  0.0%      0%   26%  +271.5%   5.77   95%     0.98              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.29
+  Top-up        countercyclical    98.9%  35.2%  0.0%      0%   70%   +59.1%   0.91    0%     0.96              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.02
+  Top-up        functional         98.9%  68.0%  0.0%      0%   26%  +273.3%   5.80   95%     0.98              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.29
+  Top-up        functional + JG    98.9%   0.0% 47.3%      0%   70%   +77.1%   1.12   95%     0.96              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.00
+
+  Basic income  balanced           98.9%  53.0%  0.0%      0%   41%  +142.7%   2.47   95%     0.98              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.19
+  Basic income  countercyclical    98.9%  25.8%  0.0%      0%   79%   +48.9%   0.72   80%     0.97              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.01
+  Basic income  functional         98.9%  53.3%  0.0%      0%   41%  +144.0%   2.49   95%     0.98              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.20
+  Basic income  functional + JG    98.9%   0.0% 38.1%      0%   76%   +67.3%   0.98   95%     0.97              +0.0%    101.2%   +0.00               +0.0%    101.2%   +0.00
+
+============================================================================================================================
+AFFLUENT ECONOMY
+============================================================================================================================
+  NORMAL TIMES (undisturbed twin): infl = average annual inflation; seek = share seeking work without any job;
+  JG = share in the job guarantee; secure = physically secure; ess = essentials received; deficit = average
+  deficit as share of output; debt = debt / annual output at the end; tax = tax at the end.
+  SHOCKS: d.secure = change in the share physically secure (whole population, 5-year average) caused by
+  the shock; peak infl = highest 12-month inflation in the shocked world; d.debt = extra debt / annual output.
+  configuration fiscal regime       infl   seek    JG  secure   ess  deficit   debt   tax realwage  | slump: d.secure peak infl  d.debt  | supply: d.secure peak infl  d.debt
+  Conditional   balanced            1.7%  12.5%  0.0%     89%  100%    -0.0%  -0.00    0%     0.97              -3.0%     12.9%   -0.00              -18.7%     18.1%   -0.00
+  Conditional   countercyclical     1.8%  12.5%  0.0%     89%  100%    +0.0%   0.00    0%     0.97              -3.0%     13.2%   +0.00              -18.7%     18.2%   -0.00
+  Conditional   functional         -0.3%  12.4%  0.0%     89%  100%    -1.2%  -0.06    1%     0.98              -3.0%      5.8%   -0.17              -18.8%     18.0%   +0.02
+  Conditional   functional + JG    -0.2%   0.0%  6.4%     99%  100%    +1.1%   0.09    1%     0.98              -1.5%      6.8%   -0.06              -20.0%     17.1%   +0.04
+
+  Top-up        balanced            1.3%   3.7%  0.0%     99%  100%    +0.1%  -0.00    7%     0.97              -0.0%     11.9%   -0.00              -19.7%     19.1%   +0.00
+  Top-up        countercyclical     1.5%   3.7%  0.0%     99%  100%    +0.3%  -0.01    7%     0.97              -0.0%     14.0%   +0.03              -19.7%     18.0%   +0.01
+  Top-up        functional          3.7%   3.6%  0.0%     99%  100%    +0.2%   0.09    7%     0.99              +0.0%     12.4%   -0.08              -19.7%     25.9%   +0.01
+  Top-up        functional + JG     3.1%   0.0%  3.5%     99%  100%    +1.1%   0.14    6%     0.98              +0.0%     11.0%   -0.08              -19.7%     16.6%   +0.04
+
+  Basic income  balanced            1.7%   3.2%  0.0%    100%  100%    +0.3%  -0.00   44%     0.97              -0.0%     13.4%   -0.00              -20.0%     19.0%   +0.00
+  Basic income  countercyclical     1.1%   3.3%  0.0%    100%  100%    +0.2%  -0.02   44%     0.97              -0.0%     15.4%   +0.06              -20.0%     17.8%   +0.04
+  Basic income  functional          6.0%   3.1%  0.0%    100%  100%    +0.7%   0.13   44%     0.99              +0.0%     27.8%   -0.01              -20.0%     31.1%   +0.02
+  Basic income  functional + JG     5.9%   0.0%  3.0%    100%  100%    +1.5%   0.18   44%     0.99              -0.0%     28.0%   -0.01              -20.0%     24.5%   +0.06
+
+
+Saved v06_results.txt, v06_money.png

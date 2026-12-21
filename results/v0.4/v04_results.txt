@@ -1,0 +1,89 @@
+Structural coupling v0.4 — 10 seeds; recovering labour market. Simulated.
+
+REGRESSION TEST (agency off, unlimited vacancies vs v0.2.2): max |difference| = 0.00e+00 -> PASS
+
+HUMAN CONDITIONS without any shock — average share of person-months (no single score).
+  Scenarios: off = v0.3.1 people; pessimistic / plural / optimistic = mixes of responses to security.
+
+  Conditional
+                                                  off  pessimistic       plural   optimistic
+  materially secure                             95.0%        89.9%        89.7%        89.9%
+  health not deprived                           94.3%        89.3%        89.1%        89.3%
+  in paid work                                  93.9%        89.3%        89.2%        89.4%
+  paid hours (FTE)                               0.94         0.79         0.79         0.79
+  agency: doing what one would choose           43.1%        53.1%        53.5%        53.6%
+  involuntary exclusion                          6.1%        10.5%        10.6%        10.3%
+  in badly fitting work                          0.0%        19.0%        18.6%        18.7%
+  state cost (months of need / hh)               0.17         0.13         0.12         0.12
+
+  Universal
+                                                  off  pessimistic       plural   optimistic
+  materially secure                            100.0%        97.8%        97.8%        97.8%
+  health not deprived                           98.6%        97.7%        97.8%        97.8%
+  in paid work                                  97.8%        94.7%        94.5%        95.1%
+  paid hours (FTE)                               0.98         0.75         0.75         0.76
+  agency: doing what one would choose           44.9%        77.3%        79.0%        79.0%
+  involuntary exclusion                          2.2%         4.2%         3.6%         3.4%
+  in badly fitting work                          0.0%        18.6%        17.4%        17.6%
+  state cost (months of need / hh)               1.27        10.03        10.11         9.79
+
+  Family
+                                                  off  pessimistic       plural   optimistic
+  materially secure                             99.7%        96.2%        96.2%        96.5%
+  health not deprived                           98.2%        94.9%        94.9%        95.1%
+  in paid work                                  97.6%        93.7%        93.7%        94.1%
+  paid hours (FTE)                               0.98         0.83         0.83         0.83
+  agency: doing what one would choose           44.8%        55.7%        56.4%        56.6%
+  involuntary exclusion                          2.4%         5.8%         5.4%         5.1%
+  in badly fitting work                          0.0%        20.0%        19.6%        19.7%
+  state cost (months of need / hh)               0.06         0.65         0.64         0.60
+
+  agency = employed with hours near one's preference in a job that fits reasonably, or out of paid work by choice
+  while materially secure. involuntary exclusion = out of paid work while seeking, or insecure.
+
+DOMINANCE (plural scenario, no shock): does one configuration do at least as well on every dimension?
+  Conditional  vs Universal    trade-off            better: hours;  worse: secure, health_ok, employed, agency, involuntary, strain
+  Conditional  vs Family       trade-off            better: strain;  worse: secure, health_ok, employed, hours, agency, involuntary
+  Universal    vs Conditional  trade-off            better: secure, health_ok, employed, agency, involuntary, strain;  worse: hours
+  Universal    vs Family       trade-off            better: secure, health_ok, employed, agency, involuntary, strain;  worse: hours
+  Family       vs Conditional  trade-off            better: secure, health_ok, employed, hours, agency, involuntary;  worse: strain
+  Family       vs Universal    trade-off            better: hours;  worse: secure, health_ok, employed, agency, involuntary, strain
+
+RESILIENCE — regional job loss: shock-caused deprivation-months per shocked household
+  config                 off  pessimistic       plural   optimistic
+  Conditional          116.2        131.4        130.0        128.9
+  Universal              0.8         17.0         16.2         14.3
+  Family                82.2        105.0        103.0        102.1
+
+REVERSIBILITY — 5% step out of paid work by choice for 12 months, then return to their usual behaviour.
+  caused = deprivation-months caused per explorer; lasting = extra share still deprived at month 60;
+  way back = share of explorers secure and in paid work or a chosen path at month 36 (vs not exploring);
+  employed@36 = change in the share in paid work at month 36.
+  config       scenario        caused  lasting          way back  employed@36
+  Conditional  off              199.5      89%         3% (-90%)         -90%
+  Conditional  pessimistic      194.7      81%         2% (-86%)         -86%
+  Conditional  plural           194.0      81%         2% (-86%)         -85%
+  Conditional  optimistic       194.5      81%         2% (-86%)         -86%
+  Universal    off                0.6       0%         96% (-2%)          -2%
+  Universal    pessimistic        0.5       1%         86% (-7%)         -10%
+  Universal    plural             0.5       0%         90% (-5%)          -9%
+  Universal    optimistic         0.4      -0%         91% (-4%)          -6%
+  Family       off               18.5       7%        87% (-10%)         -10%
+  Family       pessimistic       82.6      31%        56% (-38%)         -36%
+  Family       plural            82.1      31%        57% (-37%)         -35%
+  Family       optimistic        81.9      32%        57% (-37%)         -35%
+
+  Robustness, plural scenario with weak scarring (0.25 for finding and keeping jobs):
+  Conditional  plural, weak     101.2      14%        75% (-20%)         -11%
+  Universal    plural, weak       0.3       0%         92% (-3%)          -7%
+  Family       plural, weak      36.1       2%         90% (-7%)          -3%
+
+ADMINISTRATIVE FRICTION (plural scenario, 5% job loss). Help reduces each person's procedural burden by 60%.
+  non-take-up = eligible person-months not claimed; caused = shock-caused deprivation-months, by friction-sensitivity third.
+  config         help  non-take-up  caused, low friction  caused, high friction
+  Conditional      0%        17.9%                  82.9                   94.1
+  Conditional     60%         7.0%                  82.1                   92.2
+  Family           0%        11.6%                  26.3                   35.9
+  Family          60%         4.6%                  26.4                   33.6
+
+Saved v04_results.txt, v04_human_conditions.png, v04_reversibility.png

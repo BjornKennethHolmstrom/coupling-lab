@@ -1,0 +1,159 @@
+Structural coupling v0.3 — 10 seeds; [ ] = 95% CI of paired differences. Simulated.
+
+REGRESSION TEST (unlimited vacancies vs v0.2.2, 3 configs x 2 shocks x 3 seeds): max |difference| = 0.00e+00  -> PASS
+
+LABOUR SETTINGS x CONFIGURATIONS — job loss to 5% (idiosyncratic) or ~40% by region (correlated).
+  caused = shock-caused deprivation-months per shocked household; lasting = extra share still deprived at month 60;
+  unemp@12/@60 = unemployment of the whole population in the shocked world (undisturbed world at @60 in brackets).
+  setting               config        caused idio caused corr  lasting  unemp@12        unemp@60  others
+  unlimited             Conditional          49.1        93.4      42%     22.3%    24.8% (7.6%)     0.3
+  unlimited             Universal             0.3         0.4       0%     14.0%     2.1% (2.1%)     0.0
+  unlimited             Family                2.4        52.8      20%     18.5%    10.1% (2.3%)     2.1
+  limited               Conditional          53.8       186.2      86%     41.6%    43.5% (7.8%)     1.4
+  limited               Universal             0.3       153.0      90%     40.6%    39.6% (2.2%)     3.8
+  limited               Family                3.2       186.1      87%     40.6%    39.6% (2.5%)     6.8
+  recovering            Conditional          53.8       108.7      49%     25.6%    27.8% (7.8%)     0.4
+  recovering            Universal             0.3         0.6       0%     21.5%     2.4% (2.2%)     0.0
+  recovering            Family                3.2        74.2      29%     23.2%    13.6% (2.5%)     2.7
+  creation, neutral     Conditional          52.0       102.2      46%     24.1%    26.4% (7.5%)     0.4
+  creation, neutral     Universal             0.3         0.5       0%     18.5%     2.1% (2.0%)     0.0
+  creation, neutral     Family                2.9        66.9      26%     21.4%    12.3% (2.3%)     2.4
+  creation, optimistic  Conditional          47.4        91.2      41%     21.7%    23.9% (7.1%)     0.3
+  creation, optimistic  Universal             0.3         0.4       0%     13.8%     1.9% (1.8%)     0.0
+  creation, optimistic  Family                2.3        54.3      21%     18.2%    10.1% (2.1%)     2.1
+  others = shock-caused deprivation-months among NOT-shocked households per shocked household.
+
+CENTRAL QUESTION — interventions added to Conditional, regional job loss. Changes vs Conditional in the same setting,
+  measured in the shocked world over 60 months. emp = employment-months per household (shocked / others / all);
+  dep = deprivation-months per household, whole population; cost = transfers + support per household (months of need).
+  Rules apply to everyone, so 'others' are treated too; displacement is measured separately with probes (below).
+
+  [unlimited]  baseline: dep 50.4, emp all 45.1, cost 0.89
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +3.84       +0.51     +1.87     -7.15 [-7.71,-6.59]   -0.08   more employment; less deprivation
+  Voluntary support x1.5, all unemployed           +11.66       +1.60     +5.73  -20.96 [-21.35,-20.56]   +4.53   more employment; less deprivation
+  Voluntary support x1.5, 50% uptake                +7.85       +1.04     +3.83  -14.20 [-14.53,-13.86]   +5.50   more employment; less deprivation
+  Voluntary support x1.5, recipients only           +9.57       +1.11     +4.58  -17.26 [-17.76,-16.75]   +5.17   more employment; less deprivation
+  No compliance requirement                         +4.01       +0.42     +1.89     -7.27 [-7.60,-6.95]   +6.50   more employment; less deprivation
+  Benefit 95% of need                              +12.53       +1.37     +5.95  -29.32 [-29.99,-28.65]   +1.18   more employment; less deprivation
+  Housing allowance                                +14.98       +1.68     +7.14  -34.91 [-35.80,-34.02]   +3.05   more employment; less deprivation
+  Replace benefit with 60% floor *                 +10.04       +1.10     +4.77  -22.40 [-22.86,-21.94]   +5.16   more employment; less deprivation
+
+  [limited]  baseline: dep 89.2, emp all 34.5, cost 1.35
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        -0.19       +0.47     +0.20     -0.84 [-1.02,-0.66]   -0.00   employment ~unchanged; less deprivation
+  Voluntary support x1.5, all unemployed            -0.03       +1.42     +0.82     -3.83 [-4.17,-3.49]  +14.85   more employment; less deprivation
+  Voluntary support x1.5, 50% uptake                +0.09       +0.88     +0.56     -2.91 [-3.24,-2.58]  +14.38   more employment; less deprivation
+  Voluntary support x1.5, recipients only           +0.15       +0.96     +0.63     -3.31 [-3.63,-2.99]  +14.86   more employment; less deprivation
+  No compliance requirement                         +0.29       +0.31     +0.30     -2.02 [-2.18,-1.86]  +13.93   employment ~unchanged; less deprivation
+  Benefit 95% of need                               +0.78       +0.97     +0.89  -29.10 [-29.44,-28.75]   +5.89   more employment; less deprivation
+  Housing allowance                                 +0.76       +1.24     +1.04  -35.46 [-35.85,-35.07]  +12.44   more employment; less deprivation
+  Replace benefit with 60% floor *                  +0.38       +0.86     +0.66  -10.85 [-11.13,-10.58]  +13.54   more employment; less deprivation
+
+  [recovering]  baseline: dep 57.0, emp all 43.3, cost 1.00
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +1.07       +0.48     +0.72     -2.86 [-3.07,-2.66]   -0.03   more employment; less deprivation
+  Voluntary support x1.5, all unemployed            +6.53       +1.55     +3.59  -13.26 [-13.58,-12.93]   +7.11   more employment; less deprivation
+  Voluntary support x1.5, 50% uptake                +5.15       +0.98     +2.69   -10.11 [-10.47,-9.75]   +7.33   more employment; less deprivation
+  Voluntary support x1.5, recipients only           +6.37       +1.08     +3.25  -12.33 [-12.67,-11.99]   +7.21   more employment; less deprivation
+  No compliance requirement                         +3.77       +0.40     +1.78     -6.90 [-7.24,-6.56]   +7.60   more employment; less deprivation
+  Benefit 95% of need                              +11.56       +1.33     +5.53  -30.08 [-30.67,-29.49]   +1.71   more employment; less deprivation
+  Housing allowance                                +13.62       +1.65     +6.56  -35.83 [-36.50,-35.16]   +4.30   more employment; less deprivation
+  Replace benefit with 60% floor *                  +8.37       +1.04     +4.05  -20.52 [-20.85,-20.19]   +6.58   more employment; less deprivation
+
+  [creation, neutral]  baseline: dep 54.0, emp all 44.2, cost 0.94
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +1.08       +0.46     +0.72     -2.83 [-3.11,-2.54]   -0.03   more employment; less deprivation
+  Voluntary support x1.5, all unemployed            +6.38       +1.49     +3.50  -12.89 [-13.25,-12.53]   +6.66   more employment; less deprivation
+  Voluntary support x1.5, 50% uptake                +5.00       +0.95     +2.61    -9.79 [-10.11,-9.48]   +6.89   more employment; less deprivation
+  Voluntary support x1.5, recipients only           +6.27       +1.04     +3.19  -12.07 [-12.35,-11.79]   +6.74   more employment; less deprivation
+  No compliance requirement                         +3.69       +0.39     +1.75     -6.76 [-7.03,-6.49]   +7.15   more employment; less deprivation
+  Benefit 95% of need                              +12.04       +1.36     +5.74  -29.69 [-30.31,-29.06]   +1.43   more employment; less deprivation
+  Housing allowance                                +14.20       +1.66     +6.80  -35.25 [-35.83,-34.67]   +3.72   more employment; less deprivation
+  Replace benefit with 60% floor *                  +8.90       +1.06     +4.27  -21.00 [-21.46,-20.53]   +5.99   more employment; less deprivation
+
+  [creation, optimistic]  baseline: dep 49.0, emp all 45.6, cost 0.85
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +1.22       +0.43     +0.76     -2.96 [-3.28,-2.64]   -0.03   more employment; less deprivation
+  Voluntary support x1.5, all unemployed            +6.19       +1.41     +3.37  -12.42 [-12.68,-12.15]   +5.90   more employment; less deprivation
+  Voluntary support x1.5, 50% uptake                +4.85       +0.91     +2.52     -9.45 [-9.72,-9.18]   +6.14   more employment; less deprivation
+  Voluntary support x1.5, recipients only           +6.07       +0.99     +3.07  -11.63 [-11.93,-11.33]   +5.98   more employment; less deprivation
+  No compliance requirement                         +3.52       +0.38     +1.67     -6.44 [-6.74,-6.14]   +6.43   more employment; less deprivation
+  Benefit 95% of need                              +12.52       +1.37     +5.94  -28.81 [-29.47,-28.16]   +1.06   more employment; less deprivation
+  Housing allowance                                +14.63       +1.68     +6.99  -33.88 [-34.62,-33.15]   +2.90   more employment; less deprivation
+  Replace benefit with 60% floor *                  +9.56       +1.07     +4.55  -21.40 [-21.87,-20.94]   +5.07   more employment; less deprivation
+
+  * replaces the benefit rule. Support costs 0.05 of monthly need
+  per participant-month. Boosts are assumptions, not evidence; whether security enables initiative is a scenario.
+  No work disincentive in this block (see next).
+
+DISPLACEMENT PROBES (regional job loss, Conditional + support for a random half of the shocked only).
+  Employment-months per household vs Conditional. displaced = jobs lost by untreated shocked + others per job gained by
+  the treated (0% = pure creation or better matching, 100% = pure redistribution).
+  setting               probe                                   Δ treated  Δ untreated  Δ others   Δ all  displaced
+  unlimited             Probe: support x1.5, half of shocked   +7.51±0.33   +0.00±0.00     +0.00   +1.54        -0%
+  unlimited             Probe: support x2, half of shocked    +12.73±0.48   +0.00±0.00     +0.00   +2.61        -0%
+  limited               Probe: support x1.5, half of shocked   +0.31±0.10   -0.33±0.10     -0.01   -0.01       112%
+  limited               Probe: support x2, half of shocked     +0.59±0.11   -0.58±0.12     -0.01   -0.01       106%
+  recovering            Probe: support x1.5, half of shocked   +4.52±0.31   -2.02±0.31     -0.01   +0.51        45%
+  recovering            Probe: support x2, half of shocked     +7.59±0.48   -3.71±0.38     -0.03   +0.78        50%
+  creation, neutral     Probe: support x1.5, half of shocked   +4.45±0.34   -1.93±0.22     -0.01   +0.51        44%
+  creation, neutral     Probe: support x2, half of shocked     +7.46±0.51   -3.48±0.39     -0.02   +0.80        48%
+  creation, optimistic  Probe: support x1.5, half of shocked   +4.23±0.32   -1.76±0.25     -0.01   +0.50        42%
+  creation, optimistic  Probe: support x2, half of shocked     +7.17±0.39   -3.05±0.35     -0.02   +0.83        43%
+  '—' = no significant gain for the treated. ± = 95% CI.
+
+WORK-DISINCENTIVE AND SCARRING SCENARIOS (recovering setting, regional job loss).
+  Job-finding of unemployed people x (1 - δ x replacement rate), replacement = last month's transfers / own wage.
+  scarring = weight of current (vs baseline) health and capacity in job-finding: 1 = deprivation fully damages
+  job prospects (used above), 0.25 = mostly not. δ = 0 and scarring = 1 above.
+
+  [δ = 0.3, scarring = 1.0]  Conditional baseline: dep 58.1, emp all 43.0.   Universal: dep 1.6, emp all 52.3.   Family: dep 34.5, emp all 48.2
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +1.13       +0.44     +0.72     -2.85 [-3.05,-2.65]   -0.02   more employment; less deprivation
+  Voluntary support x1.5, all unemployed            +6.09       +1.49     +3.37  -12.50 [-12.76,-12.25]   +7.47   more employment; less deprivation
+  No compliance requirement                         +3.08       +0.33     +1.46     -5.78 [-6.09,-5.47]   +8.01   more employment; less deprivation
+  Benefit 95% of need                              +11.21       +1.27     +5.35  -30.13 [-30.79,-29.46]   +1.90   more employment; less deprivation
+  Housing allowance                                +13.17       +1.50     +6.29  -35.66 [-36.31,-35.01]   +4.63   more employment; less deprivation
+  Replace benefit with 60% floor *                  +7.80       +0.84     +3.69  -19.45 [-19.79,-19.11]   +6.96   more employment; less deprivation
+
+  [δ = 0.6, scarring = 1.0]  Conditional baseline: dep 59.4, emp all 42.7.   Universal: dep 1.7, emp all 51.3.   Family: dep 35.5, emp all 47.9
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +1.15       +0.41     +0.71     -2.77 [-3.08,-2.46]   -0.02   more employment; less deprivation
+  Voluntary support x1.5, all unemployed            +5.37       +1.41     +3.04  -11.35 [-11.76,-10.93]   +7.93   more employment; less deprivation
+  No compliance requirement                         +2.29       +0.22     +1.07     -4.42 [-4.69,-4.15]   +8.47   more employment; less deprivation
+  Benefit 95% of need                              +10.39       +1.11     +4.91  -29.61 [-30.20,-29.02]   +2.20   more employment; less deprivation
+  Housing allowance                                +12.11       +1.24     +5.70  -34.96 [-35.53,-34.39]   +5.20   more employment; less deprivation
+  Replace benefit with 60% floor *                  +7.01       +0.52     +3.18  -17.91 [-18.34,-17.49]   +7.45   more employment; less deprivation
+
+  [δ = 0.6, scarring = 0.25]  Conditional baseline: dep 39.5, emp all 49.8.   Universal: dep 1.6, emp all 51.8.   Family: dep 22.0, emp all 51.9
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +0.41       +0.19     +0.28     -1.43 [-1.59,-1.27]   -0.02   employment ~unchanged; less deprivation
+  Voluntary support x1.5, all unemployed            +3.13       +0.76     +1.73     -8.64 [-8.94,-8.34]   +3.67   more employment; less deprivation
+  No compliance requirement                         +0.34       -0.03     +0.12     -3.02 [-3.27,-2.76]   +4.26   employment ~unchanged; less deprivation
+  Benefit 95% of need                               +2.71       +0.21     +1.24  -19.26 [-19.69,-18.83]   +2.23   more employment; less deprivation
+  Housing allowance                                 +2.95       +0.12     +1.28  -22.49 [-23.01,-21.97]   +4.23   more employment; less deprivation
+  Replace benefit with 60% floor *                  +1.66       -0.05     +0.65  -11.78 [-12.06,-11.51]   +4.70   more employment; less deprivation
+
+  [δ = 1.0, scarring = 0.0]  Conditional baseline: dep 37.8, emp all 50.4.   Universal: dep 1.8, emp all 48.8.   Family: dep 21.2, emp all 52.1
+  intervention                               Δemp shocked Δemp others  Δemp all           Δdep [95% CI]   Δcost   reading
+  Compulsory activation x1.5                        +0.26       +0.13     +0.18     -0.97 [-1.12,-0.83]   -0.02   employment ~unchanged; less deprivation
+  Voluntary support x1.5, all unemployed            +1.32       +0.51     +0.84     -5.79 [-6.22,-5.36]   +3.83   more employment; less deprivation
+  No compliance requirement                         -1.74       -0.34     -0.91     +0.31 [+0.02,+0.60]   +4.50   less employment; more deprivation
+  Benefit 95% of need                               +0.34       -0.20     +0.02  -17.72 [-18.01,-17.42]   +3.06   employment ~unchanged; less deprivation
+  Housing allowance                                 -0.91       -0.58     -0.71  -19.44 [-19.86,-19.01]   +5.46   less employment; less deprivation
+  Replace benefit with 60% floor *                  -0.59       -0.61     -0.61     -7.96 [-8.24,-7.68]   +5.04   less employment; less deprivation
+
+DISTRIBUTION — deprivation-months of shocked households in the shocked world, change vs Conditional, by capacity third
+  setting               intervention                                lowest third  highest third
+  limited               Compulsory activation x1.5                      +0.8±0.5       +0.1±0.5
+  limited               Voluntary support x1.5, all unemployed          -2.7±0.7       -1.7±1.5
+  limited               Replace benefit with 60% floor *               -20.4±1.0      -19.8±1.4
+  recovering            Compulsory activation x1.5                      -1.5±1.0       -6.4±1.3
+  recovering            Voluntary support x1.5, all unemployed         -27.5±1.0      -22.8±1.7
+  recovering            Replace benefit with 60% floor *               -45.7±2.0      -41.1±1.3
+  creation, optimistic  Compulsory activation x1.5                      -1.5±1.0       -6.7±1.3
+  creation, optimistic  Voluntary support x1.5, all unemployed         -25.2±1.9      -21.7±2.1
+  creation, optimistic  Replace benefit with 60% floor *               -48.6±2.0      -42.3±1.6
+
+Saved v03_results.txt, v03_unemployment.png, v03_scarcity.png

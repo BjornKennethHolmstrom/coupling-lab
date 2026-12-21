@@ -1,0 +1,93 @@
+Structural coupling v0.5 — 10 seeds; 120 months after burn-in; recovering labour market; plural responses;
+moderate labour-supply response; each configuration financed by its own flat earnings tax where possible. Simulated.
+
+REGRESSION TEST (agency and commons off, unlimited vacancies vs v0.2.2): max |difference| = 0.00e+00 -> PASS
+
+================================================================================================================
+LEAN ECONOMY
+================================================================================================================
+  tax = flat earnings tax giving zero net public cost (! = not self-financing; revenue-maximising rate used);
+  commons = share of basic need provided by the commons in year 10; nec. labour = FTE of work needed
+  per person whose basic needs are met (paid work to earn remaining monetary need + commons labour);
+  commons lab. = FTE given per household; excluded = share living next to a commons without access;
+  caused = shock-caused deprivation-months per shocked household after regional job loss;
+  net cost = public deficit per household-month in normal times (0 when self-financing).
+  configuration commons scenario              tax  commons  secure  in work  hours  agency  nec. labour  commons lab.  excluded  caused  net cost
+  Conditional   none                           0%       0%     87%      86%   0.85     43%         0.85         0.000        0%   234.8    -0.000
+  Conditional   open                           0%       4%     88%      86%   0.85     44%         0.85         0.023        0%   233.5    -0.000
+  Conditional   open, seeded                   0%       9%     90%      88%   0.85     50%         0.75         0.027        0%   205.7    -0.000
+  Conditional   members, seeded                0%      11%     90%      88%   0.84     51%         0.74         0.032       46%   196.9    -0.000
+  Conditional   open, seeded, automation       0%      18%     90%      88%   0.83     53%         0.68         0.030        0%   203.4    -0.000
+
+  Family        none                           0%       0%     98%      94%   0.93     48%         0.76         0.000        0%   151.4    -0.001
+  Family        open                           0%       5%     99%      94%   0.93     49%         0.76         0.027        0%   144.6    -0.000
+  Family        open, seeded                   0%      11%     99%      94%   0.91     55%         0.67         0.031        0%    86.0    -0.000
+  Family        members, seeded                0%      12%     99%      94%   0.90     56%         0.66         0.035       43%    86.6    -0.000
+  Family        open, seeded, automation       0%      19%    100%      94%   0.89     59%         0.62         0.035        0%    72.7    -0.000
+
+  Top-up        none                          2%!       0%     98%      62%   0.58     83%         0.76         0.000        0%     0.3    +0.356
+  Top-up        open                         10%!      15%     98%      60%   0.57     83%         0.77         0.078        0%     0.3    +0.271
+  Top-up        open, seeded                 25%!      23%     98%      58%   0.54     83%         0.65         0.082        0%     0.2    +0.122
+  Top-up        members, seeded              20%!      21%     98%      59%   0.55     83%         0.65         0.070       37%     0.2    +0.174
+  Top-up        open, seeded, automation     30%!      35%     98%      57%   0.54     83%         0.59         0.082        0%     0.2    +0.056
+
+  Basic income  none                         80%!       0%    100%      63%   0.56     87%         0.74         0.000        0%     0.1    +0.343
+  Basic income  open                         80%!      16%    100%      63%   0.56     87%         0.76         0.085        0%     0.0    +0.247
+  Basic income  open, seeded                 80%!      23%    100%      63%   0.57     87%         0.64         0.085        0%     0.0    +0.105
+  Basic income  members, seeded              80%!      23%    100%      63%   0.57     87%         0.64         0.086       38%     0.0    +0.105
+  Basic income  open, seeded, automation     80%!      35%    100%      63%   0.57     87%         0.59         0.086        0%     0.0    +0.040
+
+  Partial BI    none                          53%       0%     93%      92%   0.85     44%         0.80         0.000        0%   144.8    -0.000
+  Partial BI    open                          51%       7%     94%      93%   0.84     46%         0.80         0.036        0%   140.8    -0.000
+  Partial BI    open, seeded                  44%      12%     96%      93%   0.86     52%         0.69         0.036        0%    97.2    +0.000
+  Partial BI    members, seeded               44%      12%     96%      93%   0.85     52%         0.69         0.038       42%    97.9    -0.000
+  Partial BI    open, seeded, automation      40%      20%     96%      94%   0.85     56%         0.63         0.037        0%    87.8    +0.001
+
+  Seeding (0.3 units per household) costs about 11 FTE-months of work per household once, about 15 months of need
+  at average wages: a large public investment, not included in the tax.
+
+================================================================================================================
+AFFLUENT ECONOMY
+================================================================================================================
+  tax = flat earnings tax giving zero net public cost (! = not self-financing; revenue-maximising rate used);
+  commons = share of basic need provided by the commons in year 10; nec. labour = FTE of work needed
+  per person whose basic needs are met (paid work to earn remaining monetary need + commons labour);
+  commons lab. = FTE given per household; excluded = share living next to a commons without access;
+  caused = shock-caused deprivation-months per shocked household after regional job loss;
+  net cost = public deficit per household-month in normal times (0 when self-financing).
+  configuration commons scenario              tax  commons  secure  in work  hours  agency  nec. labour  commons lab.  excluded  caused  net cost
+  Conditional   none                           0%       0%     93%      90%   0.84     65%         0.40         0.000        0%   126.6    +0.000
+  Conditional   open, seeded                   0%      12%     94%      91%   0.84     66%         0.37         0.035        0%    98.6    +0.000
+
+  Family        none                           0%       0%    100%      94%   0.88     69%         0.37         0.000        0%    26.1    -0.000
+  Family        open, seeded                   0%      12%    100%      94%   0.87     70%         0.35         0.037        0%    11.3    -0.000
+
+  Top-up        none                           7%       0%     99%      83%   0.80     81%         0.37         0.000        0%    -0.1    +0.005
+  Top-up        open, seeded                   5%      15%     99%      84%   0.81     81%         0.35         0.047        0%    -0.1    +0.005
+
+  Basic income  none                          44%       0%    100%      85%   0.80     82%         0.37         0.000        0%    -0.1    +0.004
+  Basic income  open, seeded                  35%      16%    100%      85%   0.81     82%         0.35         0.049        0%    -0.1    +0.002
+
+  Partial BI    none                          27%       0%     98%      94%   0.83     70%         0.38         0.000        0%    45.1    +0.002
+  Partial BI    open, seeded                  22%      14%     98%      94%   0.83     71%         0.35         0.042        0%    27.0    +0.000
+
+  Seeding (0.3 units per household) costs about 11 FTE-months of work per household once, about 29 months of need
+  at average wages: a large public investment, not included in the tax.
+
+COMMONS PRODUCTIVITY (lean economy, open and seeded): low / mid / high. Cells: commons in year 10 / tax / necessary labour
+  configuration                        low                       mid                      high
+  Conditional               5% / 0% / 0.79            9% / 0% / 0.75           23% / 0% / 0.66
+  Family                    6% / 0% / 0.70           11% / 0% / 0.67           25% / 0% / 0.59
+  Top-up                 13% / 15%! / 0.71         23% / 25%! / 0.65          44% / 23% / 0.52
+  Basic income           14% / 80%! / 0.70         23% / 80%! / 0.64          48% / 73% / 0.52
+  Partial BI               7% / 47% / 0.73          12% / 44% / 0.69          26% / 39% / 0.60
+
+REGENERATIVE LOOP — commons provision (share of basic need) in years 2 / 5 / 10, lean economy
+  configuration                        open               open, seeded            members, seeded   open, seeded, automation
+  Conditional                  2% / 3% / 4%             18% / 13% / 9%            19% / 15% / 11%            23% / 22% / 18%
+  Family                       2% / 3% / 5%            18% / 14% / 11%            19% / 16% / 12%            24% / 23% / 19%
+  Top-up                     5% / 10% / 15%            26% / 27% / 23%            25% / 25% / 21%            31% / 35% / 35%
+  Basic income               5% / 11% / 16%            25% / 26% / 23%            25% / 26% / 23%            29% / 33% / 35%
+  Partial BI                   2% / 5% / 7%            19% / 16% / 12%            20% / 17% / 12%            24% / 24% / 20%
+
+Saved v05_results.txt, v05_commons.png
