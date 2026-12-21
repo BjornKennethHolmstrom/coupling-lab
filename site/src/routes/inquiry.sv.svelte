@@ -1,5 +1,5 @@
 <script>
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { site } from '#lib/site.js';
 	import Deeper from '#lib/components/Deeper.svelte';
 </script>
@@ -71,6 +71,20 @@
 	är enkel att säga: sätt att möta allas behov som gör människor friare, inte mer styrda, och som
 	ryms inom vad jorden kan ge.
 </p>
+<figure>
+	<img
+		src={asset('/images/coupling-lab-roadmap.png')}
+		alt="Färdplan: från versionerna hittills, via konsolidering (v0.6.2, v0.7), förankring i verkliga data (v0.8) och en bredare modell (v0.9 till v0.11), till en första och senare en heltäckande Structural Systems Atlas, med en interaktiv utforskare och medarbetare vid sidan om."
+		class="rounded-lg border border-stone-200"
+		loading="lazy"
+	/>
+	<figcaption>
+		Vägen framåt, som vi ser den nu. Målet är en <strong>Structural Systems Atlas</strong>: en karta över
+		hur olika samhällens regler låter svårigheter spridas från en del av livet till en annan. (Bilden är
+		på engelska.)
+	</figcaption>
+</figure>
+
 <p>
 	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a>
 </p>

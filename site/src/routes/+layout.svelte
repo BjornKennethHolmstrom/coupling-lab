@@ -1,9 +1,8 @@
 <script>
 	import './layout.css';
 	import { onMount } from 'svelte';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import favicon from '#lib/assets/favicon.svg';
 	import { site } from '#lib/site.js';
 	import { i18n, t, initLang } from '#lib/i18n.svelte.js';
 	import LangSwitch from '#lib/components/LangSwitch.svelte';
@@ -25,7 +24,7 @@
 <svelte:head>
 	<title>{site.name}</title>
 	<meta name="description" content={t(site.tagline)} />
-	<link rel="icon" href={favicon} />
+	<link rel="icon" href={asset('/logo-coupling-lab.svg')} type="image/svg+xml" />
 </svelte:head>
 
 <div class="min-h-screen bg-white text-stone-800">
@@ -33,7 +32,10 @@
 		<div class="mx-auto max-w-3xl px-5 py-6">
 			<div class="flex items-start justify-between gap-4">
 				<div>
-					<a href={resolve('/')} class="text-lg font-semibold text-stone-900">{site.name}</a>
+					<a href={resolve('/')} class="flex items-center gap-2 text-lg font-semibold text-stone-900">
+						<img src={asset('/logo-coupling-lab.svg')} alt="" class="h-8 w-8" />
+						{site.name}
+					</a>
 					<p class="text-sm text-stone-500">{t(site.tagline)}</p>
 				</div>
 				<LangSwitch />

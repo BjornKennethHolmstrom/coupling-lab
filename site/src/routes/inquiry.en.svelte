@@ -1,5 +1,5 @@
 <script>
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { site } from '#lib/site.js';
 	import Deeper from '#lib/components/Deeper.svelte';
 </script>
@@ -72,6 +72,19 @@
 	hope is simple to say: ways of meeting everyone's needs that leave people freer, not more managed,
 	and that live within what the earth can give.
 </p>
+<figure>
+	<img
+		src={asset('/images/coupling-lab-roadmap.png')}
+		alt="Roadmap: from the versions built so far, through consolidation (v0.6.2, v0.7), grounding in real data (v0.8) and a wider model (v0.9 to v0.11), to a modest and later a comprehensive Structural Systems Atlas, with an interactive explorer and collaborators alongside."
+		class="rounded-lg border border-stone-200"
+		loading="lazy"
+	/>
+	<figcaption>
+		The road ahead, as we see it now. The goal is a <strong>Structural Systems Atlas</strong>: a map of
+		how different societies' rules pass hardship from one part of life to another.
+	</figcaption>
+</figure>
+
 <p>
 	<a href={resolve('/explorations')}>See what we've found so far →</a>
 </p>
