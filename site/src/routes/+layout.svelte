@@ -24,7 +24,7 @@
 <svelte:head>
 	<title>{site.name}</title>
 	<meta name="description" content={t(site.tagline)} />
-	<link rel="icon" href={asset('/logo-coupling-lab.svg')} type="image/svg+xml" />
+	<link rel="icon" href={asset('logo-coupling-lab.svg')} type="image/svg+xml" />
 </svelte:head>
 
 <div class="min-h-screen bg-white text-stone-800">
@@ -33,7 +33,7 @@
 			<div class="flex items-start justify-between gap-4">
 				<div>
 					<a href={resolve('/')} class="flex items-center gap-2 text-lg font-semibold text-stone-900">
-						<img src={asset('/logo-coupling-lab.svg')} alt="" class="h-8 w-8" />
+						<img src={asset('logo-coupling-lab.svg')} alt="" class="h-8 w-8" />
 						{site.name}
 					</a>
 					<p class="text-sm text-stone-500">{t(site.tagline)}</p>

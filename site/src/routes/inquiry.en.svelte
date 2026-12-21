@@ -2,6 +2,7 @@
 	import { asset, resolve } from '$app/paths';
 	import { site } from '#lib/site.js';
 	import Deeper from '#lib/components/Deeper.svelte';
+	import Zoomable from '#lib/components/Zoomable.svelte';
 </script>
 
 <h1>{site.question.en}</h1>
@@ -73,11 +74,10 @@
 	and that live within what the earth can give.
 </p>
 <figure>
-	<img
-		src={asset('/images/coupling-lab-roadmap.png')}
+	<Zoomable
+		src={asset('images/coupling-lab-roadmap.png')}
 		alt="Roadmap: from the versions built so far, through consolidation (v0.6.2, v0.7), grounding in real data (v0.8) and a wider model (v0.9 to v0.11), to a modest and later a comprehensive Structural Systems Atlas, with an interactive explorer and collaborators alongside."
 		class="rounded-lg border border-stone-200"
-		loading="lazy"
 	/>
 	<figcaption>
 		The road ahead, as we see it now. The goal is a <strong>Structural Systems Atlas</strong>: a map of

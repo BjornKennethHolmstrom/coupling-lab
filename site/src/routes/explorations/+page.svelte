@@ -28,7 +28,7 @@
 			</ul>
 			{#if e.figure}
 				<img
-					src={asset(`/figures/${e.figure}`)}
+					src={asset(`figures/${e.figure}`)}
 					alt={`${e.version}: ${t(e.question)}`}
 					class="mt-4 w-full rounded border border-stone-200 bg-white"
 					loading="lazy"
