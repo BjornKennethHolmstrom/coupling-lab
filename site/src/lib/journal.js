@@ -1,46 +1,94 @@
 // Short entries: discoveries, mistakes and changes of direction. Newest first.
-// kind: 'discovery' | 'mistake' | 'direction'
+// kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
 		when: 'v0.6.1',
 		kind: 'mistake',
-		title: 'Our shortfall measure hid what the commons protect',
-		text: 'We first measured shortages relative to what people buy on the market. But commons keep providing during a supply shock, so their protection disappeared from the numbers. We now measure shortfall against total need.'
+		title: {
+			en: 'Our shortfall measure hid what the commons protect',
+			sv: 'Vårt bristmått dolde vad allmänningarna skyddar'
+		},
+		text: {
+			en: 'We first measured shortages relative to what people buy on the market. But commons keep providing during a supply shock, so their protection disappeared from the numbers. We now measure shortfall against total need.',
+			sv: 'Först mätte vi brist i förhållande till det människor köper på marknaden. Men allmänningar fortsätter att ge under en utbudschock, så deras skydd försvann ur siffrorna. Nu mäter vi bristen mot hela behovet.'
+		}
 	},
 	{
 		when: 'v0.6',
 		kind: 'discovery',
-		title: 'A badly tuned rule is not the same as a bad idea',
-		text: 'Our first version of functional finance reacted only to inflation, so it overshot. Rather than conclude that the idea fails, we retuned it to watch real capacity first, which is what its proponents actually propose.'
+		title: {
+			en: 'A badly tuned rule is not the same as a bad idea',
+			sv: 'En dåligt inställd regel är inte samma sak som en dålig idé'
+		},
+		text: {
+			en: 'Our first version of functional finance reacted only to inflation, so it overshot. Rather than conclude that the idea fails, we retuned it to watch real capacity first, which is what its proponents actually propose.',
+			sv: 'Vår första version av funktionell finansiering reagerade bara på inflationen och slog därför över. I stället för att dra slutsatsen att idén inte fungerar ställde vi om den till att först följa den verkliga kapaciteten, vilket är vad dess förespråkare faktiskt föreslår.'
+		}
 	},
 	{
 		when: 'v0.5.2',
 		kind: 'direction',
-		title: 'Money is not the same as goods',
-		text: 'A reviewer noticed that households could meet their needs with money even when not enough had been produced. Fixing that turned several earlier "successes" into illusions and set the direction for the monetary version.'
+		title: {
+			en: 'Money is not the same as goods',
+			sv: 'Pengar är inte samma sak som varor'
+		},
+		text: {
+			en: 'A reviewer noticed that households could meet their needs with money even when not enough had been produced. Fixing that turned several earlier "successes" into illusions and set the direction for the monetary version.',
+			sv: 'En granskare märkte att hushållen kunde möta sina behov med pengar även när det inte hade producerats tillräckligt. När vi rättade det blev flera tidigare "framgångar" illusioner, och det satte riktningen för versionen med pengar.'
+		}
 	},
 	{
 		when: 'v0.5',
 		kind: 'mistake',
-		title: 'Shared work was ten times too productive',
-		text: 'Our first commons made unpaid shared work far more productive than paid work, so every scenario looked wonderful. The result was built in. We replaced the numbers with housing-like orders of magnitude.'
+		title: {
+			en: 'Shared work was ten times too productive',
+			sv: 'Det gemensamma arbetet var tio gånger för produktivt'
+		},
+		text: {
+			en: 'Our first commons made unpaid shared work far more productive than paid work, so every scenario looked wonderful. The result was built in. We replaced the numbers with housing-like orders of magnitude.',
+			sv: 'Våra första allmänningar gjorde obetalt gemensamt arbete mycket mer produktivt än betalt arbete, så varje scenario såg underbart ut. Resultatet var inbyggt. Vi bytte ut siffrorna mot storleksordningar som liknar bostadsbyggande.'
+		}
 	},
 	{
 		when: 'v0.4.1',
 		kind: 'mistake',
-		title: 'Four errors, all in the same direction',
-		text: 'Building the tax-financing version, we found four errors that all made generous guarantees look better than they should. Finding them changed our habits: we now look hardest at results we like.'
+		title: {
+			en: 'Four errors, all in the same direction',
+			sv: 'Fyra fel, alla åt samma håll'
+		},
+		text: {
+			en: 'Building the tax-financing version, we found four errors that all made generous guarantees look better than they should. Finding them changed our habits: we now look hardest at results we like.',
+			sv: 'När vi byggde versionen med skattefinansiering hittade vi fyra fel som alla fick generösa garantier att se bättre ut än de borde. Det ändrade våra vanor: nu granskar vi hårdast de resultat vi tycker om.'
+		}
 	},
 	{
 		when: 'v0.4',
 		kind: 'discovery',
-		title: 'Character mattered less than rules',
-		text: 'We tested pessimistic and optimistic assumptions about how people respond to security. They barely changed the results. Whether the rules made people secure mattered far more.'
+		title: {
+			en: 'Character mattered less than rules',
+			sv: 'Karaktär betydde mindre än regler'
+		},
+		text: {
+			en: 'We tested pessimistic and optimistic assumptions about how people respond to security. They barely changed the results. Whether the rules made people secure mattered far more.',
+			sv: 'Vi prövade pessimistiska och optimistiska antaganden om hur människor reagerar på trygghet. De ändrade knappt resultaten. Om reglerna gjorde människor trygga betydde betydligt mer.'
+		}
 	},
 	{
 		when: 'v0.2',
 		kind: 'direction',
-		title: 'From correlation to cause',
-		text: 'The first version measured what follows a setback, not what it causes. From v0.2 every experiment runs twice, with and without the disturbance, sharing the same randomness.'
+		title: {
+			en: 'From correlation to cause',
+			sv: 'Från samvariation till orsak'
+		},
+		text: {
+			en: 'The first version measured what follows a setback, not what it causes. From v0.2 every experiment runs twice, with and without the disturbance, sharing the same randomness.',
+			sv: 'Den första versionen mätte vad som följer på ett bakslag, inte vad det orsakar. Från v0.2 körs varje experiment två gånger, med och utan störningen, med samma slumptal.'
+		}
 	}
 ];
+
+export const kinds = {
+	discovery: { en: 'discovery', sv: 'upptäckt' },
+	mistake: { en: 'mistake', sv: 'misstag' },
+	direction: { en: 'direction', sv: 'riktning' }
+};

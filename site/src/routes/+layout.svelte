@@ -1,54 +1,68 @@
 <script>
-	// Keep the CSS import line that `sv create` put in this file (e.g. './layout.css' or '../app.css').
 	import './layout.css';
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import favicon from '#lib/assets/favicon.svg';
 	import { site } from '#lib/site.js';
+	import { i18n, t, initLang } from '#lib/i18n.svelte.js';
+	import LangSwitch from '#lib/components/LangSwitch.svelte';
 
 	let { children } = $props();
 
+	onMount(initLang);
+
 	const nav = [
-		['/', 'The inquiry'],
-		['/explorations', 'Explorations'],
-		['/model', 'Model and assumptions'],
-		['/journal', 'Research journal'],
-		['/collaborate', 'Collaborate']
+		['/', { en: 'The inquiry', sv: 'Frågan' }],
+		['/explorations', { en: 'Explorations', sv: 'Utforskningar' }],
+		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
+		['/journal', { en: 'Research journal', sv: 'Forskningsjournal' }],
+		['/collaborate', { en: 'Collaborate', sv: 'Medverka' }]
 	];
 	const here = (path) => page.url.pathname === resolve(path);
 </script>
 
 <svelte:head>
 	<title>{site.name}</title>
-	<meta name="description" content={site.tagline} />
+	<meta name="description" content={t(site.tagline)} />
+	<link rel="icon" href={favicon} />
 </svelte:head>
 
 <div class="min-h-screen bg-white text-stone-800">
 	<header class="border-b border-stone-200">
 		<div class="mx-auto max-w-3xl px-5 py-6">
-			<a href={resolve('/')} class="text-lg font-semibold text-stone-900">{site.name}</a>
-			<p class="text-sm text-stone-500">{site.tagline}</p>
+			<div class="flex items-start justify-between gap-4">
+				<div>
+					<a href={resolve('/')} class="text-lg font-semibold text-stone-900">{site.name}</a>
+					<p class="text-sm text-stone-500">{t(site.tagline)}</p>
+				</div>
+				<LangSwitch />
+			</div>
 			<nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
 				{#each nav as [path, label]}
 					<a
 						href={resolve(path)}
 						class={here(path)
 							? 'font-medium text-emerald-800 underline underline-offset-4'
-							: 'text-stone-600 hover:text-stone-900'}>{label}</a
+							: 'text-stone-600 hover:text-stone-900'}>{t(label)}</a
 					>
 				{/each}
 			</nav>
 		</div>
 	</header>
 
-	<main class="prose prose-stone mx-auto max-w-3xl px-5 py-10">
+	<main class="prose prose-stone mx-auto max-w-3xl px-5 py-10" lang={i18n.lang}>
 		{@render children()}
 	</main>
 
 	<footer class="border-t border-stone-200">
 		<div class="mx-auto max-w-3xl px-5 py-6 text-xs text-stone-500">
-			An open, evolving inquiry. Simulated results from invented parameters: they show how
-			mechanisms behave, not how any real society works.
-			<a href={site.repo} class="underline">Source on GitHub</a>.
+			{t({
+				en: 'An open, evolving inquiry. Simulated results from invented parameters: they show how mechanisms behave, not how any real society works.',
+				sv: 'En öppen undersökning under utveckling. Simulerade resultat från påhittade parametrar: de visar hur mekanismer beter sig, inte hur något verkligt samhälle fungerar.'
+			})}
+			<a href={site.repo} class="underline">{t({ en: 'Source on GitHub', sv: 'Källkod på GitHub' })}</a
+			>.
 		</div>
 	</footer>
 </div>

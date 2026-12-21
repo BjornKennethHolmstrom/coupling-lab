@@ -1,10 +1,15 @@
 // Change the name here and it changes everywhere on the site.
 export const site = {
 	name: 'Institutional Coupling Lab',
-	tagline: 'An open exploration of freedom, resilience and regenerative societies',
-	question:
-		"How might we organise our interdependence so that meeting everyone's needs expands everyone's freedom?",
-	repo: 'https://github.com/YOUR-USERNAME/coupling-lab' // update after creating the repo
+	tagline: {
+		en: 'An open exploration of freedom, resilience and regenerative societies',
+		sv: 'En öppen utforskning av frihet, motståndskraft och regenerativa samhällen'
+	},
+	question: {
+		en: "How might we organise our interdependence so that meeting everyone's needs expands everyone's freedom?",
+		sv: 'Hur kan vi organisera vårt ömsesidiga beroende så att allas frihet växer när allas behov möts?'
+	},
+	repo: 'https://github.com/BjornKennethHolmstrom/coupling-lab' // update after creating the repo
 };
 
 /** Link to a file in the repository, e.g. gh('model/DESIGN_LOG.md') */

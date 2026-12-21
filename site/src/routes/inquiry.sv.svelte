@@ -1,0 +1,76 @@
+<script>
+	import { resolve } from '$app/paths';
+	import { site } from '#lib/site.js';
+	import Deeper from '#lib/components/Deeper.svelte';
+</script>
+
+<h1>{site.question.sv}</h1>
+
+<p class="lead">
+	När någon förlorar jobbet, förblir det då ett pengaproblem? Eller sprider det sig: till bostaden,
+	hälsan, familjen, känslan av vad som fortfarande är möjligt? Vi tror att svaret beror mindre på
+	personen än på hur våra institutioner är sammankopplade.
+</p>
+
+<h2>Idén i en bild</h2>
+<p>
+	Tänk dig ett liv som ett antal rum: inkomst, bostad, hälsa, kraft att återhämta sig. I vissa
+	samhällen står dörrarna mellan rummen vidöppna. En brand i ett rum sprider sig till resten. I andra
+	finns branddörrar: förlorad inkomst kostar dig inte bostaden, och sjukdom kostar dig inte jobbet.
+</p>
+<p>
+	De öppna dörrarna kallar vi <strong>koppling</strong>. Mycket av det som är svårt i människors liv
+	beror inte på brist på ansträngning eller karaktär. Det kommer från kopplingar: regler som binder
+	en del av livet till en annan, så att ett bakslag drar med sig nästa.
+</p>
+
+<h2>Vad vi frågar oss</h2>
+<ul>
+	<li>Vilka regler sprider svårigheter, och vilka fångar upp dem?</li>
+	<li>Vem bär till slut bördan: personen, familjen, staten eller ingen?</li>
+	<li>
+		Kan man kliva av den förväntade vägen (för att vila, vårda, lära eller skapa) och ändå hitta
+		tillbaka?
+	</li>
+	<li>
+		Vad behöver ett samhälle egentligen producera, och vad kostar det i arbete, frihet och natur?
+	</li>
+	<li>
+		Kan gemensamma resurser (allmänningar) och nya former av pengar göra trygghet billigare, eller
+		stöter de på verkliga gränser?
+	</li>
+</ul>
+
+<h2>Hur vi undersöker det</h2>
+<p>
+	Vi bygger små simulerade samhällen i datorn: tusentals påhittade hushåll som lever under olika
+	regler. Sedan utsätter vi dem för störningar, som en uppsägning, en sjukdom, en lågkonjunktur eller
+	en bristsituation, och ser vad som sprider sig vart. Varje experiment körs två gånger, en gång med
+	störningen och en gång utan, så att skillnaden beror på störningen och inget annat.
+</p>
+<p>
+	Det här är ingen prognos, och siffrorna är påhittade. Det modellen kan visa är
+	<em>mekanismer</em>: hur en regel leder till ett utfall, och vilka antaganden en slutsats vilar på.
+	När ett resultat överraskar oss letar vi efter mekanismen, och ofta efter vårt eget misstag.
+</p>
+
+<Deeper label="För den tekniskt nyfikna">
+	<p>
+		Modellen är agentbaserad och skriven i Python. Institutionerna är skrivna som regler i Elinor
+		Ostroms ADICO-grammatik (vem, får eller måste, vad, under vilket villkor, annars vad). Effekter mäts
+		med tvillingkörningar som delar slumptal, så att skillnaderna är orsakssamband inom modellen. Varje
+		version testas mot de tidigare, och varje antagande har ett ID i
+		<a href={resolve('/model')}>designloggen</a>.
+	</p>
+</Deeper>
+
+<h2>Vart det är på väg</h2>
+<p>
+	Vi utgår inte från en färdig vision av ett bättre samhälle som vi försöker bevisa. Vi upptäcker,
+	steg för steg, vilka frågor ett bättre samhälle skulle behöva besvara väl. Den större förhoppningen
+	är enkel att säga: sätt att möta allas behov som gör människor friare, inte mer styrda, och som
+	ryms inom vad jorden kan ge.
+</p>
+<p>
+	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a>
+</p>
