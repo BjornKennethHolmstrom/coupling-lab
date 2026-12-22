@@ -14,7 +14,7 @@ Website: *(add the GitHub Pages link here once it is live)*
 
 | Folder | What it holds |
 |---|---|
-| `model/` | The Python simulations, one file per version (`structural_coupling_v061.py` is the latest), and `DESIGN_LOG.md`: every assumption, measurement choice and bug found |
+| `model/` | The Python simulation, one small file per theme (start with `GUIDE.md`), older versions in `archive/`, and `DESIGN_LOG.md`: every assumption, measurement choice and bug found |
 | `results/` | Each version's tables (`*_results.txt`) and figures |
 | `journal/dialogue/` | The conversation the project grew out of, between Björn, ChatGPT, DeepSeek and Claude, numbered in order |
 | `site/` | The website (SvelteKit + Tailwind), published with GitHub Pages |
@@ -25,11 +25,12 @@ Python 3.10 or later, with numpy and matplotlib.
 
 ```
 cd model
-python3 structural_coupling_v061.py --jobs 16     # all experiments, about a minute on 16 threads
-python3 structural_coupling_v061.py --quick       # a fast check
+python3 try_it.py             # a small script to play with
+python3 check.py              # does the model still do what it should?
+python3 run.py --jobs 16      # which conclusions survive if our numbers are wrong?
 ```
 
-Each version checks itself against earlier ones (regression tests), so keep all the `structural_coupling*.py` files together. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
+`check.py` compares the model with v0.6.2 in `archive/`, so keep that folder. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
 
 ## Contributing
 

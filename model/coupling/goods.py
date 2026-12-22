@@ -1,0 +1,107 @@
+"""Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
+import numpy as np
+
+from .settings import NEED
+
+
+def start(w):
+    w.essentials = 0.0                       # essentials produced this month
+    w.normal_essentials = 0.0                # private essentials before a supply shock
+    w.shortfall = np.zeros(w.n)              # share of needs not met, per person
+    w.output = w.demand = 0.0
+    w.essentials_met = w.essentials_met_before = 1.0      # this month and last month
+    w.goods_error = 0.0                      # goods used minus goods made: never above zero
+
+
+def share_out(w):
+    """Output goes first to essentials, then to materials and upkeep, then to everything else."""
+    s = w.s
+    # what people want and can pay for
+    need = NEED - w.commons_given
+    can_pay = np.clip(1 - w.money_gap / np.maximum(w.need_cost, 1e-12), 0, 1)
+    want_essentials = need * can_pay
+    want_extras = _extra_spending(w) / (w.auto_prices * w.price)
+    order = _materials_order(w)
+    want_materials = float(order.sum())
+    want_upkeep = 0.2 * w.auto_gain          # machines need looking after
+    want_investment = want_upkeep + want_materials
+
+    # what is produced
+    private = float((w.wage * w.hours).sum()) * (1 + w.auto_level) * w.auto_hours
+    output = private + w.jg_essentials
+    most_essentials = 1.0 * private + w.jg_essentials
+    if w.supply_months > 0:
+        most_essentials = min(most_essentials, (1 - s.supply_cut) * w.normal_essentials
+                              + w.jg_essentials)
+    if want_materials > 0 and s.materials_first > 0:
+        most_essentials = min(most_essentials,
+                              output - min(want_materials, s.materials_first * output))
+
+    # who gets it, in order of priority
+    wanted = float(want_essentials.sum())
+    essentials = min(wanted, most_essentials)
+    met = essentials / wanted if wanted > 0 else 1.0
+    left = output - essentials
+    investment = min(want_investment, left)
+    left -= investment
+    extras_wanted = float(want_extras.sum())
+    extras = min(extras_wanted, left)
+    extras_met = extras / extras_wanted if extras_wanted > 0 else 1.0
+
+    received = _ration(w, want_essentials, essentials, met)
+    w.shortfall = np.where(need > 0, 1 - received / np.maximum(need, 1e-12), 0.0)
+    # money for goods that were not there goes back into savings
+    w.savings += ((want_essentials - received) * w.auto_prices
+                  + want_extras * (1 - extras_met) * w.auto_prices) * w.price
+    _deliver_materials(w, order, want_materials, investment, want_investment)
+
+    w.essentials_met_before = w.essentials_met
+    w.essentials, w.essentials_met = essentials, met
+    w.output, w.demand = output, wanted + want_investment + extras_wanted
+    w.goods_error = max(w.goods_error, essentials + investment + extras - output,
+                        float(received.sum()) - essentials)
+    w.productive_work = (essentials + investment) / (float(w.wage.mean()) * (1 + w.auto_level))
+    w.nature_use = (essentials + extras + investment) / w.n + 0.3 * float(w.commons_given.mean())
+
+
+def _extra_spending(w):
+    """Money spent beyond basic needs: from this month's surplus, profits and large savings."""
+    s = w.s
+    slump = w.slump_months > 0
+    save_rate = np.minimum(0.9, w.save_rate + s.slump_saving) if slump else w.save_rate
+    from_profits = np.maximum(0, w.profits) * (1 - s.owner_saving)
+    spending = (np.maximum(0, (w.income - w.profits) - w.need_cost) * (1 - save_rate)
+                + from_profits)
+    share = s.wealth_spend * (0.5 if slump else 1.0)
+    from_wealth = share * np.maximum(0, w.savings - s.wealth_buffer * w.need_cost)
+    w.savings -= from_wealth
+    return spending + from_wealth
+
+
+def _ration(w, wanted, available, met):
+    """A shortage is shared equally, or falls on those with the least money."""
+    if met == 1 or w.s.rationing == "equal":
+        return wanted * met
+    queue = np.argsort(-(w.income - w.need_cost))
+    before = np.cumsum(wanted[queue]) - wanted[queue]
+    received = np.empty(w.n)
+    received[queue] = np.clip(available - before, 0, wanted[queue])
+    return received
+
+
+def _materials_order(w):
+    """Regions order materials for the commons work they expect (as much as last month)."""
+    s = w.s
+    if not s.commons or s.materials == 0:
+        return np.zeros(w.n_regions)
+    planned = np.bincount(w.region, w.shared_work, minlength=w.n_regions)
+    return np.maximum(0, s.materials_stock * s.materials * planned - w.materials)
+
+
+def _deliver_materials(w, order, wanted, investment, want_investment):
+    w.materials_cost = 0.0
+    if wanted > 0:
+        delivered = investment * wanted / want_investment
+        w.materials += order * (delivered / wanted)
+        w.materials_bought += delivered
+        w.materials_cost = delivered * w.price        # paid by the state

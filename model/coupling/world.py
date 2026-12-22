@@ -1,0 +1,113 @@
+"""The simulated society. Read `one_month` first: it is the whole model in one page."""
+from types import SimpleNamespace
+
+import numpy as np
+
+from . import automation, commons, goods, money, people, shocks, wellbeing, work
+from .rules import rules_for
+
+FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
+
+
+class World:
+    """`n` people living under the settings `s`. Every array has one value per person,
+    unless its comment says otherwise."""
+
+    def __init__(self, s, n=4000, seed=0, price_at_start=1.0):
+        self.s, self.n, self.month = s, n, 0
+        self.price_at_start = price_at_start
+        # three separate streams of chance, so that two worlds with the same seed have the
+        # same people and the same luck, even if their rules differ
+        self.random_people = np.random.default_rng(seed)
+        self.random_events = np.random.default_rng(30_000 + seed)
+        self.random_character = np.random.default_rng(40_000 + seed)
+
+        self.family = np.arange(n) // FAMILY_SIZE
+        self.region = self.family // FAMILIES_PER_REGION
+        self.n_families = int(self.family.max()) + 1
+        self.n_regions = int(self.region.max()) + 1
+        self.region_size = np.bincount(self.region, minlength=self.n_regions).astype(float)
+
+        money.start(self)
+        people.create(self)
+        self.owner = self.wage >= np.quantile(self.wage, 0.9)     # the best-paid tenth own firms
+        goods.start(self)
+        commons.start(self)
+        wellbeing.start(self)
+        work.start(self)
+        shocks.start(self)
+        self.rules = rules_for(s)
+        # everyone starts in work, with a home and good health
+        self.employed = np.ones(n, bool)
+        self.hours = np.ones(n)
+        self.in_jg = np.zeros(n, bool)
+        self.jg_essentials = 0.0
+        self.path = np.full(n, people.SEEKING)          # what people without a job are doing
+        self.path_months = np.zeros(n, int)             # ... and for how many more months
+        self.trained = np.zeros(n, bool)
+        self.jobless_months = np.zeros(n, int)
+        self.sanctioned = np.zeros(n, int)              # months of withdrawn benefit left
+        self.barred_months = np.zeros(n, int)
+        self.money_gap = np.zeros(n)
+
+    def one_month(self):
+        self.draw_luck()
+        shocks.pass_month(self)
+        self.was_secure = self.secure()
+        self.month += 1
+
+        automation.update(self)             # productivity, and who gets the gain
+        if self.s.commons:
+            commons.provide(self)           # what people get for free
+        money.update_need(self)             # what the rest costs
+
+        people.finish_paths(self)           # training or a break may come to an end
+        people.choose_hours(self)           # how much each person would like to work
+        people.choose_paths(self)           # search, rest, retrain or follow one's own path
+        work.month(self)                    # jobs are lost, found and created
+        self.meet_requirements()            # do job-seekers satisfy the authorities?
+
+        money.pay_people(self)              # wages, taxes, support, profits, interest
+        money.balance_budgets(self)         # needs are paid from income, then savings
+        goods.share_out(self)               # is there enough? who gets it?
+        money.balance_books(self)
+        money.update_prices(self)
+        work.follow_demand(self)
+        money.update_tax(self)
+
+        wellbeing.housing(self)             # rent, eviction, rehousing
+        wellbeing.health(self)              # stress and recovery
+        wellbeing.capacity(self)            # the energy to cope
+        if self.s.commons:
+            commons.work(self)              # shared resources are maintained and built
+
+    def draw_luck(self):
+        """All of this month's chance events, drawn at once and always equally many."""
+        a, b, n = self.random_people, self.random_events, self.n
+        self.luck = SimpleNamespace(
+            leave=a.random(n), find=a.random(n), comply=a.random(n), rehouse=a.random(n),
+            start_own=b.random(n), tie=b.random(n), paperwork=b.random(n),
+            response=b.random(n), offer=b.random(n), quit=b.random(n), layoff=b.random(n))
+
+    def meet_requirements(self):
+        """Proving that one searches takes energy and patience with paperwork."""
+        self.sanctioned = np.maximum(0, self.sanctioned - 1)
+        chance = 1 / (1 + np.exp(-12 * (self.capacity - 0.5)))
+        chance = chance * (1 - self.form_trouble * 0.6)
+        self.complied = self.luck.comply < np.where(self.path == people.SEEKING, chance, 0.0)
+
+    # ----- how people are doing --------------------------------------------------------------
+    def secure(self):
+        """Basic needs met, a home, and no unpaid rent."""
+        return (self.shortfall <= self.line[:, 0]) & ~self.homeless & (self.rent_debt == 0)
+
+    def deprived(self):
+        """Four columns: short of essentials, insecure housing, poor health, exhausted."""
+        return np.stack([self.shortfall > self.line[:, 0], self.housing < self.line[:, 1],
+                         self.health < self.line[:, 2], self.capacity < self.line[:, 3]], axis=1)
+
+    def living_as_chosen(self):
+        """In work: the hours one would choose, in a job that fits. Out of work: by choice."""
+        in_work = (np.abs(self.hours - self.hours_if_free) < 1e-9) & (self.job_fit >= 0.4)
+        out = (self.path != people.SEEKING) & self.secure()
+        return np.where(self.employed, in_work, out)

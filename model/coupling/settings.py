@@ -1,0 +1,175 @@
+"""Every number and choice in the model, in one place.
+
+NUMBERS   how the simulated world works. All of them are invented: chosen to be plausible,
+          not measured. `python3 run.py` varies them all at once to see which ones matter.
+CHOICES   what a society has decided: its rules, taxes and guarantees.
+SOCIETIES ready-made sets of choices, such as "Means-tested" or "Basic income".
+
+Money is counted in months of basic need: 1.0 pays for one person's needs for one month
+(at starting prices). Work is counted in full-time jobs: 0.6 is three days a week.
+"""
+
+NEED = 1.0          # one person's basic needs for a month
+RENT = 0.35         # the part of it that is housing
+
+# name: (value, what it means)
+NUMBERS = {
+    # --- people -------------------------------------------------------------------------
+    "productivity":       (1.0, "output per full-time job; 1 = lean economy, 2 = affluent"),
+    "wage_extra":         (0.30, "typical wage above basic need"),
+    "wage_spread":        (0.5, "inequality of wages"),
+    "start_savings":      (1.0, "average savings at the start, in months of need"),
+    "save_min":           (0.2, "share of any surplus saved by those who save least"),
+    "save_span":          (0.3, "how much more the biggest savers save"),
+    "secure_line":        (0.10, "shortfall a person can have and still count as secure"),
+    "time_cost":          (0.6, "how much people value their time against paid work"),
+    "love_of_consuming":  (1.0, "how much extra consumption motivates paid work"),
+    "love_of_work":       (1.0, "how much paid work is valued for its own sake"),
+    "fear_of_shortfall":  (10.0, "how strongly people avoid falling below basic need"),
+    "paperwork_burden":   (1.0, "how much complicated rules put people off applying"),
+
+    # --- work ---------------------------------------------------------------------------
+    "job_search":         (0.25, "chance per month of finding a job, if healthy and jobs exist"),
+    "leave_base":         (0.003, "chance per month of losing a job for no special reason"),
+    "leave_sick":         (0.25, "extra chance of losing a job through bad health"),
+    "leave_worn":         (0.20, "extra chance of losing a job through exhaustion"),
+    "leave_evicted":      (0.03, "extra chance of losing a job when homeless"),
+    "vacancies":          (0.03, "open jobs at the start, per person"),
+    "job_recovery":       (0.05, "how fast missing jobs reappear, per month"),
+    "layoff_speed":       (0.1, "how fast surplus jobs are shed, per month"),
+    "own_start":          (0.04, "chance per month that a secure, enterprising person starts "
+                                 "something of their own"),
+
+    # --- health, capacity and housing -----------------------------------------------------
+    "heal_with_care":     (0.08, "how fast health recovers with health care, per month"),
+    "heal_without":       (0.02, "how fast health recovers without it"),
+    "stress_harm":        (0.06, "how much one unit of stress damages health, per month"),
+    "stress_shortfall":   (0.6, "stress from not getting basic needs met"),
+    "stress_housing":     (0.5, "stress from insecure housing"),
+    "stress_sanction":    (0.2, "stress from losing benefits as a punishment"),
+    "stress_jobless":     (0.1, "stress from being without work against one's will"),
+    "stress_bad_job":     (0.5, "stress from work that fits badly"),
+    "stress_caring":      (0.5, "stress from supporting relatives"),
+    "capacity_speed":     (0.25, "how fast capacity (energy to cope) changes, per month"),
+    "health_capacity":    (0.6, "how much capacity depends on health"),
+    "shortfall_capacity": (0.5, "how much shortfall wears down capacity"),
+    "housing_capacity":   (0.5, "how much capacity depends on secure housing"),
+    "rent_trouble":       (0.2, "money shortfall at which the rent goes unpaid"),
+
+    # --- money --------------------------------------------------------------------------
+    "price_demand":       (0.05, "how fast prices rise when demand exceeds output"),
+    "price_shortage":     (0.05, "how fast prices rise when essentials run short"),
+    "price_ceiling":      (0.06, "highest inflation per month the model allows"),
+    "price_floor":        (0.01, "fastest fall in prices per month"),
+    "expect_speed":       (0.1, "how fast people's inflation expectations change"),
+    "expect_anchor":      (0.1, "how much expectations are pulled towards the target"),
+    "wage_lag":           (0.3, "part of wage growth that follows expected, not actual, prices"),
+    "hiring_speed":       (0.05, "how fast jobs follow demand, per month"),
+    "wealth_spend":       (0.10, "share of large savings spent each month"),
+    "wealth_buffer":      (6.0, "months of need people keep before spending savings"),
+    "owner_saving":       (0.6, "share of profits that owners save"),
+    "firm_payout":        (0.5, "share of firms' cash paid to owners each month"),
+    "rule_demand":        (0.05, "functional tax rule: response to excess demand"),
+    "rule_inflation":     (0.3, "functional tax rule: response to expected inflation"),
+    "rule_deficit":       (0.1, "balanced-budget tax rule: response to the deficit"),
+
+    # --- commons ------------------------------------------------------------------------
+    "commons_build":      (36.0, "months of full-time work to build one unit of commons"),
+    "commons_care":       (0.25, "full-time jobs needed to maintain one unit"),
+    "commons_mature":     (24.0, "months before new commons give their full yield"),
+    "commons_decay":      (0.005, "decay per month of well-kept commons"),
+    "commons_neglect":    (0.03, "extra decay per month of neglected commons"),
+    "commons_max":        (0.5, "most that commons can cover of one person's needs"),
+    "generosity":         (1.0, "how much free time people like to give to shared work"),
+    "materials":          (0.5, "market output used per month of commons work"),
+    "materials_stock":    (1.5, "months of materials that a region keeps in store"),
+
+    # --- job guarantee and shocks ---------------------------------------------------------
+    "jg_output":          (0.8, "essentials produced per full-time guaranteed job"),
+    "slump_saving":       (0.3, "how much more people save in a demand slump"),
+    "supply_cut":         (0.25, "part of essential production lost in a supply shock"),
+}
+
+CHOICES = {
+    # --- support for people without enough income -----------------------------------------
+    "benefit": 0.0,               # benefit for job-seekers, share of need
+    "benefit_wait": 1,            # months to wait for it
+    "savings_limit": 1.0,         # no benefit with more savings than this (months of need)
+    "must_search": True,          # benefit requires approved job search
+    "sanction_months": 3,         # benefit withdrawn this long after a missed requirement
+    "last_resort": 0.0,           # minimal assistance to the destitute, share of need
+    "guarantee": 0.0,             # income guaranteed to everyone, share of need
+    "withdrawal": 1.0,            # how fast it shrinks with earnings (0 = basic income)
+    "income_floor": 0.0,          # simple top-up to this share of need
+    "housing_allowance": False,   # help with the rent when income is too low
+    "housing_provided": False,    # housing in kind for everyone
+    "kin_duty": False,            # relatives must help each other
+    "index_every": 12,            # months between adjustments of benefits to prices
+    # --- housing and health care ----------------------------------------------------------
+    "evict_after": float("inf"),  # months of unpaid rent before eviction (inf = never)
+    "rehouse": 0.5,               # chance per month that a homeless person is rehoused
+    "care_for_all": True,         # health care for all, or only through a job
+    # --- job guarantee ---------------------------------------------------------------------
+    "job_guarantee": False,       # a public job for everyone who seeks work
+    "jg_wage": 1.2,               # its wage per full-time job, in months of need
+    "jg_hours": 0.8,              # its hours (1 = full time)
+    "jg_commons": 0.0,            # share of its time spent on commons (rest: essentials)
+    "jg_is_a_job": True,          # counts as a job for health care and housing (v0.6: no)
+    # --- taxes and public money --------------------------------------------------------------
+    "tax": 0.0,                   # starting tax on earnings
+    "tax_rule": "functional",     # "fixed", "balanced" (budget) or "functional" (economy)
+    "tax_max": 0.95,              # the rules never tax more than this (or the starting tax)
+    "inflation_target": 0.0017,   # per month: about 2% a year
+    "interest": 0.02,             # yearly interest on public debt above inflation; None = none
+    # --- commons and scarcity ------------------------------------------------------------------
+    "commons": True,              # shared resources can be built
+    "commons_members_only": False,   # only contributors may use them
+    "materials_first": 0.0,       # share of output reserved for commons before essentials
+    "rationing": "equal",         # shortages shared "equal"ly or by "money"
+    # --- automation -----------------------------------------------------------------------------
+    "automation": 0.0,            # productivity gain by the end of the run
+    "automation_months": 120,     # months over which it arrives (after the first two years)
+    "automation_to": "none",      # "owners", "wages", "prices", "dividend" or "hours"
+    # --- how people respond to security ----------------------------------------------------------
+    "character": "plural",        # "pessimistic", "plural" or "optimistic", see people.py
+}
+
+_PROTECTED = {"evict_after": float("inf"), "care_for_all": True, "rehouse": 0.5}
+SOCIETIES = {
+    "Means-tested": {"benefit": 0.65, "evict_after": 2.0, "care_for_all": False,
+                     "rehouse": 0.03},
+    "Family": {"last_resort": 0.30, "kin_duty": True, "evict_after": 4.0,
+               "care_for_all": True, "rehouse": 0.03},
+    "Top-up": {**_PROTECTED, "guarantee": 0.95, "withdrawal": 1.0},
+    "Taper": {**_PROTECTED, "guarantee": 0.95, "withdrawal": 0.5},
+    "Basic income": {**_PROTECTED, "guarantee": 0.95, "withdrawal": 0.0},
+    "Partial basic income": {**_PROTECTED, "guarantee": 0.60, "withdrawal": 0.0},
+    "Services and floor": {**_PROTECTED, "guarantee": 0.60, "withdrawal": 1.0,
+                           "housing_provided": True},
+}
+
+
+class Settings:
+    """All numbers and choices for one simulated society.
+
+    Settings("Basic income", tax=0.3) starts from the defaults, applies the society's choices
+    and then your own changes. A misspelled name is an error, not silently ignored."""
+
+    def __init__(self, society=None, **changes):
+        values = {name: value for name, (value, _) in NUMBERS.items()}
+        values.update(CHOICES)
+        values.update(SOCIETIES[society] if society else {})
+        unknown = set(changes) - set(values)
+        if unknown:
+            raise KeyError(f"unknown setting(s): {', '.join(sorted(unknown))}")
+        values.update(changes)
+        self.__dict__.update(values)
+
+    def with_changes(self, **changes):
+        new = Settings()
+        new.__dict__.update(self.__dict__)
+        unknown = set(changes) - set(new.__dict__)
+        if unknown:
+            raise KeyError(f"unknown setting(s): {', '.join(sorted(unknown))}")
+        new.__dict__.update(changes)
+        return new

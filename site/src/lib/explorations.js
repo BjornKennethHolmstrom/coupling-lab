@@ -3,6 +3,38 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.7',
+		question: {
+			en: 'Which of our conclusions survive if our numbers are wrong?',
+			sv: 'Vilka av våra slutsatser håller om våra siffror är fel?'
+		},
+		finding: {
+			en: 'Most of them. The model contains 61 numbers that we have made up. We changed them all at once, 300 times, and checked twelve conclusions each time. Ten held almost always. That job loss spreads through life under means-testing, and that the way back is harder, held practically every time. Two were fragile: whether a lean economy can carry a basic income depends largely on how people value their time against pay. We also asked what makes a guarantee protect people. In this model, removing the conditions did more than raising the amount, but it took both to stop the damage.',
+			sv: 'De flesta. Modellen innehåller 61 siffror som vi har hittat på. Vi ändrade alla på en gång, 300 gånger, och prövade tolv slutsatser varje gång. Tio höll nästan alltid. Att förlorat arbete sprider sig genom livet vid behovsprövning, och att vägen tillbaka är svårare, höll i praktiken varje gång. Två var bräckliga: om en knapp ekonomi kan bära en basinkomst beror till stor del på hur människor värderar sin tid mot lön. Vi frågade också vad som gör att en garanti skyddar. I den här modellen betydde det mer att ta bort villkoren än att höja beloppet, men det krävdes båda för att stoppa skadan.'
+		},
+		details: {
+			en: [
+				'Every number varied independently between half and double its value. This tests our guesses, not the model’s structure: a claim that always holds here can still be wrong about the world.',
+				'Held in 96–100% of the variations: nine claims. Affluent basic income: 92%. Lean basic income meeting nearly everyone’s needs: 64%. Taxing until prices calm down destroys that security: 68%.',
+				'Lean basic income: 97% where time is valued little and wages are well above basic need, 21% in the opposite case.',
+				'Extra months of insecure housing, poor health or exhaustion after losing a job: 42 with means-testing at 65% of basic need, 37 when raised to 95% with the same conditions, 14 at 65% without conditions, 0.3 at 95% without conditions. (Affluent economy, our usual numbers only.)',
+				'“Without conditions” means no job-search requirement or sanctions, no savings limit, no waiting, simpler forms and support for people with low pay. We have not yet separated these.',
+				'The code was rewritten into small files that can be read one at a time, and gives exactly the same results as v0.6.2.'
+			],
+			sv: [
+				'Varje siffra varierades oberoende av de andra, mellan hälften och det dubbla. Det prövar våra gissningar, inte modellens uppbyggnad: en slutsats som alltid håller här kan ändå vara fel om verkligheten.',
+				'Höll i 96–100 % av variationerna: nio slutsatser. Basinkomst i välbärgad ekonomi: 92 %. Basinkomst som möter nästan allas behov i en knapp ekonomi: 64 %. Att skatt som höjs tills priserna lugnar sig förstör den tryggheten: 68 %.',
+				'Basinkomst i knapp ekonomi: 97 % där tiden värderas lågt och lönerna ligger långt över grundbehovet, 21 % i det motsatta fallet.',
+				'Extra månader av osäkert boende, dålig hälsa eller utmattning efter ett förlorat jobb: 42 med behovsprövning på 65 % av grundbehovet, 37 om beloppet höjs till 95 % med samma villkor, 14 vid 65 % utan villkor, 0,3 vid 95 % utan villkor. (Välbärgad ekonomi, bara våra vanliga siffror.)',
+				'”Utan villkor” betyder inget krav på jobbsökande och inga sanktioner, ingen gräns för sparande, ingen väntetid, enklare blanketter och stöd även till den som har låg lön. Vi har inte skilt dem åt än.',
+				'Koden är omskriven till små filer som går att läsa en i taget, och ger exakt samma resultat som v0.6.2.'
+			]
+		},
+		figure: 'v0.7/v07_robustness.png',
+		code: 'model/GUIDE.md',
+		results: 'results/v0.7/v07_results.txt'
+	},
+	{
 		version: 'v0.6.2',
 		question: {
 			en: 'Was it the economy or the tax that broke the basic income?',
@@ -15,19 +47,19 @@ export const explorations = [
 		details: {
 			en: [
 				'Lean economy, basic income at 95% of need, benefits adjusted yearly: 96–97% materially secure at fixed taxes of 0–40%, 2% when the tax rule may go up to 95%. Inflation is at the model’s ceiling in both cases.',
-				'This depends on how people respond to taxes: if they value their free time strongly, 73% are secure at a 20% tax and 43% at 40%.',
+				'This depends on how people respond to taxes: if they value their free time strongly, 73% are secure at a 20% tax and 43% at 40%. v0.7 confirmed that this finding is fragile.',
 				'Commons work that needs materials still builds about 1.7–1.8 times as much as when the same workers produce goods, with somewhat higher inflation.',
 				'Interest on public debt costs 1–2% of output when taxes respond. With a fixed, near-zero tax it feeds itself: inflation rose from 9% to 56% a year.'
 			],
 			sv: [
 				'Knapp ekonomi, basinkomst på 95 % av behovet, ersättningar som justeras årligen: 96–97 % materiellt trygga vid fast skatt på 0–40 %, 2 % när skatteregeln får gå upp till 95 %. Inflationen ligger i modellens tak i båda fallen.',
-				'Det beror på hur människor reagerar på skatt: om de värderar sin fria tid högt är 73 % trygga vid 20 % skatt och 43 % vid 40 %.',
+				'Det beror på hur människor reagerar på skatt: om de värderar sin fria tid högt är 73 % trygga vid 20 % skatt och 43 % vid 40 %. v0.7 bekräftade att resultatet är bräckligt.',
 				'Arbete med allmänningar som kräver material bygger fortfarande ungefär 1,7–1,8 gånger så mycket som när samma personer producerar varor, med något högre inflation.',
 				'Ränta på statsskulden kostar 1–2 % av produktionen när skatten anpassas. Med en fast skatt nära noll driver den på sig själv: inflationen steg från 9 % till 56 % per år.'
 			]
 		},
 		figure: 'v0.6.2/v062_money.png',
-		code: 'model/structural_coupling_v062.py',
+		code: 'model/archive/structural_coupling_v062.py',
 		results: 'results/v0.6.2/v062_results.txt'
 	},
 	{
@@ -55,7 +87,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.6.1/v061_commons.png',
-		code: 'model/structural_coupling_v061.py',
+		code: 'model/archive/structural_coupling_v061.py',
 		results: 'results/v0.6.1/v061_results.txt'
 	},
 	{
@@ -81,7 +113,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.6/v06_money.png',
-		code: 'model/structural_coupling_v06.py',
+		code: 'model/archive/structural_coupling_v06.py',
 		results: 'results/v0.6/v06_results.txt'
 	},
 	{
@@ -107,7 +139,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.5.2/v052_resources.png',
-		code: 'model/structural_coupling_v052.py',
+		code: 'model/archive/structural_coupling_v052.py',
 		results: 'results/v0.5.2/v052_results.txt'
 	},
 	{
@@ -133,7 +165,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.5.1/v051_automation.png',
-		code: 'model/structural_coupling_v051.py',
+		code: 'model/archive/structural_coupling_v051.py',
 		results: 'results/v0.5.1/v051_results.txt'
 	},
 	{
@@ -159,7 +191,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.5/v05_commons.png',
-		code: 'model/structural_coupling_v05.py',
+		code: 'model/archive/structural_coupling_v05.py',
 		results: 'results/v0.5/v05_results.txt'
 	},
 	{
@@ -183,7 +215,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.4.1/v041_forms_of_security_affluent.png',
-		code: 'model/structural_coupling_v041.py',
+		code: 'model/archive/structural_coupling_v041.py',
 		results: 'results/v0.4.1/v041_results.txt'
 	},
 	{
@@ -207,7 +239,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.4/v04_reversibility.png',
-		code: 'model/structural_coupling_v04.py',
+		code: 'model/archive/structural_coupling_v04.py',
 		results: 'results/v0.4/v04_results.txt'
 	},
 	{
@@ -231,7 +263,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.3.1/v031_buffers_compound.png',
-		code: 'model/structural_coupling_v031.py',
+		code: 'model/archive/structural_coupling_v031.py',
 		results: 'results/v0.3.1/v031_results.txt'
 	},
 	{
@@ -255,7 +287,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.2.2/v022_four_objectives.png',
-		code: 'model/structural_coupling_v022.py',
+		code: 'model/archive/structural_coupling_v022.py',
 		results: 'results/v0.2.2/v022_results.txt'
 	},
 	{
@@ -277,7 +309,7 @@ export const explorations = [
 			]
 		},
 		figure: 'v0.1/structural_coupling.png',
-		code: 'model/structural_coupling.py',
+		code: 'model/archive/structural_coupling.py',
 		results: null
 	}
 ];

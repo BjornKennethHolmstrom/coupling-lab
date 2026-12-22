@@ -62,6 +62,6 @@
 	<p class="mt-2">
 		<a class="underline" href={gh('model/DESIGN_LOG.md')}>Designloggen</a> (alla antaganden,
 		mätval och fel, på engelska) ·
-		<a class="underline" href={gh('model/structural_coupling_v061.py')}>Senaste modellkoden</a>
+		<a class="underline" href={gh('model/GUIDE.md')}>Senaste modellkoden</a>
 	</p>
 </Deeper>

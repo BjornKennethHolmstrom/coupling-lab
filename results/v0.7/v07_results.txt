@@ -1,0 +1,162 @@
+Coupling model v0.7: which conclusions survive if the invented numbers are wrong?
+300 variations of 61 numbers, each between half and double its value; 1500 people per society. Simulated.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+
+CLAIMS   (usual = with our own numbers, average of 10 runs; range = middle 90% of the variations)
+
+  C1  Means-testing lets job loss spread into housing, health and capacity
+      holds in 100% (±0%) of the variations
+      extra months of trouble per person, compared with a guarantee: usual 41.88, range 21.09 to 66.38, must exceed 5
+      depends on job_search (chance per month of finding a job, if healthy and jobs exist):
+          holds in 100% when it is low, 100% when it is high (link -0.50)
+      depends on job_recovery (how fast missing jobs reappear, per month):
+          holds in 100% when it is low, 100% when it is high (link -0.33)
+      depends on leave_base (chance per month of losing a job for no special reason):
+          holds in 100% when it is low, 100% when it is high (link -0.31)
+
+  C2  With means-testing it is harder to come back after a year out
+      holds in 100% (±1%) of the variations
+      difference in the share who are back on their feet: usual 0.62, range 0.27 to 0.79, must exceed 0.1
+      depends on wealth_buffer (months of need people keep before spending savings):
+          holds in 100% when it is low, 99% when it is high (link -0.53)
+      depends on wealth_spend (share of large savings spent each month):
+          holds in 100% when it is low, 99% when it is high (link +0.34)
+      depends on stress_harm (how much one unit of stress damages health, per month):
+          holds in 100% when it is low, 100% when it is high (link +0.28)
+
+  C3  A guarantee works in an affluent economy (top-up)
+      holds in 97% (±2%) of the variations
+      margin to 90% secure and 10% inflation: usual 0.07, range 0.01 to 0.09, must exceed 0
+      depends on time_cost (how much people value their time against paid work):
+          holds in 100% when it is low, 91% when it is high (link -0.56)
+      depends on wage_extra (typical wage above basic need):
+          holds in 96% when it is low, 99% when it is high (link +0.34)
+      depends on love_of_consuming (how much extra consumption motivates paid work):
+          holds in 93% when it is low, 99% when it is high (link +0.32)
+
+  C4  A basic income works in an affluent economy
+      holds in 92% (±3%) of the variations
+      margin to 90% secure and 10% inflation: usual 0.07, range -0.06 to 0.09, must exceed 0
+      depends on wage_extra (typical wage above basic need):
+          holds in 85% when it is low, 97% when it is high (link +0.58)
+      depends on wealth_spend (share of large savings spent each month):
+          holds in 90% when it is low, 94% when it is high (link +0.26)
+      depends on rule_demand (functional tax rule: response to excess demand):
+          holds in 90% when it is low, 94% when it is high (link +0.24)
+
+  C5  People's character matters little for a guarantee
+      holds in 99% (±1%) of the variations
+      margin to a 5-point difference in security: usual 0.05, range 0.04 to 0.05, must exceed 0
+      depends on time_cost (how much people value their time against paid work):
+          holds in 100% when it is low, 97% when it is high (link -0.38)
+      depends on job_search (chance per month of finding a job, if healthy and jobs exist):
+          holds in 100% when it is low, 100% when it is high (link +0.32)
+      depends on secure_line (shortfall a person can have and still count as secure):
+          holds in 99% when it is low, 99% when it is high (link +0.24)
+
+  C6  A job guarantee makes means-tested societies more secure
+      holds in 99% (±1%) of the variations
+      gain in the share who are secure: usual 0.12, range 0.07 to 0.23, must exceed 0.05
+      depends on job_search (chance per month of finding a job, if healthy and jobs exist):
+          holds in 100% when it is low, 97% when it is high (link -0.57)
+      depends on leave_base (chance per month of losing a job for no special reason):
+          holds in 98% when it is low, 100% when it is high (link +0.52)
+      depends on hiring_speed (how fast jobs follow demand, per month):
+          holds in 99% when it is low, 100% when it is high (link +0.31)
+
+  C7  Job-guarantee workers can build much more commons than volunteers alone
+      holds in 96% (±2%) of the variations
+      times as much commons: usual 1.79, range 1.32 to 3.08, must exceed 1.3
+      depends on generosity (how much free time people like to give to shared work):
+          holds in 100% when it is low, 89% when it is high (link -0.77)
+      depends on job_search (chance per month of finding a job, if healthy and jobs exist):
+          holds in 100% when it is low, 91% when it is high (link -0.47)
+      depends on leave_base (chance per month of losing a job for no special reason):
+          holds in 90% when it is low, 99% when it is high (link +0.33)
+
+  C8  Commons of this size do not cushion a supply shock
+      holds in 99% (±1%) of the variations
+      margin to a 2-point smaller shortage: usual 0.02, range 0.01 to 0.05, must exceed 0
+      depends on jg_output (essentials produced per full-time guaranteed job):
+          holds in 98% when it is low, 100% when it is high (link +0.52)
+      depends on commons_build (months of full-time work to build one unit of commons):
+          holds in 97% when it is low, 100% when it is high (link +0.36)
+      depends on health_capacity (how much capacity depends on health):
+          holds in 99% when it is low, 98% when it is high (link +0.31)
+
+  C9  A lean economy can meet almost everyone's needs with a basic income (30% tax)
+      holds in 64% (±5%) of the variations
+      share who are secure: usual 0.96, range 0.00 to 0.99, must exceed 0.9
+      depends on time_cost (how much people value their time against paid work):
+          holds in 90% when it is low, 36% when it is high (link -0.54)
+      depends on job_search (chance per month of finding a job, if healthy and jobs exist):
+          holds in 54% when it is low, 75% when it is high (link +0.35)
+      depends on wage_extra (typical wage above basic need):
+          holds in 45% when it is low, 86% when it is high (link +0.32)
+
+  C10  ... but its prices race
+      holds in 100% (±0%) of the variations
+      inflation in year 10: usual 1.01, range 0.46 to 2.42, must exceed 0.2
+      depends on price_ceiling (highest inflation per month the model allows):
+          holds in 100% when it is low, 100% when it is high (link +0.94)
+
+  C11  ... and taxing until prices calm down destroys the security
+      holds in 68% (±5%) of the variations
+      loss of security: usual 0.96, range 0.00 to 0.96, must exceed 0.2
+      depends on fear_of_shortfall (how strongly people avoid falling below basic need):
+          holds in 80% when it is low, 58% when it is high (link -0.29)
+      depends on love_of_consuming (how much extra consumption motivates paid work):
+          holds in 58% when it is low, 76% when it is high (link +0.26)
+
+  C12  Interest on public debt feeds itself if taxes do not respond
+      holds in 98% (±2%) of the variations
+      extra inflation a year: usual 0.53, range 0.16 to 1.18, must exceed 0.1
+      depends on price_ceiling (highest inflation per month the model allows):
+          holds in 97% when it is low, 98% when it is high (link +0.54)
+      depends on wealth_buffer (months of need people keep before spending savings):
+          holds in 100% when it is low, 96% when it is high (link -0.30)
+      depends on expect_speed (how fast people's inflation expectations change):
+          holds in 97% when it is low, 99% when it is high (link +0.28)
+
+WHICH PART OF THE GUARANTEE DOES THE WORK? (C1 and C2, one change at a time)
+                                                     job loss: extra    a year out: change
+                                                   months of trouble    in share recovered
+  means-tested: 65% of need, conditions                  41.8 ±  3.1          -0.68 ± 0.02
+    + no eviction, health care for all                   37.5 ±  2.7          -0.61 ± 0.01
+    + 95% of need, same conditions                       37.0 ±  2.9          -0.67 ± 0.01
+    + no conditions or savings limit, still 65%          13.5 ±  1.2          -0.19 ± 0.01
+    + 95% of need and no conditions                       0.3 ±  0.3          -0.04 ± 0.01
+  guarantee: all of it                                    0.1 ±  0.3          -0.04 ± 0.01
+  (± 95% interval over 10 runs; our usual numbers)
+
+NUMBERS THAT MATTER MOST (links weaker than 0.23 may be chance)
+  price_ceiling       0.94   highest inflation per month the model allows  [C10, C12]
+  generosity          0.77   how much free time people like to give to shared work  [C7]
+  wage_extra          0.58   typical wage above basic need  [C3, C4, C5, C9]
+  job_search          0.57   chance per month of finding a job, if healthy and jobs exist  [C1, C5, C6, C7, C9, C12]
+  time_cost           0.56   how much people value their time against paid work  [C3, C5, C9]
+  wealth_buffer       0.53   months of need people keep before spending savings  [C1, C2, C12]
+  jg_output           0.52   essentials produced per full-time guaranteed job  [C8]
+  leave_base          0.52   chance per month of losing a job for no special reason  [C1, C6, C7]
+  commons_build       0.36   months of full-time work to build one unit of commons  [C8]
+  wealth_spend        0.34   share of large savings spent each month  [C2, C4]
+  job_recovery        0.33   how fast missing jobs reappear, per month  [C1]
+  love_of_consuming   0.32   how much extra consumption motivates paid work  [C3, C9, C11]
+  health_capacity     0.31   how much capacity depends on health  [C8]
+  hiring_speed        0.31   how fast jobs follow demand, per month  [C1, C6]
+  rule_demand         0.30   functional tax rule: response to excess demand  [C3, C4]
+  stress_harm         0.29   how much one unit of stress damages health, per month  [C1, C2, C6, C8]
+  fear_of_shortfall   0.29   how strongly people avoid falling below basic need  [C11]
+  expect_speed        0.28   how fast people's inflation expectations change  [C12]
+  materials           0.26   market output used per month of commons work  [C12]
+  price_demand        0.24   how fast prices rise when demand exceeds output  [C12]
+  secure_line         0.24   shortfall a person can have and still count as secure  [C5]
+
+NO CLEAR EFFECT ON ANY CLAIM (40 of 61): love_of_work, save_min, paperwork_burden, capacity_speed, save_span, supply_cut, shortfall_capacity, stress_housing, commons_care, stress_shortfall, price_floor, rent_trouble, owner_saving, slump_saving, commons_decay, stress_caring, layoff_speed, leave_worn, vacancies, wage_spread, leave_evicted, housing_capacity, heal_with_care, commons_mature, wage_lag, commons_neglect, start_savings, heal_without, leave_sick, firm_payout, rule_inflation, expect_anchor, stress_bad_job, own_start, stress_sanction, stress_jobless, materials_stock, rule_deficit, commons_max, price_shortage

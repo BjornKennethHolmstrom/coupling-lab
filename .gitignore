@@ -19,3 +19,7 @@ site/static/figures/
 # misc
 .DS_Store
 .env
+
+# saved runs of the model
+model/*.npz
+model/*_samples.csv

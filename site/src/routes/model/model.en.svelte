@@ -57,6 +57,6 @@
 	<p class="mt-2">
 		<a class="underline" href={gh('model/DESIGN_LOG.md')}>Design log</a> (all assumptions,
 		measurement choices and bugs) ·
-		<a class="underline" href={gh('model/structural_coupling_v061.py')}>Latest model code</a>
+		<a class="underline" href={gh('model/GUIDE.md')}>Latest model code</a>
 	</p>
 </Deeper>

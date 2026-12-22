@@ -1,0 +1,62 @@
+"""Following simulated societies and comparing them."""
+import copy
+
+import numpy as np
+
+from . import shocks
+from .settings import NEED
+from .world import World
+
+WARM_UP = 24            # months before we start measuring
+
+
+def warmed_up(s, n=4000, seed=0):
+    w = World(s, n, seed)
+    for _ in range(WARM_UP):
+        w.one_month()
+    return w
+
+
+def follow(w, months):
+    """Run a society forward and note how it is doing each month."""
+    notes = {name: [] for name in ("secure", "shortfall", "worst_off", "employed", "free_time",
+                                   "output", "price", "tax", "debt", "commons")}
+    for _ in range(months):
+        w.one_month()
+        short = w.shortfall * (NEED - w.commons_given) / NEED       # share of all needs unmet
+        busy = np.where(w.employed, w.hours * w.auto_hours, w.in_jg * w.s.jg_hours)
+        for name, value in (
+                ("secure", w.secure().mean()),                      # share of people
+                ("shortfall", short.mean()),                        # share of need, average
+                ("worst_off", np.sort(short)[-(w.n // 10):].mean()),    # ... worst-off tenth
+                ("employed", w.employed.mean()), ("free_time", 1 - busy.mean()),
+                ("output", w.output / w.n),                         # months of need per person
+                ("price", w.price), ("tax", w.tax),
+                ("debt", w.debt / max(12 * w.output_value, 1e-9)),  # in years of output
+                ("commons", w.commons_given.mean() / NEED)):        # share of need
+            notes[name].append(float(value))
+    return {name: np.array(values) for name, values in notes.items()}
+
+
+def yearly_inflation(notes, last=12):
+    p = notes["price"]
+    return p[-1] / p[-1 - last] - 1
+
+
+def with_and_without(w, shock, months, share_hit=0.10, seed=0):
+    """Run the same society twice, with and without a shock: the difference is its effect.
+
+    Returns the people hit, and two lists (without, with) of monthly copies of what we need."""
+    who = np.random.default_rng(10_000 + seed).random(w.n) < share_hit
+    calm, shaken = copy.deepcopy(w), copy.deepcopy(w)
+    shocks.hit(shaken, shock, who)
+    history = []
+    for world in (calm, shaken):
+        months_seen = []
+        for _ in range(months):
+            world.one_month()
+            months_seen.append({"deprived": world.deprived(), "secure": world.secure(),
+                                "shortfall": world.shortfall * (NEED - world.commons_given),
+                                "settled": world.employed | (world.path != 0)})
+        history.append(months_seen)
+    return who, history[0], history[1]

@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.7',
+		kind: 'discovery',
+		title: {
+			en: 'The conditions mattered more than the amount',
+			sv: 'Villkoren betydde mer än beloppet'
+		},
+		text: {
+			en: 'We had compared means-testing with a guarantee many times without noticing that they differ in several ways at once: the amount, the conditions, protection against eviction and access to health care. When we changed one thing at a time, a higher benefit with the same conditions helped surprisingly little. A low one without conditions helped a lot. This is what our model says with our usual numbers, not yet a fact about the world.',
+			sv: 'Vi hade jämfört behovsprövning med en garanti många gånger utan att lägga märke till att de skiljer sig åt på flera sätt samtidigt: beloppet, villkoren, skyddet mot vräkning och tillgången till vård. När vi ändrade en sak i taget hjälpte ett högre bidrag med samma villkor förvånansvärt lite. Ett lågt utan villkor hjälpte mycket. Det är vad vår modell säger med våra vanliga siffror, ännu inte ett faktum om världen.'
+		}
+	},
+	{
 		when: 'v0.6.2',
 		kind: 'mistake',
 		title: {

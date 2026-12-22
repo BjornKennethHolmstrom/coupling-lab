@@ -1,0 +1,136 @@
+"""Money: wages, taxes, support, household budgets, prices and public debt."""
+import numpy as np
+
+from . import people as p
+from .settings import NEED
+
+
+def start(w):
+    w.price = 1.0 * w.price_at_start         # price level
+    w.wage_level = w.price                   # wages follow prices with a lag
+    w.price_indexed = w.price                # the price level benefits were last adjusted to
+    w.inflation = w.expected_inflation = 0.0       # per month
+    w.tax = w.s.tax
+    w.debt = 0.0                             # public debt
+    w.deficit = 0.0
+    w.deficit_trend = 0.0
+    w.excess_demand = 0.0                    # demand / output - 1
+    w.output_value = 0.0
+    w.firm_cash = 0.0
+    w.books_error = 0.0                      # should stay (almost) zero, see balance_books
+    w.other_income = np.zeros(w.n)           # profits, dividends and interest
+
+
+def update_need(w):
+    """What a month's needs cost now, after what the commons provide for free."""
+    w.need_cost = w.auto_prices * w.price * (NEED - w.commons_given)
+    if w.month % w.s.index_every == 0:
+        w.price_indexed = w.price
+    w.need_indexed = w.need_cost * (w.price_indexed / w.price)     # what benefits are based on
+
+
+def pay_people(w):
+    """Wages, job guarantee, profits, interest, taxes and support."""
+    s, n = w.s, w.n
+    # job guarantee: a public job for everyone who seeks work and has none
+    w.in_jg = (~w.employed & (w.path == p.SEEKING)) if s.job_guarantee else np.zeros(n, bool)
+    w.has_job = w.employed | (w.in_jg & s.jg_is_a_job)
+    jg_pay = np.where(w.in_jg, s.jg_wage * w.price_indexed * s.jg_hours, 0.0)
+    w.jg_cost = float(jg_pay.sum())
+    w.jg_essentials = s.jg_output * s.jg_hours * (1.0 - s.jg_commons) * float(w.in_jg.sum())
+    w.jg_shared_time = np.where(w.in_jg, s.jg_hours * s.jg_commons, 0.0)
+
+    pay = w.wage * w.auto_wages * w.wage_level * w.hours
+    w.private_wages = float(pay.sum())
+    pay = pay + jg_pay
+    w.tax_income = w.tax * pay.sum()
+    w.earnings = pay * (1 - w.tax)
+
+    # owners (the best-paid tenth) receive the gains of automation, if they own them,
+    # and half of any cash that firms hold
+    w.auto_gain = w.auto_level * float((w.wage * w.hours).sum()) * w.wage_level
+    w.profits = np.zeros(n)
+    dividend = np.zeros(n)
+    if s.automation_to == "owners" and w.auto_gain > 0:
+        w.profits = w.owner * (w.auto_gain / w.owner.sum())
+    elif s.automation_to == "dividend" and w.auto_gain > 0:
+        dividend[:] = w.auto_gain / n
+    payout = s.firm_payout * max(0.0, w.firm_cash)
+    w.firm_cash -= payout
+    if payout > 0:
+        w.profits = w.profits + w.owner * (payout / w.owner.sum())
+    w.other_income = w.profits + dividend
+
+    # interest on public debt goes to savers, in proportion to what they have saved
+    w.interest_cost, interest = 0.0, np.zeros(n)
+    savings = float(w.savings.sum())
+    if s.interest is not None and savings > 0:
+        rate = max(0.0, s.interest / 12 + w.expected_inflation)
+        w.interest_cost = rate * max(0.0, w.debt)
+        interest = w.savings * (w.interest_cost / savings)
+        w.other_income = w.other_income + interest
+
+    # support, by the rules of this society
+    w.support = np.zeros(n)
+    for rule in w.rules["support"]:
+        rule.apply(w)
+    w.support[w.barred_months > 0] = 0
+    w.barred_months = np.maximum(0, w.barred_months - 1)
+    w.support_cost = w.support.sum()
+
+    w.from_kin, w.to_kin, w.caring = np.zeros(n), np.zeros(n), np.zeros(n)
+    w.gifts_from_savings = 0.0
+    for rule in w.rules["family"]:
+        rule.apply(w)
+    w.income = w.earnings + w.support + w.from_kin - w.to_kin + w.profits + dividend + interest
+
+
+def balance_budgets(w):
+    """Households cover their needs from income, then savings; part of any surplus is saved."""
+    w.savings_before = float(w.savings.sum())
+    gap = w.need_cost - w.income
+    from_savings = np.minimum(np.clip(gap, 0, None), w.savings)
+    w.savings += w.save_rate * np.clip(-gap, 0, None) - from_savings
+    w.money_gap = np.clip(gap - from_savings, 0, None)       # needs they cannot pay for
+
+
+def balance_books(w):
+    """Every krona must come from somewhere: households + firms gain what the state spends."""
+    saved = float(w.savings.sum()) - w.savings_before
+    spent = float(w.income.sum()) - saved
+    firms = spent + w.materials_cost - w.private_wages - float(w.profits.sum())
+    w.firm_cash += spent + w.materials_cost - w.private_wages
+    w.deficit = (w.support_cost + w.jg_cost - w.tax_income + w.materials_cost
+                 + w.interest_cost)
+    size = max(1.0, abs(w.deficit), w.n * w.price)
+    households = saved - w.gifts_from_savings        # gifts to relatives are no new money
+    w.books_error = max(w.books_error, abs(households + firms - w.deficit) / size)
+    w.debt += w.deficit
+
+
+def update_prices(w):
+    """Prices rise when demand exceeds output, when essentials ran short last month, and by
+    habit: people expect prices to go on as they have."""
+    s = w.s
+    w.excess_demand = w.demand / max(w.output, 1e-9) - 1
+    habit = (1 - s.expect_anchor) * w.expected_inflation + s.expect_anchor * s.inflation_target
+    inflation = (habit + s.price_demand * float(np.clip(w.excess_demand, -0.3, 0.3))
+                 + s.price_shortage * (1 - w.essentials_met_before))
+    w.inflation = float(np.clip(inflation, -s.price_floor, s.price_ceiling))
+    w.expected_inflation = ((1 - s.expect_speed) * w.expected_inflation
+                            + s.expect_speed * w.inflation)
+    w.price *= 1 + w.inflation
+    w.wage_level *= (1 + (1 - s.wage_lag) * w.inflation + s.wage_lag * w.expected_inflation)
+
+
+def update_tax(w):
+    """The tax stays fixed, follows the public budget, or follows the economy."""
+    s = w.s
+    w.output_value = max(w.output, 1e-9) * w.price
+    w.deficit_trend = 0.9 * w.deficit_trend + 0.1 * w.deficit / max(w.output_value, 1e-9)
+    if s.tax_rule == "balanced":
+        w.tax += s.rule_deficit * w.deficit_trend
+    elif s.tax_rule == "functional":         # cool the economy when it overheats, and vice versa
+        w.tax += (s.rule_demand * float(np.clip(w.excess_demand, -0.3, 0.3))
+                  + s.rule_inflation * (w.expected_inflation - s.inflation_target))
+    w.tax = float(np.clip(w.tax, 0.0, max(s.tax_max, s.tax)))

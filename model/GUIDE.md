@@ -1,0 +1,50 @@
+# Guide to the model
+
+The model is a small simulated society: a few thousand made-up people who work, pay rent, fall ill, help each other and choose what to do with their time, under rules that we can change.
+
+## Where to start reading
+
+1. **`coupling/world.py`**: read `one_month`. It is the whole model on one page: a list of what happens each month, in order.
+2. **`coupling/settings.py`**: every invented number and every choice a society can make, with a plain explanation.
+3. Then whichever theme interests you:
+
+| File in `coupling/` | What it is about |
+|---|---|
+| `people.py` | who people are, how they weigh work against time, and what they do when out of work |
+| `rules.py` | the institutions, written as readable rules: who may or must do what, if, otherwise |
+| `work.py` | losing, finding and creating jobs |
+| `money.py` | wages, taxes, support, household budgets, prices, public debt |
+| `goods.py` | what is actually produced, and who gets it when there is not enough |
+| `commons.py` | shared resources: building and looking after them |
+| `wellbeing.py` | housing, health and capacity: where money problems become life problems |
+| `automation.py`, `shocks.py` | productivity gains, and things that go wrong |
+| `measure.py` | following a society, and comparing it with and without a shock |
+| `conclusions.py` | our claims, written so that each can turn out to be false |
+
+## What you can do
+
+```
+python3 try_it.py            # a small script to play with: change the settings, see what happens
+python3 run.py --rules       # print every society's rules in plain language
+python3 check.py             # does the model still do what it should?
+python3 run.py               # which conclusions survive if our numbers are wrong?
+```
+
+You need Python 3.10 or later with numpy, and matplotlib for the figure.
+
+**Change a society.** In `try_it.py`: `Settings("Basic income", tax=0.4, job_guarantee=True)`. Any name from `settings.py` works, and a misspelled one gives an error.
+
+**Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
+
+**Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest.
+
+## Reading the code
+
+- `w` is the world and `s` its settings. `w.savings` holds one value per person, so `w.savings < 1` asks the question of everyone at once and gives a yes or no for each.
+- `np.where(a, b, c)` means "b for those where a is true, otherwise c". `~` means "not", `&` "and", `|` "or".
+- `np.bincount(w.region, x)` adds up x for each region.
+- Money is counted in months of basic need, work in full-time jobs, and time in months.
+
+## The older versions
+
+`archive/` holds v0.1 to v0.6.2, each in one file, exactly as they were. `check.py` compares the present model with v0.6.2 and expects them to be identical, so keep the folder. Some switches from older versions were left out to keep the code small: job-search services, the pre-0.4 modes without choice, seeding commons from output, tools for commons work and ecological price feedback. The archived files still have them.

@@ -1,0 +1,47 @@
+"""Things that go wrong: for some people, or for the whole economy."""
+import numpy as np
+
+from .people import EXPLORING
+
+LATE = 85               # a "late supply" shock starts in this month (the start of year 8)
+
+
+def start(w):
+    w.supply_months = w.slump_months = w.late_supply_in = 0
+
+
+def hit(w, shock, who):
+    """Apply one shock. `who` marks the people it hits; economy-wide shocks ignore it."""
+    if shock == "job loss":
+        w.employed[who] = False
+        w.hours[who] = 0.0
+    elif shock == "step out":                # a year out of paid work, by choice
+        filled_by_others = who & w.employed
+        w.employed[who] = False
+        w.hours[who] = 0.0
+        w.path[who], w.path_months[who] = EXPLORING, 13
+        w.vacancies += np.bincount(w.region, filled_by_others, minlength=w.n_regions)
+    elif shock == "illness":
+        w.health[who] = np.clip(w.health[who] - 0.35, 0, 1)
+    elif shock == "eviction":
+        w.homeless[who], w.rent_debt[who], w.housing[who] = True, 0, 0.15
+    elif shock == "lost entitlement":
+        w.barred_months[who] = 12
+    elif shock == "slump":                   # 12 months of worried saving
+        w.slump_months = 13
+    elif shock == "supply":                  # 12 months with less essential production
+        w.supply_months = 13
+        w.normal_essentials = w.essentials - w.jg_essentials
+    elif shock == "late supply":
+        w.late_supply_in = LATE
+    else:
+        raise ValueError(f"unknown shock: {shock}")
+
+
+def pass_month(w):
+    if w.late_supply_in > 0:
+        w.late_supply_in -= 1
+        if w.late_supply_in == 0:
+            hit(w, "supply", None)
+    w.supply_months = max(0, w.supply_months - 1)
+    w.slump_months = max(0, w.slump_months - 1)
