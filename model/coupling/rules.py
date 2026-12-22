@@ -118,7 +118,8 @@ def sick_pay(s):
     return Rule("Sick pay", "people without a job who are ill or exhausted" + until, "may",
                 f"receive {s.sick_pay:.0%} of their last pay, at least {s.sick_floor:.0%} of need",
                 "always", "-", condition=everyone, effect=pay,
-                applies_to=lambda w: ~w.employed & ~w.in_jg & (w.unwell | (w.grace_left > 0)))
+                applies_to=lambda w: (~w.employed & ~w.in_jg & (w.unwell | (w.grace_left > 0))
+                                      & (w.not_ill_enough == 0)))
 
 
 def last_resort(s):

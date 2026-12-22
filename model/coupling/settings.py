@@ -109,6 +109,14 @@ NUMBERS = {
     "move_rate":          (0.01, "chance per month of moving"),
     "stress_poor_home":   (0.0, "stress from living in a poor home"),
     "tired_poor_home":    (0.0, "share of capacity lost to bad sleep in a poor home"),
+
+    # --- being judged, and giving back (v0.8.3) --------------------------------------------
+    "calling_share":      (0.0, "share of people with a calling outside paid work "
+                                "(0 = as usual for their character, about 15%)"),
+    "stress_judged":      (0.0, "stress from being judged, and longer if refused"),
+    "judge_noise":        (0.2, "how much a decision depends on who happens to make it"),
+    "judge_cost":         (0.0, "cost of each decision, in months of need"),
+    "gives_on_path":      (0.0, "time that people with a calling give others, if free to"),
 }
 
 CHOICES = {
@@ -120,6 +128,9 @@ CHOICES = {
     "other_ways_count": False,    # ... nor from those with a plan of their own: care, study, art,
                                   #     contemplation, shared work (a participation income)
     "plans_accepted": 1.0,        # share of people whose plans the authorities accept
+    "who_decides": "nobody",      # ... or judged by an "official" or by "peers", people nearby
+    "strictness": 0.5,            # how much it takes to be accepted (0.5 = about half)
+    "review_every": 12,           # months between reviews of an accepted plan
     "sanction_months": 3,         # withdrawn this long after a missed requirement
     "savings_limit": 1.0,         # none with more savings than this (months of need)
     "benefit_wait": 1,            # months to wait for it
@@ -133,6 +144,8 @@ CHOICES = {
     # ... support for people who are ill or exhausted and have no job
     "sick_pay": 0.0,              # share of the last pay after tax (with the same highest amount)
     "sick_floor": 0.0,            # but at least this share of need
+    "sick_reviews": 0,            # months between reviews of sick pay (0 = never)
+    "sick_refused": 0.0,          # share of them told that they are not ill enough
     "grace_months": 0,            # may be kept this long after getting well
     # ... other kinds of support
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
@@ -156,6 +169,7 @@ CHOICES = {
     "jg_hours": 0.8,              # its hours (1 = full time)
     "jg_commons": 0.0,            # share of its time spent on commons (rest: essentials)
     "jg_for_unwell": True,        # also for people who are ill or exhausted
+    "jg_running": 0.0,            # staff, premises and materials, as a share of the wages
     "jg_is_a_job": True,          # counts as a job for health care and housing (v0.6: no)
     # --- taxes and public money --------------------------------------------------------------
     "tax": 0.0,                   # starting tax on earnings

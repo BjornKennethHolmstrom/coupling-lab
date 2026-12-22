@@ -24,7 +24,7 @@ def share_out(w):
     order = _materials_order(w)
     want_materials = float(order.sum())
     want_upkeep = 0.2 * w.auto_gain          # machines need looking after
-    want_investment = want_upkeep + want_materials
+    want_investment = want_upkeep + want_materials + w.services_wanted
 
     # what is produced
     private = float((w.wage * w.hours).sum()) * (1 + w.auto_level) * w.auto_hours
@@ -54,6 +54,9 @@ def share_out(w):
     w.savings += ((want_essentials - received) * w.auto_prices
                   + want_extras * (1 - extras_met) * w.auto_prices) * w.price
     _deliver_materials(w, order, want_materials, investment, want_investment)
+    if w.services_wanted > 0:                # staff, premises and materials, paid by the state
+        w.services_cost = investment * w.services_wanted / want_investment * w.price
+        w.materials_cost += w.services_cost
 
     w.essentials_met_before = w.essentials_met
     w.essentials, w.essentials_met = essentials, met

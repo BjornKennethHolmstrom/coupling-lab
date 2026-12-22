@@ -15,7 +15,7 @@ def must_seek(w):
     """People who have to look for work to get support, though hardly any of it fits them."""
     s = w.s
     asked = s.must_search and (s.benefit > 0 or bool(s.insurance))
-    free = w.unwell & s.exempt_unwell
+    free = (w.unwell & s.exempt_unwell & (w.not_ill_enough == 0)) | w.exempt
     return asked & w.misfit & ~w.employed & ~w.in_jg & (w.path == p.SEEKING) & ~free
 
 
@@ -32,7 +32,8 @@ def health(w):
               + s.stress_housing * (1 - w.housing) + s.stress_sanction * (w.sanctioned > 0)
               + s.stress_jobless * unwillingly_jobless + s.stress_caring * w.caring
               + s.stress_bad_job * w.bad_job_strain
-              + s.stress_misfit * must_seek(w) + s.stress_poor_home * w.in_poor_home())
+              + s.stress_misfit * must_seek(w) + s.stress_poor_home * w.in_poor_home()
+              + s.stress_judged * (w.judged_months > 0))
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
     healing = healing * (1 - s.illness_lock * w.locked)
     harm = s.stress_harm * stress

@@ -1,14 +1,15 @@
 """A place to play. Change the settings below, run `python3 try_it.py`, see what happens.
 
 All societies, choices and numbers are listed in coupling/settings.py. The numbers used here are
-the combination that fits Sweden best (see calibrate.py).
+one combination that fits Sweden and six real trials (see calibrate.py and who_decides.py).
 """
-from calibrate import REPAIRED, load
+from calibrate import REPAIRED
 from coupling.measure import follow, warmed_up
 from coupling.settings import Settings
+from who_decides import fitting
 
 YEARS = 10
-SWEDEN = {**load(best_first=True)[0], **REPAIRED, "productivity": 2.0, "tax": 0.05}
+SWEDEN = {**fitting(1)[0][0], **REPAIRED, "productivity": 2.0, "tax": 0.05}
 
 societies = {
     "Swedish-like": Settings("Swedish-like", **SWEDEN),

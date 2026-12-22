@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.8.3',
+		kind: 'discovery',
+		title: {
+			en: 'What is hard to show is easy to refuse',
+			sv: 'Det som är svårt att visa är lätt att avslå'
+		},
+		text: {
+			en: 'Two versions ago we wrote that who decides is the weak point. Now we have looked. A fair-minded official with clear rules still leaves out those whose path leaves no papers behind, not from ill will but because only papers can be seen. Trusting people’s own word costs something, and the model shows what. Whether that price is worth paying is not a question a model can answer. It can only make it harder to pretend that checking is neutral.',
+			sv: 'För två versioner sedan skrev vi att vem som avgör är den svaga punkten. Nu har vi tittat efter. Även en rättvis handläggare med tydliga regler lämnar utanför dem vars väg inte ger några papper, inte av illvilja utan för att bara papper syns. Att lita på människors eget ord kostar något, och modellen visar vad. Om det är värt priset kan ingen modell svara på. Den kan bara göra det svårare att låtsas att kontroll är neutral.'
+		}
+	},
+	{
 		when: 'v0.8.2',
 		kind: 'mistake',
 		title: {

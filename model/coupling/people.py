@@ -50,6 +50,12 @@ def create(w):
     spread = s.job_luck_spread                # education, contacts, age, discrimination, ...
     w.job_luck = np.exp(spread * r.normal(size=n) - spread ** 2 / 2)
     # some have a calling outside paid work; for some, few jobs would ever fit
+    draw = np.random.default_rng(110_000 + w.seed).random(n)
+    has, share = w.response == OWN_PATH, CHARACTERS[s.character][OWN_PATH]
+    if s.calling_share > share:              # ... more or fewer than usual
+        w.response[~has & (draw < (s.calling_share - share) / (1 - share))] = OWN_PATH
+    elif s.calling_share > 0:
+        w.response[has & (draw >= s.calling_share / share)] = SEARCH_BETTER
     w.calling = w.response == OWN_PATH
     w.misfit = w.calling | (w.talent_fit < 0.35)
 

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, commons, goods, homes, money, people, shocks, wellbeing, work
+from . import automation, commons, goods, homes, judging, money, people, shocks, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -14,7 +14,7 @@ class World:
     unless its comment says otherwise."""
 
     def __init__(self, s, n=4000, seed=0, price_at_start=1.0):
-        self.s, self.n, self.month = s, n, 0
+        self.s, self.n, self.month, self.seed = s, n, 0, seed
         self.price_at_start = price_at_start
         # three separate streams of chance, so that two worlds with the same seed have the
         # same people and the same luck, even if their rules differ
@@ -39,6 +39,7 @@ class World:
         commons.start(self)
         homes.start(self)
         wellbeing.start(self)
+        judging.start(self)
         work.start(self)
         shocks.start(self)
         self.rules = rules_for(s)
@@ -77,6 +78,7 @@ class World:
             commons.provide(self)           # what people get for free
         money.update_need(self)             # what the rest costs
 
+        judging.month(self)                 # whose plan counts, who is ill enough?
         people.finish_paths(self)           # training or a break may come to an end
         people.choose_hours(self)           # how much each person would like to work
         people.choose_paths(self)           # search, rest, retrain or follow one's own path
@@ -96,6 +98,7 @@ class World:
         wellbeing.capacity(self)            # the energy to cope
         if self.s.commons:
             commons.work(self)              # shared resources are maintained and built
+        judging.give(self)                  # what people on a path of their own give others
 
     def draw_luck(self):
         """All of this month's chance events, drawn at once and always equally many."""
@@ -118,7 +121,8 @@ class World:
         self.grace_left = np.where(self.unwell, self.s.grace_months,
                                    np.maximum(0, self.grace_left - 1))
         if self.s.exempt_unwell:
-            self.complied |= self.unwell | (self.grace_left > 0)
+            self.complied |= (self.unwell | (self.grace_left > 0)) & (self.not_ill_enough == 0)
+        self.complied |= self.exempt
         if self.s.other_ways_count:
             self.complied |= self.may_plan & np.isin(self.path, [people.ON_OWN_PATH,
                                                                  people.TRAINING])

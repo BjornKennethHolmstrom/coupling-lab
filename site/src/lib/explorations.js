@@ -3,6 +3,40 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.8.3',
+		question: {
+			en: 'Who decides whose path counts, and what comes back?',
+			sv: 'Vem avgör vems väg som räknas, och vad ges tillbaka?'
+		},
+		finding: {
+			en: 'If people may follow a path of their own instead of looking for a job, somebody may want to check that it is a real one. In the model it matters a great deal who. When an official decides, people whose path is easy to show, such as a course, gain a lot. Those whose path is hard to show, such as care for a friend or silence, gain almost nothing. When one’s own word is enough, both gain alike, and more. It has a price: somewhat fewer are in paid work, and what people give to others makes up for only part of it. A refusal is hard on the one who gets it. Ill people who were refused sick pay did not work more, but more of them were ill during the year that followed. And real trials corrected us again: being free from demands does less for health than we had assumed.',
+			sv: 'Om människor får följa en egen väg i stället för att söka jobb kan någon vilja kontrollera att den är på riktigt. I modellen spelar det stor roll vem. När en handläggare avgör vinner de mycket vars väg är lätt att visa, som en kurs. De vars väg är svår att visa, som omsorg om en vän eller stillhet, vinner nästan ingenting. När ens eget ord räcker vinner båda lika mycket, och mer. Det har ett pris: något färre har lönearbete, och det människor ger till andra väger bara upp en del av det. Ett avslag är hårt för den som får det. Sjuka som nekades sjukpenning arbetade inte mer, men fler av dem var sjuka under året som följde. Och verkliga försök rättade oss igen: att slippa krav gör mindre för hälsan än vi hade antagit.'
+		},
+		details: {
+			en: [
+				'People with a calling outside paid work who live securely as they would choose: 58% with Swedish-style rules. If an official decides: 68% when the path is easy to show, 59% when it is hard. If people nearby decide: 69% and 68%. If one’s own word is enough: 72 to 73% for both.',
+				'That an official sees best what is easy to show is our assumption. How much it matters is what the model tells us. That people nearby would judge well is a hope, without evidence.',
+				'With one’s own word, about half of those on a plan have no calling by our definition, 3.5 percentage points fewer people are in work, and support costs 7.7% of everything produced instead of 6.3%.',
+				'During the year after a refusal of sick pay, as many are in work as if they had not been refused, 12 percentage points more are ill or exhausted, and 11 fewer have their basic needs securely met. Here refusals strike at random. In reality, less ill people are refused more often, and some of them do find work.',
+				'For every hour less in paid work, people give or share about 17 minutes more. The model counts less of this than there is: in Sweden, organised volunteering alone is larger than all giving in the model.',
+				'In Dutch trials, people who were released from job search worked as much as others, and their health did not clearly change. We weakened three of our assumptions until the model agreed, and checked earlier findings again. Safe recovery and room for own paths still help. Stricter demands do harm, but only a third or less of what we reported in v0.8.',
+				'Running a job guarantee costs about 2% of everything produced, judging by a pilot in Austria. We had counted it as free.'
+			],
+			sv: [
+				'Människor med ett kall utanför lönearbetet som lever tryggt på det sätt de skulle välja: 58 % med regler i svensk stil. Om en handläggare avgör: 68 % när vägen är lätt att visa, 59 % när den är svår. Om människor i närheten avgör: 69 och 68 %. Om ens eget ord räcker: 72 till 73 % för båda.',
+				'Att en handläggare bäst ser det som är lätt att visa är vårt antagande. Hur mycket det betyder är vad modellen säger. Att människor i närheten skulle döma väl är en förhoppning, utan belägg.',
+				'Med ens eget ord har ungefär hälften av dem som följer en plan inget kall enligt vår definition, 3,5 procentenheter färre arbetar, och stödet kostar 7,7 % av allt som produceras i stället för 6,3 %.',
+				'Under året efter ett avslag på sjukpenning arbetar lika många som om de inte hade fått avslag, 12 procentenheter fler är sjuka eller utmattade, och 11 färre har sina grundbehov tryggade. Här slår avslagen slumpmässigt. I verkligheten får mindre sjuka oftare avslag, och en del av dem hittar arbete.',
+				'För varje timme mindre i lönearbete ger eller delar människor ungefär 17 minuter mer. Modellen räknar in mindre av detta än vad som finns: i Sverige är bara det organiserade ideella arbetet större än allt givande i modellen.',
+				'I nederländska försök arbetade människor som slapp söka jobb lika mycket som andra, och deras hälsa förändrades inte tydligt. Vi försvagade tre av våra antaganden tills modellen höll med, och prövade tidigare resultat igen. Att det är tryggt att bli frisk och att egna vägar får plats hjälper fortfarande. Strängare krav skadar, men bara en tredjedel eller mindre av vad vi angav i v0.8.',
+				'Att driva en jobbgaranti kostar ungefär 2 % av allt som produceras, att döma av ett försök i Österrike. Vi hade räknat det som gratis.'
+			]
+		},
+		figure: 'v0.8.3/v083_who_decides.png',
+		code: 'model/who_decides.py',
+		results: 'results/v0.8.3/v083_results.txt'
+	},
+	{
 		version: 'v0.8.2',
 		question: {
 			en: 'Does a home come first, and what does a poor one do to you?',

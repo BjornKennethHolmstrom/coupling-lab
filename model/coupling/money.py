@@ -38,6 +38,8 @@ def pay_people(w):
     w.has_job = w.employed | (w.in_jg & s.jg_is_a_job)
     jg_pay = np.where(w.in_jg, s.jg_wage * w.price_indexed * s.jg_hours, 0.0)
     w.jg_cost = float(jg_pay.sum())
+    w.services_wanted += s.jg_running * float(jg_pay.sum()) / w.price
+    w.services_cost = 0.0
     w.jg_essentials = s.jg_output * s.jg_hours * (1.0 - s.jg_commons) * float(w.in_jg.sum())
     w.jg_shared_time = np.where(w.in_jg, s.jg_hours * s.jg_commons, 0.0)
 
