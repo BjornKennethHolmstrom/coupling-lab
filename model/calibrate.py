@@ -147,7 +147,9 @@ WIDER = {
 SHARES = {"save_min", "save_span", "owner_saving", "firm_payout", "wage_lag", "health_capacity",
           "shortfall_capacity", "housing_capacity", "commons_max", "supply_cut", "job_search",
           "expect_speed", "expect_anchor"}          # these cannot exceed 1
-SEARCHED = [k for k in NUMBERS if k != "productivity"] + ["rehouse", "search_push"]
+HOMES = ["staircase", "home_first_speed", "poor_home_low", "poor_home_other", "move_rate",
+         "stress_poor_home", "tired_poor_home"]                      # searched in housing.py
+SEARCHED = [k for k in NUMBERS if k not in ["productivity"] + HOMES] + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 
 

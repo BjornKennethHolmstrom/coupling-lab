@@ -16,12 +16,13 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `money.py` | wages, taxes, support, household budgets, prices, public debt |
 | `goods.py` | what is actually produced, and who gets it when there is not enough |
 | `commons.py` | shared resources: building and looking after them |
-| `wellbeing.py` | housing, health and capacity: where money problems become life problems |
+| `homes.py` | losing a home, getting one again, and living in one that is noisy, damp or crowded |
+| `wellbeing.py` | health and capacity: where money and housing problems become life problems |
 | `automation.py`, `shocks.py` | productivity gains, and things that go wrong |
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them.
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`.
 
 ## What you can do
 
@@ -34,6 +35,7 @@ python3 conditions.py        # which conditions on support do the harm? (v0.7.1)
 python3 calibrate.py         # which numbers give a society that looks like Sweden? (v0.8)
 python3 sweden.py            # what holds, and what changes, in such a society? (v0.8)
 python3 third_way.py         # is there room for people who are neither job-seekers nor ill? (v0.8.1)
+python3 housing.py           # does a home come first, and what does a poor one do? (v0.8.2)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.

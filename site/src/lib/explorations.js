@@ -3,6 +3,38 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.8.2',
+		question: {
+			en: 'Does a home come first, and what does a poor one do to you?',
+			sv: 'Kommer hemmet först, och vad gör ett dåligt hem med en?'
+		},
+		finding: {
+			en: 'Should people who are homeless get better before they get a home, or get a home at once? Real trials have a clear answer: with a home at once, twice as many have one two years later. Our model agrees, and homelessness more than halves. But it had also promised that health would improve a lot, and the trials did not find that. We had to correct it. We also tested a slower idea: low income leads to a noisy, damp or crowded home, that to worse sleep and health, and that back to a low income. The first part holds, but the harm is modest and the circle hardly closes, probably because sick pay keeps their income up. What did most for health was not about homes at all, but about making it safe to get well.',
+			sv: 'Ska den som är hemlös må bättre innan hen får ett hem, eller få ett hem direkt? Verkliga försök ger ett tydligt svar: med ett hem direkt har dubbelt så många ett två år senare. Vår modell håller med, och hemlösheten mer än halveras. Men den hade också lovat att hälsan skulle bli mycket bättre, och det fann försöken inte. Vi fick rätta den. Vi prövade också en långsammare tanke: låg inkomst ger ett bullrigt, fuktigt eller trångt hem, det ger sämre sömn och hälsa, och det leder tillbaka till låg inkomst. Den första delen håller, men skadan är måttlig och cirkeln sluts knappt, troligen för att sjukpenningen håller uppe inkomsten. Det som gjorde mest för hälsan handlade inte om hem alls, utan om att göra det tryggt att bli frisk.'
+		},
+		details: {
+			en: [
+				'In four trials in the USA and Canada, 75 of 100 had a stable home after two years with Housing First, against 37 with ordinary services. Their health was about the same in both groups. In the model: 80 and 39.',
+				'Before the correction, the model said that health would improve by 0.49 standard deviations. The trials found 0.07, and could not rule out no change at all. We had made homelessness itself too harmful compared with everything else that weighs on the same people.',
+				'In Sweden, crowding is about four times as common among people with low incomes (47% against 11%, people living alone not counted). Noise from neighbours or the street is almost as common among others (14% against 10%).',
+				'Poor homes add about half a percentage point to the share who are ill or exhausted, roughly one in twenty of them. The harm would have to be some ten times larger to be a major force.',
+				'Fewer ill or exhausted after 15 to 20 years, in percentage points: poor homes made good 0.5, support kept for a year after getting well 3.7, job guarantee and own plans together 5.2.',
+				'Not counted: what renovation and Housing First cost, and children. Growing up in a crowded or damp home could matter far more than this, from one generation to the next.'
+			],
+			sv: [
+				'I fyra försök i USA och Kanada hade 75 av 100 ett stabilt hem efter två år med Bostad först, mot 37 med vanliga insatser. Hälsan var ungefär densamma i båda grupperna. I modellen: 80 och 39.',
+				'Före rättelsen sade modellen att hälsan skulle bli 0,49 standardavvikelser bättre. Försöken fann 0,07 och kunde inte utesluta att det inte blev någon förändring alls. Vi hade gjort själva hemlösheten för skadlig i förhållande till allt annat som tynger samma människor.',
+				'I Sverige är trångboddhet ungefär fyra gånger så vanligt bland människor med låg inkomst (47 % mot 11 %, ensamboende inte medräknade). Buller från grannar eller gatan är nästan lika vanligt bland andra (14 % mot 10 %).',
+				'Dåliga hem ökar andelen som är sjuka eller utmattade med ungefär en halv procentenhet, runt var tjugonde av dem. Skadan skulle behöva vara omkring tio gånger större för att bli en stor kraft.',
+				'Färre sjuka eller utmattade efter 15 till 20 år, i procentenheter: dåliga hem rustas upp 0,5, stödet får behållas ett år efter att man blivit frisk 3,7, jobbgaranti och egna planer tillsammans 5,2.',
+				'Inte medräknat: vad upprustning och Bostad först kostar, och barn. Att växa upp i ett trångt eller fuktigt hem kan betyda långt mer än detta, från en generation till nästa.'
+			]
+		},
+		figure: 'v0.8.2/v082_housing.png',
+		code: 'model/housing.py',
+		results: 'results/v0.8.2/v082_results.txt'
+	},
+	{
 		version: 'v0.8.1',
 		question: {
 			en: 'Is there room for people who are neither job-seekers nor ill?',

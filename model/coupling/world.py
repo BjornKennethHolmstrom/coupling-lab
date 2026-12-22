@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, commons, goods, money, people, shocks, wellbeing, work
+from . import automation, commons, goods, homes, money, people, shocks, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -22,6 +22,7 @@ class World:
         self.random_events = np.random.default_rng(30_000 + seed)
         self.random_character = np.random.default_rng(40_000 + seed)
         self.random_v08 = np.random.default_rng(50_000 + seed)     # new in v0.8
+        self.random_v082 = np.random.default_rng(80_000 + seed)
         accepted = np.random.default_rng(70_000 + seed).random(n) < s.plans_accepted
         self.may_plan = accepted & s.other_ways_count   # may follow a plan instead of searching
 
@@ -36,6 +37,7 @@ class World:
         self.owner = self.wage >= np.quantile(self.wage, 0.9)     # the best-paid tenth own firms
         goods.start(self)
         commons.start(self)
+        homes.start(self)
         wellbeing.start(self)
         work.start(self)
         shocks.start(self)
@@ -89,7 +91,7 @@ class World:
         work.follow_demand(self)
         money.update_tax(self)
 
-        wellbeing.housing(self)             # rent, eviction, rehousing
+        homes.month(self)                   # rent, eviction, a new home, a better or worse one
         wellbeing.health(self)              # stress and recovery
         wellbeing.capacity(self)            # the energy to cope
         if self.s.commons:
@@ -102,7 +104,8 @@ class World:
             leave=a.random(n), find=a.random(n), comply=a.random(n), rehouse=a.random(n),
             start_own=b.random(n), tie=b.random(n), paperwork=b.random(n),
             response=b.random(n), offer=b.random(n), quit=b.random(n), layoff=b.random(n),
-            evict=self.random_v08.random(n))
+            evict=self.random_v08.random(n),
+            **dict(zip(("move", "home", "mend"), self.random_v082.random((3, n)))))
 
     def meet_requirements(self):
         """Proving that one searches takes energy and patience with paperwork."""
@@ -124,6 +127,10 @@ class World:
     def secure(self):
         """Basic needs met, a home, and no unpaid rent."""
         return (self.shortfall <= self.line[:, 0]) & ~self.homeless & (self.rent_debt == 0)
+
+    def in_poor_home(self):
+        """Has a home, but a noisy, damp or crowded one."""
+        return self.poor_home & ~self.homeless
 
     def deprived(self):
         """Four columns: short of essentials, insecure housing, poor health, exhausted."""

@@ -100,6 +100,15 @@ NUMBERS = {
     "calling_pull":       (0.0, "how much more those with another calling value their time"),
     "stress_misfit":      (0.0, "stress from having to seek work that does not fit"),
     "illness_lock":       (0.0, "how much recovery slows when getting well means losing support"),
+
+    # --- homes: getting one, and living in a noisy, damp or crowded one (v0.8.2) ----------
+    "staircase":          (0.0, "how much harder it is to get a home for those who are unwell"),
+    "home_first_speed":   (0.1, "chance per month of a home with Housing First"),
+    "poor_home_low":      (0.0, "chance that a home is poor, for those with low incomes"),
+    "poor_home_other":    (0.0, "chance that a home is poor, for everyone else"),
+    "move_rate":          (0.01, "chance per month of moving"),
+    "stress_poor_home":   (0.0, "stress from living in a poor home"),
+    "tired_poor_home":    (0.0, "share of capacity lost to bad sleep in a poor home"),
 }
 
 CHOICES = {
@@ -137,6 +146,9 @@ CHOICES = {
     # --- housing and health care ----------------------------------------------------------
     "evict_after": float("inf"),  # months of unpaid rent before eviction (inf = never)
     "rehouse": 0.5,               # chance per month that a homeless person is rehoused
+    "home_first": False,          # Housing First: a home at once, whatever one's health
+    "mend_homes": 0.0,            # share of the poor homes made good each month
+    "homes_for_all": False,       # income no longer decides who gets the poor homes
     "care_for_all": True,         # health care for all, or only through a job
     # --- job guarantee ---------------------------------------------------------------------
     "job_guarantee": False,       # a public job for everyone who seeks work

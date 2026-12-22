@@ -1,4 +1,4 @@
-"""Housing, health and capacity: where money problems turn into life problems, and back."""
+"""Health and capacity: where money and housing problems turn into life problems, and back."""
 import numpy as np
 
 from . import people as p
@@ -7,19 +7,8 @@ from . import people as p
 def start(w):
     n = w.n
     w.health, w.capacity = w.best_health.copy(), w.best_capacity.copy()
-    w.housing = np.ones(n)                   # 1 = secure home, 0 = none
-    w.rent_debt = np.zeros(n, int)           # months of unpaid rent
-    w.homeless = np.zeros(n, bool)
     w.has_care = np.ones(n, bool)
     w.caring = np.zeros(n)                   # burden of supporting relatives
-
-
-def housing(w):
-    """Unpaid rent makes the home insecure and may end in eviction."""
-    for rule in w.rules["housing"]:
-        rule.apply(w)
-    w.homeless &= ~(w.homeless & (w.luck.rehouse < w.s.rehouse + 0.12 * w.has_job))
-    w.housing = np.where(w.homeless, 0.15, np.clip(1 - 0.2 * w.rent_debt, 0.2, 1))
 
 
 def must_seek(w):
@@ -43,7 +32,7 @@ def health(w):
               + s.stress_housing * (1 - w.housing) + s.stress_sanction * (w.sanctioned > 0)
               + s.stress_jobless * unwillingly_jobless + s.stress_caring * w.caring
               + s.stress_bad_job * w.bad_job_strain
-              + s.stress_misfit * must_seek(w))
+              + s.stress_misfit * must_seek(w) + s.stress_poor_home * w.in_poor_home())
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
     healing = healing * (1 - s.illness_lock * w.locked)
     harm = s.stress_harm * stress
@@ -53,12 +42,13 @@ def health(w):
 
 
 def capacity(w):
-    """The energy to cope: lowered by poor health, shortfall, insecure housing and strain;
-    restored by rest, free time and meaningful shared work."""
+    """The energy to cope: lowered by poor health, shortfall, insecure housing, bad sleep and
+    strain; restored by rest, free time and meaningful shared work."""
     s = w.s
     level = (w.best_capacity * ((1 - s.health_capacity) + s.health_capacity * w.health)
              * (1 - s.shortfall_capacity * np.minimum(w.shortfall, 1))
              * ((1 - s.housing_capacity) + s.housing_capacity * w.housing)
+             * (1 - s.tired_poor_home * w.in_poor_home())
              - 0.6 * w.caring - 0.6 * w.bad_job_strain)
     resting = ~w.employed & np.isin(w.path, [p.RESTING, p.ON_OWN_PATH]) & w.secure()
     level = level + 0.05 * resting + 0.03 * w.employed * (1 - w.hours * w.auto_hours)

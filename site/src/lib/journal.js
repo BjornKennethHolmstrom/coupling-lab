@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.8.2',
+		kind: 'mistake',
+		title: {
+			en: 'A good story is not the same as a strong effect',
+			sv: 'En god berättelse är inte detsamma som en stark effekt'
+		},
+		text: {
+			en: 'We expected a home to heal, and we expected poor homes to be a hidden trap that support built for crises would miss. Both ideas are easy to believe, and we had built the first one into the model without checking. When we repeated real trials, people did get and keep homes, but their health changed much less than we had assumed. The hidden trap turned out to be small, and most of those it made ill had already had a visible crisis. A home is still worth giving for its own sake. It does not need to cure anything to be right.',
+			sv: 'Vi väntade oss att ett hem skulle läka, och att dåliga hem skulle vara en dold fälla som ett stöd byggt för kriser missar. Båda tankarna är lätta att tro på, och den första hade vi byggt in i modellen utan att kontrollera den. När vi upprepade verkliga försök fick människor hem och behöll dem, men deras hälsa förändrades mycket mindre än vi hade antagit. Den dolda fällan visade sig vara liten, och de flesta som blev sjuka av den hade redan haft en synlig kris. Ett hem är ändå värt att ge för sin egen skull. Det behöver inte bota något för att vara rätt.'
+		}
+	},
+	{
 		when: 'v0.8.1',
 		kind: 'direction',
 		title: {
