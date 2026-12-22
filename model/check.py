@@ -8,7 +8,9 @@
 2. Money is only a measure: starting with all prices doubled changes nothing real.
 3. The books balance: money only enters or leaves through the state's deficit.
 4. Nothing from nothing: goods and materials used never exceed what was made.
-5. Misspelled settings are caught.
+5. A benefit without any conditions is an income guarantee: written as two different rules,
+   they must give exactly the same society.
+6. Misspelled settings are caught.
 """
 import copy
 import os
@@ -118,6 +120,25 @@ def books_and_goods(n=600, months=120):
     return books, goods, materials
 
 
+def benefit_without_conditions(n=600, months=60):
+    """A means-tested society with everything changed step by step into a guarantee."""
+    worst = 0.0
+    for productivity in (1.0, 2.0):
+        common = dict(productivity=productivity, tax=0.07, job_guarantee=productivity == 1)
+        protected = {k: SOCIETIES["Top-up"][k] for k in ("evict_after", "care_for_all", "rehouse")}
+        one = World(Settings("Top-up", **common), n)
+        two = World(Settings("Means-tested", **common, **protected, benefit=0.95,
+                             must_search=False, savings_limit=float("inf"), benefit_wait=0,
+                             benefit_paperwork=0.15, benefit_in_work=True), n)
+        for _ in range(months):
+            one.one_month()
+            two.one_month()
+        for name in SAME:
+            worst = max(worst, float(np.max(np.abs(np.asarray(getattr(one, name), float)
+                                                   - getattr(two, name)))))
+    return worst
+
+
 def typo_is_caught():
     try:
         Settings("Basic income", taxx=0.3)
@@ -133,6 +154,7 @@ def run_all(quiet=False):
                ("the books balance", books, 1e-9),
                ("goods used never exceed goods made", goods, 1e-6),
                ("materials used never exceed materials bought", materials, 1e-9),
+               ("a benefit without conditions is a guarantee", benefit_without_conditions(), 1e-9),
                ("misspelled settings are caught", typo_is_caught(), 0.5)]
     lines = [f"  {name:<48}" + ("skipped (archive/structural_coupling_v062.py not found)"
              if v is None else f"{v:.1e}  {'PASS' if v < limit else 'FAIL'}")

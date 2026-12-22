@@ -28,11 +28,12 @@ python3 try_it.py            # a small script to play with: change the settings,
 python3 run.py --rules       # print every society's rules in plain language
 python3 check.py             # does the model still do what it should?
 python3 run.py               # which conclusions survive if our numbers are wrong?
+python3 conditions.py        # which conditions on support do the harm? (v0.7.1)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `Settings("Basic income", tax=0.4, job_guarantee=True)`. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `Settings("Basic income", tax=0.4, job_guarantee=True)`, or `Settings("Means-tested", exempt_unwell=True)`. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 

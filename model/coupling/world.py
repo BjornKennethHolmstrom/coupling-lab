@@ -94,7 +94,10 @@ class World:
         self.sanctioned = np.maximum(0, self.sanctioned - 1)
         chance = 1 / (1 + np.exp(-12 * (self.capacity - 0.5)))
         chance = chance * (1 - self.form_trouble * 0.6)
+        chance = 1 - self.s.search_demands * (1 - chance)
         self.complied = self.luck.comply < np.where(self.path == people.SEEKING, chance, 0.0)
+        if self.s.exempt_unwell:
+            self.complied |= (self.health < self.line[:, 2]) | (self.capacity < self.line[:, 3])
 
     # ----- how people are doing --------------------------------------------------------------
     def secure(self):

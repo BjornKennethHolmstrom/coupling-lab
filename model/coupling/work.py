@@ -31,6 +31,9 @@ def find_jobs(w):
     seeking = ~w.employed & (w.path == p.SEEKING)
     effort = np.where(w.was_secure & (w.response == p.SEARCH_LESS), 0.6, 1.0)
     effort = effort * np.where(w.was_secure & (w.response == p.SEARCH_BETTER), 1.3, 1.0)
+    if s.benefit > 0 and s.must_search:         # do requirements make people search harder?
+        claiming = (w.savings < s.savings_limit * w.price) & (w.jobless_months >= s.benefit_wait)
+        effort = effort * (1 + s.search_push * claiming)
     chance = np.clip(s.job_search * (w.capacity * w.health) * effort, 0, 1)
     # when many compete for few jobs, everyone's chance falls
     searching = np.bincount(w.region, chance * seeking, minlength=w.n_regions)

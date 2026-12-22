@@ -61,7 +61,10 @@ def income_at(w, hours):
         support += np.minimum(RENT * w.price, np.maximum(0, w.need_cost - net - support))
     if hours == 0 and s.last_resort > 0:
         support += s.last_resort * w.need_indexed * (w.savings < 0.5 * w.price)
-    # the job-seekers' benefit is left out: choosing not to work forfeits it
+    # a benefit that requires job search is lost by choosing not to work; one that doesn't, isn't
+    if s.benefit > 0 and (s.benefit_in_work if hours > 0 else not s.must_search):
+        support += (np.maximum(0, s.benefit * w.need_indexed - net)
+                    * (w.savings < s.savings_limit * w.price))
     return net + support + w.other_income
 
 
@@ -123,4 +126,6 @@ def safe_without_job(w):
     s = w.s
     promised = (s.income_floor + (RENT if s.housing_allowance else 0.0) + s.guarantee
                 + (RENT if s.housing_provided else 0.0))
+    if s.benefit > 0 and not s.must_search:
+        promised = promised + s.benefit * (w.savings < s.savings_limit * w.price)
     return (promised >= 0.9 * NEED) | (w.savings >= 3 * w.price)

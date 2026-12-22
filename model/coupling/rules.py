@@ -49,23 +49,38 @@ class Rule:
 
 
 # ---- support in money ----------------------------------------------------------------------
-def jobseeker_benefit(s):
+def benefit(s):
+    """Support for people without a job, with up to five conditions. With none of them left it
+    is an income guarantee."""
+    def entitled(w):
+        out_of_work = ~w.employed & ~w.in_jg
+        waited = w.jobless_months > s.benefit_wait
+        return (np.where(out_of_work, waited, s.benefit_in_work)
+                & (w.savings < s.savings_limit * w.price) & (w.sanctioned == 0))
+
+    def meets_requirements(w):
+        return w.complied | w.employed | w.in_jg       # only the jobless have to search
+
     def pay(w, who):
-        w.support[who] += s.benefit * w.need_indexed[who]
+        w.support[who] += np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who])
 
     def sanction(w, who):
         w.sanctioned[who] = s.sanction_months
-    return Rule(
-        "Job-seekers' benefit",
-        f"people out of work for more than {s.benefit_wait} month and with savings below "
-        f"{s.savings_limit:g} month of need", "may", f"receive {s.benefit:.0%} of need",
-        "they meet the job-search requirements" if s.must_search else "always",
-        f"it is withdrawn for {s.sanction_months} months" if s.must_search else "-",
-        applies_to=lambda w: (~w.employed & ~w.in_jg & (w.jobless_months > s.benefit_wait)
-                              & (w.savings < s.savings_limit * w.price) & (w.sanctioned == 0)),
-        condition=(lambda w: w.complied) if s.must_search else everyone,
-        effect=pay, else_effect=sanction if s.must_search else None,
-        paperwork=0.6 if s.must_search else 0.3)
+
+    who = "people out of work" + (f" for more than {s.benefit_wait} month" * (s.benefit_wait > 0))
+    who = "everyone" if s.benefit_in_work and s.benefit_wait == 0 else who
+    who += " or on low pay" if s.benefit_in_work and s.benefit_wait > 0 else ""
+    if np.isfinite(s.savings_limit):
+        who += f" with savings below {s.savings_limit:g} month of need"
+    return Rule("Benefit", who, "may",
+                f"receive {s.benefit:.0%} of need" + ", minus earnings" * s.benefit_in_work,
+                ("they meet the job-search requirements" + " or are unwell" * s.exempt_unwell)
+                if s.must_search else "always",
+                f"it is withdrawn for {s.sanction_months} months" if s.must_search else "-",
+                applies_to=entitled,
+                condition=meets_requirements if s.must_search else everyone,
+                effect=pay, else_effect=sanction if s.must_search else None,
+                paperwork=s.benefit_paperwork)
 
 
 def last_resort(s):
@@ -172,7 +187,7 @@ def rules_for(s):
     """The rules of this society, in the order they are applied each month."""
     support = []
     if s.benefit > 0:
-        support.append(jobseeker_benefit(s))
+        support.append(benefit(s))
     if s.last_resort > 0:
         support.append(last_resort(s))
     if s.income_floor > 0:

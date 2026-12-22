@@ -88,15 +88,24 @@ NUMBERS = {
     "jg_output":          (0.8, "essentials produced per full-time guaranteed job"),
     "slump_saving":       (0.3, "how much more people save in a demand slump"),
     "supply_cut":         (0.25, "part of essential production lost in a supply shock"),
+
+    # --- authorities ----------------------------------------------------------------------
+    "search_demands":     (1.0, "how often people fail the job-search requirements "
+                                "(2 = twice as often)"),
 }
 
 CHOICES = {
     # --- support for people without enough income -----------------------------------------
-    "benefit": 0.0,               # benefit for job-seekers, share of need
+    "benefit": 0.0,               # benefit for people without a job, share of need
+    # ... and its conditions (without any of them, it is the same as the guarantee below)
+    "must_search": True,          # requires approved job search
+    "exempt_unwell": False,       # ... but not from people who are ill or exhausted
+    "sanction_months": 3,         # withdrawn this long after a missed requirement
+    "savings_limit": 1.0,         # none with more savings than this (months of need)
     "benefit_wait": 1,            # months to wait for it
-    "savings_limit": 1.0,         # no benefit with more savings than this (months of need)
-    "must_search": True,          # benefit requires approved job search
-    "sanction_months": 3,         # benefit withdrawn this long after a missed requirement
+    "benefit_paperwork": 0.6,     # how demanding the forms are (0 = automatic, 1 = very)
+    "benefit_in_work": False,     # also tops up low pay, not only for people without a job
+    # ... other kinds of support
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
     "guarantee": 0.0,             # income guaranteed to everyone, share of need
     "withdrawal": 1.0,            # how fast it shrinks with earnings (0 = basic income)
@@ -132,6 +141,7 @@ CHOICES = {
     "automation_to": "none",      # "owners", "wages", "prices", "dividend" or "hours"
     # --- how people respond to security ----------------------------------------------------------
     "character": "plural",        # "pessimistic", "plural" or "optimistic", see people.py
+    "search_push": 0.0,           # do search requirements work? 1.0 = twice the chance of a job
 }
 
 _PROTECTED = {"evict_after": float("inf"), "care_for_all": True, "rehouse": 0.5}

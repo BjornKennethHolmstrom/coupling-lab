@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.7.1',
+		kind: 'mistake',
+		title: {
+			en: 'Our means-tested society was harsher than any real one',
+			sv: 'Vårt behovsprövade samhälle var hårdare än något verkligt'
+		},
+		text: {
+			en: 'When we looked at who actually got help, the answer was almost no one, and one person in six ended up homeless. The model lets health fall to zero and hardly ever lets anyone recover. It has done so since the early versions, and it makes the differences between our societies look larger than they should. Varying our numbers did not reveal it, because every variation contained the same trap. Only comparing with the real world did.',
+			sv: 'När vi tittade efter vem som faktiskt fick hjälp var svaret nästan ingen, och var sjätte person blev hemlös. Modellen låter hälsan sjunka till noll och låter nästan aldrig någon återhämta sig. Så har det varit sedan de tidiga versionerna, och det får skillnaderna mellan våra samhällen att se större ut än de borde. Att variera siffrorna avslöjade det inte, eftersom alla variationer innehöll samma fälla. Det gjorde först en jämförelse med verkligheten.'
+		}
+	},
+	{
 		when: 'v0.7',
 		kind: 'discovery',
 		title: {

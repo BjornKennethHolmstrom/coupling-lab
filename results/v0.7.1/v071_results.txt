@@ -1,0 +1,129 @@
+Coupling model v0.7.1: which conditions do the harm?
+Affluent economy, 10 runs of 3000 people, ± 95% interval. Simulated.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+
+ONE AT A TIME   (extra months of insecure housing, poor health or exhaustion after a job loss;
+                 change in the share who are back on their feet after a year out)
+
+                                                              job loss      a year out
+  means-tested society                                      42.1 ± 2.3     -0.68 ±0.02
+    remove only: job-search requirement and sanctions       36.0 ± 2.0     -0.50 ±0.02
+    remove only: savings limit                              38.1 ± 2.1     -0.72 ±0.02
+    remove only: waiting month                              42.1 ± 2.2     -0.68 ±0.02
+    remove only: difficult forms                            41.8 ± 1.9     -0.68 ±0.02
+    remove only: nothing for people on low pay              42.1 ± 2.3     -0.68 ±0.02
+    remove only: low amount (65%, not 95% of need)          37.5 ± 2.6     -0.67 ±0.02
+    remove only: eviction, and health care only with a job    38.6 ± 1.9     -0.61 ±0.01
+  income guarantee                                           0.1 ± 0.3     -0.04 ±0.01
+    put back only: job-search requirement and sanctions     28.8 ± 1.7     -0.61 ±0.01
+    put back only: savings limit                             0.2 ± 0.3     -0.05 ±0.01
+    put back only: waiting month                             0.1 ± 0.3     -0.04 ±0.01
+    put back only: difficult forms                           0.6 ± 0.4     -0.05 ±0.01
+    put back only: nothing for people on low pay             0.1 ± 0.3     -0.04 ±0.01
+    put back only: low amount (65%, not 95% of need)        11.1 ± 1.1     -0.16 ±0.01
+    put back only: eviction, and health care only with a job     0.3 ± 0.3     -0.04 ±0.01
+
+FAIR SHARES   (part of the whole difference that each accounts for, averaged over every order
+               in which the seven can be removed)
+  job-search requirement and sanctions               49%           67%
+  low amount (65%, not 95% of need)                  27%           18%
+  savings limit                                      14%            5%
+  eviction, and health care only with a job           7%            8%
+  difficult forms                                     3%            2%
+  waiting month                                       1%            1%
+  nothing for people on low pay                      -1%            0%
+
+GENTLER WAYS TO REQUIRE JOB SEARCH
+                                                means-tested society                 guarantee + requirement       
+                                         job loss year out  helped  homeless    job loss year out  helped  homeless
+  as it is                                   42.1    -0.68      1%     15.8%        28.8    -0.61      1%      0.0%
+  no lost months after a miss                41.2    -0.65      2%     15.3%        14.5    -0.49      4%      0.0%
+  half as many misses                        41.2    -0.67     24%     15.4%        19.1    -0.51     25%      0.0%
+  people who are unwell are exempt           40.5    -0.63     81%     15.1%         8.9    -0.18     71%      0.0%
+  exempt, and no lost months                 38.9    -0.59     81%     14.6%         2.7    -0.13     74%      0.0%
+  no requirement                             36.0    -0.50     82%     14.0%         0.1    -0.04     95%      0.0%
+  helped = share of people without job and savings who get support; homeless = share of everyone, after 12 years
+
+WHAT IF REQUIREMENTS DO MAKE PEOPLE FIND JOBS FASTER?   (means-tested society)
+  chance of a job +0%     job loss  42.1 ±2.3   a year out -0.68   in work 85.2%
+  chance of a job +50%    job loss  38.6 ±2.3   a year out -0.61   in work 86.3%
+  chance of a job +100%   job loss  36.0 ±2.8   a year out -0.57   in work 87.3%
+  chance of a job +200%   job loss  33.4 ±3.6   a year out -0.46   in work 88.5%
+  no requirement         job loss  36.0        a year out -0.50
+
+TEN YEARS IN EACH SOCIETY
+                              secure  in work  output  support    tax inflation homeless  helped
+  means-tested                 87.0%    85.2%    2.14     0.1%   1.2%      0.6%    15.8%      1%
+  guarantee                    99.2%    84.5%    2.18     6.1%   7.3%      2.7%     0.0%     95%
+  no conditions                93.5%    90.1%    2.26     2.6%   3.3%      1.5%     7.8%     95%
+  without search               88.4%    86.5%    2.16     2.7%   3.5%      1.6%    14.0%     82%
+  back search                  90.7%    88.3%    2.17     1.0%   1.8%      1.1%     0.0%      1%
+  without savings              87.5%    85.3%    2.14     0.2%   1.4%      0.7%    15.3%      1%
+  back savings                 99.4%    88.8%    2.27     3.5%   4.3%      1.9%     0.0%     95%
+  without wait                 87.0%    85.2%    2.14     0.1%   1.2%      0.6%    15.8%      1%
+  back wait                    99.0%    84.5%    2.18     5.9%   7.0%      2.7%     0.0%     94%
+  without forms                87.1%    85.2%    2.14     0.1%   1.2%      0.6%    15.8%      1%
+  back forms                   97.2%    84.9%    2.19     5.2%   6.1%      2.4%     0.0%     81%
+  without low pay              87.0%    85.2%    2.14     0.1%   1.2%      0.6%    15.8%      1%
+  back low pay                 99.3%    84.3%    2.19     6.1%   7.2%      2.7%     0.0%     95%
+  without amount               87.9%    85.9%    2.15     0.1%   1.2%      0.7%    14.7%      1%
+  back amount                  94.9%    92.0%    2.31     2.1%   2.7%      1.3%     0.0%     94%
+  without home                 88.0%    86.1%    2.16     0.1%   1.1%      0.6%     0.0%      1%
+  back home                    98.8%    84.0%    2.17     6.3%   7.5%      2.8%     0.6%     95%
+
+LEAN ECONOMY   (job loss, a year out)
+  means-tested                  73.2     -0.85
+  guarantee                      3.0     +0.00
+  no conditions                 37.8     -0.52
+  without search                61.8     -0.75
+  back search                   41.9     -0.86
+  without savings               68.4     -0.86
+  back savings                   7.1     -0.69
+  without wait                  73.4     -0.86
+  back wait                      8.1     +0.00
+  without forms                 72.2     -0.85
+  back forms                     6.5     +0.00
+  without low pay               73.2     -0.85
+  back low pay                  -0.8     +0.00
+  without amount                64.0     -0.86
+  back amount                   32.7     -0.46
+  without home                  66.7     -0.83
+  back home                      3.5     +0.00
+
+DOES IT HOLD WHEN OUR NUMBERS VARY?   (300 variations of 62 numbers, half to double)
+                                                   does most harm when   helps most when
+                                                put into the guarantee        taken away
+  job-search requirement and sanctions                             99%               51%
+  savings limit                                                     0%               12%
+  waiting month                                                     0%                0%
+  difficult forms                                                   0%                0%
+  nothing for people on low pay                                     0%                0%
+  low amount (65%, not 95% of need)                                 1%               21%
+  eviction, and health care only with a job                         0%               16%
+  removing the five conditions helps more than raising the amount     100%
+  C1 holds (means-tested as it is)                                    100%
+  C1 holds with the unwell exempt                                     100%
+  C1 holds with the unwell exempt, home and care protected            100%
+  C2 holds (means-tested as it is)                                    100%
+  C2 holds with the unwell exempt                                      99%
+  C2 holds with the unwell exempt, home and care protected             98%
+
+  Typical extra months after a job loss (median, middle 90% of the variations)
+  means-tested as it is                               42.2   (20.5 to 66.7)
+  with the unwell exempt                              38.4   (18.9 to 65.6)
+  with the unwell exempt, home and care protected     33.3   (12.7 to 61.3)
+  income guarantee                                     0.3   (-0.9 to 2.8)
+
+  The harm done by the search requirement alone (put into the guarantee) follows:
+    stress_harm         +0.45
+    job_search          -0.44
+    search_demands      +0.34
+    health_capacity     +0.27

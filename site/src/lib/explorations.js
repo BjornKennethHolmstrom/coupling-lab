@@ -3,6 +3,38 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.7.1',
+		question: {
+			en: 'Which conditions on support do the harm?',
+			sv: 'Vilka villkor för stödet är det som skadar?'
+		},
+		finding: {
+			en: 'Mostly the demand to prove that you are looking for work, with lost support as the penalty. In the model, people who lose their job grow stressed and tired, miss a requirement, lose the support, and grow more tired still. Those who need help most are the ones who fail. A low amount also does harm; waiting times and difficult forms matter less. But removing one obstacle at a time from means-testing helps little, because the others are enough to keep people stuck. We also found that our means-tested society is harsher than any real one, so the direction of these results says more than their size.',
+			sv: 'Mest kravet att bevisa att man söker arbete, med indraget stöd som straff. I modellen blir den som förlorar jobbet stressad och trött, missar ett krav, förlorar stödet och blir ännu tröttare. De som mest behöver hjälp är de som misslyckas. Ett lågt belopp skadar också; väntetider och krångliga blanketter betyder mindre. Men att ta bort ett hinder i taget från behovsprövningen hjälper föga, eftersom de andra räcker för att hålla människor fast. Vi upptäckte också att vårt behovsprövade samhälle är hårdare än något verkligt, så resultatens riktning säger mer än deras storlek.'
+		},
+		details: {
+			en: [
+				'Extra months of insecure housing, poor health or exhaustion after a job loss: 0.1 with an income guarantee, 29 if only the job-search requirement is added, 11 if only the amount is lowered to 65% of basic need, under 1 for each of the other five differences. With all seven, 42.',
+				'The search requirement was the worst of the seven in 99% of 300 variations of our numbers.',
+				'A kinder requirement: if people who are unwell are exempt, 29 falls to 9, and to 3 if a miss does not cost extra months. In the means-tested society the same exemption changes little (42 to 40).',
+				'The case for requirements: in the means-tested society they would have to about double the chance of finding a job to do as well as no requirement.',
+				'The guarantee costs more: support takes 6% of output instead of 0.1%, with a 7% tax instead of 1%. Employment is about the same.',
+				'Why we distrust the size: after twelve years 16% are homeless in our means-tested society. In Sweden a national survey in 2023 found just over 27,000 people, roughly 0.3% of adults. The next version starts there.'
+			],
+			sv: [
+				'Extra månader av osäkert boende, dålig hälsa eller utmattning efter ett förlorat jobb: 0,1 med en inkomstgaranti, 29 om bara kravet på jobbsökande läggs till, 11 om bara beloppet sänks till 65 % av grundbehovet, under 1 för var och en av de fem andra skillnaderna. Med alla sju: 42.',
+				'Kravet på jobbsökande var värst av de sju i 99 % av 300 variationer av våra siffror.',
+				'Ett mildare krav: om de som mår dåligt undantas sjunker 29 till 9, och till 3 om en miss inte kostar extra månader. I det behovsprövade samhället gör samma undantag liten skillnad (42 till 40).',
+				'Argumentet för krav: i det behovsprövade samhället skulle de behöva ungefär fördubbla chansen att hitta jobb för att fungera lika bra som inga krav.',
+				'Garantin kostar mer: stödet tar 6 % av produktionen i stället för 0,1 %, med 7 % skatt i stället för 1 %. Sysselsättningen är ungefär densamma.',
+				'Därför litar vi inte på storleken: efter tolv år är 16 % hemlösa i vårt behovsprövade samhälle. I Sverige fann en nationell kartläggning 2023 drygt 27 000 personer, ungefär 0,3 % av de vuxna. Där börjar nästa version.'
+			]
+		},
+		figure: 'v0.7.1/v071_conditions.png',
+		code: 'model/conditions.py',
+		results: 'results/v0.7.1/v071_results.txt'
+	},
+	{
 		version: 'v0.7',
 		question: {
 			en: 'Which of our conclusions survive if our numbers are wrong?',
@@ -18,7 +50,7 @@ export const explorations = [
 				'Held in 96–100% of the variations: nine claims. Affluent basic income: 92%. Lean basic income meeting nearly everyone’s needs: 64%. Taxing until prices calm down destroys that security: 68%.',
 				'Lean basic income: 97% where time is valued little and wages are well above basic need, 21% in the opposite case.',
 				'Extra months of insecure housing, poor health or exhaustion after losing a job: 42 with means-testing at 65% of basic need, 37 when raised to 95% with the same conditions, 14 at 65% without conditions, 0.3 at 95% without conditions. (Affluent economy, our usual numbers only.)',
-				'“Without conditions” means no job-search requirement or sanctions, no savings limit, no waiting, simpler forms and support for people with low pay. We have not yet separated these.',
+				'“Without conditions” means no job-search requirement or sanctions, no savings limit, no waiting, simpler forms and support for people with low pay. v0.7.1 separates them, and shows that the size of these effects is exaggerated.',
 				'The code was rewritten into small files that can be read one at a time, and gives exactly the same results as v0.6.2.'
 			],
 			sv: [
@@ -26,7 +58,7 @@ export const explorations = [
 				'Höll i 96–100 % av variationerna: nio slutsatser. Basinkomst i välbärgad ekonomi: 92 %. Basinkomst som möter nästan allas behov i en knapp ekonomi: 64 %. Att skatt som höjs tills priserna lugnar sig förstör den tryggheten: 68 %.',
 				'Basinkomst i knapp ekonomi: 97 % där tiden värderas lågt och lönerna ligger långt över grundbehovet, 21 % i det motsatta fallet.',
 				'Extra månader av osäkert boende, dålig hälsa eller utmattning efter ett förlorat jobb: 42 med behovsprövning på 65 % av grundbehovet, 37 om beloppet höjs till 95 % med samma villkor, 14 vid 65 % utan villkor, 0,3 vid 95 % utan villkor. (Välbärgad ekonomi, bara våra vanliga siffror.)',
-				'”Utan villkor” betyder inget krav på jobbsökande och inga sanktioner, ingen gräns för sparande, ingen väntetid, enklare blanketter och stöd även till den som har låg lön. Vi har inte skilt dem åt än.',
+				'”Utan villkor” betyder inget krav på jobbsökande och inga sanktioner, ingen gräns för sparande, ingen väntetid, enklare blanketter och stöd även till den som har låg lön. v0.7.1 skiljer dem åt, och visar att effekternas storlek är överdriven.',
 				'Koden är omskriven till små filer som går att läsa en i taget, och ger exakt samma resultat som v0.6.2.'
 			]
 		},
