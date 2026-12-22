@@ -49,6 +49,9 @@ def create(w):
     w.insured = r.random(n) < s.insured_share
     spread = s.job_luck_spread                # education, contacts, age, discrimination, ...
     w.job_luck = np.exp(spread * r.normal(size=n) - spread ** 2 / 2)
+    # some have a calling outside paid work; for some, few jobs would ever fit
+    w.calling = w.response == OWN_PATH
+    w.misfit = w.calling | (w.talent_fit < 0.35)
 
 
 def income_at(w, hours):
@@ -67,9 +70,13 @@ def income_at(w, hours):
     if hours == 0 and s.last_resort > 0:
         support += s.last_resort * w.need_indexed * (w.savings < 0.5 * w.price)
     # a benefit that requires job search is lost by choosing not to work; one that doesn't, isn't
-    if s.benefit > 0 and (s.benefit_in_work if hours > 0 else not s.must_search):
+    if s.benefit > 0 and (s.benefit_in_work if hours > 0
+                          else not s.must_search or s.other_ways_count):
         support += (np.maximum(0, s.benefit * w.need_indexed - net)
-                    * (w.savings < s.savings_limit * w.price))
+                    * (w.savings < s.savings_limit * w.price)
+                    * (w.may_plan if hours == 0 and s.must_search else 1))
+    trial = w.trial_pay * w.need_indexed
+    support = trial + (support if w.trial_on_top else np.maximum(0, support - trial))
     return net + support + w.other_income
 
 
@@ -84,8 +91,11 @@ def choose_hours(w):
     surplus = np.maximum(0, income - enough) / w.price
     shortfall = np.maximum(0, enough - income) / w.price
     meaning = np.minimum(HOURS[None, :], w.liked_hours[:, None])
+    time_cost = s.time_cost * (1 + s.calling_pull * w.calling)[:, None]
     free_value = (w.consume_drive[:, None] * surplus + w.work_drive[:, None] * meaning
-                  - s.time_cost * HOURS[None, :] * w.auto_hours)
+                  - time_cost * HOURS[None, :] * w.auto_hours)
+    if s.other_ways_count:              # a plan of one's own takes a day or two a week, which is
+        free_value[:, 0] -= 0.3 * s.time_cost * (w.may_plan & ~w.calling)    # no burden to some
     value = free_value - s.fear_of_shortfall * shortfall
     best = 1 + np.argmax(value[:, 1:], axis=1)
     w.hours_wanted = HOURS[best]
@@ -106,6 +116,7 @@ def finish_paths(w):
 
 def choose_paths(w):
     """People out of paid work search, rest, retrain or follow their own path."""
+    s = w.s
     out = ~w.employed
 
     def take(who, path, months):
@@ -115,6 +126,8 @@ def choose_paths(w):
     # need overrides preference: without security, people have to search
     # (stepping out to explore is a commitment and continues)
     forced = out & ~w.was_secure & np.isin(w.path, [RESTING, ON_OWN_PATH, TRAINING])
+    if s.other_ways_count:              # an accepted plan is not dropped for a late payment
+        forced &= ~(w.may_plan & np.isin(w.path, [ON_OWN_PATH, TRAINING]))
     w.path[forced] = SEEKING
     free = out & (w.path == SEEKING) & w.was_secure
     rest = free & (w.response == REST) & (w.capacity < w.best_capacity - 0.1)
@@ -131,6 +144,8 @@ def safe_without_job(w):
     s = w.s
     promised = (s.income_floor + (RENT if s.housing_allowance else 0.0) + s.guarantee
                 + (RENT if s.housing_provided else 0.0))
-    if s.benefit > 0 and not s.must_search:
-        promised = promised + s.benefit * (w.savings < s.savings_limit * w.price)
+    if s.benefit > 0 and (not s.must_search or s.other_ways_count):
+        promised = promised + (s.benefit * (w.savings < s.savings_limit * w.price)
+                               * (w.may_plan if s.must_search else 1))
+    promised = promised + w.trial_pay
     return (promised >= 0.9 * NEED) | (w.savings >= 3 * w.price)

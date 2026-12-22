@@ -22,6 +22,8 @@ class World:
         self.random_events = np.random.default_rng(30_000 + seed)
         self.random_character = np.random.default_rng(40_000 + seed)
         self.random_v08 = np.random.default_rng(50_000 + seed)     # new in v0.8
+        accepted = np.random.default_rng(70_000 + seed).random(n) < s.plans_accepted
+        self.may_plan = accepted & s.other_ways_count   # may follow a plan instead of searching
 
         self.family = np.arange(n) // FAMILY_SIZE
         self.region = self.family // FAMILIES_PER_REGION
@@ -55,6 +57,12 @@ class World:
         self.last_pay = np.zeros(n)
         self.insurance_used = np.zeros(n, int)          # months of insurance used ...
         self.insurance_length = np.zeros(n)             # ... out of these
+        self.unwell = np.zeros(n, bool)                 # ill or exhausted
+        self.grace_left = np.zeros(n, int)
+        self.on_sick_pay = np.zeros(n, bool)
+        self.locked = np.zeros(n, bool)                 # would lose support by getting well
+        self.trial_pay = np.zeros(n)                    # money without conditions, share of need
+        self.trial_on_top = False                       # ... on top of other support, or part of it
 
     def one_month(self):
         self.draw_luck()
@@ -103,8 +111,14 @@ class World:
         chance = chance * (1 - self.form_trouble * 0.6)
         chance = 1 - self.s.search_demands * (1 - chance)
         self.complied = self.luck.comply < np.where(self.path == people.SEEKING, chance, 0.0)
+        self.unwell = (self.health < self.line[:, 2]) | (self.capacity < self.line[:, 3])
+        self.grace_left = np.where(self.unwell, self.s.grace_months,
+                                   np.maximum(0, self.grace_left - 1))
         if self.s.exempt_unwell:
-            self.complied |= (self.health < self.line[:, 2]) | (self.capacity < self.line[:, 3])
+            self.complied |= self.unwell | (self.grace_left > 0)
+        if self.s.other_ways_count:
+            self.complied |= self.may_plan & np.isin(self.path, [people.ON_OWN_PATH,
+                                                                 people.TRAINING])
 
     # ----- how people are doing --------------------------------------------------------------
     def secure(self):
@@ -115,6 +129,14 @@ class World:
         """Four columns: short of essentials, insecure housing, poor health, exhausted."""
         return np.stack([self.shortfall > self.line[:, 0], self.housing < self.line[:, 1],
                          self.health < self.line[:, 2], self.capacity < self.line[:, 3]], axis=1)
+
+    def out_of_work_as(self):
+        """People without a job: the ill, the seekers, and those on a path of their own.
+        The third group counts only if they are well and have their basic needs met."""
+        out = ~self.employed & ~self.in_jg
+        own = out & ~self.unwell & (self.path != people.SEEKING) & self.secure()
+        ill = out & self.unwell
+        return ill, out & ~ill & ~own, own
 
     def living_as_chosen(self):
         """In work: the hours one would choose, in a job that fits. Out of work: by choice."""

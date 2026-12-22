@@ -22,6 +22,14 @@ def housing(w):
     w.housing = np.where(w.homeless, 0.15, np.clip(1 - 0.2 * w.rent_debt, 0.2, 1))
 
 
+def must_seek(w):
+    """People who have to look for work to get support, though hardly any of it fits them."""
+    s = w.s
+    asked = s.must_search and (s.benefit > 0 or bool(s.insurance))
+    free = w.unwell & s.exempt_unwell
+    return asked & w.misfit & ~w.employed & ~w.in_jg & (w.path == p.SEEKING) & ~free
+
+
 def health(w):
     """Stress wears health down; health care speeds up recovery."""
     s = w.s
@@ -34,8 +42,10 @@ def health(w):
     stress = (s.stress_shortfall * np.minimum(w.shortfall, 1)
               + s.stress_housing * (1 - w.housing) + s.stress_sanction * (w.sanctioned > 0)
               + s.stress_jobless * unwillingly_jobless + s.stress_caring * w.caring
-              + s.stress_bad_job * w.bad_job_strain)
+              + s.stress_bad_job * w.bad_job_strain
+              + s.stress_misfit * must_seek(w))
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
+    healing = healing * (1 - s.illness_lock * w.locked)
     harm = s.stress_harm * stress
     if s.health_wears_slower:            # otherwise lasting stress takes health all the way to zero
         harm = harm * w.health

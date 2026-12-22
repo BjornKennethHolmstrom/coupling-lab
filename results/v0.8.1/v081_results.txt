@@ -1,0 +1,110 @@
+Coupling model v0.8.1: is there room for people who are neither job-seekers nor ill?
+200 combinations of numbers that fit ten Swedish figures and three trial results; 2000 people. Simulated.
+Medians, with the middle 90% of the combinations in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+
+THE EVIDENCE WE FIT
+  unemployed                      0.088   accepted 0.06 to 0.12
+      share of the labour force, 15-74 years, 2025 (SCB, AKU)
+  long-term                       0.400   accepted 0.28 to 0.62
+      of them out of work 27 weeks or more: 36%, or 44% at 20-65, 2025 (SCB, AKU); higher accepted, as nobody here leaves for studies or a pension
+  find a job                      0.281   accepted 0.21 to 0.35
+      unemployed people in work one quarter later, 2021-2025 (SCB, AKU)
+  find, long-term                 0.153   accepted 0.08 to 0.23
+      the same for the long-term unemployed (SCB, AKU)
+  insured                         0.460   accepted 0.33 to 0.6
+      unemployed with unemployment benefit or activity support: 46% at 20-65, 37% at 15-74, 2025 (SCB, AKU)
+  homeless                        0.003   accepted 0.0005 to 0.009
+      just over 27,000 adults in 2023, a minimum (Socialstyrelsen)
+  in want                         0.040   accepted 0.01 to 0.08
+      severe material and social deprivation, 2025 (SCB, ULF)
+  no buffer                       0.200   accepted 0.1 to 0.32
+      could not pay an unexpected 13,000 kr within a month, 2023 (SCB, ULF)
+  health gap                      0.510   accepted 0.25 to 0.85
+      mental health, unemployed and employed, in standard deviations (Paul & Moser 2009, many countries)
+  on sick pay                     0.060   accepted 0.02 to 0.09
+      sick pay (2.7%) and sickness compensation (3.5%), share of working age, 2025 (SCB); some of them have a job, which nobody on sick pay has here
+  basic income for unemployed     0.004   accepted -0.03 to 0.04
+      Finland 2017: 2,000 unemployed people got 560 euros a month without conditions instead of the lowest benefit. Share of the first year in work, change (Verho et al. 2022)
+  extra money, hours             -0.040   accepted -0.09 to 0.01
+      working time, relative change: -4% with 1,000 dollars a month in two US states (Vivalt et al. 2024), about -4% per million kronor won in Swedish lotteries (Cesarini et al. 2017), no clear change with 1,200 euros a month in Germany (DIW 2025)
+  extra money, in work           -0.030   accepted -0.075 to 0.01
+      share in work, change: -4 points in the US trial, -2 per million kronor in the lotteries, none in Germany
+
+PEOPLE WITH A CALLING OUTSIDE PAID WORK (about one in seven): WHERE ARE THEY?
+                                   in work     seeking ill, no job     own way      secure  all unwell chosen life
+  Swedish-like                       78.5%        9.8%        8.4%        3.2%       92.2%       11.4%       53.6%
+  getting well is safe               78.8%       10.3%        3.3%        7.7%       94.1%        6.0%       56.3%
+  own plans count                    59.6%        9.6%        4.3%       24.9%       93.7%        6.1%       73.6%
+  ... but half are refused           68.6%       10.0%        6.1%       13.7%       93.3%        8.5%       63.4%
+  own plans + safe recovery          59.5%        9.5%        3.1%       26.2%       94.7%        4.8%       74.3%
+  no search requirement              69.3%       12.6%        4.5%       13.3%       92.9%        7.0%       62.1%
+  job guarantee                      89.1%        2.3%        3.3%        5.4%       95.7%        5.7%       56.0%
+  job guarantee + own plans          66.7%        3.5%        2.1%       26.0%       95.5%        3.7%       74.6%
+  support without conditions         53.2%        9.6%        2.3%       31.0%       97.5%        3.6%       77.7%
+  small basic income added           78.6%       10.1%        4.3%        6.1%       95.6%        6.8%       54.8%
+  full basic income                  52.0%        7.7%        1.6%       32.4%       99.4%        2.9%       80.6%
+  own way = well, basic needs met, and following a path of their own outside paid work
+  chosen life = secure, and either on that path or in a job that fits, for the hours they would choose
+
+EVERYONE
+                                job loss    secure   in work work time    output   support       tax inflation    chosen   unwell*      held
+  Swedish-like                       2.8     95.4%     83.4%     76.8%      2.07      6.7%      7.7%      1.9%     60.4%      8.3%      4.2%
+  getting well is safe               1.2     96.9%     84.4%     77.1%      2.09      7.1%      8.0%      1.9%     61.8%      5.2%      0.0%
+  own plans count                    1.4     96.0%     79.1%     73.9%      2.02      8.5%      9.7%      2.0%     70.0%      6.6%      0.1%
+  ... but half are refused           1.8     96.0%     81.4%     75.1%      2.04      7.8%      8.7%      2.0%     65.3%      7.1%      2.0%
+  own plans + safe recovery          0.7     97.0%     79.1%     73.7%      2.01      9.1%     10.5%      2.1%     70.6%      4.9%      0.0%
+  no search requirement              1.0     96.3%     79.3%     74.3%      2.01      8.3%      9.3%      2.1%     63.4%      5.6%      0.4%
+  job guarantee                      0.3     98.6%     95.4%     85.9%      2.20      5.7%      6.7%      2.2%     62.8%      4.2%      1.0%
+  job guarantee + own plans         -0.0     98.5%     89.6%     82.0%      2.12      7.8%      9.0%      2.2%     70.6%      3.7%      0.0%
+  support without conditions         0.2     98.5%     70.8%     67.5%      1.84     14.4%     16.6%      2.0%     73.7%      3.9%      0.0%
+  small basic income added           1.3     97.5%     84.6%     73.7%      2.01     27.3%     29.0%      1.5%     63.2%      5.5%      1.7%
+  full basic income                  0.1     99.8%     70.8%     66.1%      1.76     51.2%     54.3%      1.4%     75.0%      3.7%      0.0%
+  job loss = extra months of trouble; work time = share of full time, everyone counted; *without a calling;
+  held = ill, without a job, and would lose the support by getting well
+
+CHANGE COMPARED WITH THE SWEDISH-LIKE SOCIETY, IN THE SAME COMBINATION
+                                      chosen life, calling           unwell, calling                 work time
+  getting well is safe                       +3 (+1 to +5)            -5 (-10 to -2)             +1 (-0 to +2)
+  own plans count                          +18 (+7 to +39)            -5 (-10 to -2)             -2 (-6 to +0)
+  ... but half are refused                  +9 (+3 to +20)             -3 (-6 to -1)             -1 (-4 to +1)
+  own plans + safe recovery                +19 (+8 to +39)            -6 (-12 to -3)             -3 (-6 to +1)
+  no search requirement                     +7 (+2 to +18)             -4 (-9 to +0)             -3 (-5 to +0)
+  job guarantee                              +3 (+0 to +5)            -6 (-11 to -3)           +10 (+7 to +13)
+  job guarantee + own plans                +20 (+9 to +40)            -7 (-14 to -3)            +6 (+2 to +11)
+  support without conditions               +22 (+7 to +41)            -8 (-13 to -3)            -9 (-23 to -2)
+  small basic income added                   +2 (-1 to +5)             -4 (-9 to -2)             -3 (-6 to +1)
+  full basic income                       +23 (-31 to +44)            -8 (-14 to +6)           -11 (-47 to -2)
+  (percentage points)
+
+SHARE IN WORK, CHANGE FOR EVERYONE (percentage points)
+  getting well is safe        +1 (-0 to +3)
+  own plans count             -5 (-10 to +0)
+  ... but half are refused    -2 (-5 to +0)
+  own plans + safe recovery   -5 (-10 to +0)
+  no search requirement       -4 (-9 to -0)
+  job guarantee               +12 (+9 to +15)
+  job guarantee + own plans   +6 (-1 to +13)
+  support without conditions  -13 (-30 to -2)
+  small basic income added    +1 (+0 to +3)
+  full basic income           -12 (-37 to -2)
+
+WHAT MAKES PEOPLE WITH A CALLING UNWELL IN THE SWEDISH-LIKE SOCIETY?
+  as found                      11.4%  (5.9% to 18.4%)
+  recovery not held back         9.5%  (5.1% to 15.0%)
+  no strain from misfit          9.9%  (5.1% to 15.5%)
+  neither                        8.6%  (4.3% to 13.6%)
+  (people without a calling)     8.3%
+  They are worse off than others in 92% of the combinations. The gap follows:
+    stress_harm         +0.32
+    heal_with_care      -0.30
+    stress_misfit       +0.29
+    calling_pull        +0.24

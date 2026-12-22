@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.8.1',
+		kind: 'direction',
+		title: {
+			en: 'We had counted not working only as a loss',
+			sv: 'Vi hade räknat det att inte arbeta bara som en förlust'
+		},
+		text: {
+			en: 'In v0.8, exempting ill people from job search looked like a pure protection. We had not asked what it means that being ill is the only accepted alternative, or that getting well can cost you your support. We had also put “fewer in work” on the scales with nothing on the other side. Now we also ask how many people live a life they would choose. The answer did not point to one system. Two small changes, accepting other plans and making recovery safe, did most of what a full basic income did for them, as long as nobody turned the plans down.',
+			sv: 'I v0.8 såg det ut som ett rent skydd att undanta sjuka från kravet att söka jobb. Vi hade inte frågat vad det betyder att sjukdom är det enda godtagna alternativet, eller att det kan kosta en stödet att bli frisk. Vi hade också lagt ”färre i arbete” i vågskålen utan något på andra sidan. Nu frågar vi även hur många som lever ett liv de skulle välja. Svaret pekade inte ut ett enda system. Två små förändringar, att godta andra planer och att göra det tryggt att bli frisk, gjorde det mesta av vad en full basinkomst gjorde för dem, så länge ingen avslog planerna.'
+		}
+	},
+	{
 		when: 'v0.8',
 		kind: 'direction',
 		title: {

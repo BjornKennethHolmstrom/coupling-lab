@@ -1,13 +1,15 @@
-"""Which versions of our invented numbers give a society that looks like Sweden? (v0.8)
+"""Which versions of our invented numbers give a society that looks like Sweden, and where people
+respond to money without conditions as they have done in real trials? (v0.8, trials v0.8.1)
 
     python3 calibrate.py            search, and save the ones that fit in swedish_numbers.csv
-                                    (about 10 min on 2 cores)
+                                    (about 12 min on 2 cores)
 
 We cannot measure most of the numbers in settings.py. But we can throw away the combinations
 that give a "Swedish-like" society with ten times too many homeless people, or where almost
 nobody finds a new job. What is left is not one right answer but many that cannot be ruled out.
 """
 import argparse
+import copy
 import csv
 import os
 from multiprocessing import get_context
@@ -42,6 +44,23 @@ TARGETS = {
     "health gap": (0.51, 0.25, 0.85,
                    "mental health, unemployed and employed, in standard deviations (Paul & "
                    "Moser 2009, many countries)"),
+    "on sick pay": (0.06, 0.02, 0.09,
+                    "sick pay (2.7%) and sickness compensation (3.5%), share of working age, 2025 "
+                    "(SCB); some of them have a job, which nobody on sick pay has here"),
+}
+
+# trials repeated inside the model: (what was found, lowest and highest we accept, source)
+TRIALS = {
+    "basic income for unemployed": (0.004, -0.03, 0.04,
+        "Finland 2017: 2,000 unemployed people got 560 euros a month without conditions instead of "
+        "the lowest benefit. Share of the first year in work, change (Verho et al. 2022)"),
+    "extra money, hours": (-0.04, -0.09, 0.01,
+        "working time, relative change: -4% with 1,000 dollars a month in two US states (Vivalt et "
+        "al. 2024), about -4% per million kronor won in Swedish lotteries (Cesarini et al. 2017), "
+        "no clear change with 1,200 euros a month in Germany (DIW 2025)"),
+    "extra money, in work": (-0.03, -0.075, 0.01,
+        "share in work, change: -4 points in the US trial, -2 per million kronor in the "
+        "lotteries, none in Germany"),
 }
 
 
@@ -55,7 +74,7 @@ def look_at(numbers, seed=0, n=2000, settle=60, months=36, society="Swedish-like
     unemployed, lasting, employed = [], [], []
     for _ in range(months + 3):
         w.one_month()
-        out = ~w.employed & (w.path == SEEKING)
+        out = ~w.employed & (w.path == SEEKING) & ~w.on_sick_pay
         unemployed.append(out)
         lasting.append(out & (w.jobless_months > 6))
         employed.append(w.employed.copy())
@@ -67,7 +86,8 @@ def look_at(numbers, seed=0, n=2000, settle=60, months=36, society="Swedish-like
             (out & (w.insurance_used > 0) & (w.insurance_length > 0) & w.insured).sum()
             / max(1, out.sum()),
             w.homeless.mean(), (w.shortfall > w.line[:, 0]).mean(), (w.savings < w.price).mean(),
-            gap / max(spread, 1e-6), (~w.employed).mean(), (w.support > 0)[out].mean(),
+            gap / max(spread, 1e-6), w.on_sick_pay.mean(), (~w.employed).mean(),
+            (w.support > 0)[out].mean(),
             w.support_cost / max(w.output_value, 1e-9), w.tax])
 
     def in_work_later(group):
@@ -76,9 +96,44 @@ def look_at(numbers, seed=0, n=2000, settle=60, months=36, society="Swedish-like
     m = np.mean(seen, axis=0)
     return {"unemployed": m[0], "long-term": m[1], "find a job": in_work_later(unemployed),
             "find, long-term": in_work_later(lasting), "insured": m[2], "homeless": m[3],
-            "in want": m[4], "no buffer": m[5], "health gap": m[6], "without a job": m[7],
-            "get support": m[8], "support cost": m[9], "tax": m[10],
+            "in want": m[4], "no buffer": m[5], "health gap": m[6], "on sick pay": m[7],
+            "without a job": m[8], "get support": m[9], "support cost": m[10], "tax": m[11],
             "inflation": average_inflation(np.array(prices))}
+
+
+def repeat_trials(numbers, seed=0, n=5000, settle=60, **choices):
+    """Give some people money without conditions and compare with a twin world where they get
+    none. The Finnish trial: half of the unemployed without insurance, one year, half of basic
+    need instead of the same support with conditions. The others: one adult in ten, three years,
+    0.9 of basic need a month on top of everything else."""
+    w = World(Settings("Swedish-like", **{"productivity": 2.0, "tax": 0.05, **numbers, **choices}),
+              n, seed)
+    for _ in range(settle):
+        w.one_month()
+    lot = np.random.default_rng(60_000 + seed).random(n)
+    poor = ~w.employed & (w.path == SEEKING) & ~w.on_sick_pay & ~(w.insured & (w.support > 0))
+    plain = copy.deepcopy(w)
+    finland, cash = copy.deepcopy(w), copy.deepcopy(w)
+    chosen_f, chosen_c = poor & (lot < 0.5), lot < 0.1
+    finland.trial_pay = 0.5 * chosen_f
+    cash.trial_pay, cash.trial_on_top = 0.9 * chosen_c, True
+    work = {"plain": [], "finland": [], "cash": []}
+    for month in range(36):
+        for name, world in (("plain", plain), ("finland", finland), ("cash", cash)):
+            if name == "finland" and month >= 12:
+                continue
+            world.one_month()
+            work[name].append((world.employed.copy(), world.hours * world.employed))
+
+    def mean(name, who, what, first, last):
+        return np.mean([m[what][who].mean() for m in work[name][first:last]])
+    jobs = [mean(k, chosen_c, 0, 0, 36) for k in ("cash", "plain")]
+    hours = [mean(k, chosen_c, 1, 0, 36) for k in ("cash", "plain")]
+    first_year = [mean(k, chosen_f, 0, 0, 12) for k in ("finland", "plain")] \
+        if chosen_f.any() else [0, 0]
+    return {"basic income for unemployed": first_year[0] - first_year[1],
+            "extra money, hours": hours[0] / hours[1] - 1,
+            "extra money, in work": jobs[0] - jobs[1]}
 
 
 # Numbers we search more widely than half to double, or that belong to the Swedish-like rules
@@ -86,7 +141,9 @@ WIDER = {
     "leave_base": (0.004, 0.02), "job_search": (0.15, 0.7), "job_luck_spread": (0.0, 1.0),
     "evict_risk": (0.02, 0.5), "insured_share": (0.35, 0.9), "save_min": (0.03, 0.4),
     "save_span": (0.05, 0.6), "start_savings": (0.3, 2.0), "rehouse": (0.02, 0.2),
-    "search_push": (0.0, 0.5)}
+    "search_push": (0.0, 0.5),
+    "time_cost": (0.15, 1.2), "calling_pull": (0.0, 1.5), "stress_misfit": (0.0, 0.5),
+    "illness_lock": (0.0, 0.8)}
 SHARES = {"save_min", "save_span", "owner_saving", "firm_payout", "wage_lag", "health_capacity",
           "shortfall_capacity", "housing_capacity", "commons_max", "supply_cut", "job_search",
           "expect_speed", "expect_anchor"}          # these cannot exceed 1
@@ -116,13 +173,18 @@ def to_numbers(place):
     return sets
 
 
-def fits(result):
-    return {k: low <= result[k] <= high for k, (_, low, high, _) in TARGETS.items()}
+def fits(result, targets=TARGETS):
+    return {k: low <= result[k] <= high for k, (_, low, high, _) in targets.items()}
 
 
 def _one(job):
     numbers, seed = job
     return look_at({**numbers, **REPAIRED}, seed)
+
+
+def _trials(job):
+    numbers, seed = job
+    return repeat_trials({**numbers, **REPAIRED}, seed)
 
 
 def simulate(place, jobs, first_seed=0):
@@ -197,7 +259,20 @@ if __name__ == "__main__":
     for k in TARGETS:
         print(f"  {k:<18}{np.mean([fits(r)[k] for r in results]):>6.0%} fit this one in round 1")
     good = np.concatenate([place[[all(fits(r).values()) for r in results]], candidates[ok]])
-    save(to_numbers(good), [r for r in results + more if all(fits(r).values())],
-         "swedish_numbers.csv")
+    looks = [r for r in results + more if all(fits(r).values())]
+    # and of those, the ones where people respond to money as in the trials
+    with get_context("fork").Pool(a.jobs) as pool:
+        trials = pool.map(_trials, [(s, i) for i, s in enumerate(to_numbers(good))], chunksize=4)
+    passed = np.array([all(fits(t, TRIALS).values()) for t in trials])
+    print(f"\ntrials: {passed.sum()} of {len(good)} also respond as in the real trials")
+    for k in TRIALS:
+        lo, mid, hi = np.quantile([t[k] for t in trials], [0.05, 0.5, 0.95])
+        print(f"  {k:<30}{np.mean([fits(t, TRIALS)[k] for t in trials]):>5.0%} fit; "
+              f"model {mid:+.3f} ({lo:+.3f} to {hi:+.3f}), found {TRIALS[k][0]:+.3f}")
+    both = [{**r, **t} for r, t in zip(looks, trials)]
+    save([s for s, o in zip(to_numbers(good), passed) if o],
+         [r for r, o in zip(both, passed) if o], "swedish_numbers.csv")
+    np.savez_compressed("trials.npz", place=good, passed=passed,
+                        trials=np.array([list(t.values()) for t in trials]))
     np.savez_compressed("calibration_all.npz", place=np.concatenate([place, candidates]),
                         results=np.array([list(r.values()) for r in results + more]))

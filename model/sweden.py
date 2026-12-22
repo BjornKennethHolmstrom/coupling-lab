@@ -24,7 +24,7 @@ from coupling.settings import Settings
 NEVER = float("inf")
 FREE = {"must_search": False, "savings_limit": NEVER, "benefit_wait": 0, "benefit_paperwork": 0.15}
 NO_INSURANCE = {"insurance": (), "insurance_after": 0.0}
-STRICT = {"exempt_unwell": False, "sanction_months": 3}
+STRICT = {"exempt_unwell": False, "sanction_months": 3, "sick_pay": 0.0, "sick_floor": 0.0}
 # name: (ready-made society, what is changed in it)
 SOCIETIES = {
     "Swedish-like": ("Swedish-like", {}),
@@ -59,7 +59,7 @@ def _one(job):
     shocks = [spread(with_and_without(w, "job loss", 60, seed=seed)),
               way_back(with_and_without(w, "step out", 36, seed=seed))]
     notes = follow(w, 120)
-    out = ~w.employed & (w.path == SEEKING)
+    out = ~w.employed & (w.path == SEEKING) & ~w.on_sick_pay
     return shocks + [notes["secure"].mean(), notes["employed"].mean(), notes["support"].mean(),
                      notes["tax"].mean(), average_inflation(notes["price"]), w.homeless.mean(),
                      (w.shortfall > w.line[:, 0]).mean(), out.sum() / (w.employed | out).sum()]
@@ -101,7 +101,8 @@ def report(z, checks, out=print):
     found, names = z["found"], list(SOCIETIES)
     n = len(found)
     out("Coupling model v0.8: do our conclusions hold in societies that look like Sweden?\n"
-        f"{n} combinations of numbers that fit nine Swedish figures; {PEOPLE} people. Simulated.\n"
+        f"{n} combinations of numbers that fit the Swedish figures and the trials; {PEOPLE} "
+        "people. Simulated.\n"
         "Numbers are medians, with the middle 90% of the combinations in brackets.\n")
     out("CHECKS")
     for line in checks:
@@ -211,7 +212,7 @@ LONG = {"unemployed": "unemployed", "long-term": "of them over half a year",
         "find, long-term": "... if long-term unemployed",
         "insured": "unemployed with insurance", "homeless": "homeless",
         "in want": "unable to meet basic needs", "no buffer": "without a savings buffer",
-        "health gap": "health gap, unemployed"}
+        "health gap": "health gap, unemployed", "on sick pay": "on sick pay"}
 SAVED = "v08_scores.npz"
 
 if __name__ == "__main__":

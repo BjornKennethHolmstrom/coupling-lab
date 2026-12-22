@@ -21,7 +21,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with nine Swedish figures and keeps the numbers that fit; `sweden.py` tests our conclusions with them.
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them.
 
 ## What you can do
 
@@ -33,6 +33,7 @@ python3 run.py               # which conclusions survive if our numbers are wron
 python3 conditions.py        # which conditions on support do the harm? (v0.7.1)
 python3 calibrate.py         # which numbers give a society that looks like Sweden? (v0.8)
 python3 sweden.py            # what holds, and what changes, in such a society? (v0.8)
+python3 third_way.py         # is there room for people who are neither job-seekers nor ill? (v0.8.1)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.

@@ -76,7 +76,8 @@ def benefit(s):
         who += f" with savings below {s.savings_limit:g} month of need"
     return Rule("Benefit", who, "may",
                 f"receive {s.benefit:.0%} of need" + ", minus earnings" * s.benefit_in_work,
-                ("they meet the job-search requirements" + " or are unwell" * s.exempt_unwell)
+                ("they meet the job-search requirements" + " or are unwell" * s.exempt_unwell
+                 + " or have a plan of their own" * s.other_ways_count)
                 if s.must_search else "always",
                 (f"it is withdrawn for {s.sanction_months} months" if s.sanction_months else
                  "it is not paid that month") if s.must_search else "-",
@@ -102,8 +103,22 @@ def insurance(s):
                 f"receive {steps} of their last pay for up to {s.insurance[-1][0]} months, "
                 f"and {s.insurance_after:.0%} of need after that",
                 f"they had worked for {s.insurance_work} months", "-",
-                applies_to=lambda w: w.insured & ~w.employed & ~w.in_jg & (w.path == SEEKING),
+                applies_to=lambda w: (w.insured & ~w.employed & ~w.in_jg & (w.path == SEEKING)
+                                      & ~w.on_sick_pay),
                 condition=lambda w: w.insurance_length > 0, effect=pay)
+
+
+def sick_pay(s):
+    """For people without a job who are ill or exhausted. It ends when they are well again."""
+    def pay(w, who):
+        amount = np.minimum(s.sick_pay * w.last_pay, s.insurance_cap * w.price)
+        w.support[who] += np.maximum(amount, s.sick_floor * w.need_indexed)[who]
+        w.on_sick_pay[who] = True
+    until = f" or were so in the last {s.grace_months} months" if s.grace_months else ""
+    return Rule("Sick pay", "people without a job who are ill or exhausted" + until, "may",
+                f"receive {s.sick_pay:.0%} of their last pay, at least {s.sick_floor:.0%} of need",
+                "always", "-", condition=everyone, effect=pay,
+                applies_to=lambda w: ~w.employed & ~w.in_jg & (w.unwell | (w.grace_left > 0)))
 
 
 def last_resort(s):
@@ -208,7 +223,9 @@ def health_care(s):
 
 def rules_for(s):
     """The rules of this society, in the order they are applied each month."""
-    support = [insurance(s)] if s.insurance else []
+    support = [sick_pay(s)] if s.sick_floor > 0 else []
+    if s.insurance:
+        support.append(insurance(s))
     if s.benefit > 0:
         support.append(benefit(s))
     if s.last_resort > 0:

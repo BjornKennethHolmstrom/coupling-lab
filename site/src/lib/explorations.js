@@ -3,6 +3,36 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.8.1',
+		question: {
+			en: 'Is there room for people who are neither job-seekers nor ill?',
+			sv: 'Finns det plats för den som varken är arbetssökande eller sjuk?'
+		},
+		finding: {
+			en: 'In a system like the Swedish one there are two accepted ways to be without a job: look for one, or be ill. What about people whose path lies elsewhere, in care, study, art, contemplation or shared work? In the model, about half of them live a life they would choose. If a plan of their own were accepted instead of job search, it would be three out of four, almost as many as with a full basic income and with far less change in how much people work. But if half of the plans are refused, half of the gain is lost. Who decides what counts is the weak point. Letting people keep their support for a while after getting well cost almost nothing, and fewer were ill.',
+			sv: 'I ett system som det svenska finns två godtagna sätt att vara utan jobb: att söka ett, eller att vara sjuk. Hur går det för den vars väg ligger någon annanstans, i omsorg, studier, konst, kontemplation eller gemensamt arbete? I modellen lever ungefär hälften av dem ett liv de själva skulle välja. Om en egen plan godtogs i stället för jobbsökande skulle det bli tre av fyra, nästan lika många som med en full basinkomst och med mycket mindre förändring i hur mycket människor arbetar. Men om hälften av planerna avslås försvinner halva vinsten. Vem som avgör vad som räknas är den svaga punkten. Att låta människor behålla stödet en tid efter att de blivit friska kostade nästan ingenting, och färre var sjuka.'
+		},
+		details: {
+			en: [
+				'People with a calling outside paid work who live securely as they would choose: 54% with Swedish-style rules, 74% when own plans count, 63% if half of the plans are refused, 56% with a job guarantee, 75% with a job guarantee and own plans together, 81% with a full basic income.',
+				'Change in the share of everyone who is in work: 5 percentage points fewer when own plans count (between 10 fewer and no change), 12 fewer with a full basic income (between 37 and 2 fewer), 6 more with a job guarantee and own plans.',
+				'We repeated real trials of money without conditions, from Finland, the USA and Swedish lotteries, inside the model. 84% of our versions gave similar answers, and only those were used. The trials were small and temporary, so they say little about a whole society.',
+				'Assumed, not found: that about one person in seven has such a calling, that support tied to illness can slow recovery, and that having to seek work that does not fit is a strain. The model shows what follows if this is true.',
+				'What people on their own path give to others, such as care or culture, is hardly counted yet.'
+			],
+			sv: [
+				'Människor med ett kall utanför lönearbetet som lever tryggt på det sätt de skulle välja: 54 % med regler i svensk stil, 74 % när egna planer räknas, 63 % om hälften av planerna avslås, 56 % med en jobbgaranti, 75 % med jobbgaranti och egna planer tillsammans, 81 % med full basinkomst.',
+				'Förändring i andelen av alla som arbetar: 5 procentenheter färre när egna planer räknas (mellan 10 färre och ingen förändring), 12 färre med full basinkomst (mellan 37 och 2 färre), 6 fler med jobbgaranti och egna planer.',
+				'Vi upprepade verkliga försök med pengar utan villkor, från Finland, USA och svenska lotterier, inne i modellen. 84 % av våra varianter gav liknande svar, och bara de användes. Försöken var små och tillfälliga, så de säger inte mycket om ett helt samhälle.',
+				'Antaget, inte funnet: att ungefär var sjunde person har ett sådant kall, att stöd som är knutet till sjukdom kan bromsa tillfrisknandet, och att det tär att behöva söka arbete som inte passar. Modellen visar vad som följer om detta stämmer.',
+				'Vad människor på egna vägar ger till andra, till exempel omsorg eller kultur, räknas knappt ännu.'
+			]
+		},
+		figure: 'v0.8.1/v081_third_way.png',
+		code: 'model/third_way.py',
+		results: 'results/v0.8.1/v081_results.txt'
+	},
+	{
 		version: 'v0.8',
 		question: {
 			en: 'What happens when the model has to look like Sweden?',

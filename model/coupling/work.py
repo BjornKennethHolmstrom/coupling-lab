@@ -36,6 +36,7 @@ def find_jobs(w):
         if s.insurance:
             claiming |= w.insured & (w.insurance_length > 0)
         effort = effort * (1 + s.search_push * claiming)
+    effort = effort * (1 - s.illness_lock * w.locked)        # trying a job may cost the support
     chance = np.clip(s.job_search * (w.capacity * w.health) * effort * w.job_luck, 0, 1)
     # when many compete for few jobs, everyone's chance falls
     searching = np.bincount(w.region, chance * seeking, minlength=w.n_regions)

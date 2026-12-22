@@ -95,6 +95,11 @@ NUMBERS = {
     "evict_risk":         (1.0, "chance per month of eviction, once the rent debt is large enough"),
     "insured_share":      (0.7, "share of people who are members of an unemployment insurance"),
     "job_luck_spread":    (0.0, "how much people differ in how easily they find work"),
+
+    # --- people who fit neither "job-seeker" nor "ill" (v0.8.1) ---------------------------
+    "calling_pull":       (0.0, "how much more those with another calling value their time"),
+    "stress_misfit":      (0.0, "stress from having to seek work that does not fit"),
+    "illness_lock":       (0.0, "how much recovery slows when getting well means losing support"),
 }
 
 CHOICES = {
@@ -103,6 +108,9 @@ CHOICES = {
     # ... and its conditions (without any of them, it is the same as the guarantee below)
     "must_search": True,          # requires approved job search
     "exempt_unwell": False,       # ... but not from people who are ill or exhausted
+    "other_ways_count": False,    # ... nor from those with a plan of their own: care, study, art,
+                                  #     contemplation, shared work (a participation income)
+    "plans_accepted": 1.0,        # share of people whose plans the authorities accept
     "sanction_months": 3,         # withdrawn this long after a missed requirement
     "savings_limit": 1.0,         # none with more savings than this (months of need)
     "benefit_wait": 1,            # months to wait for it
@@ -113,6 +121,10 @@ CHOICES = {
     "insurance_work": 6,          # months in work needed to qualify (12 gives the full time)
     "insurance_cap": 1.7,         # it never pays more than this (months of need)
     "insurance_after": 0.0,       # lower support for members when it has run out, share of need
+    # ... support for people who are ill or exhausted and have no job
+    "sick_pay": 0.0,              # share of the last pay after tax (with the same highest amount)
+    "sick_floor": 0.0,            # but at least this share of need
+    "grace_months": 0,            # may be kept this long after getting well
     # ... other kinds of support
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
     "guarantee": 0.0,             # income guaranteed to everyone, share of need
@@ -131,6 +143,7 @@ CHOICES = {
     "jg_wage": 1.2,               # its wage per full-time job, in months of need
     "jg_hours": 0.8,              # its hours (1 = full time)
     "jg_commons": 0.0,            # share of its time spent on commons (rest: essentials)
+    "jg_for_unwell": True,        # also for people who are ill or exhausted
     "jg_is_a_job": True,          # counts as a job for health care and housing (v0.6: no)
     # --- taxes and public money --------------------------------------------------------------
     "tax": 0.0,                   # starting tax on earnings
@@ -158,6 +171,7 @@ SOCIETIES = {
     "Means-tested": {"benefit": 0.65, "evict_after": 2.0, "care_for_all": False,
                      "rehouse": 0.03},
     "Swedish-like": {"insurance": ((5, 0.80), (9, 0.70), (14, 0.65)), "insurance_after": 0.60,
+                     "sick_pay": 0.78, "sick_floor": 0.70,
                      "benefit": 0.95, "savings_limit": 0.2, "exempt_unwell": True,
                      "sanction_months": 0, "benefit_in_work": True,
                      "evict_after": 3.0, "care_for_all": True, "rehouse": 0.05},

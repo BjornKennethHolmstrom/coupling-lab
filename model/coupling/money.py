@@ -33,7 +33,8 @@ def pay_people(w):
     """Wages, job guarantee, profits, interest, taxes and support."""
     s, n = w.s, w.n
     # job guarantee: a public job for everyone who seeks work and has none
-    w.in_jg = (~w.employed & (w.path == p.SEEKING)) if s.job_guarantee else np.zeros(n, bool)
+    w.in_jg = (~w.employed & (w.path == p.SEEKING) & (s.jg_for_unwell | ~w.unwell)
+               ) if s.job_guarantee else np.zeros(n, bool)
     w.has_job = w.employed | (w.in_jg & s.jg_is_a_job)
     jg_pay = np.where(w.in_jg, s.jg_wage * w.price_indexed * s.jg_hours, 0.0)
     w.jg_cost = float(jg_pay.sum())
@@ -82,8 +83,16 @@ def pay_people(w):
 
     # support, by the rules of this society
     w.support = np.zeros(n)
+    w.on_sick_pay = np.zeros(n, bool)
     for rule in w.rules["support"]:
         rule.apply(w)
+    if w.trial_pay.any():                    # a trial of money without conditions, for some
+        trial = w.trial_pay * w.need_indexed
+        w.support = trial + (w.support if w.trial_on_top else np.maximum(0, w.support - trial))
+    # who has support that depends on being unwell, and nothing safe to fall back on?
+    by_illness = w.on_sick_pay | (s.must_search and s.exempt_unwell and s.benefit > 0)
+    w.locked = (~w.employed & ~w.in_jg & w.unwell & (w.support > 0) & by_illness
+                & ~p.safe_without_job(w) & (s.grace_months == 0))
     w.support[w.barred_months > 0] = 0
     w.barred_months = np.maximum(0, w.barred_months - 1)
     w.support_cost = w.support.sum()
