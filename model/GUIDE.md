@@ -21,6 +21,8 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
+Beside the folder, `calibrate.py` compares a Swedish-like society with nine Swedish figures and keeps the numbers that fit; `sweden.py` tests our conclusions with them.
+
 ## What you can do
 
 ```
@@ -29,6 +31,8 @@ python3 run.py --rules       # print every society's rules in plain language
 python3 check.py             # does the model still do what it should?
 python3 run.py               # which conclusions survive if our numbers are wrong?
 python3 conditions.py        # which conditions on support do the harm? (v0.7.1)
+python3 calibrate.py         # which numbers give a society that looks like Sweden? (v0.8)
+python3 sweden.py            # what holds, and what changes, in such a society? (v0.8)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
@@ -38,6 +42,8 @@ You need Python 3.10 or later with numpy, and matplotlib for the figure.
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 
 **Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest.
+
+**Which numbers to use.** The standard numbers in `settings.py` are our first guesses, kept so that older results can be repeated. With them, the means-tested society is far harsher than any real one. For new questions, start from `swedish_numbers.csv` as `try_it.py` does.
 
 ## Reading the code
 

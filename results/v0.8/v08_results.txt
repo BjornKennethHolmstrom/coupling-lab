@@ -1,0 +1,95 @@
+Coupling model v0.8: do our conclusions hold in societies that look like Sweden?
+200 combinations of numbers that fit nine Swedish figures; 2000 people. Simulated.
+Numbers are medians, with the middle 90% of the combinations in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    3.7e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+
+DOES IT LOOK LIKE SWEDEN?
+                      Sweden        accepted    model                    our old means-tested
+  unemployed            8.8%   6.0% to 12.0%    10.2%   (7.1% to 12.2%)                 14.7%
+      share of the labour force, 15-74 years, 2025 (SCB, AKU)
+  long-term            40.0%  28.0% to 62.0%    58.8%  (53.0% to 63.2%)                 92.6%
+      of them out of work 27 weeks or more: 36%, or 44% at 20-65, 2025 (SCB, AKU); higher accepted, as nobody here leaves for studies or a pension
+  find a job           28.1%  21.0% to 35.0%    27.7%  (24.0% to 32.1%)                  3.8%
+      unemployed people in work one quarter later, 2021-2025 (SCB, AKU)
+  find, long-term      15.3%   8.0% to 23.0%    20.4%  (17.3% to 23.5%)                  1.6%
+      the same for the long-term unemployed (SCB, AKU)
+  insured              46.0%  33.0% to 60.0%    44.2%  (33.3% to 57.4%)                  0.0%
+      unemployed with unemployment benefit or activity support: 46% at 20-65, 37% at 15-74, 2025 (SCB, AKU)
+  homeless              0.3%    0.1% to 0.9%     0.3%    (0.0% to 0.8%)                 12.4%
+      just over 27,000 adults in 2023, a minimum (Socialstyrelsen)
+  in want               4.0%    1.0% to 8.0%     3.1%    (1.9% to 6.4%)                 13.2%
+      severe material and social deprivation, 2025 (SCB, ULF)
+  no buffer            20.0%  10.0% to 32.0%    12.9%  (10.3% to 18.4%)                 13.5%
+      could not pay an unexpected 13,000 kr within a month, 2023 (SCB, ULF)
+  health gap            0.51    0.25 to 0.85     0.72    (0.49 to 0.88)                  3.80
+      mental health, unemployed and employed, in standard deviations (Paul & Moser 2009, many countries)
+
+WHAT IF WE CHANGE ONE THING?
+  job loss = extra months of insecure housing, poor health or exhaustion in five years;
+  year out = change in the share who are back on their feet two years after a year out
+
+                                   job loss                  year out                     worse / better than now
+  Swedish-like                          2.2    (0.6 to 4.8)     -0.10  (-0.16 to -0.04)
+  no search requirement                 1.0   (-0.4 to 3.6)     -0.07  (-0.15 to -0.02)               4% /    84%
+  no savings limit                      1.9    (0.6 to 4.3)     -0.09  (-0.16 to -0.04)               7% /    28%
+  stricter requirement                  9.7   (4.5 to 18.4)     -0.29  (-0.47 to -0.15)             100% /     0%
+  no unemployment insurance             3.7    (1.1 to 7.1)     -0.11  (-0.18 to -0.05)              84% /     2%
+  stricter, no insurance               16.5   (8.2 to 30.1)     -0.42  (-0.64 to -0.24)             100% /     0%
+  assistance without conditions         0.1   (-0.6 to 2.4)     -0.04  (-0.09 to +0.00)               4% /    90%
+  job guarantee added                   0.2   (-0.5 to 1.2)     -0.07  (-0.13 to -0.03)               0% /    96%
+  guarantee, no insurance               0.1   (-0.6 to 1.9)     -0.04  (-0.09 to +0.00)               4% /    92%
+  basic income, no insurance            0.1   (-0.6 to 2.5)     -0.03  (-0.61 to +0.00)               5% /    89%
+  our old means-tested                 26.5  (15.8 to 42.1)     -0.53  (-0.69 to -0.35)             100% /     0%
+  (worse or better by at least half a month, share of the combinations)
+
+  C1 and C2 when the Swedish-like society, not our old one, is compared with a guarantee:
+    C1, extra months  2.07 (0.22 to 4.45); above the limit of 5 in 2% of the combinations
+    C2, share back    0.06 (-0.01 to 0.13); above the limit of 0.1 in 18% of the combinations
+
+TEN ORDINARY YEARS (medians)
+                                       secure    in work    support        tax  inflation   homeless    in want unemployed
+  Swedish-like                          95.9%      87.5%       3.8%       4.4%       2.3%       0.3%       3.0%      10.1%
+  no search requirement                 96.3%      81.9%       6.4%       7.2%       2.9%       0.1%       3.1%      12.1%
+  no savings limit                      95.6%      88.0%       4.8%       5.6%       2.5%       0.3%       3.1%       9.6%
+  stricter requirement                  90.1%      84.4%       3.4%       3.8%       2.1%       4.3%      10.2%      15.4%
+  no unemployment insurance             94.1%      86.7%       2.4%       2.9%       1.9%       0.4%       4.5%      11.1%
+  stricter, no insurance                84.5%      81.3%       0.9%       1.7%       1.3%       7.2%      16.0%      20.2%
+  assistance without conditions         97.4%      70.8%      14.6%      17.2%       4.3%       0.0%       1.4%      12.6%
+  job guarantee added                   98.7%      87.4%       4.4%       3.9%       2.0%       0.0%       1.0%       9.6%
+  guarantee, no insurance               97.4%      71.2%      13.5%      15.7%       4.1%       0.0%       1.4%      12.6%
+  basic income, no insurance            98.8%      70.8%      49.1%      52.7%       3.6%       0.0%       0.1%      11.8%
+  our old means-tested                  77.0%      73.7%       0.5%       1.6%       1.1%      20.0%      30.4%      33.3%
+
+THE TWELVE CONCLUSIONS, WITH NUMBERS THAT FIT SWEDEN AND WITHOUT THE HEALTH TRAP
+  C1  Means-testing lets job loss spread into housing, health and capacity
+      holds in 100%   extra months of trouble per person, compared with a guarantee: 27.54 (15.29 to 42.21), must exceed 5
+  C2  With means-testing it is harder to come back after a year out
+      holds in  99%   difference in the share who are back on their feet: 0.50 (0.30 to 0.66), must exceed 0.1
+  C3  A guarantee works in an affluent economy (top-up)
+      holds in  82%   margin to 90% secure and 10% inflation: 0.06 (-0.46 to 0.08), must exceed 0
+  C4  A basic income works in an affluent economy
+      holds in  74%   margin to 90% secure and 10% inflation: 0.06 (-0.81 to 0.08), must exceed 0
+  C5  People's character matters little for a guarantee
+      holds in  97%   margin to a 5-point difference in security: 0.05 (0.02 to 0.05), must exceed 0
+  C6  A job guarantee makes means-tested societies more secure
+      holds in 100%   gain in the share who are secure: 0.25 (0.15 to 0.37), must exceed 0.05
+  C7  Job-guarantee workers can build much more commons than volunteers alone
+      holds in 100%   times as much commons: 2.96 (2.02 to 4.96), must exceed 1.3
+  C8  Commons of this size do not cushion a supply shock
+      holds in  90%   margin to a 2-point smaller shortage: 0.02 (-0.01 to 0.05), must exceed 0
+  C9  A lean economy can meet almost everyone's needs with a basic income (30% tax)
+      holds in  23%   share who are secure: 0.14 (0.00 to 0.97), must exceed 0.9
+  C10 ... but its prices race
+      holds in 100%   inflation in year 10: 1.09 (0.47 to 2.49), must exceed 0.2
+  C11 ... and taxing until prices calm down destroys the security
+      holds in  45%   loss of security: 0.09 (0.00 to 0.95), must exceed 0.2
+  C12 Interest on public debt feeds itself if taxes do not respond
+      holds in 100%   extra inflation a year: 0.80 (0.40 to 1.94), must exceed 0.1

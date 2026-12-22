@@ -8,7 +8,7 @@ from typing import Callable
 
 import numpy as np
 
-from .measure import follow, warmed_up, with_and_without, yearly_inflation
+from .measure import average_inflation, follow, warmed_up, with_and_without, yearly_inflation
 from .settings import Settings
 from .shocks import LATE
 
@@ -79,14 +79,10 @@ def secure(r, *key):
     return float(r[key]["secure"].mean())
 
 
-def average_inflation(notes):
-    p = notes["price"]
-    return float((p[-1] / p[0]) ** (12 / (len(p) - 1)) - 1)
-
 
 def sustained(notes):
     """How far security is above 90%, or inflation below 10% a year, whichever is worse."""
-    return float(min(notes["secure"].mean() - 0.90, 0.10 - average_inflation(notes)))
+    return float(min(notes["secure"].mean() - 0.90, 0.10 - average_inflation(notes["price"])))
 
 
 @dataclass
@@ -134,8 +130,8 @@ CLAIMS = [
           lambda r: secure(r, "basic income", "lean, 30% tax")
           - secure(r, "basic income", "lean, tax to 95%"), 0.20, "loss of security"),
     Claim("C12", "Interest on public debt feeds itself if taxes do not respond",
-          lambda r: average_inflation(r["interest", "fixed"])
-          - average_inflation(r["interest", "responsive"]), 0.10,
+          lambda r: average_inflation(r["interest", "fixed"]["price"])
+          - average_inflation(r["interest", "responsive"]["price"]), 0.10,
           "extra inflation a year"),
 ]
 

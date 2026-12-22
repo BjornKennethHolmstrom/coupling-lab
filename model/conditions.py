@@ -16,8 +16,8 @@ from multiprocessing import get_context
 import numpy as np
 
 import check
-from coupling.conclusions import average_inflation, spread, way_back
-from coupling.measure import follow, warmed_up, with_and_without
+from coupling.conclusions import spread, way_back
+from coupling.measure import average_inflation, follow, warmed_up, with_and_without
 from coupling.settings import SOCIETIES, Settings
 from run import PEOPLE, VARIED, rank_correlation, variations
 
@@ -60,7 +60,7 @@ def _ten_years(job):
     notes = follow(w, 120)
     needy = ~w.employed & (w.savings < w.price)          # no job and nearly no savings
     return [notes[k].mean() for k in ("secure", "employed", "output", "support", "tax")] \
-        + [average_inflation(notes), w.homeless.mean(),
+        + [average_inflation(notes["price"]), w.homeless.mean(),
            (needy & (w.support > 0)).sum() / max(needy.sum(), 1)]
 
 

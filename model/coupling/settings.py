@@ -92,6 +92,9 @@ NUMBERS = {
     # --- authorities ----------------------------------------------------------------------
     "search_demands":     (1.0, "how often people fail the job-search requirements "
                                 "(2 = twice as often)"),
+    "evict_risk":         (1.0, "chance per month of eviction, once the rent debt is large enough"),
+    "insured_share":      (0.7, "share of people who are members of an unemployment insurance"),
+    "job_luck_spread":    (0.0, "how much people differ in how easily they find work"),
 }
 
 CHOICES = {
@@ -105,6 +108,11 @@ CHOICES = {
     "benefit_wait": 1,            # months to wait for it
     "benefit_paperwork": 0.6,     # how demanding the forms are (0 = automatic, 1 = very)
     "benefit_in_work": False,     # also tops up low pay, not only for people without a job
+    # ... unemployment insurance: (up to this month, share of the last pay after tax)
+    "insurance": (),              # e.g. ((5, 0.80), (9, 0.70), (14, 0.65))
+    "insurance_work": 6,          # months in work needed to qualify (12 gives the full time)
+    "insurance_cap": 1.7,         # it never pays more than this (months of need)
+    "insurance_after": 0.0,       # lower support for members when it has run out, share of need
     # ... other kinds of support
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
     "guarantee": 0.0,             # income guaranteed to everyone, share of need
@@ -141,6 +149,7 @@ CHOICES = {
     "automation_to": "none",      # "owners", "wages", "prices", "dividend" or "hours"
     # --- how people respond to security ----------------------------------------------------------
     "character": "plural",        # "pessimistic", "plural" or "optimistic", see people.py
+    "health_wears_slower": False, # stress does less harm the worse one's health already is
     "search_push": 0.0,           # do search requirements work? 1.0 = twice the chance of a job
 }
 
@@ -148,6 +157,10 @@ _PROTECTED = {"evict_after": float("inf"), "care_for_all": True, "rehouse": 0.5}
 SOCIETIES = {
     "Means-tested": {"benefit": 0.65, "evict_after": 2.0, "care_for_all": False,
                      "rehouse": 0.03},
+    "Swedish-like": {"insurance": ((5, 0.80), (9, 0.70), (14, 0.65)), "insurance_after": 0.60,
+                     "benefit": 0.95, "savings_limit": 0.2, "exempt_unwell": True,
+                     "sanction_months": 0, "benefit_in_work": True,
+                     "evict_after": 3.0, "care_for_all": True, "rehouse": 0.05},
     "Family": {"last_resort": 0.30, "kin_duty": True, "evict_after": 4.0,
                "care_for_all": True, "rehouse": 0.03},
     "Top-up": {**_PROTECTED, "guarantee": 0.95, "withdrawal": 1.0},

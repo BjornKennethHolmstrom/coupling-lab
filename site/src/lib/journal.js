@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.8',
+		kind: 'direction',
+		title: {
+			en: 'We had been comparing a guarantee with a caricature',
+			sv: 'Vi hade jämfört en garanti med en karikatyr'
+		},
+		text: {
+			en: 'For seven versions our guarantees looked splendid, partly because we compared them with a system harsher than any real one. Against Swedish-style rules the advantage is still there, but it is small, and it has a price in work that we had not seen. It is less exciting and more useful. The question has changed from “which system is best?” to “which protections do the work, and what do they cost?”',
+			sv: 'I sju versioner såg våra garantier lysande ut, delvis för att vi jämförde dem med ett system hårdare än något verkligt. Mot regler i svensk stil finns fördelen kvar, men den är liten, och den har ett pris i arbete som vi inte hade sett. Det är mindre spännande och mer användbart. Frågan har ändrats från ”vilket system är bäst?” till ”vilka skydd gör nytta, och vad kostar de?”'
+		}
+	},
+	{
 		when: 'v0.7.1',
 		kind: 'mistake',
 		title: {

@@ -45,6 +45,11 @@ def create(w):
     r.random((2, n))                          # unused, as above
     w.gives_time = r.choice([0.0, 0.2, 0.5], p=[0.35, 0.40, 0.25], size=n) * s.generosity
 
+    r = w.random_v08
+    w.insured = r.random(n) < s.insured_share
+    spread = s.job_luck_spread                # education, contacts, age, discrimination, ...
+    w.job_luck = np.exp(spread * r.normal(size=n) - spread ** 2 / 2)
+
 
 def income_at(w, hours):
     """What each person would have to live on if they worked these hours."""

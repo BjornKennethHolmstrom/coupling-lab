@@ -3,6 +3,38 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.8',
+		question: {
+			en: 'What happens when the model has to look like Sweden?',
+			sv: 'Vad händer när modellen måste likna Sverige?'
+		},
+		finding: {
+			en: 'Our dramatic results shrink. We built a society with Swedish-style rules and kept only the versions that matched nine real figures, such as unemployment and homelessness. There, losing a job leads to about two extra months of trouble, not forty. The Swedish-style protections do much of the work: if people who are ill also have to prove that they look for work, and lose support for longer when they fail, the harm becomes four times as large. Support without conditions still protects best, but in the model it also means that clearly fewer people work. How many is the thing we know least about.',
+			sv: 'Våra dramatiska resultat krymper. Vi byggde ett samhälle med regler i svensk stil och behöll bara de varianter som stämde med nio verkliga siffror, till exempel arbetslöshet och hemlöshet. Där leder ett förlorat jobb till ungefär två extra månader av svårigheter, inte fyrtio. De svenska skydden gör en stor del av arbetet: om även den som är sjuk måste bevisa att hen söker jobb, och förlorar stödet längre när det brister, blir skadan fyra gånger så stor. Stöd utan villkor skyddar fortfarande bäst, men i modellen innebär det också att klart färre arbetar. Hur många är det vi vet minst om.'
+		},
+		details: {
+			en: [
+				'Extra months of insecure housing, poor health or exhaustion after a job loss: 2.2 with Swedish-style rules, 1.0 without the job-search requirement, 3.7 without unemployment insurance, 9.7 with a stricter requirement, 0.1 with support without conditions, 26.5 in our old means-tested society.',
+				'We tried 7,754 combinations of our made-up numbers. 547 matched all nine figures, and we used 200 of them. They differ a lot from each other, so every result is a range: 2.2 stands for 0.6 to 4.8.',
+				'Without conditions, 71% are in work instead of 87.5%, and support costs 15% of output instead of 4%. The drop could be anything from 8 to 40 percentage points: the Swedish figures say nothing about how people respond to support without conditions.',
+				'Adding a job guarantee removes nearly all the extra trouble at little cost, but our guaranteed jobs are too perfect: everyone can take and keep one, even when ill.',
+				'What fits less well: too many are out of work for a long time (59%, in Sweden 36–44%), and too few lack savings (13%, in Sweden 20%).',
+				'Sources: Statistics Sweden (labour force and living conditions surveys), Socialstyrelsen, and research on unemployment and mental health. Details are in the design log.'
+			],
+			sv: [
+				'Extra månader av osäkert boende, dålig hälsa eller utmattning efter ett förlorat jobb: 2,2 med regler i svensk stil, 1,0 utan kravet på jobbsökande, 3,7 utan a-kassa, 9,7 med ett strängare krav, 0,1 med stöd utan villkor, 26,5 i vårt gamla behovsprövade samhälle.',
+				'Vi prövade 7 754 kombinationer av våra påhittade siffror. 547 stämde med alla nio verkliga siffror, och vi använde 200 av dem. De skiljer sig mycket åt, så varje resultat är ett spann: 2,2 står för 0,6 till 4,8.',
+				'Utan villkor arbetar 71 % i stället för 87,5 %, och stödet kostar 15 % av produktionen i stället för 4 %. Minskningen kan vara allt från 8 till 40 procentenheter: de svenska siffrorna säger inget om hur människor reagerar på stöd utan villkor.',
+				'En jobbgaranti tar bort nästan alla extra svårigheter till liten kostnad, men våra garanterade jobb är för perfekta: alla kan ta och behålla ett, även den som är sjuk.',
+				'Vad som stämmer sämre: för många är arbetslösa länge (59 %, i Sverige 36–44 %) och för få saknar sparpengar (13 %, i Sverige 20 %).',
+				'Källor: SCB (arbetskraftsundersökningarna och undersökningarna av levnadsförhållanden), Socialstyrelsen och forskning om arbetslöshet och psykisk hälsa. Detaljerna finns i designloggen.'
+			]
+		},
+		figure: 'v0.8/v08_sweden.png',
+		code: 'model/sweden.py',
+		results: 'results/v0.8/v08_results.txt'
+	},
+	{
 		version: 'v0.7.1',
 		question: {
 			en: 'Which conditions on support do the harm?',

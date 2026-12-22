@@ -21,6 +21,7 @@ class World:
         self.random_people = np.random.default_rng(seed)
         self.random_events = np.random.default_rng(30_000 + seed)
         self.random_character = np.random.default_rng(40_000 + seed)
+        self.random_v08 = np.random.default_rng(50_000 + seed)     # new in v0.8
 
         self.family = np.arange(n) // FAMILY_SIZE
         self.region = self.family // FAMILIES_PER_REGION
@@ -49,6 +50,11 @@ class World:
         self.sanctioned = np.zeros(n, int)              # months of withdrawn benefit left
         self.barred_months = np.zeros(n, int)
         self.money_gap = np.zeros(n)
+        self.months_worked = np.full(n, 12)             # recent months in work, 12 at most
+        self.worked_last_month = np.ones(n, bool)
+        self.last_pay = np.zeros(n)
+        self.insurance_used = np.zeros(n, int)          # months of insurance used ...
+        self.insurance_length = np.zeros(n)             # ... out of these
 
     def one_month(self):
         self.draw_luck()
@@ -87,7 +93,8 @@ class World:
         self.luck = SimpleNamespace(
             leave=a.random(n), find=a.random(n), comply=a.random(n), rehouse=a.random(n),
             start_own=b.random(n), tie=b.random(n), paperwork=b.random(n),
-            response=b.random(n), offer=b.random(n), quit=b.random(n), layoff=b.random(n))
+            response=b.random(n), offer=b.random(n), quit=b.random(n), layoff=b.random(n),
+            evict=self.random_v08.random(n))
 
     def meet_requirements(self):
         """Proving that one searches takes energy and patience with paperwork."""

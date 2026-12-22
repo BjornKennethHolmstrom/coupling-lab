@@ -31,12 +31,14 @@ SAME = {        # new name: old name (one value per person unless marked)
     "price": "P", "tax": "tax_t", "debt": "debt", "output": "Y", "nature_use": "throughput"}
 
 
+OLD_NAMES = {"Means-tested": "Conditional", "Family": "Family", "Top-up": "Top-up",
+             "Taper": "Taper 50%", "Basic income": "Basic income",
+             "Partial basic income": "Partial BI", "Services and floor": "Services+floor"}
+
+
 def old_world(v62, society, s, n, seed):
     """The same society and settings in v0.6.2."""
-    old_names = {"Means-tested": "Conditional", "Family": "Family", "Top-up": "Top-up",
-                 "Taper": "Taper 50%", "Basic income": "Basic income",
-                 "Partial basic income": "Partial BI", "Services and floor": "Services+floor"}
-    f = {**v62.features("Conditional"), **v62.REGIMES[old_names[society]], **v62.MARKET,
+    f = {**v62.features("Conditional"), **v62.REGIMES[OLD_NAMES[society]], **v62.MARKET,
          "agency": s.character, "time_cost": s.time_cost, "commons": "on" if s.commons else "off",
          "commons_access": "members" if s.commons_members_only else "open",
          "resources": "on", "money": "on", "tax": s.tax, "tax_cap": s.tax_max,
@@ -60,7 +62,7 @@ def same_as_before(n=600, months=60):
     old_shock = {"job loss": "job", "step out": "explore", "illness": "illness",
                  "eviction": "eviction", "lost entitlement": "entitlement", "slump": "slump",
                  "supply": "supply"}
-    cases = [(name, {}, ["job loss", "slump"]) for name in SOCIETIES] + [
+    cases = [(name, {}, ["job loss", "slump"]) for name in OLD_NAMES] + [
         ("Means-tested", dict(job_guarantee=True, jg_commons=0.5, tax_rule="balanced"),
          ["step out", "supply"]),
         ("Means-tested", dict(commons=False, interest=None, index_every=1, productivity=2.0),

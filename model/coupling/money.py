@@ -70,6 +70,16 @@ def pay_people(w):
         interest = w.savings * (w.interest_cost / savings)
         w.other_income = w.other_income + interest
 
+    # who has just lost a job, and what did they earn? (for unemployment insurance)
+    out_now = w.worked_last_month & ~w.employed & (w.months_worked >= s.insurance_work)
+    w.insurance_used[out_now] = 0
+    w.insurance_length[out_now] = (s.insurance[-1][0] if s.insurance else 0) \
+        * w.months_worked[out_now] / 12
+    w.last_pay = np.where(w.employed, w.earnings, w.last_pay)
+    w.months_worked = np.where(w.employed, np.minimum(12, w.months_worked + 1),
+                               np.maximum(0, w.months_worked - 1))
+    w.worked_last_month = w.employed.copy()
+
     # support, by the rules of this society
     w.support = np.zeros(n)
     for rule in w.rules["support"]:

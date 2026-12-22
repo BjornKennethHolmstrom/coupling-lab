@@ -11,6 +11,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from .people import SEEKING
 from .settings import RENT
 
 
@@ -62,7 +63,8 @@ def benefit(s):
         return w.complied | w.employed | w.in_jg       # only the jobless have to search
 
     def pay(w, who):
-        w.support[who] += np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who])
+        w.support[who] += np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who]
+                                     - w.support[who])
 
     def sanction(w, who):
         w.sanctioned[who] = s.sanction_months
@@ -76,11 +78,32 @@ def benefit(s):
                 f"receive {s.benefit:.0%} of need" + ", minus earnings" * s.benefit_in_work,
                 ("they meet the job-search requirements" + " or are unwell" * s.exempt_unwell)
                 if s.must_search else "always",
-                f"it is withdrawn for {s.sanction_months} months" if s.must_search else "-",
+                (f"it is withdrawn for {s.sanction_months} months" if s.sanction_months else
+                 "it is not paid that month") if s.must_search else "-",
                 applies_to=entitled,
                 condition=meets_requirements if s.must_search else everyone,
                 effect=pay, else_effect=sanction if s.must_search else None,
                 paperwork=s.benefit_paperwork)
+
+
+def insurance(s):
+    """Part of the last pay, for members who have worked long enough. It falls with time."""
+    def pay(w, who):
+        rate = np.zeros(w.n)
+        for month, share in reversed(s.insurance):
+            rate[w.insurance_used < month] = share
+        rate[w.insurance_used >= w.insurance_length] = 0
+        amount = np.minimum(rate * w.last_pay, s.insurance_cap * w.price)
+        amount = np.maximum(amount, s.insurance_after * w.need_indexed)
+        w.support[who] += amount[who]
+        w.insurance_used[who] += 1
+    steps = ", then ".join(f"{share:.0%}" for _, share in s.insurance)
+    return Rule("Unemployment insurance", "members who have lost a job", "may",
+                f"receive {steps} of their last pay for up to {s.insurance[-1][0]} months, "
+                f"and {s.insurance_after:.0%} of need after that",
+                f"they had worked for {s.insurance_work} months", "-",
+                applies_to=lambda w: w.insured & ~w.employed & ~w.in_jg & (w.path == SEEKING),
+                condition=lambda w: w.insurance_length > 0, effect=pay)
 
 
 def last_resort(s):
@@ -163,7 +186,7 @@ def rent(s):
     def unpaid(w, who):
         w.rent_debt[who] += 1
         if np.isfinite(s.evict_after):
-            out = who & (w.rent_debt >= s.evict_after)
+            out = who & (w.rent_debt >= s.evict_after) & (w.luck.evict < s.evict_risk)
             w.homeless |= out
             w.rent_debt[out] = 0
     return Rule("Rent", "everyone with a home", "must", "pay the rent",
@@ -185,7 +208,7 @@ def health_care(s):
 
 def rules_for(s):
     """The rules of this society, in the order they are applied each month."""
-    support = []
+    support = [insurance(s)] if s.insurance else []
     if s.benefit > 0:
         support.append(benefit(s))
     if s.last_resort > 0:

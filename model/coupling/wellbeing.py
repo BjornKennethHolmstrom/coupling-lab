@@ -36,8 +36,10 @@ def health(w):
               + s.stress_jobless * unwillingly_jobless + s.stress_caring * w.caring
               + s.stress_bad_job * w.bad_job_strain)
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
-    w.health = np.clip(w.health + healing * (w.best_health - w.health)
-                       - s.stress_harm * stress, 0, 1)
+    harm = s.stress_harm * stress
+    if s.health_wears_slower:            # otherwise lasting stress takes health all the way to zero
+        harm = harm * w.health
+    w.health = np.clip(w.health + healing * (w.best_health - w.health) - harm, 0, 1)
 
 
 def capacity(w):

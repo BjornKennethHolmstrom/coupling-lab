@@ -1,16 +1,20 @@
 """A place to play. Change the settings below, run `python3 try_it.py`, see what happens.
 
-All societies, choices and numbers are listed in coupling/settings.py.
+All societies, choices and numbers are listed in coupling/settings.py. The numbers used here are
+the combination that fits Sweden best (see calibrate.py).
 """
+from calibrate import REPAIRED, load
 from coupling.measure import follow, warmed_up
 from coupling.settings import Settings
 
 YEARS = 10
+SWEDEN = {**load(best_first=True)[0], **REPAIRED, "productivity": 2.0, "tax": 0.05}
 
 societies = {
-    "means-tested": Settings("Means-tested"),
-    "means-tested + job guarantee": Settings("Means-tested", job_guarantee=True),
-    "basic income, 30% tax": Settings("Basic income", tax_rule="fixed", tax=0.30),
+    "Swedish-like": Settings("Swedish-like", **SWEDEN),
+    "stricter: ill people must search too": Settings("Swedish-like", **{
+        **SWEDEN, "exempt_unwell": False, "sanction_months": 3}),
+    "Swedish-like + job guarantee": Settings("Swedish-like", **SWEDEN, job_guarantee=True),
 }
 
 for name, settings in societies.items():

@@ -32,7 +32,8 @@ def follow(w, months):
                 ("employed", w.employed.mean()), ("free_time", 1 - busy.mean()),
                 ("output", w.output / w.n),                         # months of need per person
                 ("price", w.price), ("tax", w.tax),
-                ("support", w.support_cost / max(w.output_value, 1e-9)),    # share of output
+                ("support",                                         # share of output, with the
+                 (w.support_cost + w.jg_cost) / max(w.output_value, 1e-9)),     # job guarantee
                 ("debt", w.debt / max(12 * w.output_value, 1e-9)),  # in years of output
                 ("commons", w.commons_given.mean() / NEED)):        # share of need
             notes[name].append(float(value))
@@ -42,6 +43,11 @@ def follow(w, months):
 def yearly_inflation(notes, last=12):
     p = notes["price"]
     return p[-1] / p[-1 - last] - 1
+
+
+def average_inflation(prices):
+    """Average yearly inflation over a list of monthly price levels."""
+    return float((prices[-1] / prices[0]) ** (12 / (len(prices) - 1)) - 1)
 
 
 def with_and_without(w, shock, months, share_hit=0.10, seed=0):
