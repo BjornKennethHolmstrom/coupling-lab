@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.6.2',
+		kind: 'mistake',
+		title: {
+			en: 'We blamed the economy for what our tax rule did',
+			sv: 'Vi skyllde på ekonomin för det vår skatteregel gjorde'
+		},
+		text: {
+			en: 'Two versions said that a lean economy cannot carry a basic income because it produces too little. But every run had started with an 80% tax. When we finally tried lower taxes, nearly everyone’s needs were met. An earlier version had already hinted at this, and we missed the contradiction. We now vary the starting point before we call something impossible.',
+			sv: 'Två versioner sade att en knapp ekonomi inte kan bära en basinkomst eftersom den producerar för lite. Men varje körning hade börjat med 80 % skatt. När vi till slut prövade lägre skatter möttes nästan allas behov. En tidigare version hade redan antytt det, och vi missade motsägelsen. Nu varierar vi utgångsläget innan vi kallar något omöjligt.'
+		}
+	},
+	{
 		when: 'v0.6.1',
 		kind: 'mistake',
 		title: {

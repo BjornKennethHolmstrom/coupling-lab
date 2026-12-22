@@ -3,26 +3,54 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.6.2',
+		question: {
+			en: 'Was it the economy or the tax that broke the basic income?',
+			sv: 'Var det ekonomin eller skatten som fällde basinkomsten?'
+		},
+		finding: {
+			en: 'It was the tax. We had concluded that a lean economy produces too little for a basic income. In fact it covers almost everyone’s needs as long as taxes stay moderate; the shortage came from a rule that fought rising prices by taxing until people stopped working. Prices still race, though, and we have not found a way around that. Shared resources remain worth building even when they need materials from the market.',
+			sv: 'Det var skatten. Vi hade dragit slutsatsen att en knapp ekonomi producerar för lite för en basinkomst. I själva verket täcker den nästan allas behov så länge skatten är måttlig; bristen kom av en regel som bekämpade stigande priser genom att höja skatten tills människor slutade arbeta. Priserna skenar fortfarande, och det har vi inte hittat någon väg runt. Gemensamma resurser är värda att bygga även när de kräver material från marknaden.'
+		},
+		details: {
+			en: [
+				'Lean economy, basic income at 95% of need, benefits adjusted yearly: 96–97% materially secure at fixed taxes of 0–40%, 2% when the tax rule may go up to 95%. Inflation is at the model’s ceiling in both cases.',
+				'This depends on how people respond to taxes: if they value their free time strongly, 73% are secure at a 20% tax and 43% at 40%.',
+				'Commons work that needs materials still builds about 1.7–1.8 times as much as when the same workers produce goods, with somewhat higher inflation.',
+				'Interest on public debt costs 1–2% of output when taxes respond. With a fixed, near-zero tax it feeds itself: inflation rose from 9% to 56% a year.'
+			],
+			sv: [
+				'Knapp ekonomi, basinkomst på 95 % av behovet, ersättningar som justeras årligen: 96–97 % materiellt trygga vid fast skatt på 0–40 %, 2 % när skatteregeln får gå upp till 95 %. Inflationen ligger i modellens tak i båda fallen.',
+				'Det beror på hur människor reagerar på skatt: om de värderar sin fria tid högt är 73 % trygga vid 20 % skatt och 43 % vid 40 %.',
+				'Arbete med allmänningar som kräver material bygger fortfarande ungefär 1,7–1,8 gånger så mycket som när samma personer producerar varor, med något högre inflation.',
+				'Ränta på statsskulden kostar 1–2 % av produktionen när skatten anpassas. Med en fast skatt nära noll driver den på sig själv: inflationen steg från 9 % till 56 % per år.'
+			]
+		},
+		figure: 'v0.6.2/v062_money.png',
+		code: 'model/structural_coupling_v062.py',
+		results: 'results/v0.6.2/v062_results.txt'
+	},
+	{
 		version: 'v0.6.1',
 		question: {
 			en: 'What if guaranteed jobs built shared resources instead?',
 			sv: 'Tänk om garanterade jobb i stället byggde gemensamma resurser?'
 		},
 		finding: {
-			en: 'A job guarantee whose workers build and care for commons leaves behind twice as much shared provision after ten years, for slightly more inflation. Where a basic income asks for more than the economy produces, this was the only route that brought some security back, though slowly and with prices still out of control.',
-			sv: 'En jobbgaranti där de anställda bygger och vårdar allmänningar lämnar efter sig dubbelt så mycket gemensam försörjning efter tio år, till priset av något högre inflation. Där en basinkomst kräver mer än ekonomin producerar var detta den enda vägen som gav tillbaka en del trygghet, om än långsamt och med priser som fortfarande skenade.'
+			en: 'A job guarantee whose workers build and care for commons leaves behind twice as much shared provision after ten years, for slightly more inflation. (Corrected in v0.6.2: we also wrote that this was the only thing that rescued a basic income in a lean economy. That was wrong.)',
+			sv: 'En jobbgaranti där de anställda bygger och vårdar allmänningar lämnar efter sig dubbelt så mycket gemensam försörjning efter tio år, till priset av något högre inflation. (Rättat i v0.6.2: vi skrev också att detta var det enda som räddade en basinkomst i en knapp ekonomi. Det var fel.)'
 		},
 		details: {
 			en: [
 				'Commons after ten years (share of need, means-tested setting): 9% vs 5% in the lean economy, 12% vs 6% in the affluent one.',
 				'Inflation about one percentage point a year higher; security unchanged at 99%.',
-				'Lean economy, basic income at 95% of need: 38% physically secure in year 15 with job-guarantee commons work, 0% when the same workers produce goods.',
+				'Superseded: in a lean economy with a basic income, 38% were physically secure in year 15 with commons work and 0% without. This held only with a tax near 95% and commons work that needs no materials.',
 				'A supply shock in year 8 added the same shortfall (22% of need) whatever the job guarantee did: commons of this size do not yet buffer it.'
 			],
 			sv: [
 				'Allmänningar efter tio år (andel av behovet, behovsprövat system): 9 % mot 5 % i den knappa ekonomin, 12 % mot 6 % i den välbärgade.',
 				'Inflationen ungefär en procentenhet högre per år; tryggheten oförändrad på 99 %.',
-				'Knapp ekonomi, basinkomst på 95 % av behovet: 38 % materiellt trygga år 15 när jobbgarantin bygger allmänningar, 0 % när samma personer producerar varor.',
+				'Överspelat: i en knapp ekonomi med basinkomst var 38 % materiellt trygga år 15 med arbete i allmänningar och 0 % utan. Det gällde bara med en skatt nära 95 % och allmänningar som inte kräver material.',
 				'En utbudschock år 8 gav samma brist (22 % av behovet) oavsett vad jobbgarantin gjorde: allmänningar av den här storleken buffrar den ännu inte.'
 			]
 		},
@@ -37,8 +65,8 @@ export const explorations = [
 			sv: 'Kan pengar skapa trygghet, eller kan bara verklig produktion det?'
 		},
 		finding: {
-			en: 'Money can put idle people to work, but it cannot create goods that are not there. Where a guarantee asks for more than the economy produces, every way of financing it ends in runaway prices. A job guarantee was the clearest improvement for the means-tested system.',
-			sv: 'Pengar kan sätta sysslolösa människor i arbete, men de kan inte skapa varor som inte finns. Där en garanti kräver mer än ekonomin producerar slutar varje sätt att finansiera den i skenande priser. En jobbgaranti var den tydligaste förbättringen för det behovsprövade systemet.'
+			en: 'Money can put idle people to work, but it cannot create goods that are not there. In a lean economy, every way we tried of financing a full guarantee ended in runaway prices. (Corrected in v0.6.2: we blamed too little production, but for the basic income it was our tax rule that caused the shortage.) A job guarantee was the clearest improvement for the means-tested system.',
+			sv: 'Pengar kan sätta sysslolösa människor i arbete, men de kan inte skapa varor som inte finns. I en knapp ekonomi slutade varje sätt vi prövade att finansiera en full garanti i skenande priser. (Rättat i v0.6.2: vi skyllde på för liten produktion, men för basinkomsten var det vår skatteregel som orsakade bristen.) En jobbgaranti var den tydligaste förbättringen för det behovsprövade systemet.'
 		},
 		details: {
 			en: [
