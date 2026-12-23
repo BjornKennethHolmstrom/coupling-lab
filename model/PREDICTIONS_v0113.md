@@ -30,6 +30,8 @@ For each: the worst thing that could be seen in the first two years; whether tha
 3. **Wrong.** After half a year, how many have left work is right in 85 of 100 pairs, and taxes in 82.
 4. **Half right.** In the first two years money and work tell more than how many are secure (65 of 100 after a year). From year three it is the other way round (94).
 5. **Wrong.** Looking at the direction of prices after two years undoes 74 of 100 good reforms and saves 74 of 100 failures. The best sign after two years undoes 12 and saves 43.
-6. **Right, as far as it can be read.** The three real reforms that had eased within two years all worked. Of the seven that had got worse none clearly worked. But in Oregon the sign pointed at the wrong cause.
-7. **Wrong.** Of the eight that were undone, only two (the American law of 1988 and Denmark's tax on fat) ended before anyone could have measured what they did.
-8. **Right.** For seven of seventeen the direction of the first two years cannot be read from what we found.
+6. **Right, as far as it can be read.** The three real reforms that had eased within two years all worked. Of the eight that had got worse none clearly worked. But in Oregon the sign pointed at the wrong cause.
+7. **Wrong.** Of the nine that were undone, only two (the American law of 1988 and Denmark's tax on fat) ended before anyone could have measured what they did.
+8. **Right.** For six of seventeen the direction of the first two years cannot be read from what we found.
+
+The counts in 6, 7 and 8 were corrected after every case had been checked again (see DESIGN_LOG.md). They were seven, eight and seven.

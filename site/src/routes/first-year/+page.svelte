@@ -144,8 +144,8 @@
 <h2>{t({ en: 'How sure is this?', sv: 'Hur säkert är det här?' })}</h2>
 <p>
 	{t({
-		en: 'Not very. It is a set of questions, not a finding. It comes from simulated societies, where almost all politics is missing, and from seventeen real reforms that we chose and judged ourselves, knowing roughly how most of them had ended. For seven of them we could not tell what the first two years had shown.',
-		sv: 'Inte särskilt. Det är en uppsättning frågor, inte ett resultat. Den kommer från simulerade samhällen, där nästan all politik saknas, och från sjutton verkliga reformer som vi själva valde och bedömde, och där vi ungefär visste hur de flesta hade slutat. För sju av dem gick det inte att säga vad de två första åren hade visat.'
+		en: 'Not very. It is a set of questions, not a finding. It comes from simulated societies, where almost all politics is missing, and from seventeen real reforms that we chose and judged ourselves, knowing roughly how most of them had ended. For six of them we could not tell what the first two years had shown.',
+		sv: 'Inte särskilt. Det är en uppsättning frågor, inte ett resultat. Den kommer från simulerade samhällen, där nästan all politik saknas, och från sjutton verkliga reformer som vi själva valde och bedömde, och där vi ungefär visste hur de flesta hade slutat. För sex av dem gick det inte att säga vad de två första åren hade visat.'
 	})}
 </p>
 <Deeper label={t({ en: 'Where it all comes from', sv: 'Var allt kommer ifrån' })}>

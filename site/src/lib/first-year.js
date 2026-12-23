@@ -99,8 +99,8 @@ export const cases = [
 		},
 		name: { en: 'Taiwan, 1995', sv: 'Taiwan 1995' },
 		then: {
-			en: 'They kept going. After one year 60% were satisfied, after two years more than 70%. Deaths that care can prevent later fell faster than before.',
-			sv: 'De fortsatte. Efter ett år var 60 % nöjda, efter två år mer än 70 %. Dödsfall som vård kan förhindra minskade senare snabbare än förut.'
+			en: 'They kept going. After one year 60% were satisfied, after two years more than 70%. Deaths that care can prevent, which had almost stopped falling, then fell quickly for some years. The study cannot prove that the insurance was the cause.',
+			sv: 'De fortsatte. Efter ett år var 60 % nöjda, efter två år mer än 70 %. Dödsfall som vård kan förhindra hade nästan slutat minska, men minskade sedan snabbt under några år. Studien kan inte bevisa att försäkringen var orsaken.'
 		},
 		sources: [
 			['https://www.help.senate.gov/download/yeh1', { en: 'satisfaction', sv: 'nöjdhet' }],
@@ -172,8 +172,8 @@ export const cases = [
 		},
 		name: { en: 'Oregon, 2021', sv: 'Oregon 2021' },
 		then: {
-			en: 'They turned back after three and a half years. But a very strong drug, fentanyl, had reached the state at the same time. A study that took this into account found no link between the law and the deaths. Not all researchers are convinced.',
-			sv: 'De vände om efter tre och ett halvt år. Men en mycket stark drog, fentanyl, hade nått delstaten samtidigt. En studie som räknade med det fann inget samband mellan lagen och dödsfallen. Alla forskare är inte övertygade.'
+			en: 'They turned back after three and a half years. But a very strong drug, fentanyl, had reached the state at the same time. One study had blamed the law. A later one that took fentanyl into account found no link between the law and the deaths. Not all researchers are convinced.',
+			sv: 'De vände om efter tre och ett halvt år. Men en mycket stark drog, fentanyl, hade nått delstaten samtidigt. En studie hade lagt skulden på lagen. En senare, som räknade med fentanylet, fann inget samband mellan lagen och dödsfallen. Alla forskare är inte övertygade.'
 		},
 		sources: [
 			['https://doi.org/10.1001/jamanetworkopen.2024.31612', { en: 'the study', sv: 'studien' }],
