@@ -4,6 +4,7 @@
 	import { i18n, t } from '#lib/i18n.svelte.js';
 	import { explorations } from '#lib/explorations.js';
 	import Deeper from '#lib/components/Deeper.svelte';
+	import Linked from '#lib/components/Linked.svelte';
 </script>
 
 <h1>{t({ en: 'Explorations', sv: 'Utforskningar' })}</h1>
@@ -16,14 +17,14 @@
 
 {#each explorations as e}
 	<section id={e.version} class="not-prose my-12 scroll-mt-4 border-t border-stone-200 pt-8">
-		<p class="text-xs font-medium uppercase tracking-wide text-emerald-800">{e.version}</p>
+		<p class="text-xs font-medium tracking-wide text-emerald-800 uppercase">{e.version}</p>
 		<h2 class="mt-1 text-xl font-semibold text-stone-900">{t(e.question)}</h2>
-		<p class="mt-3 leading-relaxed text-stone-700">{t(e.finding)}</p>
+		<p class="mt-3 leading-relaxed text-stone-700"><Linked text={t(e.finding)} /></p>
 
 		<Deeper label={t({ en: 'Numbers, figure and code', sv: 'Siffror, figur och kod' })}>
 			<ul class="list-disc space-y-1 pl-5">
 				{#each t(e.details) as d}
-					<li>{d}</li>
+					<li><Linked text={d} /></li>
 				{/each}
 			</ul>
 			{#if e.figure}
@@ -40,9 +41,9 @@
 			<p class="mt-3">
 				<a class="underline" href={gh(e.code)}>{t({ en: 'Model code', sv: 'Modellkod' })}</a>
 				{#if e.results}
-					· <a class="underline" href={gh(e.results)}
-						>{t({ en: 'All result tables', sv: 'Alla resultattabeller' })}</a
-					>
+					· <a class="underline" href={gh(e.results)}>
+						{t({ en: 'All result tables', sv: 'Alla resultattabeller' })}
+					</a>
 				{/if}
 			</p>
 		</Deeper>
