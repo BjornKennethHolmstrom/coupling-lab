@@ -1,0 +1,133 @@
+Coupling model v0.11.3: can a rough start be told from a real failure while it happens?
+258 societies (129 combinations of numbers), five reforms in each. Simulated.
+
+THE REFORMS, all at once
+                                    go wrong   saved if undone after             
+                                               1 y     2 y     3 y     5 y     
+  a safety net                      3          100     88      75      12      
+  a basic income                    7          100     100     76      41      
+  ... a third larger                31         100     81      76      54      
+  ... that nobody has paid for      13         100     67      9       3       
+  ... from hardly any safety net    17         87      58      38      18      
+  go wrong: at least 10 fewer of 100 secure in the last ten years than without the reform
+
+THE SIGNS: in how many of 100 pairs of the same reform is the sign right? (50 = a coin toss)
+  years after the start             0.5    1      1.5    2      3      5      
+  prices rise, now                  76     77     79     86     89     91     
+  prices rise, direction            73     63     73     77     80     73     
+  taxes, now                        82     82     81     81     80     80     
+  taxes, direction                  53     54     56     55     58     68     
+  in work, now                      85     81     84     86     86     90     
+  in work, direction                70     63     72     73     64     60     
+  secure, now                       65     64     68     79     94     97     
+  secure, direction                 61     47     65     76     86     73     
+  go without, now                   65     59     66     74     88     93     
+  go without, direction             56     47     69     76     89     78     
+  unwell, now                       66     66     68     69     81     91     
+  unwell, direction                 67     61     64     65     81     85     
+  goods made, now                   78     77     84     84     89     95     
+  goods made, direction             64     54     64     68     73     66     
+  trust, now                        81     79     81     82     87     93     
+  trust, direction                  80     74     80     82     81     78     
+  now: the last half year against the year before the reform. direction: the later half
+  of the time that has passed (two years at most) against the earlier half. Which way a
+  sign points is learned from nine tenths of the societies; the numbers are for the last
+  tenth, ten times over.
+  182 failures, in 52 of the combinations. How sure (middle 90% if other societies had been drawn):
+    prices rise, now, year 1: 72 to 82
+    prices rise, direction, year 2: 70 to 82
+    in work, now, year 2: 80 to 90
+    secure, now, year 1: 58 to 71
+    secure, now, year 3: 91 to 96
+  Of 90 failures 85 fail again when the same society has other luck.
+
+GOVERNMENTS THAT CAN TURN BACK (after 1, 2, 3 or 5 years)
+                                                    secure   worst 5%  good ones undone  bad ones saved  ends badly
+  never turns back                                  85.3     5.3       0                 0               14.1
+  impatient: prices rise by over 8% a year          83.0     49.3      79                97              0.5
+  ... but waits until year three                    80.8     10.9      53                54              9.4
+  prices rise faster in year two than in year one   83.8     36.8      74                74              4.3
+  looks once, at the best single sign, year 1       88.5     40.2      28                53              6.6
+  looks once, at the best single sign, year 2       88.4     10.6      12                43              8.1
+  looks once, at the best single sign, year 3       88.1     10.2      0                 35              9.2
+  looks once, at the best single sign, year 5       86.2     8.8       0                 9               12.9
+  knows the future                                  93.1     78.0      2                 97              0.5
+  year 1: turns back if trust, now, is under -1.0
+  year 2: turns back if in work, now, is under -12.2
+  year 3: turns back if secure, now, is under -13.2
+  year 5: turns back if secure, now, is under -21.5
+
+LOOKED INTO AFTERWARDS: trimming a basic income by a fifth instead of undoing it (129 societies, four reforms)
+                                                  secure   worst 5%  bad ones saved  cost to good ones  ends badly
+  carried through                                 85.1     2.8       0               +0.0               16.5
+  all are undone, year 1                          86.2     54.4      96              -9.6               0.6
+  all are trimmed, year 1                         88.9     10.0      47              -1.4               9.5
+  undone if the best sign says so, year 1         89.3     33.4      60              -2.1               6.6
+  trimmed if the best sign says so, year 1        88.1     8.3       29              -0.7               12.0
+  all are undone, year 2                          83.1     32.5      75              -10.2              4.7
+  all are trimmed, year 2                         86.4     7.6       31              -1.7               12.6
+  undone if the best sign says so, year 2         89.2     12.6      53              -1.0               7.8
+  trimmed if the best sign says so, year 2        87.2     7.6       26              +0.0               12.2
+  all are undone, year 3                          77.9     9.3       52              -13.0              11.6
+  all are trimmed, year 3                         85.2     4.5       27              -2.2               13.6
+  undone if the best sign says so, year 3         88.4     8.6       35              +0.0               10.7
+  trimmed if the best sign says so, year 3        86.7     5.2       20              -0.1               13.4
+
+SEVENTEEN REAL REFORMS
+  Health insurance for all, Taiwan 1995
+    first years: eased. 25-40% satisfied in the first half year, 60% after one year, 70-80% after two
+    later: worked. deaths that care can prevent fell faster than before (kept)
+  Health care for all, Thailand 2001
+    first years: not known. no figures on early trouble found; poorer provinces soon lost their higher infant mortality
+    later: worked. the difference stayed away (kept)
+  Health insurance for the uninsured, Mexico 2004
+    first years: not known. after ten months less ruinous costs, but no effect on health
+    later: worked. infant deaths in poor municipalities down by a tenth, clear after three years (undone after 16 years)
+  Protection against high care costs, USA 1988
+    first years: got worse. the expected cost of the medicines part doubled in a year; the old, who were to pay, turned against it
+    later: never known. undone before most of it had begun (undone after 17 months)
+  Health insurance marketplaces, USA 2013
+    first years: eased. six people managed to enrol on the first day, about 8 million in six months
+    later: worked. fewer adults without insurance (kept)
+  Cash to everyone, Iran 2010
+    first years: got worse. more was paid out than came in, and the gap was filled with new money; prices rose faster, by 35% in 2013 (sanctions also played a part)
+    later: disputed. poverty halved at first; much of the gain was lost as prices rose (kept, but worth half after five years)
+  Cash to everyone, Mongolia 2010
+    first years: got worse. twice as much was paid out as the mines brought in, then more; foreign public debt rose from 31 to 48% of GDP in two years
+    later: disputed. poverty fell while it lasted; now only children get money (undone after two and a half years)
+  Child benefit 500+, Poland 2016
+    first years: not known. 2-3 of 100 mothers left the labour market in the first year
+    later: disputed. child poverty fell clearly; births at most a little (kept)
+  Universal Credit, Britain 2013
+    first years: not known. so slow to spread that little could be seen in two years; in 2017 almost half of the first payments were late or wrong, in 2020 one in ten
+    later: disputed. more distress among the unemployed (kept)
+  Congestion charge, Stockholm 2006
+    first years: eased. about 4 in 10 for it before, 53% after a seven-month trial, 66% a year later
+    later: worked. traffic was still 20% lower after five years (kept)
+  Carbon tax, British Columbia 2008
+    first years: not known. most were against it at first; known to have turned after three years
+    later: worked. emissions 5-15% lower than they would have been, the economy hardly affected (kept for many years)
+  Tax on saturated fat, Denmark 2011
+    first years: not known. disliked, costly to run, more shopping across the border
+    later: worked. shown afterwards: 4% less saturated fat eaten (undone after 15 months)
+  Tax cuts, Kansas 2012
+    first years: got worse. the state lost 231 million dollars in the first budget year, 803 in the second, and more in each of the next four
+    later: did not work. no more jobs than in comparable states (undone after five years)
+  Ban on chemical fertiliser, Sri Lanka 2021
+    first years: got worse. rice harvests fell by a quarter to a half; there was not enough organic fertiliser to replace what was banned
+    later: did not work. rice had to be imported (undone after seven months)
+  Drug possession no longer a crime, Oregon 2021
+    first years: got worse. overdose deaths rose by 41% in a year, 13% in the whole country
+    later: disputed. a later study blames fentanyl, which arrived at the same time, not the law (undone after three and a half years)
+  170,000 lose their health insurance, Tennessee 2005
+    first years: not known. deaths no more common after two years; no cover figures until 2008
+    later: disputed. less care; studies disagree about jobs; 10% more deaths after ten years, though a comparison group shows the same, so the cause is uncertain (kept)
+  Work required for health insurance, Arkansas 2018
+    first years: got worse. 18,000 lost their insurance in seven months
+    later: did not work. no more people in work (stopped by a court after ten months)
+
+HOW THE FIRST YEARS WENT, AND HOW IT TURNED OUT
+                worked        disputed      did not work  never known   
+  eased         3             0             0             0             
+  got worse     0             3             3             1             
+  not known     4             3             0             0             

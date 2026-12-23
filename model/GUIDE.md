@@ -57,6 +57,8 @@ python3 trusting.py          # can an institution be caught in distrust? (v0.11.
 python3 paper_thirteen_again.py  # when does Paper XIII's trap appear? (v0.11.1)
 python3 changing_systems.py  # how does a society get from one system to another? (v0.11.2)
 python3 paper_nine_again.py  # is a way around the real problem a trap? (v0.11.2)
+python3 telling_apart.py  # can a rough start be told from a real failure? (v0.11.3)
+python3 real_reforms.py  # seventeen real reforms, their first years and their sources (v0.11.3)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.

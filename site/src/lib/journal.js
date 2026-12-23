@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.11.3',
+		kind: 'discovery',
+		title: {
+			en: 'Certainty comes late',
+			sv: 'Vissheten kommer sent'
+		},
+		text: {
+			en: 'Last time we ended with a question to carry with us: how do you tell a rough start from a real failure while it happens? We tried to answer it. Every reform in the model was lived through to the end, and also undone after one, two, three and five years, so for once we knew what should have been done. The signs were there. But the one we trust the most, how people actually have it, spoke clearly only in the third year, when almost half of the failing societies were already beyond help. Those who want to be sure have to wait, and waiting has a price of its own. Then we turned to seventeen real reforms, and something else appeared that we had not been looking for. Where the trouble passed, it was trouble of being new: a website that broke, a charge that nobody was used to. Where it did not pass, something was being used up: money, harvests, credit. Perhaps that is what to ask in the first hard year. Not how much it hurts, but whether it hurts because we are learning or because we are running out. We found the thought in the same cases that it explains, so it still has to be tested on others.',
+			sv: 'Förra gången slutade vi med en fråga att ta med oss: hur skiljer man en svår början från ett verkligt misslyckande medan det pågår? Vi försökte svara på den. Varje reform i modellen levdes igenom till slutet, och revs också upp efter ett, två, tre och fem år, så för en gångs skull visste vi vad som borde ha gjorts. Tecknen fanns där. Men det vi litar mest på, hur människor faktiskt har det, talade tydligt först under det tredje året, när nästan hälften av de samhällen som var på väg att misslyckas redan var bortom hjälp. Den som vill vara säker måste vänta, och väntan har sitt eget pris. Sedan vände vi oss till sjutton verkliga reformer, och då syntes något annat som vi inte hade letat efter. Där svårigheterna gick över var det svårigheter med att vara ny: en webbplats som kraschade, en avgift som ingen var van vid. Där de inte gick över var det något som höll på att ta slut: pengar, skördar, kredit. Kanske är det vad man ska fråga under det första svåra året. Inte hur ont det gör, utan om det gör ont för att vi lär oss eller för att något tar slut. Vi hittade tanken i samma fall som den förklarar, så den behöver ännu prövas på andra.'
+		}
+	},
+	{
 		when: 'v0.11.2',
 		kind: 'discovery',
 		title: {

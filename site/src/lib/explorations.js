@@ -3,6 +3,46 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.11.3',
+		question: {
+			en: 'Can we tell a rough start from a real failure while it happens?',
+			sv: 'Går det att skilja en svår början från ett verkligt misslyckande medan det pågår?'
+		},
+		finding: {
+			en: 'Partly. In the model the signs are there, and some come early: where a reform was really failing, more people had already left work after half a year, and by the second year prices rose several times as fast. But the clearest sign, how people actually have it, became reliable only after about three years, and by then almost half of the failing societies could no longer be saved by turning back. Certainty comes when it is nearly too late. We also looked at seventeen real reforms. Three had a hard start that had eased within two years, and all three worked. Seven had got worse, and none of them clearly worked. For the rest we could not tell. So the question is not settled. But it has become more precise: is this trouble that practice will mend, or is something being used up?',
+			sv: 'Delvis. I modellen finns tecknen, och några kommer tidigt: där en reform verkligen höll på att misslyckas hade fler redan slutat arbeta efter ett halvår, och under det andra året steg priserna flera gånger så fort. Men det tydligaste tecknet, hur människor faktiskt har det, blev pålitligt först efter ungefär tre år, och då gick nästan hälften av de samhällen som var på väg att misslyckas inte längre att rädda genom att vända om. Vissheten kommer när det nästan är för sent. Vi såg också på sjutton verkliga reformer. Tre hade en svår början som hade lättat inom två år, och alla tre fungerade. Sju hade blivit värre, och ingen av dem fungerade tydligt. För resten gick det inte att avgöra. Frågan är alltså inte avgjord. Men den har blivit mer precis: är det här svårigheter som övning rår på, eller är det något som håller på att ta slut?'
+		},
+		details: {
+			en: [
+				'We wrote down eight predictions first. Two came true, one was half right and five were wrong. We had believed that only the direction would tell, not how bad things were. It was the other way round.',
+				'In the last version a government turned back when prices rose by more than 8% in a year. That was far too touchy. After two years prices rose by 13% a year in a typical reform that worked, and by about 50% in one that failed.',
+				'If a failing reform was undone after one year, 97 of 100 societies recovered. After two years it was 75, after three 54 and after five 33.',
+				'A government that looked once, after two years, at the best single sign saved 43 of 100 failures and by mistake undid 12 of 100 good reforms. That was better than never turning back, and better than turning back at the first alarm.',
+				'Failure was seldom bad luck. When the same society tried the same reform again with other luck, 85 of 90 failures failed again. A basic income a third larger than our usual one failed four times as often. Much can be known before one starts.',
+				'Afterwards we tried a middle way: make the basic income a fifth smaller after a year, whatever the signs say. That saved almost half of the failures and cost the others little.',
+				'The three that eased: [Taiwan’s health insurance 1995](https://www.help.senate.gov/download/yeh1), where 25 to 40% were satisfied at first and more than 70% after two years; [the American health insurance marketplaces 2013](https://www.npr.org/transcripts/257398910), where six people managed to sign up on the first day; and [Stockholm’s congestion charge 2006](https://www.transportportal.se/swopec/CTS2014-1.pdf).',
+				'Among those that got worse: [the tax cuts in Kansas 2012](https://jesmccloskey.github.io/pdf/mccloskey_kstax.pdf), where the state lost more each year; [Sri Lanka’s ban on chemical fertiliser 2021](https://doi.org/10.1007/s12571-025-01528-6), where the harvest fell; and the cash to everyone in [Iran](https://theforum.erf.org.eg/?p=11497) and [Mongolia](https://s3.amazonaws.com/rgi-documents/0744e3abafa11c28ba597206418a67c0aea56aa5.pdf), which made poverty fall but paid out more than came in.',
+				'A warning from Oregon: after drug possession stopped being a crime in 2021, deaths from overdoses rose fast, and the law was undone. [A later study](https://doi.org/10.1001/jamanetworkopen.2024.31612) found that the drug fentanyl, which arrived at the same time, explained the rise. A true sign can point at the wrong cause.',
+				'We chose the reforms ourselves and knew roughly how most of them had ended. Seventeen cases can show that an idea is possible, not that it is true. All of them are listed with their sources in the code, and anyone is welcome to judge them again.'
+			],
+			sv: [
+				'Vi skrev först ner åtta förutsägelser. Två slog in, en var halvt rätt och fem var fel. Vi trodde att bara riktningen skulle avslöja något, inte hur illa det var. Det var tvärtom.',
+				'I förra versionen vände en regering om när priserna steg med mer än 8 % på ett år. Det var alldeles för känsligt. Efter två år steg priserna med 13 % om året i en typisk reform som fungerade, och med ungefär 50 % i en som misslyckades.',
+				'Om en reform som höll på att misslyckas gjordes ogjord efter ett år återhämtade sig 97 av 100 samhällen. Efter två år var det 75, efter tre 54 och efter fem 33.',
+				'En regering som tittade en gång, efter två år, på det bästa enskilda tecknet räddade 43 av 100 misslyckanden och rev av misstag upp 12 av 100 bra reformer. Det var bättre än att aldrig vända om, och bättre än att vända om vid första larmet.',
+				'Misslyckanden berodde sällan på otur. När samma samhälle prövade samma reform igen med annan tur misslyckades 85 av 90 misslyckanden på nytt. En basinkomst som var en tredjedel större än vår vanliga misslyckades fyra gånger så ofta. Mycket går att veta innan man börjar.',
+				'Efteråt prövade vi en medelväg: gör basinkomsten en femtedel mindre efter ett år, vad tecknen än säger. Det räddade nästan hälften av misslyckandena och kostade de andra lite.',
+				'De tre som lättade: [Taiwans sjukförsäkring 1995](https://www.help.senate.gov/download/yeh1), där 25 till 40 % var nöjda i början och mer än 70 % efter två år; [de amerikanska marknadsplatserna för sjukförsäkring 2013](https://www.npr.org/transcripts/257398910), där sex personer lyckades anmäla sig den första dagen; och [trängselskatten i Stockholm 2006](https://www.transportportal.se/swopec/CTS2014-1.pdf).',
+				'Bland dem som blev värre: [skattesänkningarna i Kansas 2012](https://jesmccloskey.github.io/pdf/mccloskey_kstax.pdf), där delstaten förlorade mer för varje år; [Sri Lankas förbud mot konstgödsel 2021](https://doi.org/10.1007/s12571-025-01528-6), där skörden sjönk; och kontanterna till alla i [Iran](https://theforum.erf.org.eg/?p=11497) och [Mongoliet](https://s3.amazonaws.com/rgi-documents/0744e3abafa11c28ba597206418a67c0aea56aa5.pdf), som fick fattigdomen att minska men betalade ut mer än som kom in.',
+				'En varning från Oregon: när det 2021 slutade vara ett brott att inneha narkotika ökade dödsfallen i överdoser snabbt, och lagen revs upp. [En senare studie](https://doi.org/10.1001/jamanetworkopen.2024.31612) fann att drogen fentanyl, som kom samtidigt, förklarade ökningen. Ett sant tecken kan peka på fel orsak.',
+				'Vi valde själva ut reformerna och visste ungefär hur de flesta hade slutat. Sjutton fall kan visa att en idé är möjlig, inte att den är sann. Alla finns med sina källor i koden, och vem som helst får gärna bedöma dem på nytt.'
+			]
+		},
+		figure: 'v0.11.3/v0113_signs.png',
+		code: 'model/telling_apart.py',
+		results: 'results/v0.11.3/v0113_results.txt'
+	},
+	{
 		version: 'v0.11.2',
 		question: {
 			en: 'How does a society get from one system to another?',
