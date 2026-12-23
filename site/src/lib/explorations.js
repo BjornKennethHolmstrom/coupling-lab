@@ -3,6 +3,42 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.10',
+		question: {
+			en: 'Which rules keep both people and nature well, over fifty years?',
+			sv: 'Vilka regler håller både människor och natur friska, under femtio år?'
+		},
+		finding: {
+			en: 'Until now, nature in our model was only a number for how much we use. Now it is alive: waters, pastures, forests and soils that can be worn down, and can recover. We let four societies live with it for fifty years. If people take more than nature can give and nobody sets limits, nature ends up worn down in a third of our versions of the model. With limits from the start it happens in none. The price is about 3% fewer goods during the first ten years, and after twenty years nothing. Neighbours who agree on limits and keep an eye on each other do almost as well as officials. What is hard is being late. If the limits come only after 25 years, nature is saved in many cases, but people have to pay for it. Then gentle limits are kinder to people than strict ones, though nature recovers less.',
+			sv: 'Hittills har naturen i vår modell bara varit en siffra för hur mycket vi använder. Nu är den levande: vatten, betesmarker, skogar och jordar som kan slitas ner, och som kan återhämta sig. Vi lät fyra samhällen leva med den i femtio år. Om människor tar mer än naturen kan ge och ingen sätter gränser blir naturen nedsliten i en tredjedel av våra varianter av modellen. Med gränser från början händer det i ingen av dem. Priset är ungefär 3 % färre varor under de första tio åren, och efter tjugo år ingenting. Grannar som kommer överens om gränser och håller ögonen på varandra klarar det nästan lika bra som myndigheter. Det svåra är att vara sent ute. Om gränserna kommer först efter 25 år räddas naturen i många fall, men människor får betala för det. Då är mjuka gränser skonsammare mot människor än stränga, men naturen återhämtar sig mindre.'
+		},
+		details: {
+			en: [
+				'Everything here is about the 91 of 200 versions of the model where we take more than nature can give at its best. Where nature gives enough, limits cost almost nothing and are hardly noticed.',
+				'Nature worn down (less than 30% alive) after fifty years: no limits 34%, neighbours alone 2%, officials 0%, both 0%. With gentle limits after 25 years 16%, with strict ones 9%.',
+				'The typical case changes much less than the risk: nature is 48% alive without limits and 59% with them. Limits work like an insurance. The trouble is that we do not know beforehand which case is ours.',
+				'Risk that far fewer people have a secure life than if limits had been set at once: 7% without limits, 16% with strict limits after 25 years, 9% with gentle ones.',
+				'With hardly any safety net, nature does better (68% alive without limits). That is not because people care more for it, but because they have a fifth fewer goods, and only two in three live securely. With a basic income nature is 60% alive and almost everyone is secure, with 5% fewer goods. A job guarantee gives more goods and slightly less nature.',
+				'People whose own lives are insecure find it harder to keep to the limits. We built that in, since forests in Nepal that were managed by neighbours were protected less well where many were poor. How strong the effect is, is our guess.',
+				'The numbers agree with studies of fisheries around the world and forests in Nepal. In one respect the model does worse: how much people cooperate matters less in it than it did among forest groups in Ethiopia.',
+				'Nature counts here only as something we take goods from. Its worth in itself, its beauty, our health, the climate and the many species are missing. That makes the case for limits look weaker than it is.'
+			],
+			sv: [
+				'Allt här gäller de 91 av 200 varianter av modellen där vi tar mer än naturen kan ge när den mår som bäst. Där naturen räcker till kostar gränser nästan ingenting och märks knappt.',
+				'Naturen nedsliten (mindre än 30 % levande) efter femtio år: utan gränser 34 %, grannar ensamma 2 %, myndigheter 0 %, båda 0 %. Med mjuka gränser efter 25 år 16 %, med stränga 9 %.',
+				'Det typiska fallet förändras mycket mindre än risken: naturen är 48 % levande utan gränser och 59 % med. Gränser fungerar som en försäkring. Problemet är att vi inte i förväg vet vilket fall som är vårt.',
+				'Risken att betydligt färre lever tryggt än om gränserna hade satts direkt: 7 % utan gränser, 16 % med stränga gränser efter 25 år, 9 % med mjuka.',
+				'Med knappt något skyddsnät mår naturen bättre (68 % levande utan gränser). Det beror inte på att människor bryr sig mer om den, utan på att de har en femtedel färre varor, och bara två av tre lever tryggt. Med en basinkomst är naturen 60 % levande och nästan alla trygga, med 5 % färre varor. En jobbgaranti ger fler varor och något mindre natur.',
+				'Den som själv lever otryggt har svårare att hålla sig till gränserna. Det har vi byggt in, eftersom skogar i Nepal som sköttes av grannar skyddades sämre där många var fattiga. Hur stark effekten är har vi gissat.',
+				'Siffrorna stämmer med studier av fisken runt om i världen och av skogar i Nepal. På en punkt klarar modellen sig sämre: hur mycket människor samarbetar betyder mindre i den än det gjorde bland skogsgrupper i Etiopien.',
+				'Naturen räknas här bara som något vi hämtar varor ur. Dess eget värde, dess skönhet, vår hälsa, klimatet och alla arter saknas. Därför ser skälen för gränser svagare ut än de är.'
+			]
+		},
+		figure: 'v0.10/v010_nature.png',
+		code: 'model/living_nature.py',
+		results: 'results/v0.10/v010_results.txt'
+	},
+	{
 		version: 'v0.9.3',
 		question: {
 			en: 'What happens when you fall ill, if there is no sick pay?',

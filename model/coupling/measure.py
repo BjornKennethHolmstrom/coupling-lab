@@ -20,7 +20,8 @@ def warmed_up(s, n=4000, seed=0):
 def follow(w, months):
     """Run a society forward and note how it is doing each month."""
     notes = {name: [] for name in ("secure", "shortfall", "worst_off", "employed", "free_time",
-                                   "output", "price", "tax", "support", "debt", "commons")}
+                                   "output", "price", "tax", "support", "debt", "commons",
+                                   "nature")}
     for _ in range(months):
         w.one_month()
         short = w.shortfall * (NEED - w.commons_given) / NEED       # share of all needs unmet
@@ -35,7 +36,8 @@ def follow(w, months):
                 ("support",                                         # share of output, with the
                  (w.support_cost + w.jg_cost) / max(w.output_value, 1e-9)),     # job guarantee
                 ("debt", w.debt / max(12 * w.output_value, 1e-9)),  # in years of output
-                ("commons", w.commons_given.mean() / NEED)):        # share of need
+                ("commons", w.commons_given.mean() / NEED),         # share of need
+                ("nature", w.alive.mean() if w.s.nature else np.nan)):      # how alive it is
             notes[name].append(float(value))
     return {name: np.array(values) for name, values in notes.items()}
 

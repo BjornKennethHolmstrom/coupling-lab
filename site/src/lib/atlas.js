@@ -211,8 +211,8 @@ export const entries = [
 
 export const next = [
 	{
-		en: 'Nature as something alive, which can be used up and can recover.',
-		sv: 'Naturen som något levande, som kan förbrukas och återhämta sig.'
+		en: 'How worn nature can be restored, and whether it helps to reward those who do it.',
+		sv: 'Hur sliten natur kan återställas, och om det hjälper att belöna dem som gör det.'
 	},
 	{
 		en: 'Institutions that change: trust, crisis, politics, and the way from one system to another.',

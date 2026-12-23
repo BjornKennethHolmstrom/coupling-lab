@@ -158,8 +158,12 @@ CARE = ["child_home", "kin_rate", "ill_need", "squeeze", "slack", "stress_double
 HEARTS = ["hand_over", "asks_for_help", "volunteers", "volunteer_hours", "hearts_take",
           "hearts_trust", "hearts_quality", "hearts_rate", "hearts_running"]   # care_currency.py
 SICKNESS = ["absent_share", "ill_at_work", "leave_absent"]                     # sick_pay.py
+NATURE = ["nature_now", "nature_room", "nature_quick", "nature_slow", "nature_tips",
+          "nature_reach", "nature_work", "nature_need", "swap_work", "thrift", "weather",
+          "misjudge", "official_watch", "neighbour_watch", "need_breaks"]         # living_nature.py
 SEARCHED = [k for k in NUMBERS
-            if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS] \
+            if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
+            + NATURE] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

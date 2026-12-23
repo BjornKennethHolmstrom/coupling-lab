@@ -1,0 +1,120 @@
+Coupling model v0.10: living nature, fifty years
+200 combinations of numbers: societies that fit Sweden, paired with a nature that fits real
+fisheries and forests; 1000 people. Simulated. Medians, with the middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 1e-15, goods used beyond goods made 5e-13
+
+DOES THIS NATURE RESEMBLE REAL ONES? Nature and its users alone
+  fish left without strong rules    0.41 (0.31 to 0.53)     found 0.5 (we accept 0.3 to 0.7)
+                                    compared with well-managed waters (Hilborn et al. 2020)
+  ... and how hard they are fished  2.36 (2.02 to 3.05)     found 3 (we accept 2 to 4.5)
+                                    times as hard (the same)
+  stocks in trouble by 2050         1.00 (1.00 to 1.00)     found 0.88 (we accept 0.7 to 1)
+                                    share too small to give much, if nothing changes; 53% were in 2016 (Costello et al. 2016)
+  years to recover                  6.31 (4.41 to 10.21)    found 10 (we accept 4 to 16)
+                                    for the median fish stock, with strong rules (the same)
+  forest loss avoided               0.37 (0.24 to 0.53)     found 0.37 (we accept 0.2 to 0.55)
+                                    where neighbours manage it, Nepal 2000-2012 (Oldekop et al. 2019)
+  ... less so where many are poor   0.34 (0.14 to 0.52)     found - (we accept 0.05 to 1)
+                                    difference; the study gives the direction only, the limits are ours (the same)
+  not fitted: 1% more people who cooperate if others do gives 0.02 (-0.01 to 0.06)% more alive nature
+  after 12 years. Found among forest groups in Ethiopia: 0.27% more young trees (Rustagi et al. 2010)
+
+NATURE GIVES LESS THAN WE TAKE: 91 combinations. The last ten of the fifty years
+                           nature alive    worn down   goods                 less goods  secure                insecure
+  Swedish-like
+    no limits            48 (6 to 74)      34%       1.92 (1.27 to 2.42)     30%       94.1 (66.9 to 96.7)     7%
+    officials            58 (47 to 74)     0%        2.10 (1.77 to 2.58)     0%        94.5 (88.0 to 97.0)     0%
+    neighbours           55 (37 to 74)     2%        2.10 (1.77 to 2.58)     1%        94.5 (88.6 to 97.0)     0%
+    both                 59 (48 to 74)     0%        2.09 (1.76 to 2.58)     0%        94.5 (87.8 to 97.0)     0%
+    both, 25 years late  53 (19 to 74)     9%        1.91 (1.04 to 2.45)     26%       93.8 (44.1 to 96.7)     16%
+    late, but gently     53 (15 to 74)     16%       1.92 (1.28 to 2.47)     22%       94.1 (77.7 to 96.7)     9%
+  hardly any safety net
+    no limits            68 (16 to 84)     9%        1.49 (0.80 to 2.13)     48%       67.1 (33.2 to 85.1)     1%
+    officials            69 (51 to 84)     0%        1.54 (0.80 to 2.18)     36%       67.3 (33.3 to 85.0)     0%
+    neighbours           68 (45 to 84)     1%        1.54 (0.79 to 2.19)     37%       67.4 (33.2 to 85.2)     0%
+    both                 69 (52 to 84)     0%        1.55 (0.79 to 2.18)     35%       67.3 (33.1 to 85.1)     0%
+    both, 25 years late  67 (41 to 84)     4%        1.53 (0.79 to 2.12)     47%       66.8 (33.2 to 84.9)     1%
+    late, but gently     67 (32 to 84)     4%        1.53 (0.79 to 2.13)     48%       66.8 (33.2 to 85.1)     1%
+  job guarantee
+    no limits            44 (5 to 73)      40%       2.02 (1.15 to 2.52)     30%       96.7 (41.3 to 98.5)     8%
+    officials            57 (47 to 73)     0%        2.18 (1.88 to 2.71)     0%        97.1 (92.5 to 98.5)     0%
+    neighbours           55 (37 to 73)     2%        2.17 (1.88 to 2.71)     1%        97.2 (93.1 to 98.6)     0%
+    both                 58 (48 to 73)     0%        2.17 (1.88 to 2.71)     0%        97.1 (92.4 to 98.5)     0%
+    both, 25 years late  52 (15 to 73)     10%       2.02 (1.10 to 2.59)     27%       96.5 (42.4 to 98.5)     20%
+    late, but gently     52 (13 to 73)     19%       2.02 (1.35 to 2.58)     24%       96.7 (71.5 to 98.5)     13%
+  basic income
+    no limits            60 (9 to 84)      20%       1.88 (0.60 to 2.35)     12%       99.9 (0.0 to 100.0)     2%
+    officials            64 (49 to 84)     0%        1.92 (0.62 to 2.46)     1%        99.9 (0.0 to 100.0)     0%
+    neighbours           63 (43 to 84)     0%        1.92 (0.62 to 2.46)     1%        99.9 (0.0 to 100.0)     0%
+    both                 64 (50 to 84)     0%        1.92 (0.62 to 2.46)     1%        99.9 (0.0 to 100.0)     0%
+    both, 25 years late  60 (34 to 85)     4%        1.91 (0.62 to 2.33)     10%       99.9 (0.0 to 100.0)     1%
+    late, but gently     60 (27 to 85)     7%        1.88 (0.62 to 2.37)     9%        99.9 (0.0 to 100.0)     1%
+
+NATURE GIVES ENOUGH: 109 combinations. The last ten of the fifty years
+                           nature alive    worn down   goods                 less goods  secure                insecure
+  Swedish-like
+    no limits            73 (46 to 85)     0%        2.24 (1.81 to 3.00)     0%        94.8 (91.7 to 96.6)     0%
+    both                 74 (58 to 85)     0%        2.24 (1.81 to 2.99)     0%        94.8 (91.7 to 96.5)     0%
+  hardly any safety net
+    no limits            79 (59 to 89)     0%        1.64 (0.83 to 2.36)     39%       69.9 (31.6 to 86.2)     0%
+    both                 80 (63 to 89)     0%        1.65 (0.83 to 2.36)     37%       69.9 (31.6 to 86.3)     0%
+  job guarantee
+    no limits            72 (45 to 85)     2%        2.36 (1.91 to 3.09)     0%        97.4 (95.3 to 98.7)     0%
+    both                 73 (57 to 85)     0%        2.36 (1.91 to 3.08)     0%        97.4 (94.4 to 98.7)     0%
+  basic income
+    no limits            77 (58 to 88)     0%        1.99 (1.00 to 2.79)     1%        99.7 (74.1 to 100.0)    0%
+    both                 77 (61 to 88)     0%        1.99 (1.00 to 2.79)     1%        99.7 (73.9 to 100.0)    0%
+  nature alive: average of waters and forests, %; goods: months of basic need, per person and month;
+  secure: % of people. Shares of the combinations: worn down = nature below 30% alive; less goods = more
+  than 10% less than in the first ten years; insecure = 10 in 100 fewer are secure than with both from the start
+
+HOW MUCH MORE WE TAKE THAN NATURE GIVES. Swedish-like, no limits, last ten years
+  nature can give 60% to 80% of what we take:  42 combinations, nature 20 (5 to 69) alive, worn down in 60%
+  nature can give 80% to 100% of what we take:  49 combinations, nature 61 (9 to 77) alive, worn down in 12%
+  nature can give 100% to 130% of what we take:  52 combinations, nature 69 (39 to 82) alive, worn down in 0%
+  nature can give 130% to 160% of what we take:  57 combinations, nature 77 (64 to 87) alive, worn down in 0%
+
+WHAT DO LIMITS COST, AND WHEN DO THEY PAY? Swedish-like, goods compared with no limits
+  less than we take  officials                     year 1-10 -2.2%    year 11-20 -0.6%    year 21-30 +0.1%    year 31-40 +0.3%    year 41-50 +0.4%
+  less than we take  neighbours                    year 1-10 -1.2%    year 11-20 -0.2%    year 21-30 +0.1%    year 31-40 +0.2%    year 41-50 +0.3%
+  less than we take  both                          year 1-10 -2.6%    year 11-20 -0.6%    year 21-30 +0.1%    year 31-40 +0.3%    year 41-50 +0.4%
+  less than we take  both, 25 years late           year 1-10 +0.0%    year 11-20 +0.0%    year 21-30 -1.0%    year 31-40 -0.7%    year 41-50 -0.0%
+  less than we take  late, but gently              year 1-10 +0.0%    year 11-20 +0.0%    year 21-30 -0.7%    year 31-40 -0.1%    year 41-50 +0.0%
+  enough             officials                     year 1-10 -0.4%    year 11-20 -0.1%    year 21-30 +0.0%    year 31-40 -0.0%    year 41-50 -0.0%
+  enough             neighbours                    year 1-10 -0.2%    year 11-20 -0.0%    year 21-30 -0.0%    year 31-40 +0.0%    year 41-50 +0.0%
+  enough             both                          year 1-10 -0.4%    year 11-20 -0.0%    year 21-30 +0.0%    year 31-40 +0.0%    year 41-50 -0.0%
+  enough             both, 25 years late           year 1-10 +0.0%    year 11-20 +0.0%    year 21-30 -0.0%    year 31-40 -0.0%    year 41-50 -0.0%
+  enough             late, but gently              year 1-10 +0.0%    year 11-20 +0.0%    year 21-30 -0.0%    year 31-40 -0.0%    year 41-50 -0.0%
+
+DOES THE SAFETY NET MATTER FOR NATURE? Nature alive in the last ten years, change from Swedish-like, points
+  no limits     hardly any safety net       +13.5 (+1.8 to +50.3)   goods -21%
+  no limits     job guarantee                 -1.3 (-6.5 to +0.2)   goods +4%
+  no limits     basic income                 +8.6 (+1.2 to +34.0)   goods -5%
+  officials     hardly any safety net        +6.5 (+0.4 to +20.8)   goods -23%
+  officials     job guarantee                 -0.6 (-1.7 to +0.4)   goods +5%
+  officials     basic income                 +3.2 (+0.2 to +19.8)   goods -7%
+  neighbours    hardly any safety net        +8.1 (+0.9 to +23.9)   goods -23%
+  neighbours    job guarantee                 -0.7 (-2.0 to +0.7)   goods +5%
+  neighbours    basic income                 +4.6 (+0.9 to +19.8)   goods -7%
+  both          hardly any safety net        +6.5 (+0.7 to +20.5)   goods -23%
+  both          job guarantee                 -0.6 (-1.7 to +0.2)   goods +5%
+  both          basic income                 +2.9 (+0.1 to +19.2)   goods -7%
+  Of those who would like to take more than the rules allow, how many do? All fifty years
+    Swedish-like             officials 11 (3 to 43)%   neighbours 51 (6 to 77)%   both 6 (1 to 30)%   
+    hardly any safety net    officials 25 (2 to 63)%   neighbours 64 (10 to 85)%   both 15 (2 to 52)%   
+    job guarantee            officials 10 (3 to 42)%   neighbours 48 (7 to 75)%   both 6 (1 to 27)%   
+    basic income             officials 8 (0 to 37)%   neighbours 40 (0 to 74)%   both 5 (0 to 27)%   
+
+WHICH NUMBERS MATTER MOST? Rank correlation with nature alive after fifty years
+  no limits     nature_room +0.70, thrift +0.46, nature_now +0.37, weather +0.15, nature_quick +0.15
+  neighbours    nature_room +0.70, thrift +0.51, nature_now +0.33, weather +0.16, nature_quick +0.13
+  both          nature_room +0.68, thrift +0.53, nature_now +0.32, weather +0.17, nature_slow +0.15

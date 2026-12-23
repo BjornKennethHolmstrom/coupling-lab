@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.10',
+		kind: 'discovery',
+		title: {
+			en: 'The typical case did not show the danger',
+			sv: 'Det typiska fallet visade inte faran'
+		},
+		text: {
+			en: 'Our first tables said that limits on what we take from nature hardly matter. In the typical case, goods were the same after fifty years with and without them. It was only when we asked how often things go badly wrong that we saw it: without limits, nature was ruined in a third of the cases, and with them never. The middle of a table is a good place to look for what usually happens. It is a poor place to look for what we cannot afford. Something else is missing too. In the model a forest is worth what we take from it. A forest is more than that, and no table of ours says so.',
+			sv: 'Våra första tabeller sa att gränser för vad vi tar från naturen knappt spelar någon roll. I det typiska fallet fanns det lika många varor efter femtio år med och utan dem. Först när vi frågade hur ofta det går riktigt illa såg vi det: utan gränser förstördes naturen i en tredjedel av fallen, och med dem aldrig. Mitten av en tabell är en bra plats att leta efter det som brukar hända. Den är en dålig plats att leta efter det vi inte har råd med. Något annat saknas också. I modellen är en skog värd det vi tar ur den. En skog är mer än så, och ingen tabell hos oss säger det.'
+		}
+	},
+	{
 		when: 'v0.9.3',
 		kind: 'mistake',
 		title: {

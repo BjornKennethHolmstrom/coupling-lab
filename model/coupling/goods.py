@@ -1,6 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
+from . import nature
 from .settings import NEED
 
 
@@ -28,8 +29,8 @@ def share_out(w):
 
     # what is produced
     private = float((w.wage * w.hours).sum()) * (1 + w.auto_level) * w.auto_hours
-    output = private + w.jg_essentials
-    most_essentials = 1.0 * private + w.jg_essentials
+    output = (private + w.jg_essentials) / w.goods_cost
+    most_essentials = (1.0 * private + w.jg_essentials) / w.goods_cost
     if w.supply_months > 0:
         most_essentials = min(most_essentials, (1 - s.supply_cut) * w.normal_essentials
                               + w.jg_essentials)
@@ -37,14 +38,21 @@ def share_out(w):
         most_essentials = min(most_essentials,
                               output - min(want_materials, s.materials_first * output))
 
-    # who gets it, in order of priority
     wanted = float(want_essentials.sum())
+    extras_wanted = float(want_extras.sum())
+    could_make = output
+    if s.nature:                             # is there enough nature for it?
+        goods = min(wanted + extras_wanted, output)
+        enough = nature.take(w, goods)
+        most_essentials = min(most_essentials, enough)
+        output -= goods - enough
+
+    # who gets it, in order of priority
     essentials = min(wanted, most_essentials)
     met = essentials / wanted if wanted > 0 else 1.0
     left = output - essentials
     investment = min(want_investment, left)
     left -= investment
-    extras_wanted = float(want_extras.sum())
     extras = min(extras_wanted, left)
     extras_met = extras / extras_wanted if extras_wanted > 0 else 1.0
 
@@ -62,6 +70,8 @@ def share_out(w):
     w.essentials_met_before = w.essentials_met
     w.essentials, w.essentials_met = essentials, met
     w.output, w.demand = output, wanted + want_investment + extras_wanted
+    # employers do not hire for goods that nature cannot give
+    w.nature_gap = (could_make - output) / max(could_make, 1e-9)
     w.goods_error = max(w.goods_error, essentials + investment + extras - output,
                         float(received.sum()) - essentials)
     w.productive_work = (essentials + investment) / (float(w.wage.mean()) * (1 + w.auto_level))

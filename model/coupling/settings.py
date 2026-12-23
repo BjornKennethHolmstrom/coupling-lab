@@ -145,6 +145,25 @@ NUMBERS = {
     "absent_share":       (0.6, "share of their work that people miss when ill or exhausted"),
     "ill_at_work":        (0.25, "how much recovery slows when one goes to work ill"),
     "leave_absent":       (0.03, "extra chance per month of losing the job when away ill"),
+
+    # --- living nature (v0.10), only used if `nature` is on -----------------------------------
+    # from 0 (worn out) to 1 (untouched); there are two kinds of it, see nature.py
+    "nature_now":         (0.5, "how alive nature is at the start"),
+    "nature_room":        (1.0, "what it can give at its best, compared with what we take today"),
+    "nature_quick":       (0.3, "how fast waters and pastures recover, share per year"),
+    "nature_slow":        (0.05, "how fast forests and soils recover, share per year"),
+    "nature_tips":        (0.2, "below this, recovery becomes weaker and weaker"),
+    "nature_reach":       (2.0, "the most that can be taken, compared with what nature can bear"),
+    "nature_work":        (0.06, "share of the cost of goods that is work to get things from "
+                                 "nature"),
+    "nature_need":        (0.6, "the least nature that goods can be made with (now = 1)"),
+    "swap_work":          (0.2, "extra work to make goods with less nature"),
+    "thrift":             (0.01, "how much less nature the same goods take, per year"),
+    "weather":            (0.2, "how much good and bad years differ"),
+    "misjudge":           (0.2, "how wrong people are about how alive nature is"),
+    "official_watch":     (0.5, "chance that officials notice someone who takes too much"),
+    "neighbour_watch":    (0.5, "... that neighbours do, if they all keep to the rules"),
+    "need_breaks":        (0.3, "how much more tempting it is when one is not secure oneself"),
 }
 
 CHOICES = {
@@ -235,6 +254,10 @@ CHOICES = {
     "commons_members_only": False,   # only contributors may use them
     "materials_first": 0.0,       # share of output reserved for commons before essentials
     "rationing": "equal",         # shortages shared "equal"ly or by "money"
+    # --- living nature ----------------------------------------------------------------------------
+    "nature": False,              # can it be used up, and recover?
+    "nature_rule": "none",        # limits on use, kept by "officials", by "neighbours" or "both"
+    "gentle_limits": False,       # do the limits let nature recover slowly?
     # --- automation -----------------------------------------------------------------------------
     "automation": 0.0,            # productivity gain by the end of the run
     "automation_months": 120,     # months over which it arrives (after the first two years)

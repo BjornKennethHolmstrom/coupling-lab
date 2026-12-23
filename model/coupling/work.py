@@ -106,5 +106,6 @@ def adjust_jobs(w, left, found, started):
 
 def follow_demand(w):
     """Employers hire more when demand exceeds output, and less when it falls short."""
-    change = 1 + w.s.hiring_speed * np.clip(w.excess_demand, -0.2, 0.2)
+    change = 1 + w.s.hiring_speed * np.clip(
+        w.excess_demand if w.nature_gap == 0 else -w.nature_gap, -0.2, 0.2)
     w.labour_demand = float(np.clip(w.labour_demand * change, 0.5, 1.5))
