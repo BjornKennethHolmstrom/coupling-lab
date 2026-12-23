@@ -6,6 +6,8 @@ be applied for, are not counted by the authorities, and keep less to limits set 
 """
 import numpy as np
 
+from .changeover import by_rules
+
 HIGH = 0.6                                # "high or moderately high": 6 to 10 on a scale to 10
 BAD_NEWS = 0.5                            # nature less alive than this is bad news
 NEWS = {"open": (0.02, 0.15), "vague": (-0.05, 0.09)}       # trust, and people less willing,
@@ -63,6 +65,7 @@ def month(w):
         tell(w)
 
 
+@by_rules
 def checked(w):
     """People without a job who have to show that they do as they are told."""
     return (w.s.must_search and w.s.benefit > 0) * (

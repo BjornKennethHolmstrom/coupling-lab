@@ -5,7 +5,10 @@ keep most of their pay. Without it they choose: stay at home and lose it, or, if
 afford that, go to work ill, which makes them slower to recover."""
 import numpy as np
 
+from .changeover import by_rules
+
 AFFORD = 1.0                            # months of need saved that make it possible to stay home
+ENOUGH = 0.78                           # ... and the share of the pay that does, without savings
 
 
 def start(w):
@@ -19,13 +22,19 @@ def after_work(w):
     if not s.sick_leave:
         return
     ill = w.employed & w.unwell & ~w.on_leave
-    can_stay = (s.absence_pay > 0) | (w.savings >= AFFORD * w.price)
+    can_stay = can_stay_home(w)
     w.works_ill = ill & ~can_stay
     w.absent = np.where(ill & can_stay, s.absent_share * w.hours, 0.0)
     w.sick_leave_pay = w.wage * w.auto_wages * w.wage_level * w.absent
     w.hours = w.hours - w.absent
 
 
+@by_rules
+def can_stay_home(w):
+    return w.savings >= AFFORD * w.price * max(0.0, 1 - w.s.absence_pay / ENOUGH)
+
+
+@by_rules
 def risk_of_losing_job(w):
     """Being away is a reason to lose the job, unless the law protects it."""
     s = w.s

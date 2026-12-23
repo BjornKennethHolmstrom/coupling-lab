@@ -215,10 +215,6 @@ export const next = [
 		sv: 'Vad varje uppsättning regler gör med naturen den lever av.'
 	},
 	{
-		en: 'The way from one system to another: in steps or all at once.',
-		sv: 'Vägen från ett system till ett annat: steg för steg eller allt på en gång.'
-	},
-	{
 		en: 'Children as people, and what crowded homes and tired parents do across generations.',
 		sv: 'Barn som människor, och vad trånga hem och trötta föräldrar gör över generationer.'
 	},

@@ -3,6 +3,7 @@ import numpy as np
 
 from . import care
 from . import people as p
+from .changeover import apply, by_rules
 
 
 def start(w):
@@ -12,6 +13,7 @@ def start(w):
     w.caring = np.zeros(n)                   # burden of supporting relatives
 
 
+@by_rules
 def must_seek(w):
     """People who have to look for work to get support, though hardly any of it fits them."""
     s = w.s
@@ -24,8 +26,7 @@ def health(w):
     """Stress wears health down; health care speeds up recovery."""
     s = w.s
     w.has_care = np.zeros(w.n, bool)
-    for rule in w.rules["health"]:
-        rule.apply(w)
+    apply(w, "health")
     w.bad_job_strain = np.where(w.employed, w.hours * w.auto_hours
                                 * np.clip(0.45 - w.job_fit, 0, None), 0.0)
     unwillingly_jobless = ~w.employed & ~w.in_jg & ((w.path == p.SEEKING) | ~w.secure())

@@ -50,7 +50,7 @@ def thirty_years(regime, seed, share=None, delay=0, every=1, error=None):
     share_left, seen = np.zeros(MONTHS), None
     for month in range(MONTHS):
         room = (FULL + 8 * np.sin(2 * np.pi * month / 12)
-                - 20 * np.sin(2 * np.pi * month / 240))              # seasons, and a slow decline
+                - 20 * np.sin(2 * np.pi * month / 240))              # seasons, and a slow swing
         past.append(stock.sum())
         if month % every == 0:
             seen = max(past[max(0, month - delay)] + r.normal(0, error), 0.1)

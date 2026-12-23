@@ -168,9 +168,11 @@ SEEING = ["nature_shrinks", "rosy", "above_advice", "quota_filled", "gov_error",
 TRUST = ["trust_level", "trust_return", "trust_let_down", "trust_lost_job", "trust_checked",
          "trust_refused", "trust_hard_times", "trust_spreads", "trust_scar", "stays_away",
          "trust_rules", "trust_betrayed", "found_out"]
+CHANGE = ["change_errors", "change_learning", "change_scale", "relief", "relief_reach",
+          "relief_calms"]
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST] \
+            + NATURE + LEAVES + SEEING + TRUST + CHANGE] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

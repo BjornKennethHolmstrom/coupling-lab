@@ -3,6 +3,44 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.11.2',
+		question: {
+			en: 'How does a society get from one system to another?',
+			sv: 'Hur kommer ett samhälle från ett system till ett annat?'
+		},
+		finding: {
+			en: 'Until now we have compared societies that were already finished. This time people lived through the change. One society with hardly any safety net built one like Sweden’s. Another, with rules like Sweden’s, brought in a basic income. Some did it all at once, some in ten small steps, some in one place at a time. All at once gave the most security over thirty years, because nobody had to wait. But ten steps came close if they began with the right thing: health care for everyone, and an end to demanding that the ill look for work. The greatest danger was giving up. A new safety net costs the most at the beginning, when many are already ill and without work, and prices rose fast. A government that turned back when it saw this threw away nearly every reform, although almost all of them would have worked. And the opposite is slow to show: when a safety net was taken away, half of the harm came only after six years.',
+			sv: 'Hittills har vi jämfört samhällen som redan var färdiga. Den här gången fick människor leva genom själva förändringen. Ett samhälle med knappt något skyddsnät byggde ett som liknar Sveriges. Ett annat, med regler som liknar Sveriges, införde basinkomst. Några gjorde allt på en gång, några i tio små steg, några på en plats i taget. Allt på en gång gav mest trygghet över trettio år, eftersom ingen behövde vänta. Men tio steg kom nära om de började med rätt sak: vård för alla, och att den som är sjuk slipper söka jobb. Den största faran var att ge upp. Ett nytt skyddsnät kostar som mest i början, när många redan är sjuka och utan arbete, och priserna steg fort. En regering som vände om när den såg det kastade bort nästan varje reform, fast nästan alla skulle ha fungerat. Och motsatsen syns sent: när ett skyddsnät togs bort kom hälften av skadan först efter sex år.'
+		},
+		details: {
+			en: [
+				'We wrote down seven predictions first. Four came true or mostly true, three were wrong. They are kept with the code.',
+				'Building a safety net, out of 100 people, average over thirty years: 64 secure without any reform, 91 with all at once, 87 in ten steps, 90 if the steps begin with the protections and 85 if they end with them.',
+				'From Swedish-like rules to a basic income: 95 secure without reform, more than 99 with all at once, 99 in ten steps. This is a full basic income. Taxes settle around 60%, and 73 of 100 are in work instead of 85. In 4 to 6 of 100 simulated societies prices and taxes ran away and the economy tipped over.',
+				'When payments change, some of them fail at first. In Britain almost half of the first payments of Universal Credit were not in full and on time in early 2017, and one in ten three years later. We built that in. It hurt people, but waiting ten years hurt more.',
+				'If a government turned back when prices rose by more than 8% in a year, 95 of 100 new safety nets were given up. If it waited until the third year, 15 were. If taxes were raised to pay for the start, prices rose by 4% a year instead of 15, and more than half of the reforms survived even an impatient government.',
+				'So the first difficult years do not tell a good reform from a bad one. But for a full basic income the brake was useful: it saved the few societies that would have tipped over.',
+				'What about volunteers who help while people wait, like food banks? [Governance as Engineering](https://www.bjornkennethholmstrom.org/syntheses) warns that a way around a problem can take away the pressure to solve it. In our model volunteers did more good than harm, unless they calmed the call for reform by half or more. If they also told others what they saw, they did good nearly every time.',
+				'How much such help calms people we do not know. We borrowed from experiments about climate, where an easy measure made fewer people want the one that mattered more, except when they were told how little the easy one did.',
+				'Almost all politics is missing. Nobody loses power, nobody votes, and nobody works against the reform. That may be the best reason for small steps, or for being quick.'
+			],
+			sv: [
+				'Vi skrev först ner sju förutsägelser. Fyra slog in helt eller till största delen, tre var fel. De finns sparade tillsammans med koden.',
+				'Att bygga ett skyddsnät, av 100 människor, i genomsnitt över trettio år: 64 trygga utan någon reform, 91 med allt på en gång, 87 i tio steg, 90 om stegen börjar med skydden och 85 om de slutar med dem.',
+				'Från regler som liknar Sveriges till basinkomst: 95 trygga utan reform, mer än 99 med allt på en gång, 99 i tio steg. Det gäller en full basinkomst. Skatten hamnar kring 60 %, och 73 av 100 arbetar i stället för 85. I 4 till 6 av 100 simulerade samhällen skenade priser och skatter och ekonomin tippade över.',
+				'När utbetalningar läggs om går en del av dem fel i början. I Storbritannien kom nästan hälften av de första utbetalningarna av Universal Credit inte i tid och i rätt storlek i början av 2017, och en av tio tre år senare. Det har vi byggt in. Det skadade människor, men att vänta i tio år skadade mer.',
+				'Om en regering vände om när priserna steg med mer än 8 % på ett år gavs 95 av 100 nya skyddsnät upp. Om den väntade till det tredje året var det 15. Om skatten höjdes för att betala för starten steg priserna med 4 % om året i stället för 15, och mer än hälften av reformerna överlevde även en otålig regering.',
+				'De första svåra åren skiljer alltså inte en bra reform från en dålig. Men för en full basinkomst var bromsen till nytta: den räddade de få samhällen som skulle ha tippat över.',
+				'Och frivilliga som hjälper medan människor väntar, som matbanker? [Governance as Engineering](https://www.bjornkennethholmstrom.org/syntheses) varnar för att en väg runt ett problem kan ta bort trycket att lösa det. I vår modell gjorde de frivilliga mer nytta än skada, om de inte dämpade kravet på reform med hälften eller mer. Om de också berättade för andra vad de såg gjorde de nytta nästan varje gång.',
+				'Hur mycket sådan hjälp dämpar vet vi inte. Vi lånade från experiment om klimatet, där en enkel åtgärd fick färre att vilja ha den som betydde mer, utom när de fick veta hur lite den enkla gjorde.',
+				'Nästan all politik saknas. Ingen förlorar makt, ingen röstar och ingen arbetar emot reformen. Det kan vara det bästa skälet för små steg, eller för att vara snabb.'
+			]
+		},
+		figure: 'v0.11.2/v0112_change.png',
+		code: 'model/changing_systems.py',
+		results: 'results/v0.11.2/v0112_results.txt'
+	},
+	{
 		version: 'v0.11.1',
 		question: {
 			en: 'Can an institution be caught in distrust?',

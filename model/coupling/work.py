@@ -3,6 +3,7 @@ import numpy as np
 
 from . import people as p
 from . import shocks, sickness
+from .changeover import by_rules
 
 
 def start(w):
@@ -27,17 +28,25 @@ def leave_jobs(w):
     return lost | quits
 
 
+@by_rules
+def pushed(w):
+    """Do requirements make people search harder?"""
+    s = w.s
+    if s.benefit <= 0 or not s.must_search:
+        return np.ones(w.n)
+    claiming = (w.savings < s.savings_limit * w.price) & (w.jobless_months >= s.benefit_wait)
+    if s.insurance:
+        claiming |= w.insured & (w.insurance_length > 0)
+    return 1 + s.search_push * claiming
+
+
 def find_jobs(w):
     """Job-seekers compete for the open jobs in their region."""
     s = w.s
     seeking = ~w.employed & (w.path == p.SEEKING)
     effort = np.where(w.was_secure & (w.response == p.SEARCH_LESS), 0.6, 1.0)
     effort = effort * np.where(w.was_secure & (w.response == p.SEARCH_BETTER), 1.3, 1.0)
-    if s.benefit > 0 and s.must_search:         # do requirements make people search harder?
-        claiming = (w.savings < s.savings_limit * w.price) & (w.jobless_months >= s.benefit_wait)
-        if s.insurance:
-            claiming |= w.insured & (w.insurance_length > 0)
-        effort = effort * (1 + s.search_push * claiming)
+    effort = effort * pushed(w)
     effort = effort * (1 - s.illness_lock * w.locked)        # trying a job may cost the support
     effort = effort * (1 - s.public_lock * w.in_jg)
     chance = np.clip(s.job_search * (w.capacity * w.health) * effort * w.job_luck, 0, 1)

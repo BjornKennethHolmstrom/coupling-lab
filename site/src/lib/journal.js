@@ -2,6 +2,30 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.11.2',
+		kind: 'discovery',
+		title: {
+			en: 'The worst moment to judge',
+			sv: 'Den sämsta stunden att döma'
+		},
+		text: {
+			en: 'We gave a government a sensible rule: if prices run away, stop and go back. It seemed only responsible. Then we counted, and 95 of 100 new safety nets were gone, almost all of them reforms that would have worked. What the government saw was real. The first years were expensive, because it had begun to help everyone who had gone without help for so long. It took the cost of an old neglect for a fault in the new. The other journey was the mirror image. When we took a safety net away, the first year looked almost fine, since people still had their savings and their health to live on. So one year is a poor judge in both directions: what heals looks bad, and what harms looks bearable. The rule was not foolish either. A few societies with a full basic income did run into the ditch, and there it saved them. We do not know how to tell the two apart while it happens. That may be the question to take with us.',
+			sv: 'Vi gav en regering en förnuftig regel: om priserna skenar, stanna och gå tillbaka. Det verkade bara ansvarsfullt. Sedan räknade vi, och 95 av 100 nya skyddsnät var borta, nästan alla reformer som skulle ha fungerat. Det som regeringen såg var verkligt. De första åren var dyra, eftersom den hade börjat hjälpa alla dem som hade varit utan hjälp så länge. Den tog kostnaden för en gammal försummelse för ett fel i det nya. Den andra resan var spegelbilden. När vi tog bort ett skyddsnät såg det första året nästan bra ut, eftersom människor fortfarande hade sparpengar och hälsa att leva på. Ett år är alltså en dålig domare åt båda hållen: det som läker ser illa ut, och det som skadar ser uthärdligt ut. Regeln var inte dum heller. Några få samhällen med full basinkomst körde verkligen i diket, och där räddade den dem. Vi vet inte hur man skiljer de två åt medan det pågår. Kanske är det den frågan vi ska ta med oss.'
+		}
+	},
+	{
+		when: 'v0.11.2',
+		kind: 'mistake',
+		title: {
+			en: 'A valley that was not there',
+			sv: 'En dal som inte fanns'
+		},
+		text: {
+			en: 'For a while we had a dramatic result. The first steps of a reform made things worse, as if there were a valley between the old system and the new, which one had to leap across or fall into. It would have made a good story. But when we looked for the reason, we found a line in our own code: in the model everyone stayed at home when ill as soon as there was any sick pay at all, even if it was too small to live on. It had never mattered before, since the pay had always been either whole or none. Nobody had asked what happens in between. Once people could weigh whether they could afford to stay at home, most of the valley disappeared. What is left is less dramatic: two steps out of ten often change nothing at all.',
+			sv: 'Ett tag hade vi ett dramatiskt resultat. De första stegen i en reform gjorde saker sämre, som om det fanns en dal mellan det gamla systemet och det nya, som man måste hoppa över eller falla ner i. Det hade blivit en bra berättelse. Men när vi letade efter orsaken hittade vi en rad i vår egen kod: i modellen stannade alla hemma när de var sjuka så fort det fanns någon sjukpenning alls, även om den var för liten att leva på. Det hade aldrig spelat någon roll förut, eftersom ersättningen alltid hade varit hel eller ingen. Ingen hade frågat vad som händer däremellan. När människor fick väga om de hade råd att stanna hemma försvann det mesta av dalen. Det som är kvar är mindre dramatiskt: två steg av tio förändrar ofta ingenting alls.'
+		}
+	},
+	{
 		when: 'v0.11.1',
 		kind: 'discovery',
 		title: {

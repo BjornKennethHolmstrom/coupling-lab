@@ -180,6 +180,16 @@ NUMBERS = {
     "trust_rules":        (0.30, "how much trust moves people to keep to limits on nature"),
     "found_out":          (0.10, "chance each year that hidden news comes out"),
 
+    # --- from one system to another (v0.11.2) ---------------------------------------------------
+    "change_errors":      (0.0, "share of new payments that fail at first when rules change"),
+    "change_learning":    (0.35, "how much smaller that share becomes with each year"),
+    "change_scale":       (0.5, "is a small change less risky than a big one? 0 = no, 1 = in "
+                                "proportion"),
+    "relief":             (0.0, "share of what people lack that volunteers cover"),
+    "relief_reach":       (0.5, "share of those in need who come for such help"),
+    "relief_calms":       (0.0, "how much less reform people call for when everyone in need gets "
+                                "such help"),
+
     # --- what institutions see (v0.11) --------------------------------------------------------
     "rosy":               (0.0, "how much officials overestimate nature, most where it is worn"),
     "above_advice":       (0.0, "how much higher limits are set than the advice"),

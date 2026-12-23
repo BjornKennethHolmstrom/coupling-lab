@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import government, hearts, leaves
+from . import changeover, government, hearts, leaves
 from . import people as p
 from .settings import NEED
 
@@ -90,17 +90,14 @@ def pay_people(w):
     # support, by the rules of this society
     w.support = np.zeros(n)
     w.on_sick_pay = np.zeros(n, bool)
-    for rule in w.rules["support"]:
-        rule.apply(w)
+    changeover.apply(w, "support")
     if w.trial_pay.any():                    # a trial of money without conditions, for some
         trial = w.trial_pay * w.need_indexed
         w.support = trial + (w.support if w.trial_on_top else np.maximum(0, w.support - trial))
     hearts.pay(w)                            # helpers paid by the care currency
     leaves.pay(w)                            # rewards for sparing nature, and shares of charges
     # who has support that depends on being unwell, and nothing safe to fall back on?
-    by_illness = w.on_sick_pay | (s.must_search and s.exempt_unwell and s.benefit > 0)
-    w.locked = (~w.employed & ~w.in_jg & w.unwell & (w.support > 0) & by_illness
-                & ~p.safe_without_job(w) & (s.grace_months == 0))
+    w.locked = locked(w)
     w.support[w.barred_months > 0] = 0
     w.barred_months = np.maximum(0, w.barred_months - 1)
     w.support_cost = w.support.sum()
@@ -109,8 +106,18 @@ def pay_people(w):
     w.gifts_from_savings = 0.0
     for rule in w.rules["family"]:
         rule.apply(w)
+    changeover.volunteers(w)                 # help from people who are not relatives
     w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits
                 + dividend + interest + w.nature_income)
+
+
+@changeover.by_rules
+def locked(w):
+    """Would they lose their support by getting well?"""
+    s = w.s
+    by_illness = w.on_sick_pay | (s.must_search and s.exempt_unwell and s.benefit > 0)
+    return (~w.employed & ~w.in_jg & w.unwell & (w.support > 0) & by_illness
+            & ~p.safe_without_job(w) & (s.grace_months == 0))
 
 
 def balance_budgets(w):

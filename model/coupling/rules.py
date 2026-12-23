@@ -34,8 +34,10 @@ class Rule:
     else_effect: Optional[Callable] = None     # and to those who don't
     paperwork: float = 0.0              # 0 = automatic, 1 = very demanding
 
-    def apply(self, w):
+    def apply(self, w, only=None):
         people = self.applies_to(w)
+        if only is not None:            # these rules are only for some (see changeover.py)
+            people = people & only
         if self.paperwork > 0:          # some never get through the paperwork
             burden = w.form_trouble * self.paperwork * w.s.paperwork_burden
             people = people & (w.luck.paperwork >= burden)

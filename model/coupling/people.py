@@ -2,6 +2,7 @@
 import numpy as np
 
 from . import care
+from .changeover import by_rules
 from .settings import NEED, RENT
 
 # How people without a job, but with secure basics, tend to respond
@@ -61,6 +62,7 @@ def create(w):
     w.misfit = w.calling | (w.talent_fit < 0.35)
 
 
+@by_rules
 def income_at(w, hours):
     """What each person would have to live on if they worked these hours."""
     s = w.s
@@ -154,6 +156,7 @@ def choose_paths(w):
     w.trained |= train
 
 
+@by_rules
 def safe_without_job(w):
     """Would this person manage after quitting? (a guarantee, or three months of savings)"""
     s = w.s

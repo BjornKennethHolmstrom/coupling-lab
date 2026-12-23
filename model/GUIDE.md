@@ -55,11 +55,13 @@ python3 seeing_late.py       # what happens when institutions see late? (v0.11)
 python3 paper_four_again.py  # why did the state do worst in Paper IV? One change at a time (v0.11)
 python3 trusting.py          # can an institution be caught in distrust? (v0.11.1)
 python3 paper_thirteen_again.py  # when does Paper XIII's trap appear? (v0.11.1)
+python3 changing_systems.py  # how does a society get from one system to another? (v0.11.2)
+python3 paper_nine_again.py  # is a way around the real problem a trap? (v0.11.2)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. `relief=0.5` lets volunteers cover half of what people lack. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 

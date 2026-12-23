@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, care, commons, goods, government, hearts, homes, judging, leaves, \
-    money, nature, people, shocks, sickness, trust, wellbeing, work
+from . import automation, care, changeover, commons, goods, government, hearts, homes, judging, \
+    leaves, money, nature, people, shocks, sickness, trust, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -47,6 +47,7 @@ class World:
         nature.start(self)
         government.start(self)
         trust.start(self)
+        changeover.start(self)
         work.start(self)
         shocks.start(self)
         self.rules = rules_for(s)
@@ -127,19 +128,10 @@ class World:
     def meet_requirements(self):
         """Proving that one searches takes energy and patience with paperwork."""
         self.sanctioned = np.maximum(0, self.sanctioned - 1)
-        chance = 1 / (1 + np.exp(-12 * (self.capacity - 0.5)))
-        chance = chance * (1 - self.form_trouble * 0.6)
-        chance = 1 - self.s.search_demands * (1 - chance)
-        self.complied = self.luck.comply < np.where(self.path == people.SEEKING, chance, 0.0)
         self.unwell = (self.health < self.line[:, 2]) | (self.capacity < self.line[:, 3])
         self.grace_left = np.where(self.unwell, self.s.grace_months,
                                    np.maximum(0, self.grace_left - 1))
-        if self.s.exempt_unwell:
-            self.complied |= (self.unwell | (self.grace_left > 0)) & (self.not_ill_enough == 0)
-        self.complied |= self.exempt
-        if self.s.other_ways_count:
-            self.complied |= self.may_plan & np.isin(self.path, [people.ON_OWN_PATH,
-                                                                 people.TRAINING])
+        self.complied = satisfied(self)
 
     # ----- how people are doing --------------------------------------------------------------
     def secure(self):
@@ -168,3 +160,18 @@ class World:
         in_work = (np.abs(self.hours - self.hours_if_free) < 1e-9) & (self.job_fit >= 0.4)
         out = (self.path != people.SEEKING) & self.secure()
         return np.where(self.employed, in_work, out)
+
+
+@changeover.by_rules
+def satisfied(w):
+    """Does each person do what the authorities ask of those who look for work?"""
+    chance = 1 / (1 + np.exp(-12 * (w.capacity - 0.5)))
+    chance = chance * (1 - w.form_trouble * 0.6)
+    chance = 1 - w.s.search_demands * (1 - chance)
+    complied = w.luck.comply < np.where(w.path == people.SEEKING, chance, 0.0)
+    if w.s.exempt_unwell:
+        complied |= (w.unwell | (w.grace_left > 0)) & (w.not_ill_enough == 0)
+    complied |= w.exempt
+    if w.s.other_ways_count:
+        complied |= w.may_plan & np.isin(w.path, [people.ON_OWN_PATH, people.TRAINING])
+    return complied
