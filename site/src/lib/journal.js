@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.9.1',
+		kind: 'direction',
+		title: {
+			en: 'We tested an idea of our own',
+			sv: 'Vi prövade en egen idé'
+		},
+		text: {
+			en: 'Until now we had tested other people’s institutions. This time it was our own, a currency for care that we had written about at length but never tried. It did not come out as we had wished. Paying part of a basic income in Hearts looked generous on paper and worked mostly like a cut in the model. The frameworks do have a rule that would stop it, and now there is a reason to take that rule seriously. What remains is smaller and perhaps sturdier: extra help for those who carry most, given by neighbours who are properly paid, beside public care. An idea one loves deserves a hard test more than any other.',
+			sv: 'Hittills hade vi prövat andras institutioner. Den här gången var det vår egen, en valuta för omsorg som vi hade skrivit mycket om men aldrig prövat. Det gick inte som vi hade önskat. Att betala en del av en basinkomst i Hearts såg generöst ut på papperet och fungerade mest som en nedskärning i modellen. Ramverken har en regel som skulle stoppa det, och nu finns det skäl att ta den regeln på allvar. Det som återstår är mindre och kanske stadigare: extra hjälp till dem som bär mest, från grannar som får ordentligt betalt, bredvid den offentliga omsorgen. En idé man älskar förtjänar ett hårt prov mer än någon annan.'
+		}
+	},
+	{
 		when: 'v0.9',
 		kind: 'discovery',
 		title: {

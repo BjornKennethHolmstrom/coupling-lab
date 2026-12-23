@@ -154,7 +154,10 @@ JUDGING = ["calling_share", "stress_judged", "judge_noise", "judge_cost",
 CARE = ["child_home", "kin_rate", "ill_need", "squeeze", "slack", "stress_double",
         "stress_worry", "career_cost", "preschool_cost",
         "elder_care_cost"]                                           # in unpaid_care.py
-SEARCHED = [k for k in NUMBERS if k not in ["productivity"] + HOMES + JUDGING + CARE] \
+HEARTS = ["hand_over", "asks_for_help", "volunteers", "volunteer_hours", "hearts_take",
+          "hearts_trust", "hearts_quality", "hearts_rate", "hearts_running"]   # care_currency.py
+SEARCHED = [k for k in NUMBERS
+            if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

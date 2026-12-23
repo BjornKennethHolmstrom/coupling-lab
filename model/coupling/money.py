@@ -1,6 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
+from . import hearts
 from . import people as p
 from .settings import NEED
 
@@ -92,6 +93,7 @@ def pay_people(w):
     if w.trial_pay.any():                    # a trial of money without conditions, for some
         trial = w.trial_pay * w.need_indexed
         w.support = trial + (w.support if w.trial_on_top else np.maximum(0, w.support - trial))
+    hearts.pay(w)                            # helpers paid by the care currency
     # who has support that depends on being unwell, and nothing safe to fall back on?
     by_illness = w.on_sick_pay | (s.must_search and s.exempt_unwell and s.benefit > 0)
     w.locked = (~w.employed & ~w.in_jg & w.unwell & (w.support > 0) & by_illness
@@ -104,7 +106,8 @@ def pay_people(w):
     w.gifts_from_savings = 0.0
     for rule in w.rules["family"]:
         rule.apply(w)
-    w.income = w.earnings + w.support + w.from_kin - w.to_kin + w.profits + dividend + interest
+    w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits
+                + dividend + interest)
 
 
 def balance_budgets(w):
@@ -122,8 +125,8 @@ def balance_books(w):
     spent = float(w.income.sum()) - saved
     firms = spent + w.materials_cost - w.private_wages - float(w.profits.sum())
     w.firm_cash += spent + w.materials_cost - w.private_wages
-    w.deficit = (w.support_cost + w.jg_cost - w.tax_income + w.materials_cost
-                 + w.interest_cost)
+    w.deficit = (w.support_cost + w.jg_cost + w.hearts_money_cost - w.tax_income
+                 + w.materials_cost + w.interest_cost)
     size = max(1.0, abs(w.deficit), w.n * w.price)
     households = saved - w.gifts_from_savings        # gifts to relatives are no new money
     w.books_error = max(w.books_error, abs(households + firms - w.deficit) / size)

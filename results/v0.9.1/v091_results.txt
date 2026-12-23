@@ -1,0 +1,110 @@
+Coupling model v0.9.1: a local currency for care (Hearts), next to plain public care
+200 combinations of numbers that fit Sweden, six trials and the care figures, each with its own
+guess about Hearts; 2000 people. Simulated. Medians, with the middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  the same with Hearts: books balance to 2e-15, goods used beyond goods made 9e-13
+
+WHERE DO THE HEARTS GO? Hours a week per adult
+                               handed out                  used  used, %  helpers by jobless for credits  saved, months
+  to everyone                        0.80   0.38 (0.20 to 0.55)      48%     5.2%        33%        0.4%             99
+  to everyone, passed on             0.80   0.54 (0.20 to 0.77)      67%     5.6%        32%        0.4%             64
+  to carers                          0.80   0.47 (0.20 to 0.72)      59%     5.5%        32%        0.4%             70
+  to those who carry most            0.80   0.45 (0.20 to 0.71)      57%     5.5%        32%        0.4%             75
+  to carers, pay kept                0.80   0.54 (0.29 to 0.74)      67%     7.0%        46%        0.2%             57
+  ... 30% of pay in money            0.80   0.34 (0.13 to 0.68)      43%     3.3%        43%        0.6%            144
+  ... no money, only credits         0.80   0.00 (0.00 to 0.01)       0%     0.2%        45%      100.0%            162
+  Hearts and public care             0.80   0.52 (0.30 to 0.72)      66%     7.1%        46%        0.2%             59
+  to everyone, 0.5% decay            0.80   0.35 (0.20 to 0.50)      44%     5.1%        33%        0.4%             68
+  ... 30% of it in Hearts            5.24   0.77 (0.30 to 1.29)      14%     7.2%        44%        0.4%            142
+  helpers = share of adults who help in a month; saved = months of handing out that lie unused
+
+WHO IS HELPED? Hours of care a week taken over by others
+  to everyone                 helps a relative much   +1.5 (+0.6 to +2.5); parent who does most  +0.8 (+0.5 to +1.3)
+  to everyone, passed on      helps a relative much   +1.8 (+0.7 to +3.0); parent who does most  +1.5 (+0.6 to +2.2)
+  to carers                   helps a relative much   +1.5 (+0.7 to +2.9); parent who does most  +1.3 (+0.6 to +2.3)
+  to those who carry most     helps a relative much   +2.1 (+0.7 to +5.3); parent who does most  +1.4 (+0.6 to +2.3)
+  to carers, pay kept         helps a relative much   +1.7 (+0.8 to +3.1); parent who does most  +1.5 (+0.8 to +2.3)
+  ... 30% of pay in money     helps a relative much   +1.2 (+0.4 to +2.7); parent who does most  +1.0 (+0.4 to +1.9)
+  ... no money, only credits  helps a relative much   +0.0 (+0.0 to +0.0); parent who does most  +0.0 (+0.0 to +0.0)
+  more public elder care      helps a relative much   +7.1 (+6.3 to +7.7); parent who does most  +0.3 (+0.2 to +0.4)
+  Hearts and public care      helps a relative much  +8.7 (+7.2 to +11.0); parent who does most  +2.0 (+1.2 to +3.0)
+  to everyone, 0.5% decay     helps a relative much   +1.3 (+0.6 to +2.2); parent who does most  +0.8 (+0.4 to +1.1)
+  basic income in money       helps a relative much   +0.1 (-0.2 to +0.3); parent who does most  +0.5 (+0.2 to +1.0)
+  ... 30% of it in Hearts     helps a relative much   +2.6 (+1.0 to +5.5); parent who does most  +2.3 (+1.0 to +4.1)
+  ... 30% less, no Hearts     helps a relative much   +0.0 (-0.0 to +0.2); parent who does most  +0.1 (-0.0 to +0.3)
+
+WHAT ELSE CHANGES? From the Swedish-like society
+  to everyone
+      helps much: earnings +1.5 (-0.2 to +4.8)%, too long days -3.5 (-8.7 to -0.2), unwell -0.2 (-1.4 to +0.9)
+      everyone: secure +0.2 (-0.0 to +0.6), unwell -0.2 (-0.5 to +0.1), output +0.3 (-0.3 to +0.9)%, tax 14%
+  to everyone, passed on
+      helps much: earnings +1.7 (-0.2 to +5.6)%, too long days -3.4 (-9.5 to +0.2), unwell -0.3 (-1.7 to +0.9)
+      everyone: secure +0.3 (+0.0 to +0.9), unwell -0.2 (-0.6 to +0.1), output +0.4 (-0.5 to +1.3)%, tax 14%
+  to carers
+      helps much: earnings +1.5 (-0.9 to +4.5)%, too long days -3.1 (-8.2 to +0.5), unwell -0.3 (-1.6 to +0.7)
+      everyone: secure +0.3 (-0.0 to +0.8), unwell -0.2 (-0.6 to +0.1), output +0.4 (-0.4 to +1.3)%, tax 14%
+  to those who carry most
+      helps much: earnings +1.7 (-0.3 to +5.8)%, too long days -3.2 (-9.7 to +0.5), unwell -0.4 (-1.7 to +0.9)
+      everyone: secure +0.3 (+0.0 to +0.8), unwell -0.2 (-0.6 to +0.1), output +0.4 (-0.4 to +1.3)%, tax 14%
+  to carers, pay kept
+      helps much: earnings +1.5 (-0.5 to +5.0)%, too long days -3.7 (-9.2 to +0.5), unwell -0.4 (-1.7 to +0.5)
+      everyone: secure +0.3 (+0.0 to +1.0), unwell -0.3 (-0.8 to -0.0), output +0.5 (-0.3 to +1.5)%, tax 14%
+  ... 30% of pay in money
+      helps much: earnings +0.9 (-0.6 to +3.9)%, too long days -2.2 (-8.1 to +0.5), unwell -0.0 (-1.0 to +0.8)
+      everyone: secure +0.1 (-0.1 to +0.4), unwell -0.1 (-0.3 to +0.1), output +0.1 (-0.5 to +0.7)%, tax 13%
+  ... no money, only credits
+      helps much: earnings +0.0 (-0.1 to +0.1)%, too long days +0.0 (-0.3 to +0.0), unwell +0.0 (-0.1 to +0.1)
+      everyone: secure +0.0 (-0.0 to +0.0), unwell +0.0 (-0.0 to +0.0), output +0.0 (-0.1 to +0.0)%, tax 13%
+  more public elder care
+      helps much: earnings +6.8 (+2.3 to +13.3)%, too long days -15.1 (-25.6 to -6.0), unwell -0.2 (-1.9 to +0.8)
+      everyone: secure -0.0 (-0.2 to +0.1), unwell +0.0 (-0.2 to +0.2), output +0.2 (-0.1 to +0.6)%, tax 14%
+  Hearts and public care
+      helps much: earnings +8.4 (+3.3 to +18.2)%, too long days -18.4 (-28.6 to -8.9), unwell -0.5 (-2.7 to +0.8)
+      everyone: secure +0.4 (+0.0 to +1.0), unwell -0.3 (-0.8 to -0.0), output +0.7 (-0.2 to +1.8)%, tax 15%
+  to everyone, 0.5% decay
+      helps much: earnings +1.4 (-0.3 to +4.4)%, too long days -3.2 (-8.1 to -0.0), unwell -0.1 (-1.3 to +0.9)
+      everyone: secure +0.2 (-0.0 to +0.6), unwell -0.1 (-0.5 to +0.1), output +0.3 (-0.3 to +0.8)%, tax 14%
+  basic income in money
+      helps much: earnings -29.8 (-63.1 to -14.7)%, too long days -18.9 (-34.3 to -9.5), unwell -4.7 (-9.6 to +7.0)
+      everyone: secure +3.9 (-68.4 to +5.7), unwell -3.9 (-7.9 to +5.7), output -14.6 (-55.4 to -8.3)%, tax 62%
+  ... 30% of it in Hearts
+      helps much: earnings -11.0 (-22.5 to -3.3)%, too long days -14.9 (-25.9 to -7.5), unwell -2.9 (-7.5 to +0.6)
+      everyone: secure +1.3 (-0.6 to +3.2), unwell -2.1 (-4.9 to +0.2), output -7.9 (-12.3 to -2.4)%, tax 45%
+  ... 30% less, no Hearts
+      helps much: earnings -15.0 (-25.5 to -5.9)%, too long days -9.8 (-18.1 to -4.4), unwell -2.3 (-6.4 to +1.3)
+      everyone: secure +0.6 (-1.2 to +2.7), unwell -1.8 (-4.4 to +0.5), output -8.1 (-11.9 to -2.5)%, tax 43%
+
+WHAT DOES IT COST? Hours of relief for one month of basic need in public money
+                                all   if help is dear   if it is cheap
+  to everyone                    74                55              103
+  to carers                      73                55              100
+  to those who carry most        73                55              100
+  to carers, pay kept            71                54               98
+  ... 30% of pay in money       117                79              177
+  more public elder care         92                68              135
+  All public spending is counted: help, matching, public care and support. Dear and cheap =
+  the third of the combinations where we assumed the highest and the lowest price of an hour
+  Hearts that helpers have saved, in hours: to carers, pay kept 170 (40 to 362); ... 30% of pay in money 2862 (1795 to 3553)
+
+HEARTS AS PART OF A BASIC INCOME
+  basic income in money       secure 99.6 (21.7 to 100.0)%, homeless 0.00%, public money 1.03, helps much: relief +0.1 (-0.2 to +0.3);
+                              breaks down (secure below 85%) in 10% of the combinations
+  ... 30% of it in Hearts     secure 96.4 (93.4 to 98.3)%, homeless 0.75%, public money 0.84, helps much: relief +2.6 (+1.0 to +5.5);
+                              breaks down (secure below 85%) in 0% of the combinations
+  ... 30% less, no Hearts     secure 95.6 (92.6 to 97.8)%, homeless 0.88%, public money 0.81, helps much: relief +0.0 (-0.0 to +0.2);
+                              breaks down (secure below 85%) in 0% of the combinations
+
+WHICH GUESSES MATTER MOST? Rank correlation with hours used (Hearts to carers)
+  hearts_take         +0.66
+  asks_for_help       +0.38
+  hearts_rate         -0.13
+  hearts_running      -0.12
+  volunteer_hours     +0.08

@@ -3,6 +3,40 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.9.1',
+		question: {
+			en: 'Would a local currency for care help those who carry most?',
+			sv: 'Skulle en lokal valuta för omsorg hjälpa dem som bär mest?'
+		},
+		finding: {
+			en: 'In the Global Governance Frameworks, our own drafts for a better society, there is a currency called Hearts. People are given Hearts, use them to get help with care, and those who help earn them. Nobody has tried it, so we gave it a chance to fail. In the model it helps, but less than we had hoped. Many Hearts lie unused, because what is missing is people who help, not a means of payment. For the same money, more public elder care gives much more relief to those who help an old or ill relative. Hearts reach parents better, and the two work well together. The most important warning is about basic income. If part of it is paid in Hearts, people who cannot pay the rent with them are worse off, much as if that part had been cut. What Hearts may do for trust and for being seen, the model cannot tell.',
+			sv: 'I Global Governance Frameworks, våra egna utkast till ett bättre samhälle, finns en valuta som heter Hearts. Människor får Hearts, använder dem för att få hjälp med omsorg, och de som hjälper tjänar dem. Ingen har prövat den, så vi gav den en chans att misslyckas. I modellen hjälper den, men mindre än vi hade hoppats. Många Hearts blir liggande, för det som saknas är människor som hjälper till, inte ett betalningsmedel. För samma pengar ger mer offentlig äldreomsorg mycket mer avlastning åt dem som hjälper en gammal eller sjuk anhörig. Hearts når föräldrar bättre, och de två fungerar bra tillsammans. Den viktigaste varningen gäller basinkomst. Om en del av den betalas i Hearts får de som inte kan betala hyran med dem det sämre, ungefär som om den delen hade tagits bort. Vad Hearts kan göra för tilliten och för känslan av att bli sedd kan modellen inte säga.'
+		},
+		details: {
+			en: [
+				'With 48 minutes’ worth of Hearts a week for every adult, 23 are used. If only those with most care get them, 27. What matters most is how many would help and how many would accept help from outside the family. We had to guess both.',
+				'Relief for those who help a relative much: 1.5 hours a week with Hearts to everyone, 7.1 with more public elder care for about the same money, 8.7 with both. The parent who does most: 0.8, 0.3 and 2.0 hours. In the first two cases the cost is about 0.8% of everything produced.',
+				'An hour of help is not cheaper because it is paid in Hearts: somebody has to give the helper money for food and rent. If helpers get most of their pay in Hearts it looks cheap, but they end up with thousands of hours they have no use for.',
+				'Credits without any money bring almost no help here. That is an assumption, but it rests on real attempts. In St. Gallen in Switzerland volunteers gave about 45 minutes a week. In Japan, under 5% of the saved credits had been used in 1996.',
+				'A basic income all in money: 99.6% have their basic needs securely met. With 30% in Hearts: 96.4%. With the same 30% simply taken away: 95.6%. The full one in money costs most, though, and breaks down in a tenth of our combinations.',
+				'If this is tried, the model suggests: give Hearts to those with most care, as an addition and not instead of money. Pay helpers in ordinary money, without lowering their support. Build it beside public care, not in its place.',
+				'Missing in the model: public care never lacks staff here, which makes it look better than it may be. Hearts can only buy care. And gratitude, new friendships and pride are not counted.'
+			],
+			sv: [
+				'Med Hearts för 48 minuter i veckan till varje vuxen används 23. Om bara de med mest omsorg får dem används 27. Det som betyder mest är hur många som skulle hjälpa till och hur många som skulle ta emot hjälp utifrån. Båda fick vi gissa.',
+				'Avlastning för dem som hjälper en anhörig mycket: 1,5 timmar i veckan med Hearts till alla, 7,1 med mer offentlig äldreomsorg för ungefär samma pengar, 8,7 med båda. Föräldern som gör mest: 0,8, 0,3 och 2,0 timmar. I de två första fallen är kostnaden ungefär 0,8 % av allt som produceras.',
+				'En timmes hjälp blir inte billigare för att den betalas i Hearts: någon måste ge den som hjälper pengar till mat och hyra. Om de som hjälper får det mesta av lönen i Hearts ser det billigt ut, men de blir sittande med tusentals timmar som de inte har någon användning för.',
+				'Enbart tidskrediter, utan pengar, ger nästan ingen hjälp här. Det är ett antagande, men det vilar på verkliga försök. I S:t Gallen i Schweiz gav frivilliga ungefär 45 minuter i veckan. I Japan hade mindre än 5 % av de sparade krediterna använts 1996.',
+				'Basinkomst helt i pengar: 99,6 % har sina grundbehov tryggade. Med 30 % i Hearts: 96,4 %. Med samma 30 % helt borttagna: 95,6 %. Den fulla i pengar kostar dock mest, och bryter samman i en tiondel av våra kombinationer.',
+				'Om detta ska prövas föreslår modellen: ge Hearts till dem med mest omsorg, som ett tillägg och inte i stället för pengar. Betala dem som hjälper i vanliga pengar, utan att sänka deras stöd. Bygg det bredvid den offentliga omsorgen, inte i stället för den.',
+				'Det som saknas i modellen: den offentliga omsorgen har aldrig brist på personal här, vilket får den att se bättre ut än den kanske är. Hearts kan bara köpa omsorg. Och tacksamhet, nya vänskaper och stolthet räknas inte.'
+			]
+		},
+		figure: 'v0.9.1/v091_care_currency.png',
+		code: 'model/care_currency.py',
+		results: 'results/v0.9.1/v091_results.txt'
+	},
+	{
 		version: 'v0.9',
 		question: {
 			en: 'Who gives the unpaid care, and what helps them?',

@@ -106,7 +106,7 @@ def _relatives(w):
 
 def squeezed(w, hours):
     """How far paid work and care together go beyond a full-time week and some of the evenings."""
-    return np.maximum(0, hours + w.care_load - 1 - w.s.slack)
+    return np.maximum(0, hours + w.care_load + w.hearts_work - 1 - w.s.slack)
 
 
 def after_work(w):

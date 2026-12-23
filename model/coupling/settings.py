@@ -129,6 +129,17 @@ NUMBERS = {
     "career_cost":        (0.002, "wage lost per month of full-time work given up for care"),
     "preschool_cost":     (0.6, "cost of a place at preschool, in months of need"),
     "elder_care_cost":    (2.0, "cost of public care per full-time job of need covered"),
+
+    # --- a local currency for care (v0.9.1), only used if `hearts` is on ----------------------
+    "hand_over":          (0.5, "share of care at home that someone else could do"),
+    "asks_for_help":      (0.6, "share of people who would accept help from outside the family"),
+    "volunteers":         (0.01, "share of people who help whatever they get for it"),
+    "volunteer_hours":    (0.03, "... and how much, as a full-time job"),
+    "hearts_take":        (0.3, "share of those with time to spare who help for full pay"),
+    "hearts_trust":       (0.15, "what a Heart is worth to someone with no use for it today"),
+    "hearts_quality":     (0.8, "hours of care replaced by an hour of help"),
+    "hearts_rate":        (1.2, "pay for helping, per full-time job, in months of need"),
+    "hearts_running":     (0.5, "cost of matching and accounts, as a share of the pay"),
 }
 
 CHOICES = {
@@ -187,6 +198,15 @@ CHOICES = {
     "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
     "share_kin": False,           # couples share the care for each other's relatives
     "jg_care": 0.0,               # share of the guaranteed jobs' time spent on such care
+    # --- a local currency for care (Hearts) ---------------------------------------------------
+    "hearts": False,              # is there one?
+    "hearts_to": "everyone",      # handed out alike to "everyone", or to "carers" by need, or
+                                  #     to "heavy" carers, for hours beyond eleven a week
+    "hearts_amount": 0.02,        # how many, per adult, in full-time jobs (0.05 = 2 hours a week)
+    "hearts_money": 1.0,          # share of the helpers' pay that they can get in money
+    "hearts_count": True,         # is that pay taken off their support, if they have any?
+    "hearts_decay": 0.0,          # share of saved Hearts lost each month
+    "hearts_gifts": 0.0,          # share of idle Hearts passed on each month to those in need
     # --- job guarantee ---------------------------------------------------------------------
     "job_guarantee": False,       # a public job for everyone who seeks work
     "jg_wage": 1.2,               # its wage per full-time job, in months of need

@@ -19,12 +19,13 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `homes.py` | losing a home, getting one again, and living in one that is noisy, damp or crowded |
 | `wellbeing.py` | health and capacity: where money and housing problems become life problems |
 | `care.py` | unpaid care for children, relatives and each other: who needs it, how much is public, and who does the rest |
+| `hearts.py` | a local currency for care: who gets it, who helps, and what that costs |
 | `judging.py` | who decides whether a plan of one's own counts, or whether one is ill enough; and what people on a path of their own give |
 | `automation.py`, `shocks.py` | productivity gains, and things that go wrong |
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`: start from those for new questions.
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`: start from those for new questions. `care_currency.py` adds guesses of its own about Hearts, which nothing can be fitted to yet.
 
 ## What you can do
 
@@ -40,6 +41,7 @@ python3 third_way.py         # is there room for people who are neither job-seek
 python3 housing.py           # does a home come first, and what does a poor one do? (v0.8.2)
 python3 who_decides.py       # who decides whose path counts, and what comes back? (v0.8.3)
 python3 unpaid_care.py       # who gives the unpaid care, and what helps? (v0.9)
+python3 care_currency.py     # would a local currency for care help them? (v0.9.1)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
