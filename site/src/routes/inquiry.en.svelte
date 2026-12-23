@@ -1,7 +1,9 @@
 <script>
 	import { asset, resolve } from '$app/paths';
 	import { site } from '#lib/site.js';
+	import { explorations } from '#lib/explorations.js';
 	import Deeper from '#lib/components/Deeper.svelte';
+	import Rooms from '#lib/components/Rooms.svelte';
 	import Zoomable from '#lib/components/Zoomable.svelte';
 </script>
 
@@ -12,6 +14,11 @@
 	health, their family, their sense of what is still possible? We think the answer depends less on
 	the person than on how our institutions are wired together.
 </p>
+<p class="text-sm text-stone-500">
+	Ongoing research. Latest version: <a href={resolve('/explorations')}>
+		{explorations[0].version}
+	</a>.
+</p>
 
 <h2>The idea in one picture</h2>
 <p>
@@ -19,10 +26,19 @@
 	the doors between the rooms are wide open. A fire in one spreads to the rest. In others there are
 	fire doors: losing income doesn't cost you your home, and illness doesn't cost you your job.
 </p>
+
+<Rooms />
+
 <p>
 	We call the open doors <strong>coupling</strong>. Much hardship is not a lack of effort or
-	character. It comes from couplings: rules that tie one part of life to another, so that one setback
-	pulls down the next.
+	character. It comes from couplings: rules that tie one part of life to another, so that one
+	setback pulls down the next.
+</p>
+<p>
+	An example from our model: with rules like Sweden's, people who lose their job go about two months
+	without basic security during the next three years. With a job guarantee it is less than one
+	month. The same people, the same bad luck, different rules.
+	<a href={resolve('/atlas')}>Compare eight societies in the atlas</a>.
 </p>
 
 <h2>What we're asking</h2>
@@ -33,13 +49,16 @@
 		Can people step off the expected path (to rest, care, learn or create) and still find a way
 		back?
 	</li>
+</ul>
+<p>And two questions that reach further:</p>
+<ul>
 	<li>
 		What does a society actually need to produce, and how much work, freedom and nature does that
 		cost?
 	</li>
 	<li>
-		Can shared resources (commons) and new forms of money make security cheaper, or do they run into
-		real limits?
+		Can things that people own and look after together (commons), and new forms of money, make
+		security cheaper? Or do they run into real limits?
 	</li>
 </ul>
 
@@ -47,22 +66,22 @@
 <p>
 	We build small simulated societies on a computer: thousands of made-up households living under
 	different rules. Then we disturb them, with a job loss, an illness, a recession or a shortage, and
-	watch what spreads where. Every experiment runs twice, once with the disturbance and once
-	without, so the difference is caused by the disturbance alone.
+	watch what spreads where. Every experiment runs twice, once with the disturbance and once without.
+	Within the model, the difference is therefore caused by the disturbance and nothing else.
 </p>
 <p>
-	This is not a forecast. Some of the numbers are fitted to Swedish figures and real trials, others are
-	still guesses, and we try to say which. What the model can do is show
-	<em>mechanisms</em>: how a rule produces an outcome, and which assumptions a conclusion depends on.
-	When a result surprises us, we look for the mechanism, and often for our own mistake.
+	This is not a forecast. Some of the numbers are fitted to Swedish figures and real trials, others
+	are still guesses, and we try to say which. What the model can do is show
+	<em>mechanisms</em>: how a rule produces an outcome, and which assumptions a conclusion depends
+	on. When a result surprises us, we look for the mechanism, and often for our own mistake.
 </p>
 
 <Deeper label="For the technically curious">
 	<p>
-		The model is agent-based, written in Python. Institutions are written as rules in Elinor Ostrom's
-		ADICO grammar (who, may or must, what, under which condition, or else what). Effects are measured
-		with twin runs that share random numbers, so differences are causal within the model. Each
-		version is tested against earlier ones, and every assumption has an ID in the
+		The model is agent-based, written in Python. Institutions are written as rules in Elinor
+		Ostrom's ADICO grammar (who, may or must, what, under which condition, or else what). Effects
+		are measured with twin runs that share random numbers, so differences are causal within the
+		model. Each version is tested against earlier ones, and every assumption has an ID in the
 		<a href={resolve('/model')}>design log</a>.
 	</p>
 </Deeper>
@@ -74,6 +93,10 @@
 	hope is simple to say: ways of meeting everyone's needs that leave people freer, not more managed,
 	and that live within what the earth can give.
 </p>
+<p>
+	We don't campaign for any particular system. Some of the ideas we test are our own, and they have
+	to pass the same tests as the others.
+</p>
 <figure>
 	<Zoomable
 		src={asset('images/coupling-lab-roadmap.png')}
@@ -81,12 +104,14 @@
 		class="rounded-lg border border-stone-200"
 	/>
 	<figcaption>
-		The road ahead, as we see it now. The goal is a <strong>Structural Systems Atlas</strong>: a map of
-		how different societies' rules pass hardship from one part of life to another.
+		The road ahead, as we see it now. The goal is a <strong>Structural Systems Atlas</strong>: a map
+		of how different societies' rules pass hardship from one part of life to another.
 	</figcaption>
 </figure>
 
 <p>
 	<a href={resolve('/explorations')}>See what we've found so far →</a><br />
-	<a href={resolve('/atlas')}>Open the first page of the atlas →</a>
+	<a href={resolve('/atlas')}>Open the first page of the atlas →</a><br />
+	<a href={resolve('/model')}>Look inside the model and its assumptions →</a><br />
+	<a href={resolve('/collaborate')}>Take part, or tell us where we are wrong →</a>
 </p>
