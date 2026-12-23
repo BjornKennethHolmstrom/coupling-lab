@@ -2,11 +2,11 @@
 	import { asset, resolve } from '$app/paths';
 	import { gh, site } from '#lib/site.js';
 	import { t } from '#lib/i18n.svelte.js';
-	import { before, cases, during } from '#lib/first-year.js';
+	import { before, cases, choices, during } from '#lib/first-year.js';
 	import Deeper from '#lib/components/Deeper.svelte';
 	import TooLate from '#lib/components/TooLate.svelte';
 
-	let shown = $state({});
+	let chosen = $state({});
 
 	const title = { en: 'The first hard year', sv: 'Det första svåra året' };
 	const suggest = $derived(
@@ -95,26 +95,36 @@
 <h2>{t({ en: 'What would you have done?', sv: 'Vad skulle du ha gjort?' })}</h2>
 <p>
 	{t({
-		en: 'Five real reforms, as they looked early on. Would you have kept going, changed it or turned back? Decide before you look. There is no answer key: some of these are still argued about.',
-		sv: 'Fem verkliga reformer, som de såg ut tidigt. Skulle du ha fortsatt, ändrat den eller vänt om? Bestäm dig innan du tittar. Det finns inget facit: om några av dem tvistar man fortfarande.'
+		en: 'Five real reforms, as they looked early on. Choose first, then see what happened. There are no points: some of these are still argued about.',
+		sv: 'Fem verkliga reformer, som de såg ut tidigt. Välj först och se sedan vad som hände. Det finns inga poäng: om några av dem tvistar man fortfarande.'
 	})}
 </p>
 <div class="not-prose space-y-4">
 	{#each cases as c, i (c.name.en)}
 		<section class="rounded-lg border border-stone-200 p-4">
 			<p class="leading-relaxed text-stone-900">{t(c.seen)}</p>
-			<button
-				type="button"
-				aria-expanded={!!shown[i]}
-				onclick={() => (shown[i] = !shown[i])}
-				class="mt-3 rounded-full border border-emerald-800 px-3 py-2 text-sm text-emerald-800 hover:bg-emerald-50"
-			>
-				{shown[i]
-					? t({ en: 'Hide what happened', sv: 'Dölj vad som hände' })
-					: t({ en: 'See what happened', sv: 'Se vad som hände' })}
-			</button>
+			<p class="mt-3 text-sm text-stone-500">
+				{t({ en: 'What would you do?', sv: 'Vad skulle du göra?' })}
+			</p>
+			<div class="mt-2 flex flex-wrap gap-2">
+				{#each choices as choice (choice.key)}
+					<button
+						type="button"
+						aria-pressed={chosen[i] === choice.key}
+						onclick={() => (chosen[i] = choice.key)}
+						class={[
+							'rounded-full border px-3 py-2 text-sm',
+							chosen[i] === choice.key
+								? 'border-emerald-800 bg-emerald-800 text-white'
+								: 'border-stone-300 text-stone-700 hover:border-stone-500'
+						]}
+					>
+						{t(choice.name)}
+					</button>
+				{/each}
+			</div>
 			<div aria-live="polite">
-				{#if shown[i]}
+				{#if chosen[i]}
 					<p class="mt-4 leading-relaxed text-stone-700">
 						<strong class="text-stone-900">{t(c.name)}.</strong>
 						{t(c.then)}

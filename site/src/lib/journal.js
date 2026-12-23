@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.12',
+		kind: 'mistake',
+		title: {
+			en: 'A society that fell apart',
+			sv: 'Ett samhälle som föll sönder'
+		},
+		text: {
+			en: 'Children now grow up in the model, and we wanted it to agree with two kinds of studies: Swedish ones, where money does little to children’s lives, and an American one, where it did a lot for the very poor. To come closer to the second we let the first hard years of a childhood do the most harm. It sounded reasonable. But in almost a third of our versions the society without a safety net then sank to the bottom and stayed there. It would have made a powerful picture. But people have lived without safety nets for most of history, and their societies have not vanished in a few generations. So we took the idea out and ran everything again. The harm still grows from one generation to the next, but more slowly, and the American study is still out of reach. Perhaps the model misses what kept people going: relatives, neighbours, a grown-up who was there. It is worth remembering that what does not fit may be saying something about what is not there.',
+			sv: 'Nu växer barn upp i modellen, och vi ville att den skulle stämma med två sorters studier: svenska, där pengar betyder lite för hur det går för barnen, och en amerikansk, där de betydde mycket för de allra fattigaste. För att komma närmare den andra lät vi de första svåra åren i en barndom göra störst skada. Det lät rimligt. Men i nästan en tredjedel av våra varianter sjönk samhället utan skyddsnät då till botten och blev kvar där. Det hade blivit en stark bild. Men människor har levt utan skyddsnät under större delen av historien, och deras samhällen har inte försvunnit på några generationer. Så vi tog bort idén och körde om allt. Skadan växer fortfarande från generation till generation, men långsammare, och den amerikanska studien är fortfarande utom räckhåll. Kanske saknar modellen det som höll människor uppe: släktingar, grannar, en vuxen som fanns där. Det är värt att komma ihåg att det som inte stämmer kan säga något om vad som inte finns med.'
+		}
+	},
+	{
 		when: 'v0.11.3',
 		kind: 'discovery',
 		title: {

@@ -146,6 +146,14 @@ def leave_pay(s):
                 "-", applies_to=lambda w: w.on_leave, condition=everyone, effect=pay)
 
 
+def child_benefit(s):
+    def pay(w, who):
+        w.support[who] += (s.child_benefit * w.kids * w.price_indexed)[who]
+    return Rule("Child benefit", "parents of children under 20", "may",
+                f"receive {s.child_benefit:.0%} of a grown-up's need for each child", "always",
+                "-", applies_to=lambda w: w.kids > 0, condition=everyone, effect=pay)
+
+
 def kin_pay(s):
     def pay(w, who):
         full = np.minimum(w.wage * w.wage_level * (1 - w.tax), s.insurance_cap * w.price)
@@ -258,6 +266,8 @@ def health_care(s):
 def rules_for(s):
     """The rules of this society, in the order they are applied each month."""
     support = [leave_pay(s)] if s.care_needs and s.leave_pay > 0 else []
+    if s.generations and s.child_benefit > 0:
+        support.append(child_benefit(s))
     if s.care_needs and s.kin_pay > 0:
         support.append(kin_pay(s))
     if s.sick_leave and s.absence_pay > 0:

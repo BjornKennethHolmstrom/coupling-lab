@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import changeover, government, hearts, leaves
+from . import changeover, childhood, government, hearts, leaves
 from . import people as p
 from .settings import NEED
 
@@ -24,7 +24,7 @@ def start(w):
 
 def update_need(w):
     """What a month's needs cost now, after what the commons provide for free."""
-    w.need_cost = w.auto_prices * w.price * (NEED - w.commons_given)
+    w.need_cost = w.auto_prices * w.price * (NEED + w.child_need - w.commons_given)
     if w.month % w.s.index_every == 0:
         w.price_indexed = w.price
     w.need_indexed = w.need_cost * (w.price_indexed / w.price)     # what benefits are based on
@@ -106,9 +106,12 @@ def pay_people(w):
     w.gifts_from_savings = 0.0
     for rule in w.rules["family"]:
         rule.apply(w)
+    if s.generations:
+        childhood.couples_share(w)
     changeover.volunteers(w)                 # help from people who are not relatives
     w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits
                 + dividend + interest + w.nature_income)
+    w.income_seen = (w.earnings + w.support) / w.wage_level      # for studies of incomes
 
 
 @changeover.by_rules

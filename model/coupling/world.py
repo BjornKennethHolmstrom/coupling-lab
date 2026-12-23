@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, care, changeover, commons, goods, government, hearts, homes, judging, \
-    leaves, money, nature, people, shocks, sickness, trust, wellbeing, work
+from . import automation, care, changeover, childhood, commons, goods, government, hearts, \
+    homes, judging, leaves, money, nature, people, shocks, sickness, trust, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -50,6 +50,7 @@ class World:
         changeover.start(self)
         work.start(self)
         shocks.start(self)
+        childhood.start(self)
         self.rules = rules_for(s)
         # everyone starts in work, with a home and good health
         self.employed = np.ones(n, bool)
@@ -85,6 +86,7 @@ class World:
         nature.month(self)                  # nature regrows; the less is left, the dearer goods
         if self.s.commons:
             commons.provide(self)           # what people get for free
+        childhood.month(self)               # children grow up, and take over from the old
         money.update_need(self)             # what the rest costs
 
         judging.month(self)                 # whose plan counts, who is ill enough?
@@ -114,6 +116,7 @@ class World:
             commons.work(self)              # shared resources are maintained and built
         judging.give(self)                  # what people on a path of their own give others
         trust.month(self)                   # do people trust those who run the rules?
+        childhood.after_month(self)         # what was this month like for the children?
 
     def draw_luck(self):
         """All of this month's chance events, drawn at once and always equally many."""

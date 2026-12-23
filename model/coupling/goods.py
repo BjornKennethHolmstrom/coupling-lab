@@ -18,7 +18,7 @@ def share_out(w):
     """Output goes first to essentials, then to materials and upkeep, then to everything else."""
     s = w.s
     # what people want and can pay for
-    need = NEED - w.commons_given
+    need = NEED + w.child_need - w.commons_given
     can_pay = np.clip(1 - w.money_gap / np.maximum(w.need_cost, 1e-12), 0, 1)
     want_essentials = need * can_pay
     want_extras = _extra_spending(w) / (w.auto_prices * w.price)

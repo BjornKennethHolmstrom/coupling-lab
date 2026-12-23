@@ -1,0 +1,112 @@
+Coupling model v0.12: children and generations
+23 combinations of numbers that still look like Sweden when children grow up; 2000 people, 150 years.
+Simulated. Medians, with the middle 90% in brackets. Levels are averages of the last 50 years.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 1e-15, goods used beyond goods made 9e-13
+
+THE STUDIES, REPEATED IN THE MODEL
+  income follows parents                   +0.207 (+0.169 to +0.243)   found: +0.20
+  a parent's lost job                      -0.001 (-0.002 to -0.000)   found: +0.00
+  a lottery prize                          +0.001 (+0.000 to +0.002)   found: +0.00
+  money to the poorest                     +0.010 (+0.001 to +0.024)   found: +0.07
+  a parent's lost job, no safety net       -0.003 (-0.010 to -0.001)   found: -0.09
+  income: steps up among 100 for each step of the parents. The others: change in the pay that the
+  children can get as adults. 'No safety net' is compared with Canada in 1982 (Oreopoulos et al. 2008),
+  which was not that bare. Effects through health come on top.
+
+THE SOCIETIES
+                                    secure  at 20-35    unwell      hard     short   in work    output     money
+  Swedish-like                        97.6      98.0       5.2       3.7       2.4        86      2.29      0.31
+  no child benefit                    97.5      98.0       5.4       4.0       2.7        85      2.30      0.28
+  double child benefit                97.8      98.1       5.0       3.3       1.9        86      2.29      0.35
+  all children's needs covered        98.2      98.1       4.8       2.9       1.4        86      2.29      0.40
+  families carry the care             95.7      95.4       6.7       5.9       6.0        85      2.11      0.22
+  stricter demands                    96.7      96.9       6.8       5.0       3.2        84      2.26      0.32
+  good homes for all                  97.9      98.3       4.4       1.7       2.1        86      2.32      0.31
+  own word is enough                  98.1      98.4       4.5       3.5       2.1        79      2.28      0.35
+  job guarantee                       98.5      98.9       3.8       3.4       1.7        94      2.36      0.36
+  full basic income                   99.8      99.8       2.8       1.6       0.1        75      1.98      1.16
+  inheritance shared at 20            97.6      98.1       5.2       3.7       2.5        86      2.29      0.32
+  hardly any safety net               75.8      86.2      27.4      22.3      18.9        70      1.91      0.22
+  ... but children covered            82.0      88.0      19.7      15.4      13.2        73      2.07      0.33
+  ... but others help                 82.7      89.5      21.9      15.5      14.1        75      2.08      0.21
+  hard = how hard childhood is, 0 to 100; short = parents who cannot cover the family's needs, %;
+  output, money (support and public care): months of basic need per person and month
+  Change from the Swedish-like society: secure (points); hard childhood (%); output (%)
+  no child benefit                 -0.2 (-0.4 to -0.1)       +11 (+4 to +16)   +0.1 (-0.4 to +0.4)
+  double child benefit             +0.2 (+0.1 to +0.5)       -11 (-16 to -6)   -0.0 (-0.4 to +0.3)
+  all children's needs covered     +0.6 (+0.3 to +0.9)      -20 (-34 to -11)   -0.1 (-0.6 to +0.5)
+  families carry the care          -2.0 (-3.2 to -1.0)     +64 (+32 to +117)  -7.8 (-12.1 to -6.0)
+  stricter demands                 -1.0 (-2.2 to -0.7)      +23 (+11 to +73)   -2.6 (-4.3 to -1.4)
+  good homes for all               +0.3 (+0.2 to +0.4)      -55 (-72 to -17)   +1.8 (+1.1 to +3.2)
+  own word is enough               +0.4 (-0.6 to +0.7)        -6 (-19 to +2)   -0.7 (-4.5 to -0.2)
+  job guarantee                    +0.9 (+0.7 to +1.2)       -14 (-27 to -3)   +3.1 (+1.9 to +5.6)
+  full basic income                +2.2 (+1.9 to +2.9)      -56 (-82 to -30) -14.0 (-19.6 to -5.1)
+  inheritance shared at 20         -0.1 (-0.2 to +0.1)         +5 (+0 to +9)   -0.2 (-0.4 to +0.1)
+  hardly any safety net          -21.3 (-96.8 to -8.0)  +432 (+201 to +2742) -22.9 (-97.6 to -7.9)
+  ... but children covered        +5.2 (+2.5 to +12.7)      -30 (-44 to -18) +5.2 (+2.3 to +197.5)   (than without)
+  ... but others help              +4.4 (+0.3 to +8.1)       -21 (-31 to -0)  +7.6 (+3.8 to +26.5)   (than without)
+
+WHAT THE MARKS OF CHILDHOOD DO: with them minus without them
+                                     secure, years 20-40         secure, last 50         unwell, last 50             output, %
+  Swedish-like                       -0.0 (-0.1 to -0.0)     -0.1 (-0.4 to -0.1)     +0.4 (+0.1 to +0.9)   -2.1 (-3.4 to -1.1)
+  full basic income                  +0.0 (-0.0 to +0.0)     -0.0 (-0.0 to +0.0)     +0.1 (+0.0 to +0.2)   -1.1 (-2.5 to -0.4)
+  hardly any safety net              -0.4 (-1.9 to -0.1)    -7.5 (-66.3 to -1.2)    +8.7 (+1.0 to +64.0) -15.8 (-96.6 to -4.6)
+  ... but children covered           -0.3 (-1.3 to -0.0)    -4.9 (-61.4 to -0.5)    +5.6 (+0.3 to +57.6) -10.6 (-87.1 to -3.5)
+  the third of the combinations where money to the poorest did least (weak) and most (strong)
+  Swedish-like                  weak: -0.2 secure, -1.6% output; strong: -0.2 secure, -3.0% output
+  full basic income             weak: -0.0 secure, -1.0% output; strong: -0.0 secure, -1.4% output
+  hardly any safety net         weak: -4.0 secure, -7.5% output; strong: -10.2 secure, -19.9% output
+  ... but children covered      weak: -2.1 secure, -4.7% output; strong: -6.3 secure, -14.5% output
+
+FROM PARENTS TO CHILDREN
+                                       income      pay    again  insecure   others   income
+  Swedish-like                           0.21     0.42      1.1      2.2%     2.0%      -8%
+  no child benefit                       0.21     0.41      1.2      2.2%     2.1%      -8%
+  double child benefit                   0.20     0.40      1.1      2.0%     2.0%      -6%
+  all children's needs covered           0.19     0.40      1.1      2.0%     1.9%      -5%
+  families carry the care                0.15     0.43      1.3      5.0%     4.4%     -12%
+  stricter demands                       0.21     0.42      1.3      3.2%     3.1%     -10%
+  good homes for all                     0.20     0.40      1.1      1.9%     1.8%      -6%
+  own word is enough                     0.20     0.36      1.1      1.7%     1.6%      -7%
+  job guarantee                          0.19     0.40      1.1      1.2%     1.0%      -7%
+  full basic income                      0.09     0.36      1.0      0.1%     0.3%      -1%
+  inheritance shared at 20               0.22     0.40      1.2      2.0%     1.9%      -8%
+  hardly any safety net                  0.26     0.43      1.8     20.0%    11.8%     -27%
+  ... but children covered               0.22     0.39      1.6     15.0%    10.2%     -20%
+  ... but others help                    0.25     0.43      1.6     14.8%     8.9%     -23%
+  Swedish-like, no marks                 0.18     0.40      1.1      2.0%     1.9%      -5%
+  full basic income, no marks            0.09     0.36      1.0      0.1%     0.3%      -0%
+  hardly any safety net, no marks        0.10     0.42      1.1      8.2%     8.5%      -2%
+  ... but children covered, no marks     0.10     0.41      1.0      8.2%     8.2%      -0%
+  steps up among 100 for each step of the parents (income; full-time pay); how many times more likely
+  a hard childhood is if the parents had one (hardest fifth); months without secure basics at 20-34
+  after a hard childhood, and for the others; income at 32-34, compared with the others
+
+HOW OFTEN IT ALL FALLS APART: combinations where fewer than half are secure in the end
+  hardly any safety net             3 of 23
+  ... but children covered          3 of 23
+  ... but others help               3 of 23
+
+DOES IT PAY? Compared with the Swedish-like society, per person and month
+  no child benefit              public money  -0.031 (-0.035 to -0.025)   produced  +0.003 (-0.010 to +0.010)
+  double child benefit          public money  +0.032 (+0.030 to +0.034)   produced  -0.001 (-0.009 to +0.007)
+  all children's needs covered  public money  +0.077 (+0.050 to +0.105)   produced  -0.001 (-0.014 to +0.011)
+  ... but children covered      public money  +0.100 (+0.037 to +0.158)   produced  +0.106 (+0.054 to +0.316)
+
+TWENTY YEARS UNDER OTHER RULES, THEN BACK. Difference from a twin that never changed, points secure
+                                       last year   +10 years         +30         +60         +90    left +60
+  a bad time                              -11.03       -1.10       -0.23       -0.06       -0.01          1%
+  a bad time, no marks                     -9.61       -0.75       -0.01       -0.00       +0.00          0%
+  a good time                             +13.11       +5.56       +2.32       +0.86       +0.30          7%
+  a good time, no marks                   +12.49       +4.78       +0.69       +0.01       +0.01          0%
+  a bad time, output                      -0.224      -0.061      -0.040      -0.008      -0.000
+  a good time, output                     +0.235      +0.130      +0.078      +0.037      +0.015

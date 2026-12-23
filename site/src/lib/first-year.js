@@ -85,6 +85,12 @@ export const years = [1, 2, 3, 5];
 export const clear = [65, 79, 94, 97]; // how many are secure: right in how many pairs of 100
 export const saved = [97, 75, 54, 33]; // failing societies that recover if it is undone, of 100
 
+export const choices = [
+	{ key: 'on', name: { en: 'Keep going', sv: 'Fortsätt' } },
+	{ key: 'change', name: { en: 'Change it', sv: 'Ändra den' } },
+	{ key: 'back', name: { en: 'Turn back', sv: 'Vänd om' } }
+];
+
 export const cases = [
 	{
 		seen: {

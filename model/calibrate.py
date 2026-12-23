@@ -170,9 +170,12 @@ TRUST = ["trust_level", "trust_return", "trust_let_down", "trust_lost_job", "tru
          "trust_rules", "trust_betrayed", "found_out"]
 CHANGE = ["change_errors", "change_learning", "change_scale", "relief", "relief_reach",
           "relief_calms"]
+GROWING = ["child_cost", "follows_parents", "childhood_pay", "childhood_health",
+           "first_hurts_most", "hard_when_short", "hard_no_home", "hard_parents_ill",
+           "hard_poor_home", "early_years", "preschool_helps"]                      # growing_up.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST + CHANGE] \
+            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

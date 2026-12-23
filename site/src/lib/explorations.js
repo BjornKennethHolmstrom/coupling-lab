@@ -3,6 +3,44 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.12',
+		question: {
+			en: 'Does insecurity pass from parents to children?',
+			sv: 'Går otrygghet i arv?'
+		},
+		finding: {
+			en: 'It depends on the society. Until now, whoever took over a place in working life in our model was a stranger. Now it is someone who has grown up there, and who carries some of that childhood through life. With rules like Sweden’s this hardly shows, even after 150 years. With hardly any safety net it does. For thirty years nothing special can be seen. Then the harm slowly builds up, because hard childhoods lead to hard lives, which lead to new hard childhoods. Helping only the children was not enough: they live with grown-ups who lose jobs, health and homes. And twenty bad years in a protected society were almost forgotten a generation after the protection came back.',
+			sv: 'Det beror på samhället. Hittills har den som tagit över en plats i arbetslivet i vår modell varit en främling. Nu är det någon som har vuxit upp där, och som bär med sig en del av sin barndom genom livet. Med regler som liknar Sveriges märks det knappt, inte ens efter 150 år. Med knappt något skyddsnät märks det. I trettio år syns inget särskilt. Sedan växer skadan sakta, eftersom svåra barndomar leder till svåra liv, som leder till nya svåra barndomar. Det räckte inte att bara hjälpa barnen: de lever med vuxna som förlorar jobb, hälsa och hem. Och tjugo dåliga år i ett skyddat samhälle var nästan glömda en generation efter att skydden kommit tillbaka.'
+		},
+		details: {
+			en: [
+				'We wrote down nine predictions first. Seven were right, one half right and one wrong.',
+				'Of 100 people with hardly any safety net, 85 had secure basics after 25 years and 76 after 150. If childhood left no mark it would still have been 85. With rules like Sweden’s it was 98 with or without marks.',
+				'With hardly any safety net a hard childhood was 1.8 times as likely if the parents had had one. With rules like Sweden’s it was 1.1 times as likely, and with a full basic income there was no link.',
+				'Paying for everything that children need closed about a quarter of the gap between the two societies. There it paid for itself in about half of our versions. With rules like Sweden’s it made childhood a fifth less hard, but did not pay for itself.',
+				'What made childhood less hard with rules like Sweden’s: a full basic income by 56%, good homes for all by 55%, a job guarantee by 14% and a doubled child benefit by 11%. A full basic income also meant that 14% less was produced. Without public preschool and with little care for the old, childhood became 64% harder.',
+				'Good years lasted a little longer than bad ones. After twenty years of protection in the society without a safety net, a sixth of the gain was left thirty years later.',
+				'In Sweden, researchers have found that neither [a lottery prize](https://doi.org/10.1093/qje/qjw001) nor [a parent’s lost job](https://www.ifau.se/globalassets/pdf/se/2019/wp2019-3-parental-job-loss-and-child-human-capital-in-the-short-and-long-run.pdf) seems to do much to the children. Our model agrees.',
+				'But it does not agree with [a study of poor mothers in the United States a century ago](https://doi.org/10.1257/aer.20140529). There, a little more money for three years raised the sons’ incomes by 14%. A later, larger sample gives about 7%. In our model it is 1%. So we may show too little harm where poverty is deep.',
+				'How strong the marks of childhood are is our weakest point. Nothing heals later in life here, and nobody grows stronger. In 3 of our 23 versions the society without a safety net fell apart, which we do not know of any real society doing.'
+			],
+			sv: [
+				'Vi skrev först ner nio förutsägelser. Sju var rätt, en halvt rätt och en fel.',
+				'Av 100 människor med knappt något skyddsnät hade 85 sina grundbehov tryggade efter 25 år och 76 efter 150. Om barndomen inte lämnade några spår hade det fortfarande varit 85. Med regler som liknar Sveriges var det 98, med eller utan spår.',
+				'Med knappt något skyddsnät var en svår barndom 1,8 gånger så vanlig om föräldrarna hade haft en. Med regler som liknar Sveriges var den 1,1 gånger så vanlig, och med en full basinkomst fanns inget samband.',
+				'Att betala allt som barn behöver täckte ungefär en fjärdedel av avståndet mellan de två samhällena. Där betalade det sig i ungefär hälften av våra varianter. Med regler som liknar Sveriges blev barndomen en femtedel mindre svår, men det betalade sig inte.',
+				'Vad som gjorde barndomen mindre svår med regler som liknar Sveriges: en full basinkomst med 56 %, bra hem för alla med 55 %, en jobbgaranti med 14 % och ett fördubblat barnbidrag med 11 %. En full basinkomst innebar också att det producerades 14 % mindre. Utan offentlig förskola och med lite äldreomsorg blev barndomen 64 % svårare.',
+				'Goda år satt i lite längre än dåliga. Efter tjugo år av skydd i samhället utan skyddsnät fanns en sjättedel av vinsten kvar trettio år senare.',
+				'I Sverige har forskare funnit att varken [en lotterivinst](https://doi.org/10.1093/qje/qjw001) eller [en förälders förlorade jobb](https://www.ifau.se/globalassets/pdf/se/2019/wp2019-3-parental-job-loss-and-child-human-capital-in-the-short-and-long-run.pdf) verkar betyda särskilt mycket för barnen. Det stämmer med vår modell.',
+				'Men den stämmer inte med [en studie av fattiga mödrar i USA för hundra år sedan](https://doi.org/10.1257/aer.20140529). Där höjde lite mer pengar i tre år sönernas inkomster med 14 %. Ett senare, större urval ger ungefär 7 %. I vår modell blir det 1 %. Vi visar alltså kanske för liten skada där fattigdomen är djup.',
+				'Hur starka spår barndomen lämnar är vår svagaste punkt. Ingenting läker senare i livet här, och ingen växer sig starkare. I 3 av våra 23 varianter föll samhället utan skyddsnät sönder, och vi känner inte till något verkligt samhälle som har gjort det.'
+			]
+		},
+		figure: 'v0.12/v012_growing_up.png',
+		code: 'model/growing_up.py',
+		results: 'results/v0.12/v012_results.txt'
+	},
+	{
 		version: 'v0.11.3',
 		question: {
 			en: 'Can we tell a rough start from a real failure while it happens?',

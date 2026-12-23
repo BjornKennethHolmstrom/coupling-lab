@@ -12,24 +12,28 @@
 <h2>What's in the simulated society</h2>
 <ul>
 	<li>
-		<strong>Households</strong> with different wages, savings, health and energy, living in families
-		and regions.
+		<strong>Households</strong> with different wages, savings, health and energy, living in families and
+		regions.
 	</li>
 	<li>
 		<strong>Four parts of life</strong> that can each go wrong: income, housing, health and the capacity
 		to recover.
 	</li>
 	<li>
-		<strong>Rules</strong>: benefits and their conditions, eviction, health care, family obligations,
-		taxes, a job guarantee. Each rule can be switched on or off to see what it does.
+		<strong>Rules</strong>: benefits and their conditions, eviction, health care, family
+		obligations, taxes, a job guarantee. Each rule can be switched on or off to see what it does.
 	</li>
 	<li>
 		<strong>People who choose</strong>: how many hours to work, whether to search, rest, retrain or
 		take another path.
 	</li>
 	<li>
-		<strong>A real economy</strong>: goods have to be produced, shared resources have to be built and
-		maintained, and money has prices attached.
+		<strong>Children who grow up</strong>, take over from the old, and carry some of their childhood
+		with them.
+	</li>
+	<li>
+		<strong>A real economy</strong>: goods have to be produced, shared resources have to be built
+		and maintained, and money has prices attached.
 	</li>
 </ul>
 
@@ -43,16 +47,20 @@
 <h2>Our habits</h2>
 <ul>
 	<li>Every assumption gets an ID and a note on what would show it to be wrong.</li>
-	<li>Every new version must reproduce the earlier ones exactly when its new parts are switched off.</li>
-	<li>Bugs we find, including ones that flattered a conclusion we liked, are recorded, not hidden.</li>
+	<li>
+		Every new version must reproduce the earlier ones exactly when its new parts are switched off.
+	</li>
+	<li>
+		Bugs we find, including ones that flattered a conclusion we liked, are recorded, not hidden.
+	</li>
 </ul>
 
 <Deeper label="For the technically curious">
 	<p>
 		Agent-based model in Python (numpy). Institutions as rules in Ostrom's ADICO grammar. Twin runs
-		with common random numbers; paired 95% confidence intervals over seeds. Checks include regression
-		against earlier versions, conservation of goods and job slots, price neutrality and stock-flow
-		consistency of money.
+		with common random numbers; paired 95% confidence intervals over seeds. Checks include
+		regression against earlier versions, conservation of goods and job slots, price neutrality and
+		stock-flow consistency of money.
 	</p>
 	<p class="mt-2">
 		<a class="underline" href={gh('model/DESIGN_LOG.md')}>Design log</a> (all assumptions,

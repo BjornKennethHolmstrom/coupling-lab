@@ -130,6 +130,19 @@ NUMBERS = {
     "preschool_cost":     (0.6, "cost of a place at preschool, in months of need"),
     "elder_care_cost":    (2.0, "cost of public care per full-time job of need covered"),
 
+    # --- growing up (v0.12), only used if `generations` is on --------------------------------
+    "child_cost":         (0.35, "what a child needs, compared with a grown-up"),
+    "follows_parents":    (0.3, "how much people resemble their parents whatever happens to them"),
+    "childhood_pay":      (0.3, "pay lost for life if all of childhood is hard"),
+    "childhood_health":   (0.15, "... health and energy lost for life"),
+    "first_hurts_most":   (1.0, "1 = each hard month does the same harm; less = the first do most"),
+    "hard_when_short":    (0.4, "share of its needs a family lacks when a month is wholly hard"),
+    "hard_no_home":       (0.5, "how much an unsafe or lost home counts, compared with money"),
+    "hard_parents_ill":   (0.3, "... and parents who are ill or exhausted"),
+    "hard_poor_home":     (0.1, "... and a noisy, damp or crowded home"),
+    "early_years":        (1.5, "how much more the first six years count"),
+    "preschool_helps":    (0.2, "share of the harm of a hard childhood that preschool prevents"),
+
     # --- a local currency for care (v0.9.1), only used if `hearts` is on ----------------------
     "hand_over":          (0.5, "share of care at home that someone else could do"),
     "asks_for_help":      (0.6, "share of people who would accept help from outside the family"),
@@ -267,6 +280,9 @@ CHOICES = {
     "leave_pay": 0.0,             # pay during parental leave, share of the last pay after tax
     "preschool": False,           # public preschool from the age of one
     "elder_care": 0.0,            # share of relatives' need for care covered by public care
+    "generations": False,         # do children grow up and take over, marked by childhood?
+    "child_benefit": 0.0,         # for each child, share of a grown-up's need
+    "inheritance": "children",    # savings go to one's "children", or to "all" who turn 20
     "kin_growth": 1.0,            # their need compared with today (an ageing population: more)
     "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
     "share_kin": False,           # couples share the care for each other's relatives

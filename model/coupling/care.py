@@ -5,6 +5,8 @@ do the rest, and by custom one in each couple does more than the other (most oft
 Time is counted in full-time jobs: 0.25 is ten hours a week."""
 import numpy as np
 
+from . import childhood
+
 LIFE = 46 * 12                          # months from 20 to 66; then someone new takes over
 BIRTHS = (120, 156)                     # two children, when the parents are 30 and 33
 LEAVE, SCHOOL, GROWN = 12, 72, 144      # a child's age in months when things change
@@ -45,7 +47,10 @@ def month(w):
     w.life += 1
     new = w.life >= LIFE                     # a career ends, another begins
     w.life[new] = 0
-    w.wage[new] /= w.career[new]
+    if s.generations:                        # ... that of someone who has grown up here
+        childhood.new_lives(w, new)
+    else:
+        w.wage[new] /= w.career[new]
     w.career[new], w.kin_need[new] = 1.0, 0.0
 
     at_preschool = _children(w)

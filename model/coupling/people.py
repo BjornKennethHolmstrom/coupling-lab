@@ -67,6 +67,8 @@ def income_at(w, hours):
     """What each person would have to live on if they worked these hours."""
     s = w.s
     net = w.wage * w.auto_wages * w.wage_level * hours * (1 - w.tax)
+    if s.generations:                        # comes whatever one does
+        net = net + s.child_benefit * w.kids * w.price_indexed
     support = np.zeros(w.n)
     if s.guarantee > 0:
         support += np.maximum(0, s.guarantee * w.need_indexed - s.withdrawal * net)
