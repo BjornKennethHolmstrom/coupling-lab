@@ -1,5 +1,5 @@
 <script>
-	import { asset } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { gh } from '#lib/site.js';
 	import { i18n, t } from '#lib/i18n.svelte.js';
 	import { explorations } from '#lib/explorations.js';
@@ -13,6 +13,16 @@
 		en: 'Each version of the model asks one new question. Newest first. The findings describe simulated societies, so read them as "here is a mechanism worth checking", not as facts about the world. Until v0.7.1 all numbers were invented. Since v0.8 they are fitted to Swedish figures and real trials where we have found any.',
 		sv: 'Varje version av modellen ställer en ny fråga. Senaste först. Resultaten beskriver simulerade samhällen, så läs dem som "här är en mekanism värd att pröva", inte som fakta om världen. Till och med v0.7.1 var alla siffror påhittade. Sedan v0.8 är de anpassade till svenska uppgifter och verkliga försök där vi har hittat några.'
 	})}
+</p>
+<p>
+	{t({ en: 'For use outside the lab: ', sv: 'Att använda utanför labbet: ' })}<a
+		href={resolve('/first-year')}
+	>
+		{t({
+			en: 'six questions for the first hard year of a reform',
+			sv: 'sex frågor för en reforms första svåra år'
+		})}
+	</a>.
 </p>
 
 {#each explorations as e}

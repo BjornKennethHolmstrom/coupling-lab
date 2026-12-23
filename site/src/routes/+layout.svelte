@@ -6,6 +6,7 @@
 	import { site } from '#lib/site.js';
 	import { i18n, t, initLang } from '#lib/i18n.svelte.js';
 	import LangSwitch from '#lib/components/LangSwitch.svelte';
+	import NavMenu from '#lib/components/NavMenu.svelte';
 
 	let { children } = $props();
 
@@ -13,8 +14,14 @@
 
 	const nav = [
 		['/', { en: 'The inquiry', sv: 'Frågan' }],
-		['/explorations', { en: 'Explorations', sv: 'Utforskningar' }],
-		['/first-year', { en: 'The first hard year', sv: 'Det första svåra året' }],
+		[
+			'/explorations',
+			{ en: 'Explorations', sv: 'Utforskningar' },
+			[
+				['/explorations', { en: 'All explorations', sv: 'Alla utforskningar' }],
+				['/first-year', { en: 'The first hard year', sv: 'Det första svåra året' }]
+			]
+		],
 		['/atlas', { en: 'Atlas', sv: 'Atlas' }],
 		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
 		['/journal', { en: 'Research journal', sv: 'Forskningsjournal' }],
@@ -46,15 +53,19 @@
 				<LangSwitch />
 			</div>
 			<nav class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-				{#each nav as [path, label]}
-					<a
-						href={resolve(path)}
-						class={here(path)
-							? 'font-medium text-emerald-800 underline underline-offset-4'
-							: 'text-stone-600 hover:text-stone-900'}
-					>
-						{t(label)}
-					</a>
+				{#each nav as [path, label, items] (path)}
+					{#if items}
+						<NavMenu {label} {items} {here} />
+					{:else}
+						<a
+							href={resolve(path)}
+							class={here(path)
+								? 'font-medium text-emerald-800 underline underline-offset-4'
+								: 'text-stone-600 hover:text-stone-900'}
+						>
+							{t(label)}
+						</a>
+					{/if}
 				{/each}
 			</nav>
 		</div>
