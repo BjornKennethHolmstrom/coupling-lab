@@ -3,6 +3,40 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.9',
+		question: {
+			en: 'Who gives the unpaid care, and what helps them?',
+			sv: 'Vem ger den obetalda omsorgen, och vad hjälper dem?'
+		},
+		finding: {
+			en: 'Until now, nobody in our model had children or old parents. Now they do, and a second working life appears that is not paid. The parent who does most of the care gives it as many hours as their paid job. Ten years after the first child was born, that parent still earns about a quarter less than they would have without children. The other parent earns a few percent less. If more people grow old and public care does not grow with them, most of us hardly notice, but a few carry it all. What helps depends on what we want. More public care gives carers shorter days and better pay. Paid leave gives them time and better health, but lower pay. Sharing equally within couples is fairer, but does not make the days shorter. One thing the model cannot say: that one parent does more is a custom we put in ourselves, so nothing here can show what would change it.',
+			sv: 'Hittills har ingen i vår modell haft barn eller gamla föräldrar. Nu har de det, och ett andra arbetsliv träder fram som inte är betalt. Den förälder som gör mest av omsorgen lägger lika många timmar på den som på sitt lönearbete. Tio år efter att första barnet föddes tjänar den föräldern fortfarande ungefär en fjärdedel mindre än utan barn. Den andra föräldern tjänar några procent mindre. Om fler blir gamla utan att den offentliga omsorgen växer märker de flesta av oss det knappt, men några få bär allt. Vad som hjälper beror på vad vi vill. Mer offentlig omsorg ger anhöriga kortare dagar och bättre lön. Betald ledighet ger dem tid och bättre hälsa, men lägre lön. Att dela lika inom paret är rättvisare, men gör inte dagarna kortare. En sak kan modellen inte säga: att en förälder gör mer är en vana som vi själva har lagt in, så inget här kan visa vad som skulle ändra den.'
+		},
+		details: {
+			en: [
+				'Hours a week, on average, with children under 12: 24 paid and 24 unpaid for the parent who does most, 29 and 13 for the other. Those who help a relative much, someone who needs at least 11 hours a week beside public care: 26 and 26. Only care is counted, not housework.',
+				'Earnings ten years after the first child: 23% lower for the parent who does most, 5% for the other. A Swedish study of real families found 25% for mothers and 4% for fathers. We fitted the model to such figures, so this shows that it can resemble Sweden, not that it is right.',
+				'If the need for elder care grows by a third and public care stays the same, those who help a relative much earn 11% less, and 17 percentage points more of them have too long days. If public care meets the need, it costs 1.8% of everything produced.',
+				'For those who help a relative much: with public care for three quarters of the need instead of just under half, 14% higher earnings and 32 points fewer with too long days. With paid leave, 25% lower earnings but 6% higher income, and nearly 4 points fewer who are ill or exhausted.',
+				'Guaranteed jobs help them only if some of those jobs are in care. That assumes that the help is wanted and nearly as good as a relative’s, which we have not tested.',
+				'Preschool gives back about as much in production as it costs, but the uncertainty is large: between 28 and 224 for every 100 spent. Elder care gives back about 30 of 100. That is no reason to do without it: the value for those who receive the care, and for those who can rest, is not in the figure.',
+				'The model has no gender, only the custom that one in each couple does more. In Sweden that is most often the woman. What is missing: the children themselves, those who are cared for, retired carers, the staff in public care, and the closeness that care can give.'
+			],
+			sv: [
+				'Timmar i veckan i genomsnitt, med barn under 12 år: 24 betalda och 24 obetalda för den förälder som gör mest, 29 och 13 för den andra. De som hjälper en anhörig mycket, någon som behöver minst 11 timmar i veckan utöver den offentliga omsorgen: 26 och 26. Bara omsorg räknas, inte hushållsarbete.',
+				'Arbetsinkomst tio år efter första barnet: 23 % lägre för den förälder som gör mest, 5 % för den andra. En svensk studie av verkliga familjer fann 25 % för mammor och 4 % för pappor. Vi har anpassat modellen till sådana siffror, så detta visar att den kan likna Sverige, inte att den har rätt.',
+				'Om behovet av äldreomsorg växer med en tredjedel och den offentliga omsorgen är oförändrad tjänar de som hjälper en anhörig mycket 11 % mindre, och 17 procentenheter fler av dem har för långa dagar. Om den offentliga omsorgen möter behovet kostar det 1,8 % av allt som produceras.',
+				'För dem som hjälper en anhörig mycket: med offentlig omsorg för tre fjärdedelar av behovet i stället för knappt hälften, 14 % högre arbetsinkomst och 32 procentenheter färre med för långa dagar. Med betald ledighet, 25 % lägre arbetsinkomst men 6 % högre inkomst totalt, och nästan 4 procentenheter färre som är sjuka eller utmattade.',
+				'Garanterade jobb hjälper dem bara om en del av jobben finns i omsorgen. Det förutsätter att hjälpen är önskad och nästan lika bra som en anhörigs, vilket vi inte har prövat.',
+				'Förskolan ger tillbaka ungefär lika mycket i produktion som den kostar, men osäkerheten är stor: mellan 28 och 224 för varje 100 som läggs ut. Äldreomsorgen ger tillbaka ungefär 30 av 100. Det är inget skäl att avstå från den: värdet för dem som får omsorgen, och för dem som får vila, finns inte med i siffran.',
+				'Modellen har inget kön, bara vanan att en i varje par gör mer. I Sverige är det oftast kvinnan. Det som saknas: barnen själva, de som får omsorgen, pensionärer som vårdar, personalen i den offentliga omsorgen och den närhet som omsorg kan ge.'
+			]
+		},
+		figure: 'v0.9/v09_care.png',
+		code: 'model/unpaid_care.py',
+		results: 'results/v0.9/v09_results.txt'
+	},
+	{
 		version: 'v0.8.3',
 		question: {
 			en: 'Who decides whose path counts, and what comes back?',

@@ -117,6 +117,18 @@ NUMBERS = {
     "judge_noise":        (0.2, "how much a decision depends on who happens to make it"),
     "judge_cost":         (0.0, "cost of each decision, in months of need"),
     "gives_on_path":      (0.0, "time that people with a calling give others, if free to"),
+
+    # --- unpaid care (v0.9), only used if `care_needs` is on --------------------------------
+    "child_home":         (0.5, "care for children at home, per couple, as a full-time job"),
+    "kin_rate":           (0.004, "chance per month that a relative begins to need care"),
+    "ill_need":           (0.1, "help that someone ill or exhausted needs from their partner"),
+    "squeeze":            (3.0, "how strongly people avoid too long days of work and care"),
+    "slack":              (0.15, "evenings and weekends that can be used for care without strain"),
+    "stress_double":      (0.3, "stress from too long days of work and care"),
+    "stress_worry":       (0.1, "stress from having a relative who needs much help"),
+    "career_cost":        (0.002, "wage lost per month of full-time work given up for care"),
+    "preschool_cost":     (0.6, "cost of a place at preschool, in months of need"),
+    "elder_care_cost":    (2.0, "cost of public care per full-time job of need covered"),
 }
 
 CHOICES = {
@@ -163,6 +175,18 @@ CHOICES = {
     "mend_homes": 0.0,            # share of the poor homes made good each month
     "homes_for_all": False,       # income no longer decides who gets the poor homes
     "care_for_all": True,         # health care for all, or only through a job
+    # --- unpaid care ------------------------------------------------------------------------
+    "care_needs": False,          # do people have children and relatives to care for?
+    "children": True,             # ... children (used to see what they change)
+    "first_share": 0.62,          # share of the care at home done by the one who does most
+    "leave_share": 0.69,          # ... and of the parental leave
+    "leave_pay": 0.0,             # pay during parental leave, share of the last pay after tax
+    "preschool": False,           # public preschool from the age of one
+    "elder_care": 0.0,            # share of relatives' need for care covered by public care
+    "kin_growth": 1.0,            # their need compared with today (an ageing population: more)
+    "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
+    "share_kin": False,           # couples share the care for each other's relatives
+    "jg_care": 0.0,               # share of the guaranteed jobs' time spent on such care
     # --- job guarantee ---------------------------------------------------------------------
     "job_guarantee": False,       # a public job for everyone who seeks work
     "jg_wage": 1.2,               # its wage per full-time job, in months of need

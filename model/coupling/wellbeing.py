@@ -1,6 +1,7 @@
 """Health and capacity: where money and housing problems turn into life problems, and back."""
 import numpy as np
 
+from . import care
 from . import people as p
 
 
@@ -33,7 +34,7 @@ def health(w):
               + s.stress_jobless * unwillingly_jobless + s.stress_caring * w.caring
               + s.stress_bad_job * w.bad_job_strain
               + s.stress_misfit * must_seek(w) + s.stress_poor_home * w.in_poor_home()
-              + s.stress_judged * (w.judged_months > 0))
+              + s.stress_judged * (w.judged_months > 0) + care.strain(w))
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
     healing = healing * (1 - s.illness_lock * w.locked)
     harm = s.stress_harm * stress

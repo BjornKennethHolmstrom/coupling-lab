@@ -18,12 +18,13 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `commons.py` | shared resources: building and looking after them |
 | `homes.py` | losing a home, getting one again, and living in one that is noisy, damp or crowded |
 | `wellbeing.py` | health and capacity: where money and housing problems become life problems |
+| `care.py` | unpaid care for children, relatives and each other: who needs it, how much is public, and who does the rest |
 | `judging.py` | who decides whether a plan of one's own counts, or whether one is ill enough; and what people on a path of their own give |
 | `automation.py`, `shocks.py` | productivity gains, and things that go wrong |
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`: start from those for new questions.
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`: start from those for new questions.
 
 ## What you can do
 
@@ -38,17 +39,18 @@ python3 sweden.py            # what holds, and what changes, in such a society? 
 python3 third_way.py         # is there room for people who are neither job-seekers nor ill? (v0.8.1)
 python3 housing.py           # does a home come first, and what does a poor one do? (v0.8.2)
 python3 who_decides.py       # who decides whose path counts, and what comes back? (v0.8.3)
+python3 unpaid_care.py       # who gives the unpaid care, and what helps? (v0.9)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `Settings("Basic income", tax=0.4, job_guarantee=True)`, or `Settings("Means-tested", exempt_unwell=True)`. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 
 **Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest.
 
-**Which numbers to use.** The standard numbers in `settings.py` are our first guesses, kept so that older results can be repeated. With them, the means-tested society is far harsher than any real one. For new questions, start from `judging_numbers.csv` as `try_it.py` does.
+**Which numbers to use.** The standard numbers in `settings.py` are our first guesses, kept so that older results can be repeated. With them, the means-tested society is far harsher than any real one. For new questions, start from `care_numbers.csv` as `try_it.py` does.
 
 ## Reading the code
 

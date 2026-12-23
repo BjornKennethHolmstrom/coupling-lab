@@ -11,6 +11,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from .care import kin_time_off
 from .people import SEEKING
 from .settings import RENT
 
@@ -122,6 +123,24 @@ def sick_pay(s):
                                       & (w.not_ill_enough == 0)))
 
 
+def leave_pay(s):
+    def pay(w, who):
+        amount = np.minimum(s.leave_pay * w.last_pay, s.insurance_cap * w.price)
+        w.support[who] += amount[who]
+    return Rule("Parental leave", "parents during a child's first year", "may",
+                f"stay at home with {s.leave_pay:.0%} of their pay and keep the job", "always",
+                "-", applies_to=lambda w: w.on_leave, condition=everyone, effect=pay)
+
+
+def kin_pay(s):
+    def pay(w, who):
+        full = np.minimum(w.wage * w.wage_level * (1 - w.tax), s.insurance_cap * w.price)
+        w.support[who] += (s.kin_pay * full * kin_time_off(w, w.hours))[who]
+    return Rule("Care leave", "people who care for a relative", "may",
+                f"receive {s.kin_pay:.0%} of their pay for the time it takes", "always", "-",
+                applies_to=lambda w: w.kin_load > 0, condition=everyone, effect=pay)
+
+
 def last_resort(s):
     def pay(w, who):
         w.support[who] += s.last_resort * w.need_indexed[who]
@@ -224,7 +243,11 @@ def health_care(s):
 
 def rules_for(s):
     """The rules of this society, in the order they are applied each month."""
-    support = [sick_pay(s)] if s.sick_floor > 0 else []
+    support = [leave_pay(s)] if s.care_needs and s.leave_pay > 0 else []
+    if s.care_needs and s.kin_pay > 0:
+        support.append(kin_pay(s))
+    if s.sick_floor > 0:
+        support.append(sick_pay(s))
     if s.insurance:
         support.append(insurance(s))
     if s.benefit > 0:

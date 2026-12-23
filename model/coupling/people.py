@@ -1,6 +1,7 @@
 """Who the simulated people are, and how they choose what to do with their time."""
 import numpy as np
 
+from . import care
 from .settings import NEED, RENT
 
 # How people without a job, but with secure basics, tend to respond
@@ -73,6 +74,9 @@ def income_at(w, hours):
         support += RENT * w.price
     if s.housing_allowance:
         support += np.minimum(RENT * w.price, np.maximum(0, w.need_cost - net - support))
+    if s.kin_pay > 0:                        # paid time off to care for a relative
+        full = np.minimum(w.wage * w.wage_level * (1 - w.tax), s.insurance_cap * w.price)
+        support += s.kin_pay * full * care.kin_time_off(w, hours)
     if hours == 0 and s.last_resort > 0:
         support += s.last_resort * w.need_indexed * (w.savings < 0.5 * w.price)
     # a benefit that requires job search is lost by choosing not to work; one that doesn't, isn't
@@ -102,6 +106,11 @@ def choose_hours(w):
                   - time_cost * HOURS[None, :] * w.auto_hours)
     if s.other_ways_count:              # a plan of one's own takes a day or two a week, which is
         free_value[:, 0] -= 0.3 * s.time_cost * (w.may_plan & ~w.calling)    # no burden to some
+    if s.care_needs:                    # what would they have chosen without anyone to care for?
+        w.hours_without_care = HOURS[1 + np.argmax(
+            (free_value - s.fear_of_shortfall * shortfall)[:, 1:], axis=1)]
+        free_value = free_value - s.squeeze * np.stack(
+            [care.squeezed(w, h * w.auto_hours) for h in HOURS], axis=1)
     value = free_value - s.fear_of_shortfall * shortfall
     best = 1 + np.argmax(value[:, 1:], axis=1)
     w.hours_wanted = HOURS[best]

@@ -31,6 +31,8 @@ def work(w):
     free_time = np.where(w.employed, 0.15 + 0.85 * (1 - w.hours * w.auto_hours),
                          np.where(w.in_jg, 1.0 - s.jg_hours,
                                   np.where(w.path == p.SEEKING, 0.3, 1.0)))
+    if s.care_needs:                             # care comes first
+        free_time = np.maximum(0, free_time - w.care_load)
     given = free_time * w.gives_time * np.where(w.secure(), 1.0, 0.3)
     w.shared_work = (given + w.jg_shared_time) * w.capacity
     w.shared_work_avg = 0.92 * w.shared_work_avg + 0.08 * w.shared_work

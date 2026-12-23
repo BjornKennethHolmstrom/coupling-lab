@@ -151,7 +151,10 @@ HOMES = ["staircase", "home_first_speed", "poor_home_low", "poor_home_other", "m
          "stress_poor_home", "tired_poor_home"]                      # searched in housing.py
 JUDGING = ["calling_share", "stress_judged", "judge_noise", "judge_cost",
            "gives_on_path"]                                          # in who_decides.py
-SEARCHED = [k for k in NUMBERS if k not in ["productivity"] + HOMES + JUDGING] \
+CARE = ["child_home", "kin_rate", "ill_need", "squeeze", "slack", "stress_double",
+        "stress_worry", "career_cost", "preschool_cost",
+        "elder_care_cost"]                                           # in unpaid_care.py
+SEARCHED = [k for k in NUMBERS if k not in ["productivity"] + HOMES + JUDGING + CARE] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

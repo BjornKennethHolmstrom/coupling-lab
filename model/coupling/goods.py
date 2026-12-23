@@ -57,6 +57,7 @@ def share_out(w):
     if w.services_wanted > 0:                # staff, premises and materials, paid by the state
         w.services_cost = investment * w.services_wanted / want_investment * w.price
         w.materials_cost += w.services_cost
+        w.care_cost = w.services_cost * w.care_wanted / w.services_wanted
 
     w.essentials_met_before = w.essentials_met
     w.essentials, w.essentials_met = essentials, met

@@ -40,7 +40,8 @@ def pay_people(w):
     w.jg_cost = float(jg_pay.sum())
     w.services_wanted += s.jg_running * float(jg_pay.sum()) / w.price
     w.services_cost = 0.0
-    w.jg_essentials = s.jg_output * s.jg_hours * (1.0 - s.jg_commons) * float(w.in_jg.sum())
+    w.jg_essentials = s.jg_output * s.jg_hours * (1.0 - s.jg_commons - s.jg_care) \
+        * float(w.in_jg.sum())
     w.jg_shared_time = np.where(w.in_jg, s.jg_hours * s.jg_commons, 0.0)
 
     pay = w.wage * w.auto_wages * w.wage_level * w.hours
@@ -78,7 +79,7 @@ def pay_people(w):
     w.insurance_used[out_now] = 0
     w.insurance_length[out_now] = (s.insurance[-1][0] if s.insurance else 0) \
         * w.months_worked[out_now] / 12
-    w.last_pay = np.where(w.employed, w.earnings, w.last_pay)
+    w.last_pay = np.where(w.employed & ~w.on_leave, w.earnings, w.last_pay)
     w.months_worked = np.where(w.employed, np.minimum(12, w.months_worked + 1),
                                np.maximum(0, w.months_worked - 1))
     w.worked_last_month = w.employed.copy()

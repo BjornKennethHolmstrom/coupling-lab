@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.9',
+		kind: 'discovery',
+		title: {
+			en: 'Half of the work had been invisible',
+			sv: 'Hälften av arbetet hade varit osynligt'
+		},
+		text: {
+			en: 'In all earlier versions, our people had worked, been ill and lost their homes, but nobody had ever picked up a child or driven a parent to the doctor. We had even written in the log that unpaid care was missing, and gone on without it. When it came in, it changed what “not working enough” means: the parents who earned least were among those who worked most. No arrangement we tried was best at everything. Time, money, health and fairness pulled in different directions, and which of them matters most is a question for people, not for a model.',
+			sv: 'I alla tidigare versioner hade våra människor arbetat, varit sjuka och förlorat sina hem, men ingen hade någonsin hämtat ett barn eller skjutsat en förälder till doktorn. Vi hade till och med skrivit i loggen att den obetalda omsorgen saknades, och gått vidare utan den. När den kom med ändrades vad det betyder att ”inte arbeta tillräckligt”: de föräldrar som tjänade minst hörde till dem som arbetade mest. Ingen lösning vi prövade var bäst på allt. Tid, pengar, hälsa och rättvisa drog åt olika håll, och vilket av dem som väger tyngst är en fråga för människor, inte för en modell.'
+		}
+	},
+	{
 		when: 'v0.8.3',
 		kind: 'discovery',
 		title: {
