@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import hearts
+from . import hearts, leaves
 from . import people as p
 from .settings import NEED
 
@@ -94,6 +94,7 @@ def pay_people(w):
         trial = w.trial_pay * w.need_indexed
         w.support = trial + (w.support if w.trial_on_top else np.maximum(0, w.support - trial))
     hearts.pay(w)                            # helpers paid by the care currency
+    leaves.pay(w)                            # rewards for sparing nature, and shares of charges
     # who has support that depends on being unwell, and nothing safe to fall back on?
     by_illness = w.on_sick_pay | (s.must_search and s.exempt_unwell and s.benefit > 0)
     w.locked = (~w.employed & ~w.in_jg & w.unwell & (w.support > 0) & by_illness
@@ -107,7 +108,7 @@ def pay_people(w):
     for rule in w.rules["family"]:
         rule.apply(w)
     w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits
-                + dividend + interest)
+                + dividend + interest + w.nature_income)
 
 
 def balance_budgets(w):
@@ -123,10 +124,11 @@ def balance_books(w):
     """Every krona must come from somewhere: households + firms gain what the state spends."""
     saved = float(w.savings.sum()) - w.savings_before
     spent = float(w.income.sum()) - saved
-    firms = spent + w.materials_cost - w.private_wages - float(w.profits.sum())
-    w.firm_cash += spent + w.materials_cost - w.private_wages
+    firms = (spent + w.materials_cost - w.private_wages - float(w.profits.sum())
+             - w.charge_paid)
+    w.firm_cash += spent + w.materials_cost - w.private_wages - w.charge_paid
     w.deficit = (w.support_cost + w.jg_cost + w.hearts_money_cost - w.tax_income
-                 + w.materials_cost + w.interest_cost)
+                 + w.materials_cost + w.interest_cost + w.nature_cost - w.charge_paid)
     size = max(1.0, abs(w.deficit), w.n * w.price)
     households = saved - w.gifts_from_savings        # gifts to relatives are no new money
     w.books_error = max(w.books_error, abs(households + firms - w.deficit) / size)

@@ -164,6 +164,17 @@ NUMBERS = {
     "official_watch":     (0.5, "chance that officials notice someone who takes too much"),
     "neighbour_watch":    (0.5, "... that neighbours do, if they all keep to the rules"),
     "need_breaks":        (0.3, "how much more tempting it is when one is not secure oneself"),
+
+    # --- paying for nature (v0.10.1), only used with `leaves`, a charge or a restore budget ---
+    "appetite_spread":    (0.0, "how much users differ in what they want to take"),
+    "pay_pull":           (0.4, "how much full pay for sparing nature counts for a user"),
+    "signers_take":       (0.5, "what those who sign up may still take, as part of a fair share"),
+    "results_pull":       (0.4, "... if one is paid for results, together with one's neighbours"),
+    "overclaim":          (1.0, "how much people exaggerate what they would have taken"),
+    "measure_error":      (0.05, "how wrong the yearly measuring of nature is"),
+    "leakage":            (0.0, "share of what some spare that others take instead"),
+    "charge_response":    (0.35, "how much less nature is used when it costs more to use"),
+    "restore_gain":       (0.1, "how much faster nature grows back with 1% of output spent on it"),
 }
 
 CHOICES = {
@@ -258,6 +269,12 @@ CHOICES = {
     "nature": False,              # can it be used up, and recover?
     "nature_rule": "none",        # limits on use, kept by "officials", by "neighbours" or "both"
     "gentle_limits": False,       # do the limits let nature recover slowly?
+    # ... paying for it
+    "leaves": "none",             # reward users for "deeds" (taking less) or for "results"
+    "leaves_budget": 0.01,        # at most this share of all output
+    "nature_charge": 0.0,         # charge on use, compared with what it costs to take (1 = doubled)
+    "charge_to": "everyone",      # shared out alike to "everyone", or first used for "leaves"
+    "restore_budget": 0.0,        # share of output spent on paid work to restore nature
     # --- automation -----------------------------------------------------------------------------
     "automation": 0.0,            # productivity gain by the end of the run
     "automation_months": 120,     # months over which it arrives (after the first two years)

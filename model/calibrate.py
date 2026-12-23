@@ -161,9 +161,11 @@ SICKNESS = ["absent_share", "ill_at_work", "leave_absent"]                     #
 NATURE = ["nature_now", "nature_room", "nature_quick", "nature_slow", "nature_tips",
           "nature_reach", "nature_work", "nature_need", "swap_work", "thrift", "weather",
           "misjudge", "official_watch", "neighbour_watch", "need_breaks"]         # living_nature.py
+LEAVES = ["appetite_spread", "pay_pull", "signers_take", "results_pull", "overclaim",
+          "measure_error", "leakage", "charge_response", "restore_gain"]     # paying_for_nature.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE] \
+            + NATURE + LEAVES] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

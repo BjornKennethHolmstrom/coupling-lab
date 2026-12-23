@@ -3,6 +3,42 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.10.1',
+		question: {
+			en: 'Does it protect nature to pay those who let it recover?',
+			sv: 'Skyddar det naturen att betala dem som låter den återhämta sig?'
+		},
+		finding: {
+			en: 'In the Global Governance Frameworks, our own drafts for a better society, there is something called Leaves: a proof that nature has recovered, and a reward for it, paid for by a charge on using nature. Nobody has tried it, so we gave it a chance to fail. In the model it does well. Without protection, nature is worn down after fifty years in a third of our versions of the model. With Leaves it is 6%, with limits on what may be taken 2%, and with both none. But it is mostly the charge that does the work. Where there are already limits, the reward adds almost nothing. And if nature is measured every year, nearly all the money goes to mistakes in the measuring, since a forest changes so slowly. Measured every ten years, almost half is for something real. Leaves seem to be better as a slow and careful record than as a yearly payment.',
+			sv: 'I Global Governance Frameworks, våra egna utkast till ett bättre samhälle, finns något som heter Leaves: ett bevis på att naturen har återhämtat sig, och en belöning för det, betald med en avgift på att använda naturen. Ingen har prövat det, så vi gav det en chans att misslyckas. I modellen klarar det sig bra. Utan skydd är naturen nedsliten efter femtio år i en tredjedel av våra varianter av modellen. Med Leaves är det 6 %, med gränser för vad som får tas 2 %, och med båda ingen. Men det är mest avgiften som gör arbetet. Där det redan finns gränser tillför belöningen nästan ingenting. Och om naturen mäts varje år går nästan alla pengar till fel i mätningen, eftersom en skog förändras så långsamt. Mäts den vart tionde år går nästan hälften till något verkligt. Leaves tycks vara bättre som ett långsamt och noggrant bevis än som en årlig betalning.'
+		},
+		details: {
+			en: [
+				'Risk that nature is worn down after fifty years: nothing 34%, pay for promises to take less 23%, pay for results 23%, a charge shared out to everyone 16%, Leaves (charge and reward) 6%, limits 2%, limits and Leaves 0%.',
+				'What it costs: 1.9% fewer goods in the first ten years with Leaves, 1.7% with limits, 3.8% with both. After forty years the difference is gone, or turned into a gain where nature would otherwise have been ruined.',
+				'How much of the reward is for something real: promises 21%, results measured every year 6%, every ten years 46%. Good measuring is what matters: if it is less than 2% wrong, the last two are 52% and 96%. We have not tested whether people would act on a reward that comes only every ten years.',
+				'If we start only after 25 years, neither helps much: worn down in 27% with Leaves, 25% with gentle limits and 20% with both.',
+				'Paid work to restore nature looks fairly good in the model, but mostly because we assumed that it works. Large reviews find that nature often recovers just as well if it is left alone. Then the gain is small.',
+				'Before that, we repeated a real trial in the model. In Uganda, villages where forest owners were paid lost 4.2% of their trees in two years, and other villages 9.1%. Studies of carbon credits show that only a sixth to a quarter of what is paid for is real. We chose our numbers so that the model agrees with both.',
+				'If this is tried, the model suggests: set limits first. Then put a charge on use and share it out to everyone. Keep Leaves as a record over ten years or more, and use money only where nature needs help to recover or where people cannot agree on limits.',
+				'Missing: what it means to people to be seen and thanked for looking after a place, without any money. That may be the best part of the idea, and this model cannot see it.'
+			],
+			sv: [
+				'Risken att naturen är nedsliten efter femtio år: ingenting 34 %, betalning för löften om att ta mindre 23 %, betalning för resultat 23 %, en avgift som delas ut till alla 16 %, Leaves (avgift och belöning) 6 %, gränser 2 %, gränser och Leaves 0 %.',
+				'Vad det kostar: 1,9 % färre varor under de första tio åren med Leaves, 1,7 % med gränser, 3,8 % med båda. Efter fyrtio år är skillnaden borta, eller har blivit en vinst där naturen annars hade förstörts.',
+				'Hur stor del av belöningen som går till något verkligt: löften 21 %, resultat som mäts varje år 6 %, vart tionde år 46 %. Det avgörande är att mäta bra: om felet är mindre än 2 % blir de två sista 52 % och 96 %. Vi har inte prövat om människor skulle bry sig om en belöning som bara kommer vart tionde år.',
+				'Om vi börjar först efter 25 år hjälper ingetdera särskilt mycket: naturen är nedsliten i 27 % med Leaves, 25 % med mjuka gränser och 20 % med båda.',
+				'Betalt arbete för att återställa natur ser ganska bra ut i modellen, men mest för att vi har antagit att det fungerar. Stora översikter visar att naturen ofta återhämtar sig lika bra om den lämnas i fred. Då blir vinsten liten.',
+				'Först upprepade vi ett verkligt försök i modellen. I Uganda förlorade byar där skogsägare fick betalt 4,2 % av sina träd på två år, och andra byar 9,1 %. Studier av utsläppskrediter visar att bara en sjättedel till en fjärdedel av det som betalas är verkligt. Vi valde våra siffror så att modellen stämmer med båda.',
+				'Om det här prövas föreslår modellen: sätt gränser först. Lägg sedan en avgift på användningen och dela ut den till alla. Behåll Leaves som ett bevis över tio år eller mer, och använd pengar bara där naturen behöver hjälp att återhämta sig eller där människor inte kan enas om gränser.',
+				'Det som saknas: vad det betyder för människor att bli sedda och tackade för att de tar hand om en plats, helt utan pengar. Det kan vara det bästa med idén, och den här modellen kan inte se det.'
+			]
+		},
+		figure: 'v0.10.1/v0101_leaves.png',
+		code: 'model/paying_for_nature.py',
+		results: 'results/v0.10.1/v0101_results.txt'
+	},
+	{
 		version: 'v0.10',
 		question: {
 			en: 'Which rules keep both people and nature well, over fifty years?',

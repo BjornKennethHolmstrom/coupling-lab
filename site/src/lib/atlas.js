@@ -211,8 +211,8 @@ export const entries = [
 
 export const next = [
 	{
-		en: 'How worn nature can be restored, and whether it helps to reward those who do it.',
-		sv: 'Hur sliten natur kan återställas, och om det hjälper att belöna dem som gör det.'
+		en: 'What each set of rules does to the nature it lives on.',
+		sv: 'Vad varje uppsättning regler gör med naturen den lever av.'
 	},
 	{
 		en: 'Institutions that change: trust, crisis, politics, and the way from one system to another.',

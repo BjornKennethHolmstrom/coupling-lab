@@ -6,6 +6,8 @@ alive. If more is taken than grows back, there is less left to grow from.
 """
 import numpy as np
 
+from . import leaves
+
 KINDS = ["waters and pastures", "forests and soils"]
 USERS = 10                               # farmers, fishers, foresters: ten per region
 TODAY = 2.0                              # goods used per person and month, when this begins
@@ -15,6 +17,8 @@ MOST_PRODUCTIVE = 0.5                    # how alive nature is when it regrows f
 def start(w):
     s = w.s
     w.goods_cost, w.nature_gap = 1.0, 0.0
+    w.nature_income = np.zeros(w.n)          # rewards for sparing nature, and shares of charges
+    w.nature_cost = w.charge_paid = 0.0
     if not s.nature:
         return
     r = np.random.default_rng(200_000 + w.seed)
@@ -30,8 +34,10 @@ def start(w):
     w.weather = np.ones(shape)
     w.misjudged = np.exp(r.normal(0, s.misjudge, shape))     # nobody knows exactly
     w.taken = np.zeros(shape)
+    w.nature_per_good = 1.0
     w.got = 1.0                          # share of what people wanted from nature that they got
     _users(w, r)
+    leaves.start(w)
 
 
 def _users(w, r):
@@ -66,13 +72,18 @@ def month(w):
     more_work = np.mean(w.alive_at_start / np.maximum(where, 0.05)) - 1
     w.goods_cost = max(0.5, 1 + s.nature_work * more_work + s.swap_work * (1 - w.got))
     w.auto_prices *= w.goods_cost
+    if s.nature_charge > 0:                  # who uses nature pays, and passes the cost on
+        w.auto_prices *= 1 + s.nature_charge * s.nature_work * w.nature_per_good
 
 
 def regrowth(w):
     """Slow when little is left, and when nature is already full. Below a tipping point it is
     weaker still."""
     weakened = np.minimum(1, w.alive / w.s.nature_tips) if w.s.nature_tips > 0 else 1.0
-    return w.speed * w.alive * (1 - w.alive) * weakened * w.weather
+    grows = w.speed * w.alive * (1 - w.alive) * weakened * w.weather
+    if w.s.restore_budget > 0:               # paid work with planting, clearing and wetting
+        grows = grows * (1 + w.s.restore_gain * w.s.restore_budget / 0.01)
+    return grows
 
 
 def take(w, goods):
@@ -80,17 +91,26 @@ def take(w, goods):
     less, they make do with other materials, but only up to a point."""
     s = w.s
     years = (w.month - w.nature_began) / 12
-    wanted = goods * (1 - s.thrift) ** years
+    usual = goods * (1 - s.thrift) ** years
+    wanted = usual * leaves.use_after_charge(w)
     asked = wanted * w.alive / w.alive.sum()              # more is taken where more is left
     within_reach = s.nature_reach * MOST_PRODUCTIVE * w.speed * w.alive * w.nature_size
     each = np.repeat(np.minimum(asked, within_reach)[:, :, None] / USERS, USERS, axis=2)
-    if s.nature_rule != "none":
+    each = before = each * w.appetite
+    if s.nature_rule != "none" or s.leaves != "none":
         fair = _limit(w)[:, :, None] / USERS
+        if s.leaves == "deeds":              # agreements ask for more than a fair share does
+            fair = fair * s.signers_take
         w.tempted = (each > fair).any(axis=0)
         _keep_or_break(w)
         each = np.where(w.keeps_rules, np.minimum(each, fair), each)
+        if s.leakage > 0:
+            each = leaves.others_take_it(w, before, each)
+        leaves.settle(w, before, fair, each)
     w.taken = each.sum(axis=2)
-    got = min(1.0, float(w.taken.sum()) / max(wanted, 1e-12))
+    leaves.charge(w)
+    w.nature_per_good = float(w.taken.sum()) / max(goods, 1e-12)
+    got = min(1.0, float(w.taken.sum()) / max(usual, 1e-12))
     w.got += (got - w.got) / 6                           # changing how things are made takes time
     return goods * min(1.0, got / s.nature_need)
 
@@ -108,13 +128,15 @@ def _limit(w):
 
 def _keep_or_break(w):
     """Do users keep to the limits? It depends on what others do, on whether anyone would
-    notice, and on whether they can afford to."""
+    notice, on whether they can afford to, and on any reward (then also without limits)."""
     s = w.s
+    reward = leaves.pull(w)
     others = w.keeps_rules.mean(axis=1, keepdims=True)
     officials = s.official_watch if s.nature_rule in ("officials", "both") else 0.0
     neighbours = s.neighbour_watch * others if s.nature_rule in ("neighbours", "both") else 0.0
     noticed = 1 - (1 - officials) * (1 - neighbours)
     in_need = ~w.was_secure[w.users]
-    keeps = (w.follows_others * others + noticed) > w.temptation + s.need_breaks * in_need
+    moved = w.follows_others * others + noticed if s.nature_rule != "none" else 0.0
+    keeps = moved + reward > w.temptation * w.appetite + s.need_breaks * in_need
     thinks_again = w.random_nature.random(w.keeps_rules.shape) < 1 / 6
     w.keeps_rules = np.where(thinks_again, keeps | ~w.tempted, w.keeps_rules)

@@ -1,0 +1,86 @@
+Coupling model v0.10.1: paying for nature, fifty years
+177 combinations of numbers that fit Sweden, fisheries, forests, a trial in Uganda and carbon credits,
+all of them with less nature than we take; 1000 people. Simulated. Medians, with the middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 2e-15, goods used beyond goods made 5e-13
+
+DOES IT RESEMBLE REAL PAYMENTS?
+  forest loss avoided by paying        0.48 (0.36 to 0.72)   found 0.54 (we accept 0.35 to 0.75)
+                                       4.2% against 9.1% of the trees lost in two years, 121 villages in Uganda, by lot (Jayachandran et al. 2017)
+  share who signed up                  0.38 (0.22 to 0.49)   found 0.32 (we accept 0.15 to 0.5)
+                                       a little under a third (the same)
+  share of the pay for something real  0.25 (0.14 to 0.45)   found 0.2 (we accept 0.08 to 0.5)
+                                       16% of all carbon credits, 25% of those for forests left standing (Probst et al. 2024)
+
+THE SWEDISH-LIKE SOCIETY
+                           nature alive      worn down  insecure  goods, first ten        goods, last ten         reward   charge
+  nothing                  48 (5 to 73)      34%        7%        +0.0 (+0.0 to +0.0)     +0.0 (+0.0 to +0.0)     0.0%     0.0%
+  limits                   59 (37 to 74)     2%         0%        -1.7 (-10.7 to +0.0)    +0.2 (-1.3 to +67.2)    0.0%     0.0%
+  pay for promises         56 (9 to 75)      23%        2%        -0.7 (-3.5 to +0.1)     -0.0 (-2.2 to +39.5)    1.0%     0.0%
+  pay for results          53 (9 to 74)      23%        2%        -0.3 (-2.0 to +0.2)     +0.5 (-0.5 to +37.8)    1.0%     0.0%
+  paid restoration         58 (8 to 78)      23%        2%        +0.1 (-0.3 to +0.5)     +0.9 (-0.2 to +38.8)    0.0%     0.0%
+  charge, shared out       62 (11 to 78)     16%        2%        -1.2 (-4.8 to +0.5)     +0.6 (-4.7 to +52.8)    0.0%     2.2%
+  high charge, shared out  71 (30 to 83)     6%         1%        -2.0 (-9.7 to +2.7)     +2.9 (-9.5 to +81.3)    0.0%     10.7%
+  Leaves                   63 (26 to 78)     6%         0%        -1.9 (-6.1 to +0.3)     -0.1 (-5.1 to +56.3)    1.9%     2.2%
+  limits and charge        65 (47 to 79)     1%         1%        -3.6 (-18.5 to +0.4)    +0.2 (-6.8 to +71.1)    0.0%     2.1%
+  limits and Leaves        66 (47 to 79)     0%         1%        -3.8 (-21.2 to +0.1)    -0.3 (-7.1 to +71.3)    1.9%     2.0%
+  late: gentle limits      53 (10 to 73)     25%        5%        +0.0 (+0.0 to +0.0)     +0.0 (-3.7 to +25.9)    0.0%     0.0%
+  late: Leaves             56 (8 to 77)      27%        7%        +0.0 (+0.0 to +0.0)     -0.7 (-6.1 to +19.8)    0.7%     0.9%
+  late: both               57 (13 to 77)     20%        8%        +0.0 (+0.0 to +0.0)     -1.3 (-14.5 to +22.1)   0.7%     0.8%
+  nature alive in the last ten of fifty years, %; shares of the combinations: worn down = nature below 30%
+  alive, insecure = 10 in 100 fewer are secure than with limits; goods: change in % from doing nothing;
+  reward and charge: share of the value of all output, average over the years. Late = after 25 years
+  Secure in the first ten years, change in points from doing nothing:
+    limits                 -0.07 (-1.33 to +0.04)
+    charge, shared out     +0.20 (-0.11 to +2.03)
+    Leaves                 +0.11 (-0.32 to +0.99)
+    limits and Leaves      +0.02 (-4.45 to +0.66)
+  Leaves give each user 0.36 (0.10 to 0.69) months of basic need a month, on average
+
+HARDLY ANY SAFETY NET
+                           nature alive      worn down  insecure  goods, first ten        goods, last ten         reward   charge
+  nothing                  68 (21 to 84)     8%         1%        +0.0 (+0.0 to +0.0)     +0.0 (+0.0 to +0.0)     0.0%     0.0%
+  limits                   69 (50 to 85)     1%         0%        -0.9 (-4.9 to +0.0)     +0.0 (-0.9 to +17.4)    0.0%     0.0%
+  Leaves                   73 (48 to 86)     2%         0%        -1.2 (-5.4 to +0.7)     -0.2 (-5.0 to +17.6)    2.0%     2.2%
+  limits and Leaves        74 (57 to 86)     0%         2%        -2.3 (-11.1 to +0.4)    -0.5 (-6.5 to +19.4)    2.0%     2.1%
+
+BASIC INCOME
+                           nature alive      worn down  insecure  goods, first ten        goods, last ten         reward   charge
+  nothing                  60 (9 to 86)      19%        2%        +0.0 (+0.0 to +0.0)     +0.0 (+0.0 to +0.0)     0.0%     0.0%
+  limits                   65 (43 to 85)     1%         0%        -1.0 (-7.4 to +0.1)     +0.0 (-1.5 to +33.9)    0.0%     0.0%
+  Leaves                   70 (43 to 87)     2%         2%        -2.3 (-7.7 to -0.0)     -1.3 (-18.0 to +33.9)   1.9%     2.2%
+  limits and Leaves        72 (53 to 86)     0%         2%        -3.6 (-15.6 to +0.3)    -1.3 (-18.5 to +34.4)   1.9%     2.1%
+
+WHAT DOES THE REWARD ADD? Nature alive in the last ten years, points
+  Leaves                   compared with charge, shared out    +1.4 (-0.0 to +16.2)    more in 93%
+  Leaves                   compared with nothing               +13.6 (+2.7 to +39.8)   more in 100%
+  Leaves                   compared with limits                +2.8 (-14.2 to +9.6)    more in 73%
+  limits and charge        compared with limits                +5.4 (+1.7 to +14.8)    more in 99%
+  limits and Leaves        compared with limits and charge     +0.2 (-0.2 to +2.3)     more in 84%
+  pay for results          compared with nothing               +3.0 (-0.1 to +21.6)    more in 90%
+  pay for promises         compared with nothing               +4.8 (+0.4 to +27.1)    more in 98%
+  paid restoration         compared with nothing               +5.9 (+0.9 to +24.2)    more in 99%
+  high charge, shared out  compared with limits                +8.5 (-10.9 to +28.4)   more in 91%
+  late: Leaves             compared with nothing               +4.0 (+0.7 to +16.4)    more in 100%
+  late: both               compared with late: gentle limits   +2.9 (+0.9 to +7.4)     more in 100%
+  paid restoration, if such work hardly helps (as in the studies): +2.1 (+0.4 to +5.9)
+  paid restoration, if such work does: +10.9 (+3.1 to +25.2)
+
+WHAT DOES A REWARD FOR RESULTS PAY FOR? Nature and its users alone
+  measured every year      real recovery 6 (0 to 81)%, which would have come anyway 3 (0 to 43)%; the rest is mistakes in the measuring
+  measured every 10 years  real recovery 46 (0 to 100)%, which would have come anyway 6 (0 to 55)%; the rest is mistakes in the measuring
+  pay for promises: 21 (4 to 51)% is for something really spared
+
+WHICH NUMBERS MATTER MOST? Rank correlation with nature alive after fifty years
+  Leaves              thrift +0.59, nature_room +0.47, nature_now +0.33, nature_need +0.25, nature_tips -0.16, nature_quick +0.16
+  limits and Leaves   thrift +0.61, nature_room +0.41, nature_need +0.33, nature_now +0.26, swap_work +0.17, nature_tips -0.15
+  charge, shared out  thrift +0.56, nature_room +0.49, nature_now +0.38, nature_need +0.20, appetite_spread -0.17, nature_tips -0.17
+  pay for promises    thrift +0.57, nature_room +0.50, nature_now +0.36, nature_tips -0.20, nature_need +0.18, nature_quick +0.17

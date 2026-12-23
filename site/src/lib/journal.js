@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.10.1',
+		kind: 'discovery',
+		title: {
+			en: 'Paying for the noise',
+			sv: 'Att betala för bruset'
+		},
+		text: {
+			en: 'We wanted to reward people when their forest comes back to life. Then we asked what the money really went to. A forest changes by perhaps a percent in a year, and our measurements were wrong by more than that. So most of the reward went to places that happened to be measured a little too high. No one had cheated, and nothing had grown. It is a quiet warning about paying for results: what we pay for is what we can measure, and slow things cannot be measured in a hurry. The frameworks we were testing already had a rule about this, that slow matters should be decided slowly. We had not understood how much it mattered until we saw where the money went.',
+			sv: 'Vi ville belöna människor när deras skog får liv igen. Sedan frågade vi vad pengarna egentligen gick till. En skog förändras kanske med en procent på ett år, och våra mätningar visade mer fel än så. Därför gick det mesta av belöningen till platser som råkade mätas lite för högt. Ingen hade fuskat, och ingenting hade växt. Det är en stilla varning för att betala för resultat: det vi betalar för är det vi kan mäta, och långsamma ting går inte att mäta i en hast. Ramverken vi prövade hade redan en regel om detta, att långsamma frågor ska avgöras långsamt. Vi förstod inte hur mycket den betydde förrän vi såg vart pengarna tog vägen.'
+		}
+	},
+	{
 		when: 'v0.10',
 		kind: 'discovery',
 		title: {

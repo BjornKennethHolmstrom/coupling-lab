@@ -60,7 +60,8 @@ def alone(numbers, seed, rule, pressure, now, years, poor=0.1, regions=60, **mor
         **numbers, "thrift": 0.0, "nature_room": 1 / pressure, "nature_now": now, **more})
     w = SimpleNamespace(
         s=s, seed=seed, month=0, n=people, n_regions=regions, region=np.arange(people) // 20,
-        region_size=np.full(regions, 20.0), auto_prices=1.0,
+        region_size=np.full(regions, 20.0), auto_prices=1.0, price=1.0,
+        output=nature.TODAY * people,
         was_secure=np.random.default_rng(seed).random(people) >= poor)
     nature.start(w)
     history = [w.alive]
@@ -350,7 +351,7 @@ def draw(z, path):
             ax.bar(i + shift, value, 0.36, color=color, label=text if i == 0 else None)
             ax.text(i + shift, value + 1, f"{value:.0f}", ha="center", va="bottom", fontsize=7)
     ax.set(xticks=range(4), xticklabels=names, ylabel="% (100 = untouched)", ylim=(0, 95))
-    ax.legend(frameon=False, fontsize=7, loc="upper left", ncols=2)
+    ax.legend(frameon=False, fontsize=7, loc="upper left", ncol=2)
     ax.set_title("c  Nature after 50 years, by society")
     ax = axes[1, 1]
     for i, (limits, color) in enumerate({"no limits": red, "both": blue,
