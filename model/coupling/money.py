@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import hearts, leaves
+from . import government, hearts, leaves
 from . import people as p
 from .settings import NEED
 
@@ -33,9 +33,11 @@ def update_need(w):
 def pay_people(w):
     """Wages, job guarantee, profits, interest, taxes and support."""
     s, n = w.s, w.n
-    # job guarantee: a public job for everyone who seeks work and has none
-    w.in_jg = (~w.employed & (w.path == p.SEEKING) & (s.jg_for_unwell | ~w.unwell)
-               ) if s.job_guarantee else np.zeros(n, bool)
+    # public jobs: for everyone who seeks work and has none (a job guarantee), or as many as
+    # the government has opened
+    seeking = ~w.employed & (w.path == p.SEEKING) & (s.jg_for_unwell | ~w.unwell)
+    opened = government.month(w, seeking)
+    w.in_jg = seeking if s.job_guarantee else opened
     w.has_job = w.employed | (w.in_jg & s.jg_is_a_job)
     jg_pay = np.where(w.in_jg, s.jg_wage * w.price_indexed * s.jg_hours, 0.0)
     w.jg_cost = float(jg_pay.sum())

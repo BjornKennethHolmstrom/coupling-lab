@@ -15,6 +15,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `work.py` | losing, finding and creating jobs |
 | `money.py` | wages, taxes, support, household budgets, prices, public debt |
 | `nature.py` | living nature: what we take from it, how it recovers, and who keeps to the limits |
+| `government.py` | a government that looks at old figures, reacts, and looks again |
 | `leaves.py` | paying for nature: rewards for sparing it, charges on use, and paid restoration |
 | `goods.py` | what is actually produced, and who gets it when there is not enough |
 | `commons.py` | shared resources: building and looking after them |
@@ -49,11 +50,13 @@ python3 atlas.py             # the same setbacks under nine sets of rules (v0.9.
 python3 sick_pay.py          # what happens when one falls ill, if there is no sick pay? (v0.9.3)
 python3 living_nature.py     # which rules keep both people and nature well over fifty years? (v0.10)
 python3 paying_for_nature.py # do Leaves, charges or restoration work protect nature? (v0.10.1)
+python3 seeing_late.py       # what happens when institutions see late? (v0.11)
+python3 paper_four_again.py  # why did the state do worst in Paper IV? One change at a time (v0.11)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 

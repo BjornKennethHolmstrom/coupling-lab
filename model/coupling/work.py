@@ -2,7 +2,7 @@
 import numpy as np
 
 from . import people as p
-from . import sickness
+from . import shocks, sickness
 
 
 def start(w):
@@ -39,6 +39,7 @@ def find_jobs(w):
             claiming |= w.insured & (w.insurance_length > 0)
         effort = effort * (1 + s.search_push * claiming)
     effort = effort * (1 - s.illness_lock * w.locked)        # trying a job may cost the support
+    effort = effort * (1 - s.public_lock * w.in_jg)
     chance = np.clip(s.job_search * (w.capacity * w.health) * effort * w.job_luck, 0, 1)
     # when many compete for few jobs, everyone's chance falls
     searching = np.bincount(w.region, chance * seeking, minlength=w.n_regions)
@@ -92,7 +93,8 @@ def adjust_jobs(w, left, found, started):
         return np.bincount(w.region, who, minlength=w.n_regions)
     w.vacancies = np.maximum(0, w.vacancies - per_region(found)) + per_region(left)
     w.own_jobs += per_region(started)
-    w.jobs_wanted = w.jobs_normal * w.auto_demand * w.labour_demand + w.own_jobs
+    w.jobs_wanted = np.minimum(w.jobs_normal * w.auto_demand * w.labour_demand,
+                               shocks.most_jobs(w)) + w.own_jobs
     working = per_region(w.employed)
     surplus = np.maximum(0, working - w.jobs_wanted)
     risk = np.divide(s.layoff_speed * surplus, working, out=np.zeros(w.n_regions),

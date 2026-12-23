@@ -3,6 +3,44 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.11',
+		question: {
+			en: 'What happens when those who decide see late?',
+			sv: 'Vad händer när de som bestämmer ser för sent?'
+		},
+		finding: {
+			en: 'Nobody who governs sees the present, only what has been measured, counted and reported. Governance as Engineering, an earlier series of papers from here, concluded that a state with old figures can harm a shared resource more than no rules at all. We tested that in two ways, after writing down what we expected. For nature, being late did little harm by itself. Even with surveys ten years old, limits protected nature. What did harm was hope: believing that there is more left than there is, and allowing more than advised. In a long recession the surprise was greater. A right to a public job, open from the first month, kept unemployment down, yet a government that was two years late prevented more insecurity in all. Hardship comes later than unemployment, when savings and insurance have run out, and by then the right had already closed. So the question is not only how early help comes, but how long it stays.',
+			sv: 'Ingen som styr ser nuet, bara det som har mätts, räknats och rapporterats. Governance as Engineering, en tidigare serie artiklar härifrån, kom fram till att en stat med gamla siffror kan skada en gemensam resurs mer än inga regler alls. Vi prövade det på två sätt, efter att ha skrivit ner vad vi väntade oss. För naturen gjorde det inte stor skada i sig att vara sen. Även med tio år gamla mätningar skyddade gränserna naturen. Det som skadade var hoppet: att tro att det finns mer kvar än det gör, och att tillåta mer än experterna råder till. I en lång lågkonjunktur blev överraskningen större. En rätt till ett offentligt jobb, öppen från första månaden, höll nere arbetslösheten, men en regering som var två år sen förebyggde ändå mer otrygghet totalt. Nöden kommer senare än arbetslösheten, när sparpengar och försäkring har tagit slut, och då hade rätten redan stängt. Frågan är alltså inte bara hur tidigt hjälpen kommer, utan hur länge den stannar.'
+		},
+		details: {
+			en: [
+				'We wrote down five predictions first. One came true, one partly, and three were wrong. They are kept with the code.',
+				'Risk that nature is worn down after fifty years, where we take more than nature gives: no limits 34%, limits from last year’s survey 0%, from a ten-year-old one 0%. If nature itself slowly shrinks, as with a changing climate: 58%, 2% and 7%.',
+				'If the figures are only an average, a tenth too hopeful, and limits are set a fifth higher than advised: 1%, and 18% if nature shrinks. Hopeful figures and limits above the advice have both been found for real fish stocks. If everything goes wrong at once it is 90% and 100%, worse than no limits at all.',
+				'We also ran the code behind the earlier paper and changed one thing at a time. Its result did not come from late or narrow sight. The delay was calculated but never used, and the state was allowed to take almost five times as much as the community. With the same share, collapse fell from 99% of the months to 28%.',
+				'The idea in the paper still holds in its own model: once the delay is switched on, a state that is a year late is in collapse 46% of the months instead of 28%. If it is more careful and takes less, a year’s delay does no harm there. Caution can make up for some of what one cannot see.',
+				'In the recession, 12% of the jobs disappear, about as in Sweden in the early 1990s. Of the insecurity it causes over twelve years, a right to a public job prevents 23% and a government that is two years late 55%, with a third more public work. But during the first three years, when it is worst, the late government prevents nothing.',
+				'Of those who have been out of work for up to six months, 8% are insecure. After more than three years it is half.',
+				'After seeing this we tried a right that opens at once and closes slowly, over three years: 34%. A right for everyone without a job, in good times and bad, prevents all of it, with almost three times as much public work as the late government.',
+				'Be careful with the numbers on public jobs. If people in them look half as much for ordinary work, the gains fall by about half. Studies of Sweden in the 1990s also found that such programmes pushed out ordinary jobs, and that is missing here.'
+			],
+			sv: [
+				'Vi skrev först ner fem förutsägelser. En slog in, en delvis, och tre var fel. De finns sparade tillsammans med koden.',
+				'Risken att naturen är nedsliten efter femtio år, där vi tar mer än naturen ger: inga gränser 34 %, gränser efter förra årets mätning 0 %, efter en tio år gammal mätning 0 %. Om naturen själv långsamt krymper, som när klimatet förändras: 58 %, 2 % och 7 %.',
+				'Om siffrorna bara är ett genomsnitt, är en tiondel för hoppfulla, och gränserna sätts en femtedel högre än råden: 1 %, och 18 % om naturen krymper. Både hoppfulla siffror och gränser över råden har konstaterats för verkliga fiskbestånd. Om allt går fel på en gång blir det 90 % och 100 %, sämre än inga gränser alls.',
+				'Vi körde också koden bakom den tidigare artikeln och ändrade en sak i taget. Resultatet berodde inte på sen eller smal syn. Fördröjningen räknades ut men användes aldrig, och staten fick ta nästan fem gånger så mycket som gemenskapen. Med samma andel sjönk kollapsen från 99 % av månaderna till 28 %.',
+				'Tanken i artikeln håller ändå i dess egen modell: när fördröjningen slås på är en stat som är ett år sen i kollaps 46 % av månaderna i stället för 28 %. Om den är försiktigare och tar mindre gör ett års fördröjning ingen skada där. Försiktighet kan väga upp en del av det man inte ser.',
+				'I lågkonjunkturen försvinner 12 % av jobben, ungefär som i Sverige i början av 1990-talet. Av den otrygghet det leder till under tolv år förebygger en rätt till ett offentligt jobb 23 %, och en regering som är två år sen 55 %, med en tredjedel mer offentligt arbete. Men under de tre första åren, när det är som värst, förebygger den sena regeringen ingenting.',
+				'Av dem som har varit utan arbete i upp till sex månader är 8 % otrygga. Efter mer än tre år är det hälften.',
+				'När vi hade sett det prövade vi en rätt som öppnar genast och stänger långsamt, under tre år: 34 %. En rätt för alla som saknar jobb, i goda och dåliga tider, förebygger alltihop, med nästan tre gånger så mycket offentligt arbete som den sena regeringen.',
+				'Var försiktig med siffrorna om offentliga jobb. Om de som har dem söker vanliga jobb hälften så mycket blir vinsterna ungefär hälften så stora. Studier av Sverige på 1990-talet visade också att sådana program trängde undan vanliga jobb, och det saknas här.'
+			]
+		},
+		figure: 'v0.11/v011_seeing_late.png',
+		code: 'model/seeing_late.py',
+		results: 'results/v0.11/v011_results.txt'
+	},
+	{
 		version: 'v0.10.1',
 		question: {
 			en: 'Does it protect nature to pay those who let it recover?',

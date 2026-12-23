@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, care, commons, goods, hearts, homes, judging, leaves, money, \
-    nature, people, shocks, sickness, wellbeing, work
+from . import automation, care, commons, goods, government, hearts, homes, judging, leaves, \
+    money, nature, people, shocks, sickness, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -45,6 +45,7 @@ class World:
         hearts.start(self)
         sickness.start(self)
         nature.start(self)
+        government.start(self)
         work.start(self)
         shocks.start(self)
         self.rules = rules_for(s)

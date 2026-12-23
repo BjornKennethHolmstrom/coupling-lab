@@ -163,9 +163,11 @@ NATURE = ["nature_now", "nature_room", "nature_quick", "nature_slow", "nature_ti
           "misjudge", "official_watch", "neighbour_watch", "need_breaks"]         # living_nature.py
 LEAVES = ["appetite_spread", "pay_pull", "signers_take", "results_pull", "overclaim",
           "measure_error", "leakage", "charge_response", "restore_gain"]     # paying_for_nature.py
+SEEING = ["nature_shrinks", "rosy", "above_advice", "quota_filled", "gov_error", "recession_depth",
+          "public_lock"]
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES] \
+            + NATURE + LEAVES + SEEING] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

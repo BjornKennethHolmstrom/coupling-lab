@@ -19,6 +19,9 @@ societies = {
     "... and with neighbours who set them": build(NUMBERS, nature=True, nature_room=0.7,
                                                   nature_rule="neighbours"),
     "Swedish-like + job guarantee": build(NUMBERS, job_guarantee=True),
+    "limits, but ten years late": build(NUMBERS, nature=True, nature_room=0.7,
+                                        nature_rule="officials", limits_by="quota",
+                                        limits_delay=10),
 }
 
 for name, settings in societies.items():

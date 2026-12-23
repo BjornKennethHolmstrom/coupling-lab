@@ -1,0 +1,169 @@
+Coupling model v0.11: institutions that see late
+Limits on nature: 91 combinations where we take more than nature gives, 50 years.
+Recession: 200 combinations that fit Sweden, 12 years. Simulated. Medians, middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books and goods balance to 9e-13
+
+LIMITS ON NATURE, as today. The last ten of the fifty years
+                                      nature alive      worn down  worse than  goods   secure
+                                      %                            no limits   
+  no limits                           48 (6 to 74)      34%        0%          1.92    94.1
+  what is there now                   58 (47 to 74)     0%         0%          2.10    94.5
+  last year's survey                  58 (47 to 74)     0%         0%          2.09    94.5
+  ... only an average                 56 (46 to 74)     0%         0%          2.09    94.5
+  ... ten years old                   57 (44 to 74)     0%         1%          2.09    94.3
+  ... hopeful, and set too high       51 (36 to 74)     1%         2%          2.09    94.6
+  ... and all of it is taken          39 (33 to 44)     2%         57%         2.05    94.4
+  everything goes wrong               20 (8 to 32)      90%        71%         1.72    92.0
+  neighbours, what is there now       55 (37 to 74)     2%         0%          2.10    94.5
+  neighbours, the same old average    54 (38 to 74)     0%         1%          2.08    94.4
+
+LIMITS ON NATURE, nature shrinks. The last ten of the fifty years
+                                      nature alive      worn down  worse than  goods   secure
+                                      %                            no limits   
+  no limits                           18 (4 to 54)      58%        0%          1.76    92.9
+  what is there now                   42 (34 to 55)     2%         0%          1.99    94.0
+  last year's survey                  42 (34 to 55)     2%         0%          1.99    94.0
+  ... only an average                 41 (32 to 55)     2%         0%          1.96    93.9
+  ... ten years old                   40 (28 to 55)     7%         0%          1.89    93.7
+  ... hopeful, and set too high       34 (25 to 55)     18%        1%          1.97    93.9
+  ... and all of it is taken          31 (24 to 36)     31%        38%         1.92    93.7
+  everything goes wrong               12 (4 to 21)      100%       62%         1.37    83.0
+  neighbours, what is there now       39 (22 to 55)     21%        0%          1.97    94.0
+  neighbours, the same old average    39 (24 to 55)     16%        0%          1.97    93.9
+  worn down: share of combinations with nature less than 30% alive
+
+A LONG RECESSION. How much of the harm do public jobs prevent, over twelve years?
+                                    insecurity           ill health           job-years  per 10   too late  waves
+  a right                           +23 (-1 to +50)      +72 (+38 to +116)    40         5.8      5%        1.4
+  a right that closes slowly        +34 (+9 to +68)      +95 (+53 to +147)    51         6.7      17%       1.1
+   3 months late, reacts 0.25       +30 (+7 to +57)      +71 (+40 to +115)    37         8.1      23%       1.0
+   3 months late, reacts 0.5        +27 (+6 to +52)      +73 (+42 to +118)    39         7.0      7%        1.0
+   3 months late, reacts 1          +23 (+2 to +50)      +73 (+38 to +122)    40         5.7      5%        1.1
+   3 months late, reacts 2          +24 (+3 to +52)      +74 (+41 to +123)    41         5.7      6%        1.4
+  12 months late, reacts 0.25       +37 (+12 to +61)     +74 (+41 to +119)    39         9.5      26%       1.0
+  12 months late, reacts 0.5        +36 (+11 to +63)     +77 (+45 to +127)    44         8.2      5%        1.0
+  12 months late, reacts 1          +35 (+12 to +63)     +81 (+46 to +130)    49         7.1      6%        1.1
+  12 months late, reacts 2          +42 (+15 to +74)     +92 (+53 to +146)    56         7.5      16%       1.3
+  24 months late, reacts 0.25       +50 (+19 to +82)     +81 (+46 to +121)    47         10.6     51%       1.0
+  24 months late, reacts 0.5        +55 (+24 to +90)     +90 (+53 to +133)    54         10.2     35%       1.1
+  24 months late, reacts 1          +56 (+30 to +90)     +96 (+57 to +142)    59         9.5      23%       1.1
+  24 months late, reacts 2          +56 (+29 to +87)     +102 (+61 to +151)   63         8.8      17%       1.1
+  36 months late, reacts 0.25       +53 (+29 to +85)     +81 (+48 to +119)    56         9.6      74%       1.1
+  36 months late, reacts 0.5        +64 (+33 to +98)     +92 (+55 to +138)    64         10.1     63%       1.2
+  36 months late, reacts 1          +68 (+33 to +106)    +102 (+59 to +151)   68         9.9      53%       1.2
+  36 months late, reacts 2          +70 (+33 to +109)    +110 (+65 to +165)   72         9.8      47%       1.2
+  waits, then acts strongly         +34 (+11 to +58)     +73 (+40 to +110)    46         7.3      0%        1.0
+  a right, search less              +11 (-21 to +40)     +70 (+37 to +112)    44         2.4      6%        1.4
+  closes slowly, search less        +14 (-25 to +50)     +86 (+47 to +135)    56         2.5      18%       1.1
+  12 months late, 0.5, search less  +12 (-20 to +42)     +68 (+38 to +115)    49         2.4      10%       1.1
+  24 months late, 2, search less    +27 (-11 to +58)     +91 (+52 to +146)    80         3.3      23%       1.3
+  insecurity, ill health: % of the harm prevented; job-years: public work per 100 people;
+  per 10: % of insecurity prevented by ten job-years; too late: share of the work done when ordinary
+  jobs are back; waves: 1 = up once and down once
+
+  Insecure people, of a hundred, that public jobs prevent, by period
+    if there were no recession    year 1-3: 2.7   year 4-6: 3.2   year 7-12: 1.1   
+    a right                       year 1-3: 0.5   year 4-6: 0.8   year 7-12: 0.3   
+    a right that closes slowly    year 1-3: 0.5   year 4-6: 0.9   year 7-12: 0.7   
+     3 months late, reacts 0.5    year 1-3: 0.1   year 4-6: 0.9   year 7-12: 0.5   
+    12 months late, reacts 0.5    year 1-3: 0.1   year 4-6: 1.4   year 7-12: 0.7   
+    24 months late, reacts 0.5    year 1-3: 0.0   year 4-6: 1.1   year 7-12: 1.6   
+    waits, then acts strongly     year 1-3: 0.1   year 4-6: 1.8   year 7-12: 0.4   
+
+  Why do late ones prevent more? Insecure, % of those out of work for so many months
+    after 2 years:  0-6: 8   6-18: 24   18-36: 37   more than 36: 50
+    after 5 years:  0-6: 12   6-18: 24   18-36: 36   more than 36: 47
+    a right for everyone without a job, always: prevents 106% with 151 job-years
+
+  in work, % in year 1, 2 ... 12
+    no recession                  84.9  85.0  85.0  85.0  85.0  84.9  85.1  85.1  84.9  84.8  84.8  84.9
+    nobody acts                   80.9  75.3  75.2  75.7  77.3  80.2  82.6  83.5  83.9  84.2  84.3  84.5
+    a right                       80.9  75.4  75.3  75.9  77.7  80.8  83.1  83.9  84.2  84.4  84.5  84.7
+    a right that closes slowly    80.9  75.4  75.3  75.9  77.7  80.9  83.4  84.2  84.5  84.6  84.7  84.8
+     3 months late, reacts 0.5    80.9  75.3  75.2  75.8  77.7  80.9  83.5  84.2  84.5  84.5  84.6  84.7
+    12 months late, reacts 0.5    80.9  75.3  75.2  75.7  77.7  81.1  83.7  84.3  84.5  84.6  84.7  84.8
+    24 months late, reacts 0.5    80.9  75.3  75.2  75.7  77.5  80.9  83.6  84.5  84.8  84.9  85.0  85.1
+    24 months late, reacts 2      80.9  75.3  75.2  75.8  77.7  81.1  83.6  84.4  84.7  84.8  84.9  84.9
+    waits, then acts strongly     80.9  75.3  75.2  75.9  77.7  81.0  83.4  84.1  84.2  84.5  84.6  84.7
+
+  public jobs, % in year 1, 2 ... 12
+    no recession                   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+    nobody acts                    0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0   0.0
+    a right                        4.0   8.8   8.2   7.3   5.6   2.8   0.8   0.3   0.2   0.1   0.1   0.1
+    a right that closes slowly     4.0   8.9   8.4   7.6   6.3   4.7   3.3   2.4   1.8   1.3   1.0   0.8
+     3 months late, reacts 0.5     0.2   2.6   6.8   8.6   8.0   6.1   3.5   1.2   0.2   0.1   0.1   0.1
+    12 months late, reacts 0.5     0.0   0.5   4.2   9.7  12.3  10.2   4.6   0.7   0.1   0.1   0.1   0.1
+    24 months late, reacts 0.5     0.0   0.1   0.6   4.3  10.4  12.0  10.5   9.6   5.8   1.0   0.1   0.0
+    24 months late, reacts 2       0.1   0.5   2.2  13.5  15.2  12.4  10.3   6.1   0.9   0.1   0.0   0.2
+    waits, then acts strongly      0.0   0.0  10.3  16.6  14.5   4.9   0.6   0.1   0.0   0.0   0.0   0.0
+
+  secure, % in year 1, 2 ... 12
+    no recession                  95.4  95.2  95.2  95.2  95.1  95.0  95.0  95.0  95.0  95.0  95.0  95.0
+    nobody acts                   94.3  91.7  91.3  91.5  91.7  92.6  93.4  93.8  94.0  94.1  94.2  94.2
+    a right                       94.7  92.0  91.8  92.4  92.7  93.4  93.9  94.2  94.4  94.4  94.5  94.5
+    a right that closes slowly    94.7  92.0  91.8  92.4  92.8  93.6  94.5  94.8  94.8  94.8  94.8  94.8
+     3 months late, reacts 0.5    94.4  91.7  91.4  92.3  92.9  93.8  94.5  94.6  94.5  94.6  94.6  94.6
+    12 months late, reacts 0.5    94.3  91.7  91.4  92.2  93.4  94.5  95.1  94.7  94.6  94.6  94.7  94.7
+    24 months late, reacts 0.5    94.3  91.7  91.3  91.7  92.9  94.6  95.7  96.2  96.1  95.5  95.2  95.1
+    24 months late, reacts 2      94.4  91.7  91.4  92.7  93.9  95.0  95.8  95.9  95.3  95.0  94.9  94.9
+    waits, then acts strongly     94.3  91.7  91.5  93.3  94.1  94.2  94.3  94.3  94.4  94.5  94.5  94.5
+
+  without any job, % in year 1, 2 ... 12
+    no recession                   8.6   8.6   8.6   8.6   8.6   8.6   8.6   8.5   8.7   8.6   8.6   8.6
+    nobody acts                   11.8  15.4  14.9  14.2  12.8  10.8   9.4   9.0   8.9   8.7   8.6   8.6
+    a right                        8.6   8.6   8.6   8.6   8.6   8.6   8.6   8.5   8.4   8.3   8.3   8.3
+    a right that closes slowly     8.6   8.6   8.4   8.4   8.1   7.0   6.6   6.9   7.3   7.6   7.7   7.8
+     3 months late, reacts 0.5    11.7  13.5   9.7   7.7   6.8   5.7   6.3   7.8   8.4   8.4   8.3   8.3
+    12 months late, reacts 0.5    11.7  15.1  11.7   6.5   2.6   1.9   5.4   8.3   8.7   8.5   8.3   8.2
+    24 months late, reacts 0.5    11.7  15.3  14.4  10.8   4.5   0.0   0.0   0.0   3.6   8.0   8.5   8.5
+    24 months late, reacts 2      11.6  14.8  13.0   2.6   0.0   0.0   0.0   3.4   8.3   8.6   8.4   7.9
+    waits, then acts strongly     11.8  15.4   6.1   0.0   0.2   7.5   9.1   8.9   8.8   8.7   8.6   8.6
+
+  tax, % in year 1, 2 ... 12
+    no recession                  13.9  13.9  13.8  14.0  13.9  13.9  13.9  13.7  13.7  13.7  13.8  13.8
+    nobody acts                   14.7  18.6  21.6  21.9  20.7  18.7  16.8  15.3  14.6  14.2  14.2  14.0
+    a right                       14.6  18.4  22.1  22.9  21.2  19.1  16.8  15.4  14.5  14.3  14.2  14.1
+    a right that closes slowly    14.6  18.4  22.1  23.0  21.3  19.1  16.8  15.1  14.3  14.1  14.2  14.1
+     3 months late, reacts 0.5    14.7  18.6  21.8  22.3  21.1  18.9  16.5  14.9  14.3  14.2  14.3  14.1
+    12 months late, reacts 0.5    14.7  18.6  21.7  22.2  20.9  18.8  16.2  14.7  14.3  14.4  14.4  14.2
+    24 months late, reacts 0.5    14.7  18.6  21.6  22.0  20.8  18.4  15.6  14.1  14.0  14.5  14.9  14.8
+    24 months late, reacts 2      14.7  18.6  21.6  22.1  20.8  18.9  16.2  14.9  14.7  14.9  14.6  14.4
+    waits, then acts strongly     14.7  18.6  21.6  22.0  21.1  19.4  17.1  15.5  14.7  14.3  14.2  14.2
+
+Paper IV again: its own model, one change at a time. 30 years, average of 200 runs with different chance events
+
+AS IN THE PAPER
+                                                                                      stock left  months in collapse
+  open access                                                                               4.4%               93.2%
+  state                                                                                     3.5%               98.9%
+  community                                                                                30.7%                7.1%
+  bioregional                                                                              30.8%                6.8%
+
+DOES THE DELAY EXPLAIN IT? The paper describes 12 months; in its code it has no effect
+                                                                                      stock left  months in collapse
+  state, 12 months late                                                                     4.3%               99.4%
+  state, 12 months late, decides every 12 months                                            5.8%               96.7%
+
+DOES THE SHARE EXPLAIN IT? The state may take what the community takes
+                                                                                      stock left  months in collapse
+  state, takes 6.4% of the stock a month                                                   26.1%               27.6%
+  state, takes 6.4% of the stock a month, 12 months late                                   21.7%               45.9%
+  state, takes 6.4% of the stock a month, 12 months late, decides every 12 months          21.9%               46.5%
+
+... and the community what the state takes
+                                                                                      stock left  months in collapse
+  community, takes 30.0% of the stock a month                                               3.7%               98.8%
+
+WOULD A MORE CAUTIOUS STATE DO WELL, WITH OLD NEWS?
+                                                                                      stock left  months in collapse
+  state, takes 4.0% of the stock a month, 12 months late, decides every 12 months          51.7%                0.0%
+  state, takes 4.0% of the stock a month, 60 months late, decides every 12 months          33.0%               50.3%

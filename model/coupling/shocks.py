@@ -8,6 +8,7 @@ LATE = 85               # a "late supply" shock starts in this month (the start 
 
 def start(w):
     w.supply_months = w.slump_months = w.late_supply_in = 0
+    w.recession_month = 0
 
 
 def hit(w, shock, who):
@@ -31,6 +32,9 @@ def hit(w, shock, who):
         w.barred_months[who] = 12
     elif shock == "slump":                   # 12 months of worried saving
         w.slump_months = 13
+    elif shock == "long recession":          # jobs vanish for a year and return after three
+        w.recession_month = 1
+        w.jobs_before = np.bincount(w.region, w.employed, minlength=w.n_regions)
     elif shock == "supply":                  # 12 months with less essential production
         w.supply_months = 13
         w.normal_essentials = w.essentials - w.jg_essentials
@@ -47,3 +51,14 @@ def pass_month(w):
             hit(w, "supply", None)
     w.supply_months = max(0, w.supply_months - 1)
     w.slump_months = max(0, w.slump_months - 1)
+    if w.recession_month > 0:
+        w.recession_month += 1
+
+
+def most_jobs(w):
+    """A long recession: over a year, a share of the jobs people had vanish. They stay away for
+    two years and come back over the next two. Returns the most jobs there can be, by region."""
+    if not 0 < w.recession_month < 61:
+        return np.inf
+    lost = np.interp(w.recession_month, [1, 13, 37, 61], [0, 1, 1, 0])
+    return w.jobs_before * (1 - w.s.recession_depth * lost)

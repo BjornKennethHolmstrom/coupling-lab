@@ -165,6 +165,15 @@ NUMBERS = {
     "neighbour_watch":    (0.5, "... that neighbours do, if they all keep to the rules"),
     "need_breaks":        (0.3, "how much more tempting it is when one is not secure oneself"),
 
+    # --- what institutions see (v0.11) --------------------------------------------------------
+    "rosy":               (0.0, "how much officials overestimate nature, most where it is worn"),
+    "above_advice":       (0.0, "how much higher limits are set than the advice"),
+    "nature_shrinks":     (0.0, "how much less alive nature can be after 20 years (climate)"),
+    "quota_filled":       (0.0, "share of a quota that is taken even if there is no need for it"),
+    "gov_error":          (0.003, "error in measured unemployment, share of all people"),
+    "public_lock":        (0.0, "how much less people in public jobs look for ordinary ones"),
+    "recession_depth":    (0.12, "share of jobs that a long recession takes away"),
+
     # --- paying for nature (v0.10.1), only used with `leaves`, a charge or a restore budget ---
     "appetite_spread":    (0.0, "how much users differ in what they want to take"),
     "pay_pull":           (0.4, "how much full pay for sparing nature counts for a user"),
@@ -254,6 +263,14 @@ CHOICES = {
     "jg_for_unwell": True,        # also for people who are ill or exhausted
     "jg_running": 0.0,            # staff, premises and materials, as a share of the wages
     "jg_is_a_job": True,          # counts as a job for health care and housing (v0.6: no)
+    # --- a government that reacts ------------------------------------------------------------
+    "public_jobs": "none",        # opened "automatic"ally in bad times, or by the "government"
+    "gov_delay": 12,              # how old its figures are, in months
+    "gov_every": 6,               # months between its decisions
+    "gov_reacts": 0.5,            # new jobs for each person above the usual unemployment
+    "gov_waits": 0.0,             # it does nothing below this much extra unemployment
+    "gov_build": 6,               # months it takes to start or end projects
+    "right_closes": 1,            # months in which jobs opened as a right close again
     # --- taxes and public money --------------------------------------------------------------
     "tax": 0.0,                   # starting tax on earnings
     "tax_rule": "functional",     # "fixed", "balanced" (budget) or "functional" (economy)
@@ -269,6 +286,9 @@ CHOICES = {
     "nature": False,              # can it be used up, and recover?
     "nature_rule": "none",        # limits on use, kept by "officials", by "neighbours" or "both"
     "gentle_limits": False,       # do the limits let nature recover slowly?
+    "limits_by": "share",         # a "share" of what is there now, or a "quota" for the year
+    "limits_delay": 0,            # how old the information behind a quota is, in years
+    "limits_average": False,      # is there only one figure for the whole country?
     # ... paying for it
     "leaves": "none",             # reward users for "deeds" (taking less) or for "results"
     "leaves_budget": 0.01,        # at most this share of all output

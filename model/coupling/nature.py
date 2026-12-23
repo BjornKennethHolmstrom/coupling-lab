@@ -23,6 +23,8 @@ def start(w):
         return
     r = np.random.default_rng(200_000 + w.seed)
     w.random_nature = r
+    w.nature_past = []                       # what surveys have found, once a year
+    w.quota = None
     shape = (len(KINDS), w.n_regions)
     w.nature_began = w.month
     w.alive = np.clip(r.normal(s.nature_now, 0.10, shape), 0.10, 0.95)
@@ -80,7 +82,9 @@ def regrowth(w):
     """Slow when little is left, and when nature is already full. Below a tipping point it is
     weaker still."""
     weakened = np.minimum(1, w.alive / w.s.nature_tips) if w.s.nature_tips > 0 else 1.0
-    grows = w.speed * w.alive * (1 - w.alive) * weakened * w.weather
+    years = (w.month - w.nature_began) / 12
+    at_most = 1 - w.s.nature_shrinks * min(1, years / 20)    # a warmer climate, for instance
+    grows = w.speed * w.alive * (at_most - w.alive) * weakened * w.weather
     if w.s.restore_budget > 0:               # paid work with planting, clearing and wetting
         grows = grows * (1 + w.s.restore_gain * w.s.restore_budget / 0.01)
     return grows
@@ -104,6 +108,9 @@ def take(w, goods):
         w.tempted = (each > fair).any(axis=0)
         _keep_or_break(w)
         each = np.where(w.keeps_rules, np.minimum(each, fair), each)
+        if s.quota_filled > 0:               # "use it or lose it"
+            at_most = np.minimum(fair, within_reach[:, :, None] / USERS)
+            each = np.where(w.keeps_rules, np.maximum(each, s.quota_filled * at_most), each)
         if s.leakage > 0:
             each = leaves.others_take_it(w, before, each)
         leaves.settle(w, before, fair, each)
@@ -118,12 +125,32 @@ def take(w, goods):
 def _limit(w):
     """What the rules allow: what nature gives at its best, and much less while it recovers.
     With gentle limits people may always take 70% of what grows back."""
+    if w.s.limits_by == "quota":
+        return _quota(w)
     seems = np.clip(w.alive * w.misjudged, 0, 1)
-    rate = MOST_PRODUCTIVE * w.speed * np.minimum(1, seems / MOST_PRODUCTIVE)
-    allowed = rate * seems
+    allowed = _advice(w, seems)
     if w.s.gentle_limits:
         allowed = np.maximum(allowed, 0.7 * regrowth(w) * w.misjudged)
     return allowed * w.nature_size
+
+
+def _advice(w, seems):
+    """How much can be taken, if nature is as alive as it seems."""
+    return MOST_PRODUCTIVE * w.speed * np.minimum(1, seems / MOST_PRODUCTIVE) * seems
+
+
+def _quota(w):
+    """A fixed amount for a year, from a survey that may be old, rosy or only an average."""
+    s = w.s
+    if w.quota is None or (w.month - w.nature_began) % 12 == 0:
+        w.nature_past.append(w.alive.copy())
+        then = w.nature_past[max(0, len(w.nature_past) - 1 - s.limits_delay)]
+        seems = then * w.misjudged
+        if s.limits_average:
+            seems = np.repeat(seems.mean(axis=1, keepdims=True), w.n_regions, axis=1)
+        seems = np.clip(seems + s.rosy * (1 - seems) * seems / 0.25, 0, 1)
+        w.quota = _advice(w, seems) * w.nature_size * (1 + s.above_advice)
+    return w.quota
 
 
 def _keep_or_break(w):

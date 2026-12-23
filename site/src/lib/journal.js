@@ -2,6 +2,30 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.11',
+		kind: 'mistake',
+		title: {
+			en: 'The number that nobody used',
+			sv: 'Siffran som ingen använde'
+		},
+		text: {
+			en: 'An earlier paper of ours said that states see too late, and a table seemed to prove it. This time we opened the code. The delay was there, neatly calculated on a line of its own, and then nothing ever read it. The state had failed for another reason: we had let it take far more than the others. The conclusion had sounded so right that we had never thought of checking it. When we switched the delay on, it did turn out to matter, though less, and for a state that takes too much hardly at all. The same day three of our five new predictions were wrong as well. It is a little embarrassing, and a relief. An idea that has been allowed to fail is easier to trust with what is left of it.',
+			sv: 'En tidigare artikel av oss sa att stater ser för sent, och en tabell tycktes bevisa det. Den här gången öppnade vi koden. Fördröjningen fanns där, prydligt uträknad på en egen rad, och sedan var det ingenting som läste den. Staten hade misslyckats av en annan anledning: vi hade låtit den ta mycket mer än de andra. Slutsatsen hade låtit så rätt att vi aldrig hade tänkt på att kontrollera den. När vi slog på fördröjningen visade den sig faktiskt spela roll, om än mindre, och för en stat som tar för mycket nästan inte alls. Samma dag var också tre av våra fem nya förutsägelser fel. Det är lite pinsamt, och en lättnad. En tanke som har fått misslyckas är lättare att lita på, i det som finns kvar av den.'
+		}
+	},
+	{
+		when: 'v0.11',
+		kind: 'discovery',
+		title: {
+			en: 'Help that leaves too soon',
+			sv: 'Hjälp som går för tidigt'
+		},
+		text: {
+			en: 'We were sure that early help beats late help. In the model, the early help came at once, did what it was meant to do, and closed when the jobs came back. The late help missed the worst years. But it was still there when the curve had turned and people had not. A person can lose a job in a day, and it can take years before the savings are gone, and more years to get back what was lost. The figures that tell us that a crisis is over are not about the same people as those who are still in it. We do not take this as a case for being late. We take it as a reason to ask, when things are said to be back to normal: for whom?',
+			sv: 'Vi var säkra på att tidig hjälp slår sen hjälp. I modellen kom den tidiga hjälpen genast, gjorde det den skulle och stängde när jobben kom tillbaka. Den sena hjälpen missade de värsta åren. Men den var kvar när kurvan hade vänt och människorna inte hade gjort det. Ett jobb kan man förlora på en dag, men det kan ta år innan sparpengarna är slut, och fler år att få tillbaka det som gick förlorat. Siffrorna som säger att en kris är över handlar inte om samma människor som de som är kvar i den. Vi ser det inte som ett skäl att vara sen. Vi ser det som ett skäl att fråga, när det sägs att allt är som vanligt igen: för vem?'
+		}
+	},
+	{
 		when: 'v0.10.1',
 		kind: 'discovery',
 		title: {

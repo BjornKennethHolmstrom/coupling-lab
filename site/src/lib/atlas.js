@@ -215,8 +215,8 @@ export const next = [
 		sv: 'Vad varje uppsättning regler gör med naturen den lever av.'
 	},
 	{
-		en: 'Institutions that change: trust, crisis, politics, and the way from one system to another.',
-		sv: 'Institutioner som förändras: tillit, kris, politik och vägen från ett system till ett annat.'
+		en: 'Institutions that change: trust, and the way from one system to another.',
+		sv: 'Institutioner som förändras: tillit, och vägen från ett system till ett annat.'
 	},
 	{
 		en: 'Children as people, and what crowded homes and tired parents do across generations.',
