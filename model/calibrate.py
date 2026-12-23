@@ -165,9 +165,12 @@ LEAVES = ["appetite_spread", "pay_pull", "signers_take", "results_pull", "overcl
           "measure_error", "leakage", "charge_response", "restore_gain"]     # paying_for_nature.py
 SEEING = ["nature_shrinks", "rosy", "above_advice", "quota_filled", "gov_error", "recession_depth",
           "public_lock"]
+TRUST = ["trust_level", "trust_return", "trust_let_down", "trust_lost_job", "trust_checked",
+         "trust_refused", "trust_hard_times", "trust_spreads", "trust_scar", "stays_away",
+         "trust_rules", "trust_betrayed", "found_out"]
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING] \
+            + NATURE + LEAVES + SEEING + TRUST] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

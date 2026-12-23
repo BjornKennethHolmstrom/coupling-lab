@@ -6,7 +6,7 @@ alive. If more is taken than grows back, there is less left to grow from.
 """
 import numpy as np
 
-from . import leaves
+from . import leaves, trust
 
 KINDS = ["waters and pastures", "forests and soils"]
 USERS = 10                               # farmers, fishers, foresters: ten per region
@@ -164,6 +164,6 @@ def _keep_or_break(w):
     noticed = 1 - (1 - officials) * (1 - neighbours)
     in_need = ~w.was_secure[w.users]
     moved = w.follows_others * others + noticed if s.nature_rule != "none" else 0.0
-    keeps = moved + reward > w.temptation * w.appetite + s.need_breaks * in_need
+    keeps = moved + reward + trust.willing(w) > w.temptation * w.appetite + s.need_breaks * in_need
     thinks_again = w.random_nature.random(w.keeps_rules.shape) < 1 / 6
     w.keeps_rules = np.where(thinks_again, keeps | ~w.tempted, w.keeps_rules)

@@ -36,8 +36,8 @@ def pay_people(w):
     # public jobs: for everyone who seeks work and has none (a job guarantee), or as many as
     # the government has opened
     seeking = ~w.employed & (w.path == p.SEEKING) & (s.jg_for_unwell | ~w.unwell)
-    opened = government.month(w, seeking)
-    w.in_jg = seeking if s.job_guarantee else opened
+    opened = government.month(w, seeking & ~w.stays_away)     # it only counts those who come
+    w.in_jg = seeking & ~w.stays_away if s.job_guarantee else opened
     w.has_job = w.employed | (w.in_jg & s.jg_is_a_job)
     jg_pay = np.where(w.in_jg, s.jg_wage * w.price_indexed * s.jg_hours, 0.0)
     w.jg_cost = float(jg_pay.sum())

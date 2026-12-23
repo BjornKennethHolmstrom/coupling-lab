@@ -165,6 +165,21 @@ NUMBERS = {
     "neighbour_watch":    (0.5, "... that neighbours do, if they all keep to the rules"),
     "need_breaks":        (0.3, "how much more tempting it is when one is not secure oneself"),
 
+    # --- trust (v0.11.1) ----------------------------------------------------------------------
+    "trust_level":        (0.55, "trust that people tend to come back to, 0 to 1, on average"),
+    "trust_return":       (0.04, "how much of the way back they go in a month"),
+    "trust_let_down":     (0.02, "share of trust lost in each month without secure basics"),
+    "trust_lost_job":     (0.05, "share of trust lost when a job is lost"),
+    "trust_checked":      (0.01, "... in each month of having to prove that one searches"),
+    "trust_refused":      (0.10, "... when support is withdrawn as a punishment"),
+    "trust_betrayed":     (0.30, "... when it comes out that bad news has been hidden"),
+    "trust_hard_times":   (0.05, "... by everyone each month, for each person more without work"),
+    "trust_spreads":      (0.02, "how much people move towards those around them in a month"),
+    "trust_scar":         (0.003, "how much their own level follows what they live through"),
+    "stays_away":         (0.40, "share who never ask for support, among those with no trust"),
+    "trust_rules":        (0.30, "how much trust moves people to keep to limits on nature"),
+    "found_out":          (0.10, "chance each year that hidden news comes out"),
+
     # --- what institutions see (v0.11) --------------------------------------------------------
     "rosy":               (0.0, "how much officials overestimate nature, most where it is worn"),
     "above_advice":       (0.0, "how much higher limits are set than the advice"),
@@ -263,6 +278,11 @@ CHOICES = {
     "jg_for_unwell": True,        # also for people who are ill or exhausted
     "jg_running": 0.0,            # staff, premises and materials, as a share of the wages
     "jg_is_a_job": True,          # counts as a job for health care and housing (v0.6: no)
+    # --- trust ------------------------------------------------------------------------------
+    "trust": False,               # does it matter whether people trust those who decide?
+    "trust_earned": False,        # no level of their own: trust only follows what they live
+                                  # through
+    "news": "none",               # bad news about nature: told "open"ly, "vague"ly or "hidden"
     # --- a government that reacts ------------------------------------------------------------
     "public_jobs": "none",        # opened "automatic"ally in bad times, or by the "government"
     "gov_delay": 12,              # how old its figures are, in months

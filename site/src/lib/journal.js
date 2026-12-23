@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.11.1',
+		kind: 'discovery',
+		title: {
+			en: 'Looking for a trap and finding a memory',
+			sv: 'Vi letade efter en fälla och hittade ett minne'
+		},
+		text: {
+			en: 'We built a trap and nobody fell into it. We made it deeper, sixteen times, and still they climbed out. For a while we thought we had made a mistake. Then we saw that two things had been hiding under one word. One is distrust that keeps itself alive, a spiral where the institution and the people pull each other down. We did not find it, except where the trouble itself grows if it is left alone. The other is distrust that people carry, because they have reasons to, and that stays when the rules get better. It is no spiral. It is a memory. The difference matters if one wants to do something about it. A spiral can be broken with one good push. A memory asks for something else: to be met, for a long time, by something that keeps its promises, and until then, by help that does not demand trust in order to arrive.',
+			sv: 'Vi byggde en fälla och ingen fastnade i den. Vi gjorde den djupare, sexton gånger, och ändå klättrade de upp. Ett tag trodde vi att vi hade gjort fel. Sedan såg vi att två saker hade gömt sig under samma ord. Den ena är misstro som håller sig själv vid liv, en spiral där institutionen och människorna drar ner varandra. Den hittade vi inte, utom där själva problemet växer om det lämnas ifred. Den andra är misstro som människor bär, för att de har skäl till det, och som finns kvar när reglerna blir bättre. Den är ingen spiral. Den är ett minne. Skillnaden spelar roll om man vill göra något åt det. En spiral kan brytas med en rejäl knuff. Ett minne ber om något annat: att under lång tid mötas av något som håller sina löften, och till dess, av hjälp som inte kräver tillit för att komma fram.'
+		}
+	},
+	{
 		when: 'v0.11',
 		kind: 'mistake',
 		title: {

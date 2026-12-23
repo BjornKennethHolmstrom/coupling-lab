@@ -39,6 +39,8 @@ class Rule:
         if self.paperwork > 0:          # some never get through the paperwork
             burden = w.form_trouble * self.paperwork * w.s.paperwork_burden
             people = people & (w.luck.paperwork >= burden)
+        if self.paperwork > 0.1:        # some never ask, since they do not trust those who decide
+            people = people & ~w.stays_away
         meets = self.condition(w)
         self.effect(w, people & meets)
         if self.else_effect is not None:

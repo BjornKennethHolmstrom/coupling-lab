@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from . import automation, care, commons, goods, government, hearts, homes, judging, leaves, \
-    money, nature, people, shocks, sickness, wellbeing, work
+    money, nature, people, shocks, sickness, trust, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -46,6 +46,7 @@ class World:
         sickness.start(self)
         nature.start(self)
         government.start(self)
+        trust.start(self)
         work.start(self)
         shocks.start(self)
         self.rules = rules_for(s)
@@ -111,6 +112,7 @@ class World:
         if self.s.commons:
             commons.work(self)              # shared resources are maintained and built
         judging.give(self)                  # what people on a path of their own give others
+        trust.month(self)                   # do people trust those who run the rules?
 
     def draw_luck(self):
         """All of this month's chance events, drawn at once and always equally many."""

@@ -1,0 +1,100 @@
+Coupling model v0.11.1: trust
+100 combinations that fit Sweden and what is known about trust; for nature 61 where we
+take more than it gives. Simulated. Medians, middle 90% in brackets. Trust goes from 0 to 100.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books and goods balance to 5e-13
+
+DOES THIS TRUST RESEMBLE REAL TRUST?
+  people with high trust          0.436 (0.366 to 0.506)    found 0.43 (we accept 0.36 to 0.52)
+                                  trust in the government 6-10 on a scale to 10, Sweden 2023 (OECD)
+  ... fewer among the worse off   -0.079 (-0.197 to -0.036) found -0.2 (we accept -0.3 to -0.03)
+                                  people with money worries, Sweden 2025, OECD 18; here the half with least savings. We accept less, since part of it has other causes
+  after losing a job              -0.051 (-0.078 to -0.023) found -0.05 (we accept -0.09 to -0.02)
+                                  on a scale to 1, Britain, the same people over time (Devine and Valgarðsson 2023)
+  when 5 in 100 more lack work    -0.027 (-0.047 to -0.009) found -0.025 (we accept -0.05 to -0.005)
+                                  -0.015 to -0.035, regions of Europe 2000-2017 (Algan et al. 2017)
+  a year without demands          0.035 (0.022 to 0.056)    found 0.078 (we accept 0.02 to 0.13)
+                                  people on social assistance in Nijmegen, by lot, trust in local government (Betkó et al. 2022)
+  how much one person varies      0.020 (0.008 to 0.094)    found 0.33 (we accept 0.005 to 0.4)
+                                  compared with how much people differ, five countries (Devine and Valgarðsson 2023); an upper limit, since part of it is how people happen to answer
+
+IS THERE A TRAP? Half of all trust is lost at once, and nothing else changes
+                          links                       trust, usual  still missing after           most in
+                                                                    5 years   10 years  30 years  any case
+  Swedish-like            as found                    56            13%       10%       10%       26%
+  stricter rules          as found                    54            12%       10%       9%        25%
+  hardly any safety net   as found                    47            12%       9%        7%        20%
+  basic income            as found                    58            13%       10%       10%       38%
+  Swedish-like            2 times as strong           53            12%       10%       8%        19%
+  hardly any safety net   2 times as strong           40            11%       9%        6%        23%
+  Swedish-like            4 times as strong           49            12%       8%        6%        15%
+  hardly any safety net   4 times as strong           31            8%        6%        4%        17%
+  Swedish-like            8 times as strong           44            9%        7%        5%        14%
+  hardly any safety net   8 times as strong           23            6%        5%        3%        16%
+  Swedish-like            16 times as strong          41            8%        6%        3%        20%
+  hardly any safety net   16 times as strong          20            4%        3%        1%        14%
+  Swedish-like            earned, as found            90            4%        0%        -0%       1%
+  hardly any safety net   earned, as found            55            4%        1%        0%        6%
+  Swedish-like            earned, 4 times as strong   80            4%        0%        0%        8%
+  hardly any safety net   earned, 4 times as strong   37            4%        1%        0%        8%
+  Swedish-like            earned, 16 times as strong  67            2%        0%        0%        13%
+  hardly any safety net   earned, 16 times as strong  26            1%        0%        0%        17%
+  still missing: % of the trust lost in the scandal; most in any case: after 30 years
+
+THE SAME RULES, ANOTHER HISTORY. People's own level of trust is half as high
+                          trust, last ten years             secure, last ten years            fewer secure
+  Swedish-like            55.6 against 29.1                94.4 against 93.3                1.3 (0.2 to 5.5)
+  stricter rules          54.2 against 29.0                92.8 against 92.0                1.0 (0.2 to 4.0)
+  hardly any safety net   47.5 against 25.7                62.6 against 56.4                5.2 (1.3 to 13.7)
+  basic income            58.3 against 29.9                99.9 against 99.9                0.0 (0.0 to 0.0)
+  which rules go with more trust, for the same people? difference from Swedish-like, points
+    stricter rules          -1.3 (-3.8 to -0.3)
+    hardly any safety net   -9.0 (-20.7 to -1.3)
+    basic income            +2.4 (-9.9 to +8.1)
+
+A LONG RECESSION, with trust that matters and with trust that does nothing
+  Swedish-like            nobody acts     insecurity 2.0 (0.8 to 3.8)   more because of trust +11 (+2 to +33)%
+  Swedish-like            two years late  insecurity 0.9 (0.1 to 2.5)   more because of trust +41 (+5 to +102)%
+  hardly any safety net   nobody acts     insecurity 4.5 (2.8 to 6.5)   more because of trust +3 (-5 to +20)%
+  hardly any safety net   two years late  insecurity 2.6 (1.0 to 5.3)   more because of trust +13 (-10 to +42)%
+  trust: change from no recession, Swedish-like, nobody acts, points, year 1 to 12
+      -0.7  -3.9  -5.4  -5.5  -4.9  -3.5  -2.3  -1.7  -1.5  -1.3  -1.3  -1.3
+  in work: change from no recession, Swedish-like, nobody acts, points, year 1 to 12
+      -3.7  -9.2  -9.4  -8.8  -7.0  -4.2  -2.2  -1.4  -1.0  -0.9  -0.6  -0.6
+  secure: change from no recession, Swedish-like, nobody acts, points, year 1 to 12
+      -0.8  -2.7  -3.2  -3.4  -3.4  -2.5  -1.9  -1.5  -1.3  -1.1  -0.9  -0.8
+
+OPEN, VAGUE OR HIDDEN? Limits on nature set by officials, last ten of fifty years
+                              trust of users        nature alive, %       worn down  keep to limits, year 1-10  
+  nothing said                55 (44 to 59)         57 (45 to 74)         2%         91%
+  open                        57 (47 to 62)         56 (42 to 74)         3%         87%
+  vague                       50 (15 to 59)         56 (31 to 74)         5%         87%
+  hidden                      54 (37 to 59)         57 (45 to 74)         2%         90%
+  after a scandal             53 (41 to 58)         57 (45 to 74)         2%         89%
+  unchecked                   53 (28 to 59)         53 (10 to 74)         18%        32%
+  unchecked, open             55 (23 to 62)         51 (7 to 74)          25%        24%
+  unchecked, vague            44 (4 to 57)          52 (7 to 74)          25%        27%
+  unchecked, hidden           51 (21 to 58)         53 (10 to 74)         23%        32%
+  unchecked, after a scandal  51 (22 to 58)         53 (8 to 74)          23%        29%
+  no officials                53 (17 to 59)         49 (7 to 74)          33%        100%
+    open against vague                nature +0.0 (-0.3 to +3.6); if trust matters much for rules +0.0
+    open against nothing said         nature -0.0 (-3.1 to +0.0); if trust matters much for rules -0.1
+    open against hidden               nature -0.0 (-1.7 to +0.0); if trust matters much for rules -0.0
+    unchecked, open against unchecked, vague     nature +0.0 (-1.2 to +2.2); if trust matters much for rules +0.0
+    unchecked, open against unchecked            nature -0.7 (-14.3 to +0.0); if trust matters much for rules -1.8
+    unchecked, open against unchecked, hidden    nature -0.2 (-9.1 to +0.1); if trust matters much for rules -0.2
+
+Paper XIII again: its own model. Share of 60 runs that end in the trap after a shock
+  if nobody acts, problems ...    high trust, open            very low trust, open        very low, little openness   
+  heal by 5% a month              0%                          0%                          0%                          
+  stay as they are                80%                         27%                         88%                         
+  grow by 2% a month              100%                        93%                         100%                        
+  grow by 5% (the paper)          100%                        100%                        100%                        

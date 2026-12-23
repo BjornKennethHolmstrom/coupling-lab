@@ -16,6 +16,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `money.py` | wages, taxes, support, household budgets, prices, public debt |
 | `nature.py` | living nature: what we take from it, how it recovers, and who keeps to the limits |
 | `government.py` | a government that looks at old figures, reacts, and looks again |
+| `trust.py` | trust in those who run the rules: what lowers it, what brings it back, and what it does |
 | `leaves.py` | paying for nature: rewards for sparing it, charges on use, and paid restoration |
 | `goods.py` | what is actually produced, and who gets it when there is not enough |
 | `commons.py` | shared resources: building and looking after them |
@@ -29,7 +30,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`. `sick_pay.py` lets ill people stay at home and keeps the numbers that still fit, in `sickness_numbers.csv`: start from those for new questions. `living_nature.py` fits nature to fisheries and forests, in `nature_numbers.csv`, and pairs it with those societies. `paying_for_nature.py` adds what is known about paying for nature, in `leaves_numbers.csv`. `care_currency.py` adds guesses of its own about Hearts, which nothing can be fitted to yet. `atlas.py` puts nine societies through the same setbacks; add your own to `SOCIETIES` there. It also writes `v093_atlas.json`, which the website shows (copy it to `site/src/lib/atlas-results.json`).
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`. `sick_pay.py` lets ill people stay at home and keeps the numbers that still fit, in `sickness_numbers.csv`: start from those for new questions. `living_nature.py` fits nature to fisheries and forests, in `nature_numbers.csv`, and pairs it with those societies. `paying_for_nature.py` adds what is known about paying for nature, in `leaves_numbers.csv`. `trusting.py` adds what is known about trust, in `trust_numbers.csv`. `care_currency.py` adds guesses of its own about Hearts, which nothing can be fitted to yet. `atlas.py` puts nine societies through the same setbacks; add your own to `SOCIETIES` there. It also writes `v093_atlas.json`, which the website shows (copy it to `site/src/lib/atlas-results.json`).
 
 ## What you can do
 
@@ -52,11 +53,13 @@ python3 living_nature.py     # which rules keep both people and nature well over
 python3 paying_for_nature.py # do Leaves, charges or restoration work protect nature? (v0.10.1)
 python3 seeing_late.py       # what happens when institutions see late? (v0.11)
 python3 paper_four_again.py  # why did the state do worst in Paper IV? One change at a time (v0.11)
+python3 trusting.py          # can an institution be caught in distrust? (v0.11.1)
+python3 paper_thirteen_again.py  # when does Paper XIII's trap appear? (v0.11.1)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 

@@ -3,6 +3,44 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.11.1',
+		question: {
+			en: 'Can an institution be caught in distrust?',
+			sv: 'Kan en institution fastna i misstro?'
+		},
+		finding: {
+			en: 'It sounds like a trap: people who do not trust an institution do not help it to work, so it works badly, so they trust it even less. [Governance as Engineering](https://www.bjornkennethholmstrom.org/syntheses) describes it, and we went looking for it. First we gave people in the model trust that behaves as surveys and a trial have found. Then we let a scandal take away half of it. It came back. After ten years nine tenths of what was lost had returned, and even when we made every link sixteen times as strong, no trap appeared. What does last is what people carry with them. If they have learned over a long life not to trust, the same rules work a little worse for them, because they do not ask for the help they have a right to. Where help comes without anyone having to ask, distrust did no harm. The trap may still be real, but for another kind of problem: the kind that grows by itself when nobody acts.',
+			sv: 'Det låter som en fälla: människor som inte litar på en institution hjälper den inte att fungera, så den fungerar dåligt, så de litar ännu mindre på den. [Governance as Engineering](https://www.bjornkennethholmstrom.org/syntheses) beskriver den, och vi letade efter den. Först gav vi människorna i modellen en tillit som beter sig så som undersökningar och ett försök har visat. Sedan lät vi en skandal ta bort hälften av den. Den kom tillbaka. Efter tio år hade nio tiondelar av det förlorade återvänt, och inte ens när vi gjorde varje koppling sexton gånger så stark uppstod någon fälla. Det som håller i sig är det människor bär med sig. Om de under ett långt liv har lärt sig att inte lita på dem som bestämmer fungerar samma regler lite sämre för dem, eftersom de inte ber om den hjälp de har rätt till. Där hjälpen kommer utan att någon behöver be om den gjorde misstron ingen skada. Fällan kan ändå vara verklig, men för en annan sorts problem: den sort som växer av sig själv när ingen gör något.'
+		},
+		details: {
+			en: [
+				'We wrote down six predictions first. Three came true, one of them only just, and three were mostly wrong. They are kept with the code.',
+				'Trust was fitted to six findings, among them: losing a job lowers trust by about 5 points of 100, people mostly go back to their own level within a few years, and people on social assistance in the Dutch city of Nijmegen trusted their municipality more when it stopped making demands on them.',
+				'After a scandal that takes half of all trust, 13% of the loss is left after five years and 10% after ten. With links sixteen times as strong trust is lower for everyone (41 instead of 56 of 100), but it still does not matter where one started.',
+				'If people’s own level of trust is half as high, 1.3 fewer in a hundred live securely with Swedish-like rules, 5.2 fewer with hardly any safety net, and none with a basic income. That such distrust lasts is something we put in, because studies that follow people for years have found it.',
+				'We also tried the paper’s own model. If problems slowly heal when nobody acts, no run is caught in the trap. If they stay as they are, between a quarter and nine in ten are. If they grow by themselves, nearly all are. Epidemics and debts with interest grow like that. Most of the troubles in our model do not.',
+				'In a long recession trust falls by 5 or 6 points and comes back about as fast as the jobs, but the last part takes longer. If the government opens public jobs two years late, many who have lost trust do not come. That leaves 41% more insecurity than if they had.',
+				'Does openness pay? We told those who live from nature the truth about how badly it was doing, once a year. They trusted those in charge more than if they got vague words (55 against 44 of 100). But nature did not get better from it. In the vaccine experiment we borrowed from, bad news also made people less willing to join in, and here that weighed more.',
+				'This is no argument against openness. The best reasons for it are missing in the model: that others can find the mistakes, that people can prepare, and that it is right.',
+				'Also missing: groups that are treated worse than others, and politics that feed on distrust. Both could make real distrust grow in a way that ours cannot.'
+			],
+			sv: [
+				'Vi skrev först ner sex förutsägelser. Tre slog in, en av dem med liten marginal, och tre var till största delen fel. De finns sparade tillsammans med koden.',
+				'Tilliten är anpassad till sex resultat, bland dem: att förlora jobbet sänker tilliten med ungefär 5 poäng av 100, människor går för det mesta tillbaka till sin egen nivå inom några år, och människor med försörjningsstöd i den nederländska staden Nijmegen litade mer på kommunen när den slutade ställa krav på dem.',
+				'Efter en skandal som tar hälften av all tillit är 13 % av förlusten kvar efter fem år och 10 % efter tio. Med sexton gånger så starka kopplingar är tilliten lägre för alla (41 i stället för 56 av 100), men det spelar ändå ingen roll var man började.',
+				'Om människors egen nivå av tillit är hälften så hög lever 1,3 färre av hundra tryggt med regler som liknar Sveriges, 5,2 färre med knappt något skyddsnät, och inga färre med basinkomst. Att sådan misstro håller i sig är något vi har lagt in, eftersom studier som följer människor i många år har visat det.',
+				'Vi prövade också artikelns egen modell. Om problem långsamt läker när ingen gör något fastnar ingen körning i fällan. Om de förblir som de är fastnar mellan en fjärdedel och nio av tio. Om de växer av sig själva fastnar nästan alla. Epidemier och skulder med ränta växer så. De flesta bekymmer i vår modell gör det inte.',
+				'I en lång lågkonjunktur faller tilliten med 5 eller 6 poäng och kommer tillbaka ungefär lika fort som jobben, men den sista biten tar längre tid. Om regeringen öppnar offentliga jobb två år för sent är det många som har tappat tilliten och inte kommer. Det ger 41 % mer otrygghet än om de hade kommit.',
+				'Lönar sig öppenhet? Vi berättade sanningen för dem som lever av naturen om hur illa det stod till, en gång om året. De litade mer på de ansvariga än om de fick svävande ord (55 mot 44 av 100). Men naturen mådde inte bättre av det. I vaccinförsöket som vi lånade siffrorna från gjorde dåliga nyheter också människor mindre villiga att vara med, och här vägde det tyngre.',
+				'Det här är inget argument mot öppenhet. De bästa skälen för den saknas i modellen: att andra kan hitta felen, att människor kan förbereda sig, och att det är rätt.',
+				'Det saknas också grupper som behandlas sämre än andra, och politik som lever på misstro. Båda skulle kunna få verklig misstro att växa på ett sätt som vår inte kan.'
+			]
+		},
+		figure: 'v0.11.1/v0111_trust.png',
+		code: 'model/trusting.py',
+		results: 'results/v0.11.1/v0111_results.txt'
+	},
+	{
 		version: 'v0.11',
 		question: {
 			en: 'What happens when those who decide see late?',
