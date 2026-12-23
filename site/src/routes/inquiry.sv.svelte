@@ -113,6 +113,9 @@
 
 <p>
 	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a><br />
+	<a href={resolve('/first-year')}>
+		Det första svåra året: frågor till den som bedömer en reform →
+	</a><br />
 	<a href={resolve('/atlas')}>Öppna atlasens första sida →</a><br />
 	<a href={resolve('/model')}>Titta in i modellen och dess antaganden →</a><br />
 	<a href={resolve('/collaborate')}>Medverka, eller berätta var vi har fel →</a>

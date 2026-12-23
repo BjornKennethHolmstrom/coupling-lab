@@ -83,8 +83,9 @@ REFORMS = [
          sources=["https://doi.org/10.1038/ejcn.2014.224",
                   "https://www.oxfordmartin.ox.ac.uk/news/201604-saturated-fat-tax"]),
     dict(name="Tax cuts, Kansas 2012", kept="undone after five years", trend=WORSE, result=BAD,
-         early="the state lost 231 million dollars in the first budget year, 803 in the second, "
-               "and more in each of the next four", later="no more jobs than in comparable states",
+         early="income tax was a quarter below that of comparable states in the first budget year, "
+               "almost half below in the second and third",
+         later="no more jobs than in comparable states",
          sources=["https://jesmccloskey.github.io/pdf/mccloskey_kstax.pdf",
                   "https://hayes.camden.rutgers.edu/files/kansas_paper.pdf"]),
     dict(name="Ban on chemical fertiliser, Sri Lanka 2021", kept="undone after seven months",

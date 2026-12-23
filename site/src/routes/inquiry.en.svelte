@@ -111,6 +111,9 @@
 
 <p>
 	<a href={resolve('/explorations')}>See what we've found so far →</a><br />
+	<a href={resolve('/first-year')}>
+		The first hard year: questions for anyone who judges a reform →
+	</a><br />
 	<a href={resolve('/atlas')}>Open the first page of the atlas →</a><br />
 	<a href={resolve('/model')}>Look inside the model and its assumptions →</a><br />
 	<a href={resolve('/collaborate')}>Take part, or tell us where we are wrong →</a>

@@ -471,7 +471,10 @@ Status: **synthetic** = chosen for plausibility, not calibrated; **structural** 
   - **Oregon is the warning.** Overdose deaths rose fast after the law of 2021, and it was undone. A later study found that fentanyl, which came at the same time, explained the rise. The right sign can point at the wrong cause. In the model nothing else happens at the same time, so this difficulty is missing.
   - **Noticed afterwards, not predicted.** Where trouble eased it was of the kind that practice mends: queues, a broken website, an unfamiliar charge. Where it got worse, something was usually being used up faster than it came back: money, tax income, foreign credit, the harvest. That may be a better question than "how bad is it?", but it was found in the same cases that it describes, so it needs others to be tested on.
   - **Found and fixed during v0.11.3**: British Columbia's carbon tax was first coded as "eased", but we only know that opinion had turned after three years. By our own rule it is "not known".
+  - **Corrected afterwards**: the first version of `real_reforms.py` gave Kansas's yearly losses in dollars (231 and 803 million, and more in each of the next four years). Those were the state's own forecasts from 2012, not what happened. What was observed is that income tax fell a quarter behind that of comparable states in the first budget year and almost half behind in the next two (Hayes 2017). The case is still "got worse".
   - **Weakest points**: the cases were chosen and coded by one reader who knew roughly how they ended. In the model failures are always economic, undoing a reform is easy, and no other shock comes at the same time.
+
+- **After v0.11.3** — a page for a wider public, `/first-year` on the site: six questions to ask of a reform, a small chart and five real reforms to judge. A link that ends with `?lang=sv` or `?lang=en` now opens the site in that language.
 
 ## Planned
 

@@ -14,6 +14,7 @@
 	const nav = [
 		['/', { en: 'The inquiry', sv: 'Frågan' }],
 		['/explorations', { en: 'Explorations', sv: 'Utforskningar' }],
+		['/first-year', { en: 'The first hard year', sv: 'Det första svåra året' }],
 		['/atlas', { en: 'Atlas', sv: 'Atlas' }],
 		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
 		['/journal', { en: 'Research journal', sv: 'Forskningsjournal' }],
@@ -33,7 +34,10 @@
 		<div class="mx-auto max-w-3xl px-5 py-6">
 			<div class="flex items-start justify-between gap-4">
 				<div>
-					<a href={resolve('/')} class="flex items-center gap-2 text-lg font-semibold text-stone-900">
+					<a
+						href={resolve('/')}
+						class="flex items-center gap-2 text-lg font-semibold text-stone-900"
+					>
 						<img src={asset('logo-coupling-lab.svg')} alt="" class="h-8 w-8" />
 						{site.name}
 					</a>
@@ -47,14 +51,16 @@
 						href={resolve(path)}
 						class={here(path)
 							? 'font-medium text-emerald-800 underline underline-offset-4'
-							: 'text-stone-600 hover:text-stone-900'}>{t(label)}</a
+							: 'text-stone-600 hover:text-stone-900'}
 					>
+						{t(label)}
+					</a>
 				{/each}
 			</nav>
 		</div>
 	</header>
 
-	<main class="prose prose-stone mx-auto max-w-3xl px-5 py-10" lang={i18n.lang}>
+	<main class="mx-auto prose max-w-3xl px-5 py-10 prose-stone" lang={i18n.lang}>
 		{@render children()}
 	</main>
 
@@ -64,8 +70,9 @@
 				en: 'An open, evolving inquiry. The results are simulated, with numbers that are partly fitted to real figures and partly guesses. They show how mechanisms behave, not how any real society works.',
 				sv: 'En öppen undersökning under utveckling. Resultaten är simulerade, med siffror som dels är anpassade till verkliga uppgifter, dels är gissningar. De visar hur mekanismer beter sig, inte hur något verkligt samhälle fungerar.'
 			})}
-			<a href={site.repo} class="underline">{t({ en: 'Source on GitHub', sv: 'Källkod på GitHub' })}</a
-			>.
+			<a href={site.repo} class="underline">
+				{t({ en: 'Source on GitHub', sv: 'Källkod på GitHub' })}
+			</a>.
 		</div>
 	</footer>
 </div>

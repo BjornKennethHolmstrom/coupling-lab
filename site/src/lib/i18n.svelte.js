@@ -19,6 +19,9 @@ export function setLang(lang) {
 }
 
 export function initLang() {
+	// a link that ends with ?lang=sv or ?lang=en opens in that language
+	const asked = new URLSearchParams(location.search).get('lang');
+	if (LANGS.includes(asked)) return setLang(asked);
 	let saved = null;
 	try {
 		saved = localStorage.getItem('lang');
