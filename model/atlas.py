@@ -1,7 +1,7 @@
-"""The first page of an atlas: the same setbacks, in the same lives, under eight sets of rules.
-(v0.9.2)
+"""The first page of an atlas: the same setbacks, in the same lives, under nine sets of rules.
+(v0.9.2, with sick leave and a ninth society since v0.9.3)
 
-    python3 atlas.py             all of it (about 14 min on 2 cores)
+    python3 atlas.py             all of it (about 16 min on 2 cores)
     python3 atlas.py --quick     a rough look
     python3 atlas.py --redraw    tables and figure from saved results
 
@@ -19,8 +19,10 @@ import numpy as np
 import check
 from care_currency import BASIC, ON, draw_numbers
 from coupling import shocks
+from coupling.measure import public_money, troubles
 from coupling.world import World
-from unpaid_care import build, fitting, in_parallel, run_for
+from sick_pay import NONE, build, fitting
+from unpaid_care import in_parallel, run_for
 from who_decides import JOBS, PLANS, middle
 
 SOCIETIES = {
@@ -32,6 +34,7 @@ SOCIETIES = {
     "own word is enough": PLANS,
     "job guarantee": JOBS,
     "full basic income": {**BASIC, "guarantee": 0.95},
+    "no sick pay": NONE,
 }
 # what happens, and to whom it can happen
 SETBACKS = {
@@ -48,22 +51,12 @@ LEVELS = ["secure", "unwell", "in work", "too long days", "output", "public mone
 PEOPLE, MONTHS = 2000, 36
 
 
-def state(w):
-    """How everyone is doing this month: one column per kind of trouble, and income."""
-    return np.stack([~w.secure(), w.unwell, ~(w.employed | w.in_jg), w.overload > 0.05,
-                     -w.income / w.price, ~w.secure() | w.unwell], axis=1).astype(float)
-
-
-def public_money(w):
-    return (w.support_cost + w.jg_cost + w.hearts_money_cost + w.services_cost) / w.price
-
-
 def follow(w):
     """Three years: each person's months of trouble, the last year of it, and public money."""
     months, last, money = 0, 0, 0
     for month in range(MONTHS):
         w.one_month()
-        now = state(w)
+        now = troubles(w)
         months, money = months + now, money + public_money(w)
         last = last + now * (month >= MONTHS - 12)
     return months, last, money
@@ -99,11 +92,11 @@ def _one(job):
                       money_without / MONTHS / calm.n], [calm.books_error, calm.goods_error])
 
 
-SAVED = "v092_scores.npz"
+SAVED = "v093_atlas_scores.npz"
 
 
 def run_all(a):
-    base, _ = fitting(12 if a.quick else a.combinations)
+    base = fitting(12 if a.quick else a.combinations)
     sets = [{**numbers, **new} for numbers, new in zip(base, draw_numbers(len(base)))]
     found = in_parallel(_one, [(name, numbers, i) for i, numbers in enumerate(sets)
                                for name in SOCIETIES], a.jobs, 4)
@@ -128,7 +121,7 @@ class Results:
 
 def report(z, checks, out=print):
     r = Results(z)
-    out("Coupling model v0.9.2: the same setbacks under eight sets of rules\n"
+    out("Coupling model v0.9.3: the same setbacks under nine sets of rules\n"
         f"{len(z['effects'])} combinations of numbers that fit Sweden, six trials and the care "
         f"figures; {PEOPLE} people.\nSimulated. Medians, with the middle 90% in brackets.\n")
     out("CHECKS")
@@ -188,7 +181,7 @@ def draw(z, path):
                          "savefig.dpi": 300, "savefig.bbox": "tight"})
     shades = LinearSegmentedColormap.from_list("red", ["#fdf6f2", "#e08a4f", "#8a2a05"])
     r = Results(z)
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.4), sharex=True, sharey=True)
+    fig, axes = plt.subplots(2, 2, figsize=(7.2, 6.9), sharex=True, sharey=True)
     for ax, letter, (what, title) in zip(axes.flat, "abcd", SHOWN.items()):
         table = np.array([[np.median(r.effect(name, s, what)) for s in SETBACKS]
                           for name in r.names])
@@ -230,10 +223,10 @@ if __name__ == "__main__":
         run_all(a)
     checks, _ = check.run_all(quiet=True)
     saved = np.load(SAVED)
-    with open("v092_results.txt", "w") as f:
+    with open("v093_atlas_results.txt", "w") as f:
         def both(text=""):
             print(text)
             f.write(text + "\n")
         report(saved, checks, both)
-    draw(saved, "v092_atlas.png")
-    for_the_site(saved, "v092_atlas.json")
+    draw(saved, "v093_atlas.png")
+    for_the_site(saved, "v093_atlas.json")

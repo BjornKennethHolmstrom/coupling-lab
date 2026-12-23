@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.9.3',
+		kind: 'mistake',
+		title: {
+			en: 'What we had forgotten to let happen',
+			sv: 'Det vi hade glömt att låta hända'
+		},
+		text: {
+			en: 'We were going to remove one rule and see what followed. Then we looked closer: in our model nobody had ever stayed at home ill from a job. People fell ill and went on working, for full pay. The rule we wanted to test did nothing there, so its absence would have done nothing either, and we would have reported that sick pay hardly matters. A model does not say when something is missing. It answers anyway, just as calmly. It was the question about what is not there that found it, and that question came from looking at the gaps in the map rather than at the results.',
+			sv: 'Vi skulle ta bort en regel och se vad som följde. Sedan tittade vi närmare: i vår modell hade ingen någonsin stannat hemma sjuk från ett jobb. Människor blev sjuka och fortsatte arbeta, för full lön. Regeln vi ville pröva gjorde ingenting där, så då hade det inte heller gjort något att den försvann, och vi hade rapporterat att sjukpenning knappt spelar någon roll. En modell säger inte till när något saknas. Den svarar ändå, lika lugnt. Det var frågan om vad som inte finns där som hittade det, och den frågan kom av att titta på luckorna i kartan i stället för på resultaten.'
+		}
+	},
+	{
 		when: 'v0.9.2',
 		kind: 'direction',
 		title: {

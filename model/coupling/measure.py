@@ -40,6 +40,18 @@ def follow(w, months):
     return {name: np.array(values) for name, values in notes.items()}
 
 
+def troubles(w):
+    """How everyone is doing this month. One column per kind of trouble: not secure, ill or
+    exhausted, not in work, too long days, (minus) income, and either of the first two."""
+    return np.stack([~w.secure(), w.unwell, ~(w.employed | w.in_jg), w.overload > 0.05,
+                     -w.income / w.price, ~w.secure() | w.unwell], axis=1).astype(float)
+
+
+def public_money(w):
+    """What support, guaranteed jobs and public care cost, in months of basic need."""
+    return (w.support_cost + w.jg_cost + w.hearts_money_cost + w.services_cost) / w.price
+
+
 def yearly_inflation(notes, last=12):
     p = notes["price"]
     return p[-1] / p[-1 - last] - 1

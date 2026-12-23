@@ -15,8 +15,8 @@ export const setbacks = [
 		key: 'illness',
 		name: { en: 'you fall ill', sv: 'man blir sjuk' },
 		reading: {
-			en: 'Illness is hard enough, but it does not take away basic security in any of the eight. All of them keep sick pay. A society without it is still missing here.',
-			sv: 'Sjukdomen är svår nog, men den tar inte ifrån någon grundtryggheten i något av de åtta. Alla har kvar sjukpenningen. Ett samhälle utan den saknas ännu här.'
+			en: 'With sick pay, an illness stays mostly an illness. Without it, the income lost is almost three times as large, and it begins to eat into basic security.',
+			sv: 'Med sjukpenning förblir sjukdomen till största delen en sjukdom. Utan den blir inkomstförlusten nästan tre gånger så stor, och den börjar tära på grundtryggheten.'
 		}
 	},
 	{
@@ -31,8 +31,8 @@ export const setbacks = [
 		key: 'lost home',
 		name: { en: 'you lose your home', sv: 'man förlorar hemmet' },
 		reading: {
-			en: 'The hardest blow in all eight. Getting a new home at once helps most. Money without conditions does not help here.',
-			sv: 'Det hårdaste slaget i alla åtta. Att få ett nytt hem direkt hjälper mest. Pengar utan villkor hjälper inte här.'
+			en: 'The hardest blow in all nine. Getting a new home at once helps most. Money without conditions does not help here.',
+			sv: 'Det hårdaste slaget i alla nio. Att få ett nytt hem direkt hjälper mest. Pengar utan villkor hjälper inte här.'
 		}
 	},
 	{
@@ -181,14 +181,31 @@ export const entries = [
 			sv: 'Pengar till nästan alla grundbehov åt alla, utan villkor, betalt med hög skatt.'
 		},
 		basis: {
-			en: 'Agrees with small trials. A full one has never been tried, and in a tenth of our combinations the economy cannot bear it.',
-			sv: 'Stämmer med små försök. En full har aldrig prövats, och i en tiondel av våra kombinationer klarar ekonomin den inte.'
+			en: 'Agrees with small trials. A full one has never been tried, and in 7% of our versions of the model the economy cannot bear it.',
+			sv: 'Stämmer med små försök. En full har aldrig prövats, och i 7 % av våra varianter av modellen klarar ekonomin den inte.'
 		},
 		prediction: {
 			en: 'Clearly fewer people do paid work, and those who lose their home are no better off.',
 			sv: 'Tydligt färre lönearbetar, och de som förlorar hemmet får det inte bättre.'
 		},
 		version: 'v0.8.1'
+	},
+	{
+		key: 'no sick pay',
+		name: { en: 'Without sick pay', sv: 'Utan sjukpenning' },
+		what: {
+			en: 'Those who fall ill lose their pay, and can lose their job. Other support remains.',
+			sv: 'Den som blir sjuk förlorar sin lön och kan förlora jobbet. Övrigt stöd finns kvar.'
+		},
+		basis: {
+			en: 'Resembles what has been seen after hospital stays in the Netherlands and the United States, though it was not fitted to that. How many lose their job is a guess.',
+			sv: 'Liknar vad man sett efter sjukhusvistelser i Nederländerna och USA, trots att det inte anpassats till det. Hur många som förlorar jobbet är en gissning.'
+		},
+		prediction: {
+			en: 'More people are ill, and about as much is produced, although many go to work ill.',
+			sv: 'Fler är sjuka, och det produceras ungefär lika mycket, trots att många går sjuka till jobbet.'
+		},
+		version: 'v0.9.3'
 	}
 ];
 
@@ -206,7 +223,7 @@ export const next = [
 		sv: 'Barn som människor, och vad trånga hem och trötta föräldrar gör över generationer.'
 	},
 	{
-		en: 'Debt, rent and ownership, and a society without sick pay.',
-		sv: 'Skuld, hyra och ägande, och ett samhälle utan sjukpenning.'
+		en: 'Debt, rent and ownership.',
+		sv: 'Skuld, hyra och ägande.'
 	}
 ];

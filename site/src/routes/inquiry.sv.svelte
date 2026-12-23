@@ -39,7 +39,7 @@
 	Ett exempel från vår modell: med regler som liknar Sveriges är människor som förlorar jobbet utan
 	grundtrygghet i ungefär två månader under de tre följande åren. Med en jobbgaranti är det mindre
 	än en månad. Samma människor, samma otur, olika regler.
-	<a href={resolve('/atlas')}>Jämför åtta samhällen i atlasen</a>.
+	<a href={resolve('/atlas')}>Jämför nio samhällen i atlasen</a>.
 </p>
 
 <h2>Vad vi frågar oss</h2>

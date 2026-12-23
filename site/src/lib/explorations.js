@@ -3,6 +3,40 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.9.3',
+		question: {
+			en: 'What happens when you fall ill, if there is no sick pay?',
+			sv: 'Vad händer när man blir sjuk, om det inte finns någon sjukpenning?'
+		},
+		finding: {
+			en: 'The atlas had a gap: in all eight societies, people who fell ill kept their security, because all of them had sick pay. Now there is a ninth, without it. There an illness costs almost three times as much income, and more people lose their job. Two out of three ill employees go to work anyway, because they cannot afford to stay at home. In the whole society more people are ill, fewer are secure, and about as much is produced as before. Basic security is hit less than we had expected, as savings and other support catch many. And for once the model could be tested against something it had not been fitted to: what happens to people’s work and income after a hospital stay in the Netherlands and the United States. It came close.',
+			sv: 'Atlasen hade en lucka: i alla åtta samhällen behöll den som blev sjuk sin trygghet, eftersom alla hade sjukpenning. Nu finns ett nionde, utan den. Där kostar en sjukdom nästan tre gånger så mycket inkomst, och fler förlorar jobbet. Två av tre sjuka anställda går till jobbet ändå, för att de inte har råd att stanna hemma. I hela samhället är fler sjuka, färre är trygga, och det produceras ungefär lika mycket som förut. Grundtryggheten drabbas mindre än vi hade väntat oss, eftersom sparpengar och annat stöd fångar upp många. Och för en gångs skull gick det att pröva modellen mot något den inte hade anpassats till: vad som händer med arbete och inkomst efter en sjukhusvistelse i Nederländerna och USA. Den kom nära.'
+		},
+		details: {
+			en: [
+				'Income lost during the three years after a passing illness: 2.9 months of basic need with sick pay as in Sweden, 8.6 without it. Months without a job: 1.3 against 2.6. If the job is protected, the time without a job hardly grows.',
+				'In the whole society, 95.2% live securely with sick pay and 91.8% without. 6.9% against 10.2% are ill or exhausted. This holds in all versions of the model. Public spending is 13% lower without sick pay.',
+				'Sick pay for people without a job matters most for security. If only those with a job have it, almost as many are insecure as with none at all.',
+				'After a lasting illness, 7 percentage points fewer are in work in the third year and incomes are 5% lower with Swedish-style rules. A Dutch study found 7 points and 5% after two years. Without sick pay, 24% of the lost pay is made up for in the model. In a study from the United States it was 30%.',
+				'We did choose how serious the lasting illness is, so that pay falls about as much as in the studies. The rest was not fitted. Ages, illnesses and ways of counting income differ, so this is a good sign and not a proof.',
+				'A basic income instead of sick pay keeps people secure when they fall ill, but it makes up for only 11% of the pay they lose.',
+				'Before this version, people in the model who fell ill while they had a job went on working for full pay. If we had only removed the sick pay, its absence would have looked almost harmless.'
+			],
+			sv: [
+				'Förlorad inkomst under de tre åren efter en övergående sjukdom: 2,9 månader av grundbehov med sjukpenning som i Sverige, 8,6 utan. Månader utan jobb: 1,3 mot 2,6. Om jobbet är skyddat växer tiden utan jobb knappt alls.',
+				'I hela samhället lever 95,2 % tryggt med sjukpenning och 91,8 % utan. 6,9 % mot 10,2 % är sjuka eller utmattade. Det gäller i alla varianter av modellen. De offentliga utgifterna är 13 % lägre utan sjukpenning.',
+				'Sjukpenning för den som saknar jobb betyder mest för tryggheten. Om bara de som har ett jobb får den är nästan lika många otrygga som helt utan.',
+				'Efter en bestående sjukdom arbetar 7 procentenheter färre under det tredje året, och inkomsterna är 5 % lägre, med regler i svensk stil. En nederländsk studie fann 7 procentenheter och 5 % efter två år. Utan sjukpenning ersätts 24 % av den förlorade lönen i modellen. I en studie från USA var det 30 %.',
+				'Hur allvarlig den bestående sjukdomen är har vi valt, så att lönen faller ungefär lika mycket som i studierna. Resten är inte anpassat. Åldrar, sjukdomar och sätt att räkna inkomst skiljer sig åt, så det här är ett gott tecken och inget bevis.',
+				'En basinkomst i stället för sjukpenning håller människor trygga när de blir sjuka, men den ersätter bara 11 % av den lön de förlorar.',
+				'Före den här versionen fortsatte den som blev sjuk och hade ett jobb att arbeta för full lön i modellen. Om vi bara hade tagit bort sjukpenningen hade det sett nästan ofarligt ut.'
+			]
+		},
+		figure: 'v0.9.3/v093_sick_pay.png',
+		code: 'model/sick_pay.py',
+		results: 'results/v0.9.3/v093_results.txt'
+	},
+	{
 		version: 'v0.9.2',
 		question: {
 			en: 'The same setback under eight sets of rules: what spreads, and what stops?',

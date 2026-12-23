@@ -1,252 +1,282 @@
 {
 	"job loss": {
 		"Swedish-like": {
-			"not secure": 1.9,
+			"not secure": 1.8,
 			"ill or exhausted": 1.2,
-			"income lost": 10.5,
-			"too long days": -0.6
+			"income lost": 11.0,
+			"too long days": -0.5
 		},
 		"stricter demands": {
-			"not secure": 2.1,
-			"ill or exhausted": 1.6,
-			"income lost": 10.5,
-			"too long days": -0.6
+			"not secure": 2.0,
+			"ill or exhausted": 1.5,
+			"income lost": 10.7,
+			"too long days": -0.5
 		},
 		"families carry the care": {
 			"not secure": 1.9,
-			"ill or exhausted": 1.2,
-			"income lost": 10.5,
+			"ill or exhausted": 1.3,
+			"income lost": 10.8,
 			"too long days": -1.0
 		},
 		"Housing First": {
 			"not secure": 1.8,
 			"ill or exhausted": 1.2,
-			"income lost": 10.5,
-			"too long days": -0.6
+			"income lost": 11.2,
+			"too long days": -0.5
 		},
 		"Hearts to carers": {
 			"not secure": 1.7,
 			"ill or exhausted": 1.1,
 			"income lost": 10.3,
-			"too long days": -0.6
+			"too long days": -0.5
 		},
 		"own word is enough": {
 			"not secure": 1.1,
 			"ill or exhausted": 0.6,
-			"income lost": 10.2,
-			"too long days": -0.7
+			"income lost": 11.0,
+			"too long days": -0.6
 		},
 		"job guarantee": {
 			"not secure": 0.7,
 			"ill or exhausted": 0.2,
-			"income lost": 9.8,
-			"too long days": -0.4
+			"income lost": 10.5,
+			"too long days": -0.3
 		},
 		"full basic income": {
 			"not secure": 0.0,
 			"ill or exhausted": 0.0,
-			"income lost": 5.5,
+			"income lost": 5.7,
 			"too long days": -0.3
+		},
+		"no sick pay": {
+			"not secure": 2.3,
+			"ill or exhausted": 1.7,
+			"income lost": 11.6,
+			"too long days": -0.6
 		}
 	},
 	"illness": {
 		"Swedish-like": {
 			"not secure": 0.0,
-			"ill or exhausted": 5.2,
-			"income lost": 1.4,
+			"ill or exhausted": 4.7,
+			"income lost": 3.1,
 			"too long days": -0.1
 		},
 		"stricter demands": {
-			"not secure": 0.0,
-			"ill or exhausted": 5.2,
-			"income lost": 1.3,
+			"not secure": 0.1,
+			"ill or exhausted": 4.7,
+			"income lost": 2.9,
 			"too long days": -0.1
 		},
 		"families carry the care": {
-			"not secure": 0.0,
-			"ill or exhausted": 5.3,
-			"income lost": 1.4,
+			"not secure": 0.1,
+			"ill or exhausted": 4.8,
+			"income lost": 3.0,
 			"too long days": -0.2
 		},
 		"Housing First": {
 			"not secure": 0.0,
-			"ill or exhausted": 5.2,
-			"income lost": 1.4,
+			"ill or exhausted": 4.7,
+			"income lost": 3.0,
 			"too long days": -0.1
 		},
 		"Hearts to carers": {
 			"not secure": 0.0,
-			"ill or exhausted": 5.2,
-			"income lost": 1.3,
+			"ill or exhausted": 4.6,
+			"income lost": 2.9,
 			"too long days": -0.1
 		},
 		"own word is enough": {
-			"not secure": 0.0,
-			"ill or exhausted": 5.1,
-			"income lost": 1.4,
+			"not secure": 0.1,
+			"ill or exhausted": 4.7,
+			"income lost": 2.8,
 			"too long days": -0.1
 		},
 		"job guarantee": {
 			"not secure": 0.1,
-			"ill or exhausted": 5.0,
-			"income lost": 1.4,
+			"ill or exhausted": 4.5,
+			"income lost": 3.3,
 			"too long days": -0.1
 		},
 		"full basic income": {
 			"not secure": 0.0,
-			"ill or exhausted": 4.8,
-			"income lost": 0.1,
+			"ill or exhausted": 4.5,
+			"income lost": 0.8,
 			"too long days": 0.0
+		},
+		"no sick pay": {
+			"not secure": 0.9,
+			"ill or exhausted": 5.7,
+			"income lost": 8.2,
+			"too long days": -0.2
 		}
 	},
 	"care need": {
 		"Swedish-like": {
-			"not secure": 0.1,
+			"not secure": 0.0,
 			"ill or exhausted": 0.1,
-			"income lost": 4.0,
-			"too long days": 3.4
+			"income lost": 3.7,
+			"too long days": 2.7
 		},
 		"stricter demands": {
 			"not secure": 0.1,
 			"ill or exhausted": 0.1,
-			"income lost": 4.0,
-			"too long days": 3.3
+			"income lost": 3.8,
+			"too long days": 2.7
 		},
 		"families carry the care": {
 			"not secure": 0.3,
-			"ill or exhausted": 0.1,
-			"income lost": 8.7,
-			"too long days": 7.2
+			"ill or exhausted": 0.2,
+			"income lost": 9.0,
+			"too long days": 7.3
 		},
 		"Housing First": {
-			"not secure": 0.1,
+			"not secure": 0.0,
 			"ill or exhausted": 0.1,
-			"income lost": 3.9,
-			"too long days": 3.4
+			"income lost": 3.6,
+			"too long days": 2.7
 		},
 		"Hearts to carers": {
 			"not secure": 0.0,
 			"ill or exhausted": 0.1,
 			"income lost": 3.6,
-			"too long days": 2.9
+			"too long days": 2.3
 		},
 		"own word is enough": {
 			"not secure": 0.1,
 			"ill or exhausted": 0.1,
-			"income lost": 3.9,
-			"too long days": 2.9
+			"income lost": 3.7,
+			"too long days": 2.4
 		},
 		"job guarantee": {
-			"not secure": 0.1,
+			"not secure": 0.0,
 			"ill or exhausted": 0.0,
-			"income lost": 3.8,
-			"too long days": 3.9
+			"income lost": 3.6,
+			"too long days": 3.2
 		},
 		"full basic income": {
 			"not secure": 0.0,
 			"ill or exhausted": 0.0,
 			"income lost": 2.5,
-			"too long days": 0.9
+			"too long days": 0.7
+		},
+		"no sick pay": {
+			"not secure": 0.1,
+			"ill or exhausted": 0.1,
+			"income lost": 3.8,
+			"too long days": 3.0
 		}
 	},
 	"lost home": {
 		"Swedish-like": {
-			"not secure": 11.1,
-			"ill or exhausted": 8.7,
-			"income lost": 2.2,
-			"too long days": -0.3
+			"not secure": 11.2,
+			"ill or exhausted": 8.5,
+			"income lost": 3.7,
+			"too long days": -0.2
 		},
 		"stricter demands": {
-			"not secure": 11.0,
-			"ill or exhausted": 8.5,
-			"income lost": 2.2,
+			"not secure": 11.2,
+			"ill or exhausted": 8.4,
+			"income lost": 3.7,
 			"too long days": -0.3
 		},
 		"families carry the care": {
-			"not secure": 10.8,
-			"ill or exhausted": 8.7,
-			"income lost": 2.2,
-			"too long days": -0.5
+			"not secure": 11.0,
+			"ill or exhausted": 8.4,
+			"income lost": 3.6,
+			"too long days": -0.4
 		},
 		"Housing First": {
-			"not secure": 8.3,
-			"ill or exhausted": 6.5,
-			"income lost": 2.5,
-			"too long days": -0.3
+			"not secure": 8.2,
+			"ill or exhausted": 5.7,
+			"income lost": 3.7,
+			"too long days": -0.2
 		},
 		"Hearts to carers": {
-			"not secure": 11.0,
-			"ill or exhausted": 8.8,
-			"income lost": 2.3,
-			"too long days": -0.3
+			"not secure": 11.1,
+			"ill or exhausted": 8.5,
+			"income lost": 3.8,
+			"too long days": -0.2
 		},
 		"own word is enough": {
-			"not secure": 11.2,
-			"ill or exhausted": 9.4,
-			"income lost": 1.7,
-			"too long days": -0.3
+			"not secure": 11.4,
+			"ill or exhausted": 9.0,
+			"income lost": 3.3,
+			"too long days": -0.2
 		},
 		"job guarantee": {
 			"not secure": 9.9,
-			"ill or exhausted": 7.6,
-			"income lost": 2.1,
-			"too long days": -0.3
+			"ill or exhausted": 6.9,
+			"income lost": 3.5,
+			"too long days": -0.2
 		},
 		"full basic income": {
-			"not secure": 12.0,
-			"ill or exhausted": 9.4,
-			"income lost": -1.2,
+			"not secure": 11.8,
+			"ill or exhausted": 8.5,
+			"income lost": -0.4,
 			"too long days": -0.1
+		},
+		"no sick pay": {
+			"not secure": 11.3,
+			"ill or exhausted": 8.5,
+			"income lost": 9.9,
+			"too long days": -0.3
 		}
 	},
 	"recession": {
 		"Swedish-like": {
 			"not secure": 1.7,
 			"ill or exhausted": 1.2,
-			"income lost": 7.9,
-			"too long days": -0.7
+			"income lost": 8.7,
+			"too long days": -0.6
 		},
 		"stricter demands": {
 			"not secure": 1.9,
 			"ill or exhausted": 1.5,
-			"income lost": 8.0,
-			"too long days": -0.7
+			"income lost": 8.3,
+			"too long days": -0.6
 		},
 		"families carry the care": {
-			"not secure": 1.8,
+			"not secure": 1.7,
 			"ill or exhausted": 1.2,
-			"income lost": 9.0,
+			"income lost": 8.6,
 			"too long days": -1.0
 		},
 		"Housing First": {
-			"not secure": 1.7,
+			"not secure": 1.6,
 			"ill or exhausted": 1.1,
-			"income lost": 7.9,
-			"too long days": -0.7
+			"income lost": 8.6,
+			"too long days": -0.6
 		},
 		"Hearts to carers": {
 			"not secure": 1.6,
 			"ill or exhausted": 1.0,
-			"income lost": 7.6,
+			"income lost": 8.3,
 			"too long days": -0.6
 		},
 		"own word is enough": {
-			"not secure": 1.1,
-			"ill or exhausted": 0.5,
-			"income lost": 7.3,
-			"too long days": -0.7
+			"not secure": 1.2,
+			"ill or exhausted": 0.6,
+			"income lost": 8.0,
+			"too long days": -0.6
 		},
 		"job guarantee": {
 			"not secure": 0.7,
 			"ill or exhausted": 0.2,
-			"income lost": 6.3,
+			"income lost": 6.5,
 			"too long days": -0.4
 		},
 		"full basic income": {
 			"not secure": 0.0,
 			"ill or exhausted": 0.0,
-			"income lost": 3.6,
-			"too long days": -0.4
+			"income lost": 3.8,
+			"too long days": -0.3
+		},
+		"no sick pay": {
+			"not secure": 2.3,
+			"ill or exhausted": 1.7,
+			"income lost": 9.5,
+			"too long days": -0.6
 		}
 	}
 }

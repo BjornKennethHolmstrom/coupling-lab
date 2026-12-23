@@ -36,7 +36,7 @@ def health(w):
               + s.stress_misfit * must_seek(w) + s.stress_poor_home * w.in_poor_home()
               + s.stress_judged * (w.judged_months > 0) + care.strain(w))
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
-    healing = healing * (1 - s.illness_lock * w.locked)
+    healing = healing * (1 - s.illness_lock * w.locked) * (1 - s.ill_at_work * w.works_ill)
     harm = s.stress_harm * stress
     if s.health_wears_slower:            # otherwise lasting stress takes health all the way to zero
         harm = harm * w.health

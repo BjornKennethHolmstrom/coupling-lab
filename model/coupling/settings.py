@@ -140,6 +140,11 @@ NUMBERS = {
     "hearts_quality":     (0.8, "hours of care replaced by an hour of help"),
     "hearts_rate":        (1.2, "pay for helping, per full-time job, in months of need"),
     "hearts_running":     (0.5, "cost of matching and accounts, as a share of the pay"),
+
+    # --- falling ill while in work (v0.9.3), only used if `sick_leave` is on ------------------
+    "absent_share":       (0.6, "share of their work that people miss when ill or exhausted"),
+    "ill_at_work":        (0.25, "how much recovery slows when one goes to work ill"),
+    "leave_absent":       (0.03, "extra chance per month of losing the job when away ill"),
 }
 
 CHOICES = {
@@ -170,6 +175,10 @@ CHOICES = {
     "sick_reviews": 0,            # months between reviews of sick pay (0 = never)
     "sick_refused": 0.0,          # share of them told that they are not ill enough
     "grace_months": 0,            # may be kept this long after getting well
+    # ... and for people who fall ill while they have one
+    "sick_leave": False,          # do they stay at home when ill? (off: they work as usual)
+    "absence_pay": 0.78,          # share of the pay they lose that they get back
+    "job_kept_when_ill": True,    # is the job protected meanwhile?
     # ... other kinds of support
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
     "guarantee": 0.0,             # income guaranteed to everyone, share of need

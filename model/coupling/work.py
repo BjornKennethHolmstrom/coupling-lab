@@ -2,6 +2,7 @@
 import numpy as np
 
 from . import people as p
+from . import sickness
 
 
 def start(w):
@@ -16,7 +17,8 @@ def leave_jobs(w):
     """Some lose their job (more often if ill, exhausted or homeless); some choose to quit."""
     s = w.s
     risk = (s.leave_base + s.leave_sick * np.clip(0.6 - w.health, 0, None)
-            + s.leave_worn * np.clip(0.5 - w.capacity, 0, None) + s.leave_evicted * w.homeless)
+            + s.leave_worn * np.clip(0.5 - w.capacity, 0, None) + s.leave_evicted * w.homeless
+            + sickness.risk_of_losing_job(w))
     lost = w.employed & (w.luck.leave < risk)
     can_quit = np.isin(w.response, [p.PICKY, p.OWN_PATH, p.RETRAIN, p.REST])
     quits = (w.employed & ~lost & (w.job_fit < 0.3) & p.safe_without_job(w) & can_quit

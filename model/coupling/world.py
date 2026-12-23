@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from . import automation, care, commons, goods, hearts, homes, judging, money, people, \
-    shocks, wellbeing, work
+    shocks, sickness, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -43,6 +43,7 @@ class World:
         judging.start(self)
         care.start(self)
         hearts.start(self)
+        sickness.start(self)
         work.start(self)
         shocks.start(self)
         self.rules = rules_for(s)
@@ -89,6 +90,7 @@ class World:
         people.choose_paths(self)           # search, rest, retrain or follow one's own path
         work.month(self)                    # jobs are lost, found and created
         care.after_work(self)               # parental leave, and what care does to a career
+        sickness.after_work(self)           # those who are ill stay at home, if they can
         self.meet_requirements()            # do job-seekers satisfy the authorities?
 
         money.pay_people(self)              # wages, taxes, support, profits, interest

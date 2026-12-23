@@ -26,8 +26,8 @@
 <h1>Structural Systems Atlas</h1>
 <p class="lead">
 	{t({
-		en: 'The same setback can stay small in one society and spread through a whole life in another. This atlas will show how different rules pass hardship on, or stop it. Here is its first page: eight sets of rules, tried on the same people with the same bad luck.',
-		sv: 'Samma motgång kan stanna vid något litet i ett samhälle och sprida sig genom ett helt liv i ett annat. Den här atlasen ska visa hur olika regler för svårigheter vidare, eller stoppar dem. Här är dess första sida: åtta uppsättningar regler, prövade på samma människor med samma otur.'
+		en: 'The same setback can stay small in one society and spread through a whole life in another. This atlas will show how different rules pass hardship on, or stop it. Here is its first page: nine sets of rules, tried on the same people with the same bad luck.',
+		sv: 'Samma motgång kan stanna vid något litet i ett samhälle och sprida sig genom ett helt liv i ett annat. Den här atlasen ska visa hur olika regler för svårigheter vidare, eller stoppar dem. Här är dess första sida: nio uppsättningar regler, prövade på samma människor med samma otur.'
 	})}
 </p>
 
@@ -98,8 +98,8 @@
 		</li>
 		<li>
 			{t({
-				en: 'The differences named in the text hold in at least 95% of the versions, except that a basic income does not help those who lose their home (72%).',
-				sv: 'Skillnaderna som nämns i texten håller i minst 95 % av varianterna, utom att en basinkomst inte hjälper dem som förlorar hemmet (72 %).'
+				en: 'The differences named in the text hold in at least 95% of the versions, except that a basic income does not help those who lose their home (78%).',
+				sv: 'Skillnaderna som nämns i texten håller i minst 95 % av varianterna, utom att en basinkomst inte hjälper dem som förlorar hemmet (78 %).'
 			})}
 		</li>
 		<li>
@@ -111,10 +111,10 @@
 	</ul>
 	<div class="mt-4">
 		<Zoomable
-			src={asset('figures/v0.9.2/v092_atlas.png')}
+			src={asset('figures/v0.9.3/v093_atlas.png')}
 			alt={t({
-				en: 'Four tables with eight societies and five setbacks: months without basic security, months ill, income lost and months of too long days.',
-				sv: 'Fyra tabeller med åtta samhällen och fem motgångar: månader utan grundtrygghet, månader som sjuk, förlorad inkomst och månader med för långa dagar. Texten är på engelska.'
+				en: 'Four tables with nine societies and five setbacks: months without basic security, months ill, income lost and months of too long days.',
+				sv: 'Fyra tabeller med nio samhällen och fem motgångar: månader utan grundtrygghet, månader som sjuk, förlorad inkomst och månader med för långa dagar. Texten är på engelska.'
 			})}
 			class="rounded border border-stone-200 bg-white"
 		/>
@@ -122,13 +122,13 @@
 	<p class="mt-3">
 		<a class="underline" href={gh('model/atlas.py')}>{t({ en: 'Model code', sv: 'Modellkod' })}</a>
 		·
-		<a class="underline" href={gh('results/v0.9.2/v092_results.txt')}>
+		<a class="underline" href={gh('results/v0.9.3/v093_atlas_results.txt')}>
 			{t({ en: 'All result tables', sv: 'Alla resultattabeller' })}
 		</a>
 	</p>
 </Deeper>
 
-<h2>{t({ en: 'The eight entries', sv: 'De åtta uppslagen' })}</h2>
+<h2>{t({ en: 'The nine entries', sv: 'De nio uppslagen' })}</h2>
 <p>
 	{t({
 		en: 'Every entry says what the rules are, what it rests on, and one thing that could show us to be wrong.',
@@ -172,8 +172,8 @@
 <h2>{t({ en: 'Further away', sv: 'Längre fram' })}</h2>
 <p>
 	{t({
-		en: 'An atlas should also hold what has been and what people dream of: the English Poor Laws, company towns, the post-war welfare states, citizens’ assemblies, community land trusts, a shorter working week. Not everything can be simulated. So each entry will carry one of three labels: modelled, when it has been tried in the model, like the eight above; mapped, when we describe the connections from research and history; or wished for, when it is a proposal nobody has tested.',
-		sv: 'En atlas borde också rymma det som har varit och det människor drömmer om: de engelska fattiglagarna, brukssamhällen, efterkrigstidens välfärdsstater, medborgarråd, gemensamt ägd mark, kortare arbetsvecka. Allt går inte att simulera. Därför ska varje uppslag ha en av tre etiketter: modellerat, när det har prövats i modellen, som de åtta ovan; kartlagt, när vi beskriver sambanden utifrån forskning och historia; eller önskat, när det är ett förslag som ingen har prövat.'
+		en: 'An atlas should also hold what has been and what people dream of: the English Poor Laws, company towns, the post-war welfare states, citizens’ assemblies, community land trusts, a shorter working week. Not everything can be simulated. So each entry will carry one of three labels: modelled, when it has been tried in the model, like the nine above; mapped, when we describe the connections from research and history; or wished for, when it is a proposal nobody has tested.',
+		sv: 'En atlas borde också rymma det som har varit och det människor drömmer om: de engelska fattiglagarna, brukssamhällen, efterkrigstidens välfärdsstater, medborgarråd, gemensamt ägd mark, kortare arbetsvecka. Allt går inte att simulera. Därför ska varje uppslag ha en av tre etiketter: modellerat, när det har prövats i modellen, som de nio ovan; kartlagt, när vi beskriver sambanden utifrån forskning och historia; eller önskat, när det är ett förslag som ingen har prövat.'
 	})}
 </p>
 <p>

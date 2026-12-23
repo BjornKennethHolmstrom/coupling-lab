@@ -86,7 +86,8 @@ def look_at(numbers, seed=0, n=2000, settle=60, months=36, society="Swedish-like
             (out & (w.insurance_used > 0) & (w.insurance_length > 0) & w.insured).sum()
             / max(1, out.sum()),
             w.homeless.mean(), (w.shortfall > w.line[:, 0]).mean(), (w.savings < w.price).mean(),
-            gap / max(spread, 1e-6), w.on_sick_pay.mean(), (~w.employed).mean(),
+            gap / max(spread, 1e-6), (w.on_sick_pay + w.absent * (w.s.absence_pay > 0)).mean(),
+            (~w.employed).mean(),
             (w.support > 0)[out].mean(),
             w.support_cost / max(w.output_value, 1e-9), w.tax])
 
@@ -156,8 +157,9 @@ CARE = ["child_home", "kin_rate", "ill_need", "squeeze", "slack", "stress_double
         "elder_care_cost"]                                           # in unpaid_care.py
 HEARTS = ["hand_over", "asks_for_help", "volunteers", "volunteer_hours", "hearts_take",
           "hearts_trust", "hearts_quality", "hearts_rate", "hearts_running"]   # care_currency.py
+SICKNESS = ["absent_share", "ill_at_work", "leave_absent"]                     # sick_pay.py
 SEARCHED = [k for k in NUMBERS
-            if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS] \
+            if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

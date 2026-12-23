@@ -38,7 +38,7 @@
 	An example from our model: with rules like Sweden's, people who lose their job go about two months
 	without basic security during the next three years. With a job guarantee it is less than one
 	month. The same people, the same bad luck, different rules.
-	<a href={resolve('/atlas')}>Compare eight societies in the atlas</a>.
+	<a href={resolve('/atlas')}>Compare nine societies in the atlas</a>.
 </p>
 
 <h2>What we're asking</h2>

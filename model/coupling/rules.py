@@ -123,6 +123,16 @@ def sick_pay(s):
                                       & (w.not_ill_enough == 0)))
 
 
+def absence_pay(s):
+    def pay(w, who):
+        amount = np.minimum(s.absence_pay * w.sick_leave_pay * (1 - w.tax),
+                            s.insurance_cap * w.price)
+        w.support[who] += amount[who]
+    return Rule("Sick leave", "people with a job who are ill or exhausted", "may",
+                f"stay at home with {s.absence_pay:.0%} of the pay they lose", "always", "-",
+                applies_to=lambda w: w.absent > 0, condition=everyone, effect=pay)
+
+
 def leave_pay(s):
     def pay(w, who):
         amount = np.minimum(s.leave_pay * w.last_pay, s.insurance_cap * w.price)
@@ -246,6 +256,8 @@ def rules_for(s):
     support = [leave_pay(s)] if s.care_needs and s.leave_pay > 0 else []
     if s.care_needs and s.kin_pay > 0:
         support.append(kin_pay(s))
+    if s.sick_leave and s.absence_pay > 0:
+        support.append(absence_pay(s))
     if s.sick_floor > 0:
         support.append(sick_pay(s))
     if s.insurance:

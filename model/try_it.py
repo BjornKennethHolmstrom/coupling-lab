@@ -1,19 +1,20 @@
 """A place to play. Change the settings below, run `python3 try_it.py`, see what happens.
 
 All societies, choices and numbers are listed in coupling/settings.py. The numbers used here are
-one combination that fits Sweden and six real trials (see unpaid_care.py).
+one combination that fits Sweden and six real trials (see sick_pay.py).
 """
 from coupling.measure import follow, warmed_up
-from unpaid_care import build, fitting
+from sick_pay import NONE, build, fitting
 
 YEARS = 10
-NUMBERS = fitting(1)[0][0]
+NUMBERS = fitting(1)[0]
 
 societies = {
     "Swedish-like": build(NUMBERS),
     "stricter: ill people must search too": build(NUMBERS, exempt_unwell=False,
                                                   sanction_months=3),
     "without preschool": build(NUMBERS, preschool=False),
+    "without sick pay": build(NUMBERS, **NONE),
     "Swedish-like + job guarantee": build(NUMBERS, job_guarantee=True),
 }
 
