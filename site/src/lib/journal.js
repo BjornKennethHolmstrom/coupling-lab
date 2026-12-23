@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.9.2',
+		kind: 'direction',
+		title: {
+			en: 'From a row of experiments to a map',
+			sv: 'Från en rad försök till en karta'
+		},
+		text: {
+			en: 'It was tempting to fill an atlas with everything that ought to be in it: schools, migration, debt, the English Poor Laws. We made a long list and then put it aside. A map with sixty empty countries says nothing. Instead we took the eight societies we already had and let the same things go wrong in all of them. Only then could we see that they protect against different things, and that we had left out a society where illness really costs you your living. Each new entry will have to say what could prove it wrong.',
+			sv: 'Det var frestande att fylla en atlas med allt som borde finnas i den: skola, migration, skulder, de engelska fattiglagarna. Vi gjorde en lång lista och lade den sedan åt sidan. En karta med sextio tomma länder säger ingenting. I stället tog vi de åtta samhällen vi redan hade och lät samma saker gå fel i dem alla. Först då syntes det att de skyddar mot olika saker, och att vi hade glömt ett samhälle där sjukdom verkligen kostar en försörjningen. Varje nytt uppslag måste säga vad som skulle kunna visa att det är fel.'
+		}
+	},
+	{
 		when: 'v0.9.1',
 		kind: 'direction',
 		title: {

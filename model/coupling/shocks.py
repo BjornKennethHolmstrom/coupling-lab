@@ -23,6 +23,8 @@ def hit(w, shock, who):
         w.vacancies += np.bincount(w.region, filled_by_others, minlength=w.n_regions)
     elif shock == "illness":
         w.health[who] = np.clip(w.health[who] - 0.35, 0, 1)
+    elif shock == "care need":               # a relative comes to need 25 hours of help a week
+        w.kin_need[who] = np.maximum(w.kin_need[who], 25 / 40)
     elif shock == "eviction":
         w.homeless[who], w.rent_debt[who], w.housing[who] = True, 0, 0.15
     elif shock == "lost entitlement":

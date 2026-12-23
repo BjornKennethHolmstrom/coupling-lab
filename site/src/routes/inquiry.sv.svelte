@@ -50,7 +50,8 @@
 	störningen och en gång utan, så att skillnaden beror på störningen och inget annat.
 </p>
 <p>
-	Det här är ingen prognos, och siffrorna är påhittade. Det modellen kan visa är
+	Det här är ingen prognos. En del av siffrorna är anpassade till svenska uppgifter och verkliga försök,
+	andra är fortfarande gissningar, och vi försöker säga vilka. Det modellen kan visa är
 	<em>mekanismer</em>: hur en regel leder till ett utfall, och vilka antaganden en slutsats vilar på.
 	När ett resultat överraskar oss letar vi efter mekanismen, och ofta efter vårt eget misstag.
 </p>
@@ -86,5 +87,6 @@
 </figure>
 
 <p>
-	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a>
+	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a><br />
+	<a href={resolve('/atlas')}>Öppna atlasens första sida →</a>
 </p>

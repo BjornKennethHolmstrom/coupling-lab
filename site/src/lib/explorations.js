@@ -3,6 +3,36 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.9.2',
+		question: {
+			en: 'The same setback under eight sets of rules: what spreads, and what stops?',
+			sv: 'Samma motgång under åtta uppsättningar regler: vad sprider sig och vad stannar?'
+		},
+		finding: {
+			en: 'We have tried many societies, but each in its own way. Now eight of them meet the same five setbacks. No society is good at everything. A job guarantee and a basic income almost stop a lost job from becoming anything more, but a basic income does nothing for someone who loses their home. There, getting a new home at once helps most. Where families carry the care, a parent’s illness costs the one who helps about twice as much income. And the kind of setback matters more than most of the rules: losing the home is the hardest blow everywhere. This is the first page of the atlas.',
+			sv: 'Vi har prövat många samhällen, men vart och ett på sitt sätt. Nu möter åtta av dem samma fem motgångar. Inget samhälle är bra på allt. En jobbgaranti och en basinkomst hindrar nästan att ett förlorat jobb blir till något mer, men en basinkomst gör ingenting för den som förlorar hemmet. Där hjälper det mest att få ett nytt hem direkt. Där familjerna bär omsorgen kostar en förälders sjukdom den som hjälper ungefär dubbelt så mycket inkomst. Och vilken motgång det är betyder mer än de flesta av reglerna: att förlora hemmet är det hårdaste slaget överallt. Det här är atlasens första sida.'
+		},
+		details: {
+			en: [
+				'Months without basic security during the three years after losing a job: 1.9 with Swedish-style rules, 1.1 when one’s own word is enough, 0.7 with a job guarantee and none with a full basic income. After losing the home: 11.1, 11.2, 9.9 and 12.0, and 8.3 with Housing First.',
+				'Income lost when a relative comes to need 25 hours of help a week: four months of basic need with Swedish-style rules, almost nine where families carry the care.',
+				'Stricter demands hardly change what a new setback does. But in all 200 versions of the model more people are ill or exhausted to begin with, 9.3% against 7.7%, and in almost none of them are more people in work.',
+				'Illness does not lead to insecurity in any of the eight, because all of them have sick pay. A society without it is missing in our comparison.',
+				'A basic income looks best in much of the table. What the table does not show is that it takes four times as much public money, that 16% less is produced, and that the economy cannot bear it in a tenth of the versions.'
+			],
+			sv: [
+				'Månader utan grundtrygghet under de tre åren efter ett förlorat jobb: 1,9 med regler i svensk stil, 1,1 när ens eget ord räcker, 0,7 med en jobbgaranti och inga med en full basinkomst. Efter ett förlorat hem: 11,1, 11,2, 9,9 och 12,0, och 8,3 med bostad först.',
+				'Förlorad inkomst när en anhörig börjar behöva 25 timmars hjälp i veckan: fyra månader av grundbehov med regler i svensk stil, nästan nio där familjerna bär omsorgen.',
+				'Strängare krav ändrar knappt vad en ny motgång gör. Men i alla 200 varianter av modellen är fler sjuka eller utmattade redan från början, 9,3 % mot 7,7 %, och i nästan ingen av dem arbetar fler.',
+				'Sjukdom leder inte till otrygghet i något av de åtta, eftersom alla har sjukpenning. Ett samhälle utan den saknas i jämförelsen.',
+				'En basinkomst ser bäst ut i stora delar av tabellen. Vad tabellen inte visar är att den kräver fyra gånger så mycket offentliga pengar, att 16 % mindre produceras och att ekonomin inte klarar den i en tiondel av varianterna.'
+			]
+		},
+		figure: 'v0.9.2/v092_atlas.png',
+		code: 'model/atlas.py',
+		results: 'results/v0.9.2/v092_results.txt'
+	},
+	{
 		version: 'v0.9.1',
 		question: {
 			en: 'Would a local currency for care help those who carry most?',

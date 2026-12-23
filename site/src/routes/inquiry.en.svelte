@@ -51,7 +51,8 @@
 	without, so the difference is caused by the disturbance alone.
 </p>
 <p>
-	This is not a forecast, and the numbers are invented. What the model can do is show
+	This is not a forecast. Some of the numbers are fitted to Swedish figures and real trials, others are
+	still guesses, and we try to say which. What the model can do is show
 	<em>mechanisms</em>: how a rule produces an outcome, and which assumptions a conclusion depends on.
 	When a result surprises us, we look for the mechanism, and often for our own mistake.
 </p>
@@ -86,5 +87,6 @@
 </figure>
 
 <p>
-	<a href={resolve('/explorations')}>See what we've found so far →</a>
+	<a href={resolve('/explorations')}>See what we've found so far →</a><br />
+	<a href={resolve('/atlas')}>Open the first page of the atlas →</a>
 </p>

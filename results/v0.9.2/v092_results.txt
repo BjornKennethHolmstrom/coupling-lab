@@ -1,0 +1,192 @@
+Coupling model v0.9.2: the same setbacks under eight sets of rules
+200 combinations of numbers that fit Sweden, six trials and the care figures; 2000 people.
+Simulated. Medians, with the middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 1e-15, goods used beyond goods made 9e-13
+  combinations where somebody could be hit in every society: job loss 200 (121 without savings), illness 199 (196 without savings), care need 200 (196 without savings), lost home 200 (196 without savings), recession 200 (151 without savings)
+
+BEFORE ANYTHING HAPPENS
+                                    secure         unwell        in work  too long days         output   public money
+  Swedish-like                       95.2%           7.7%          84.2%           7.7%           2.06           0.25
+  stricter demands                   94.3%           9.3%          83.3%           7.7%           2.04           0.27
+  families carry the care            92.8%           8.8%          84.0%          14.2%           1.99           0.15
+  Housing First                      95.4%           7.5%          84.2%           7.7%           2.07           0.25
+  Hearts to carers                   95.6%           7.3%          84.2%           7.6%           2.07           0.28
+  own word is enough                 95.9%           6.4%          79.6%           7.5%           2.02           0.29
+  job guarantee                      97.6%           4.9%          95.0%           7.9%           2.14           0.30
+  full basic income                  99.6%           3.5%          72.5%           4.2%           1.74           1.03
+  output and public money per person, in months of basic need a month
+
+MORE NOT SECURE: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   1.9 (1.0 to 3.2)    -0.0 (-0.4 to 0.5)     0.1 (-0.1 to 0.5)    11.1 (6.9 to 16.9)      1.7 (0.9 to 3.0)
+  stricter demands               2.1 (1.1 to 3.5)     0.0 (-0.5 to 0.6)     0.1 (-0.2 to 0.4)    11.0 (7.0 to 16.3)      1.9 (1.0 to 3.3)
+  families carry the care        1.9 (0.9 to 3.2)     0.0 (-0.5 to 0.5)     0.3 (-0.0 to 1.0)    10.8 (6.9 to 16.4)      1.8 (0.9 to 3.1)
+  Housing First                  1.8 (1.0 to 3.2)     0.0 (-0.4 to 0.5)     0.1 (-0.2 to 0.4)     8.3 (5.1 to 11.5)      1.7 (0.9 to 2.9)
+  Hearts to carers               1.7 (0.8 to 2.9)     0.0 (-0.4 to 0.5)     0.0 (-0.2 to 0.4)    11.0 (6.8 to 16.8)      1.6 (0.8 to 2.9)
+  own word is enough             1.1 (0.5 to 2.3)     0.0 (-0.4 to 0.5)     0.1 (-0.1 to 0.6)    11.2 (6.6 to 16.9)      1.1 (0.4 to 2.4)
+  job guarantee                  0.7 (0.2 to 1.8)     0.1 (-0.2 to 0.5)     0.1 (-0.1 to 0.4)     9.9 (5.8 to 16.0)      0.7 (0.2 to 1.6)
+  full basic income             0.0 (-0.1 to 1.0)     0.0 (-1.1 to 0.0)      0.0 (0.0 to 0.3)    12.0 (4.8 to 17.6)     0.0 (-0.0 to 1.1)
+
+MORE ILL OR EXHAUSTED: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   1.2 (0.1 to 2.7)      5.2 (3.4 to 8.3)     0.1 (-0.2 to 0.6)     8.7 (3.0 to 15.3)      1.2 (0.3 to 2.4)
+  stricter demands               1.6 (0.4 to 3.4)      5.2 (3.5 to 8.4)     0.1 (-0.2 to 0.6)     8.5 (3.0 to 15.1)      1.5 (0.6 to 2.9)
+  families carry the care        1.2 (0.3 to 3.0)      5.3 (3.6 to 8.9)     0.1 (-0.3 to 0.6)     8.7 (3.1 to 15.2)      1.2 (0.5 to 2.5)
+  Housing First                  1.2 (0.1 to 2.7)      5.2 (3.4 to 8.3)     0.1 (-0.2 to 0.5)     6.5 (1.9 to 11.0)      1.1 (0.3 to 2.4)
+  Hearts to carers               1.1 (0.0 to 2.5)      5.2 (3.4 to 8.3)     0.1 (-0.2 to 0.5)     8.8 (3.0 to 15.3)      1.0 (0.3 to 2.2)
+  own word is enough            0.6 (-0.2 to 1.6)      5.1 (3.5 to 8.5)     0.1 (-0.2 to 0.5)     9.4 (2.9 to 15.9)      0.5 (0.0 to 1.4)
+  job guarantee                 0.2 (-0.4 to 1.2)      5.0 (3.4 to 8.3)     0.0 (-0.2 to 0.5)     7.6 (2.1 to 14.7)     0.2 (-0.3 to 1.0)
+  full basic income             0.0 (-0.7 to 0.9)      4.8 (3.4 to 9.0)     0.0 (-0.2 to 0.5)     9.4 (2.6 to 16.7)     0.0 (-0.4 to 0.6)
+
+MORE NOT IN WORK: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                  7.4 (5.0 to 10.0)      1.6 (0.6 to 3.2)     0.0 (-0.2 to 0.5)      3.9 (1.5 to 8.1)      7.5 (5.5 to 9.9)
+  stricter demands              7.3 (5.2 to 10.1)      1.5 (0.5 to 3.2)     0.0 (-0.2 to 0.5)      3.9 (1.4 to 7.9)      7.6 (5.5 to 9.9)
+  families carry the care       7.3 (5.1 to 10.1)      1.6 (0.5 to 3.4)     0.0 (-0.3 to 0.4)      4.1 (1.5 to 8.2)      7.6 (5.5 to 9.8)
+  Housing First                  7.3 (5.0 to 9.9)      1.7 (0.5 to 3.2)     0.0 (-0.2 to 0.4)      3.2 (1.1 to 6.6)      7.6 (5.4 to 9.9)
+  Hearts to carers               7.3 (5.0 to 9.7)      1.6 (0.5 to 3.2)     0.0 (-0.3 to 0.4)      4.0 (1.5 to 8.1)      7.5 (5.3 to 9.7)
+  own word is enough            7.3 (5.0 to 10.3)      1.5 (0.5 to 2.9)     0.1 (-0.3 to 0.5)      3.5 (1.2 to 7.4)     7.5 (5.2 to 10.0)
+  job guarantee                  1.4 (0.6 to 2.8)      1.7 (0.7 to 3.3)     0.0 (-0.1 to 0.4)      3.9 (0.7 to 8.8)      1.7 (0.9 to 2.8)
+  full basic income             7.3 (4.8 to 10.4)      1.6 (0.5 to 3.3)    -0.1 (-0.7 to 0.5)     2.6 (-0.2 to 6.8)      7.7 (5.0 to 9.8)
+
+MORE TOO LONG DAYS: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                -0.6 (-1.8 to -0.1)    -0.1 (-0.5 to 0.1)     3.4 (0.2 to 12.9)    -0.3 (-1.1 to 0.0)   -0.7 (-1.4 to -0.2)
+  stricter demands            -0.6 (-1.7 to -0.1)    -0.1 (-0.6 to 0.0)     3.3 (0.3 to 12.8)    -0.3 (-1.2 to 0.1)   -0.7 (-1.3 to -0.2)
+  families carry the care     -1.0 (-2.0 to -0.3)    -0.2 (-0.7 to 0.0)     7.2 (4.1 to 11.2)   -0.5 (-1.7 to -0.0)   -1.0 (-1.7 to -0.4)
+  Housing First               -0.6 (-1.8 to -0.1)    -0.1 (-0.6 to 0.1)     3.4 (0.2 to 12.9)    -0.3 (-1.0 to 0.0)   -0.7 (-1.4 to -0.2)
+  Hearts to carers            -0.6 (-1.5 to -0.1)    -0.1 (-0.5 to 0.1)     2.9 (0.3 to 12.8)    -0.3 (-1.0 to 0.0)   -0.6 (-1.2 to -0.1)
+  own word is enough          -0.7 (-1.7 to -0.1)    -0.1 (-0.5 to 0.0)     2.9 (0.2 to 12.7)    -0.3 (-1.2 to 0.1)   -0.7 (-1.5 to -0.1)
+  job guarantee                -0.4 (-1.3 to 0.3)    -0.1 (-0.6 to 0.0)     3.9 (1.0 to 13.3)    -0.3 (-1.2 to 0.0)    -0.4 (-1.0 to 0.1)
+  full basic income            -0.3 (-1.4 to 0.0)    -0.0 (-0.4 to 0.0)     0.9 (-0.5 to 9.2)    -0.1 (-0.7 to 0.1)    -0.4 (-1.1 to 0.0)
+
+MORE INCOME LOST: months of basic need per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                 10.5 (6.2 to 18.5)      1.4 (0.1 to 4.2)      4.0 (1.4 to 8.1)     2.2 (-0.1 to 6.4)     7.9 (1.4 to 16.5)
+  stricter demands             10.5 (6.3 to 18.2)      1.3 (0.1 to 3.8)      4.0 (1.5 to 8.4)      2.2 (0.1 to 5.9)     8.0 (1.1 to 16.2)
+  families carry the care      10.5 (6.1 to 19.1)      1.4 (0.0 to 3.9)     8.7 (4.8 to 14.8)      2.2 (0.2 to 5.7)     9.0 (2.4 to 17.5)
+  Housing First                10.5 (6.2 to 18.5)      1.4 (0.1 to 4.2)      3.9 (1.4 to 8.1)      2.5 (0.7 to 6.5)     7.9 (1.6 to 16.5)
+  Hearts to carers             10.3 (5.9 to 18.1)      1.3 (0.1 to 4.0)      3.6 (1.5 to 7.7)      2.3 (0.1 to 6.1)    7.6 (-0.4 to 16.2)
+  own word is enough           10.2 (6.1 to 18.9)      1.4 (0.1 to 3.8)      3.9 (1.4 to 8.4)     1.7 (-0.3 to 5.5)     7.3 (0.2 to 17.0)
+  job guarantee                 9.8 (5.4 to 17.8)      1.4 (0.2 to 4.2)      3.8 (1.4 to 8.2)      2.1 (0.2 to 6.2)    6.3 (-4.4 to 14.7)
+  full basic income            5.5 (-1.9 to 13.4)     0.1 (-2.8 to 2.0)     2.5 (-0.0 to 5.9)    -1.2 (-7.1 to 0.7)    3.6 (-9.7 to 11.2)
+
+MORE OTHERS IN TROUBLE: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                 -0.3 (-2.7 to 1.3)    -0.1 (-0.6 to 0.5)    -0.4 (-2.6 to 1.0)    -0.3 (-1.8 to 0.6)    -1.9 (-4.8 to 1.3)
+  stricter demands             -0.4 (-2.6 to 1.1)    -0.1 (-0.7 to 0.4)    -0.4 (-2.6 to 0.8)    -0.3 (-1.9 to 0.5)   -2.5 (-5.2 to -0.1)
+  families carry the care      -0.2 (-1.9 to 1.4)    -0.0 (-0.7 to 0.7)    -0.0 (-0.9 to 0.7)    -0.1 (-2.0 to 0.8)    -2.6 (-6.1 to 1.2)
+  Housing First                -0.4 (-2.8 to 1.1)    -0.1 (-0.6 to 0.4)    -0.4 (-2.6 to 1.0)    -0.2 (-1.3 to 0.5)    -1.8 (-4.8 to 1.1)
+  Hearts to carers             -0.1 (-2.0 to 1.4)    -0.1 (-0.6 to 0.4)    -0.3 (-2.2 to 1.0)    -0.2 (-1.7 to 0.5)    -1.7 (-4.5 to 0.9)
+  own word is enough            0.3 (-1.0 to 2.8)     0.1 (-0.4 to 1.0)     0.2 (-1.0 to 3.1)     0.1 (-0.6 to 1.9)    -1.0 (-6.1 to 7.5)
+  job guarantee                 0.3 (-1.1 to 1.4)     0.1 (-0.4 to 0.5)     0.3 (-1.2 to 1.2)     0.1 (-0.8 to 0.7)    -0.7 (-3.0 to 1.6)
+  full basic income             0.4 (-0.3 to 9.1)     0.1 (-0.1 to 2.0)     0.4 (-0.1 to 4.0)     0.2 (-0.1 to 3.3)    1.2 (-0.0 to 10.0)
+
+MORE PUBLIC MONEY: months of basic need per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   4.5 (2.2 to 7.0)      1.8 (0.6 to 4.0)     9.8 (6.2 to 16.1)     5.2 (2.2 to 11.7)      3.7 (0.9 to 6.0)
+  stricter demands               4.5 (2.3 to 6.8)      1.7 (0.5 to 3.8)     9.8 (6.0 to 15.8)     5.2 (1.9 to 11.3)     3.5 (-0.2 to 6.3)
+  families carry the care        5.0 (2.7 to 7.6)      1.9 (0.7 to 4.2)      2.2 (1.1 to 3.8)     6.1 (2.2 to 11.6)      4.2 (0.0 to 6.4)
+  Housing First                  4.5 (2.2 to 7.0)      1.8 (0.6 to 4.0)     9.8 (6.1 to 16.2)      3.7 (1.5 to 8.2)      3.7 (1.0 to 6.1)
+  Hearts to carers               4.7 (2.4 to 7.1)      1.7 (0.6 to 4.0)    10.1 (6.0 to 16.2)     5.8 (2.0 to 11.4)      3.9 (0.7 to 6.2)
+  own word is enough             3.7 (0.8 to 6.9)      1.5 (0.5 to 3.4)     8.9 (5.3 to 15.4)     4.5 (1.6 to 10.7)     2.8 (-2.4 to 5.9)
+  job guarantee                 7.7 (5.1 to 10.7)      1.7 (0.5 to 4.0)    10.1 (6.1 to 16.7)     4.2 (1.8 to 10.7)     7.5 (3.8 to 10.3)
+  full basic income            -0.6 (-4.0 to 3.2)     0.8 (-0.2 to 3.1)     8.3 (0.4 to 14.6)      2.8 (0.4 to 7.7)     0.5 (-9.0 to 5.1)
+
+MORE NOT SECURE, THIRD YEAR: months (of 12) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   0.4 (0.1 to 0.8)     0.1 (-0.1 to 0.3)     0.0 (-0.1 to 0.2)      2.1 (0.9 to 4.0)      0.4 (0.1 to 0.8)
+  stricter demands               0.5 (0.1 to 0.9)     0.1 (-0.1 to 0.4)     0.0 (-0.1 to 0.2)      2.1 (0.9 to 3.9)      0.4 (0.1 to 0.8)
+  families carry the care        0.4 (0.1 to 0.8)     0.1 (-0.1 to 0.3)     0.1 (-0.0 to 0.4)      2.1 (0.9 to 4.0)      0.4 (0.0 to 0.8)
+  Housing First                  0.4 (0.1 to 0.7)     0.1 (-0.1 to 0.3)     0.0 (-0.1 to 0.2)      0.9 (0.3 to 1.8)      0.4 (0.0 to 0.8)
+  Hearts to carers               0.4 (0.0 to 0.7)     0.1 (-0.1 to 0.3)     0.0 (-0.1 to 0.2)      2.1 (0.9 to 4.0)      0.3 (0.1 to 0.7)
+  own word is enough             0.2 (0.0 to 0.6)     0.1 (-0.1 to 0.3)     0.0 (-0.1 to 0.2)      2.2 (0.9 to 4.1)      0.3 (0.0 to 0.9)
+  job guarantee                 0.1 (-0.0 to 0.4)     0.1 (-0.1 to 0.3)     0.0 (-0.0 to 0.2)      1.8 (0.6 to 3.9)     0.2 (-0.0 to 0.5)
+  full basic income             0.0 (-0.1 to 0.2)     0.0 (-0.2 to 0.0)     0.0 (-0.1 to 0.1)      2.1 (0.5 to 4.2)     0.0 (-0.1 to 0.2)
+
+MORE ILL, THIRD YEAR: months (of 12) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   0.4 (0.0 to 1.0)     0.2 (-0.1 to 0.7)     0.0 (-0.1 to 0.3)      2.1 (0.7 to 4.1)      0.4 (0.0 to 0.8)
+  stricter demands               0.5 (0.1 to 1.2)     0.2 (-0.1 to 0.8)     0.0 (-0.1 to 0.3)      2.1 (0.7 to 4.1)      0.5 (0.1 to 1.0)
+  families carry the care        0.4 (0.0 to 1.0)     0.2 (-0.1 to 0.7)     0.1 (-0.1 to 0.3)      2.1 (0.7 to 4.1)      0.4 (0.0 to 0.8)
+  Housing First                  0.4 (0.0 to 0.9)     0.2 (-0.1 to 0.7)     0.0 (-0.1 to 0.2)      1.0 (0.1 to 2.1)      0.4 (0.1 to 0.8)
+  Hearts to carers               0.4 (0.0 to 1.0)     0.2 (-0.1 to 0.6)     0.0 (-0.1 to 0.2)      2.1 (0.7 to 4.1)      0.3 (0.0 to 0.8)
+  own word is enough            0.2 (-0.1 to 0.7)     0.2 (-0.0 to 0.5)     0.0 (-0.1 to 0.2)      2.3 (0.8 to 4.3)     0.2 (-0.0 to 0.6)
+  job guarantee                 0.1 (-0.1 to 0.5)     0.2 (-0.0 to 0.7)     0.0 (-0.1 to 0.2)      1.9 (0.5 to 3.9)     0.1 (-0.1 to 0.5)
+  full basic income             0.0 (-0.2 to 0.3)     0.1 (-0.1 to 0.5)     0.0 (-0.1 to 0.2)      2.3 (0.7 to 4.7)     0.0 (-0.1 to 0.3)
+
+MORE NOT SECURE, NO SAVINGS: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                  4.6 (0.3 to 10.9)    -0.7 (-4.4 to 1.4)     0.1 (-1.3 to 2.0)    13.0 (5.0 to 19.6)    3.9 (-1.3 to 10.2)
+  stricter demands              5.5 (0.4 to 13.0)    -0.7 (-4.9 to 2.4)     0.1 (-1.4 to 2.0)    13.0 (5.4 to 19.8)     5.3 (0.3 to 11.5)
+  families carry the care        3.5 (1.0 to 7.4)    -0.5 (-3.2 to 1.1)     0.8 (-0.3 to 3.5)    11.4 (5.6 to 18.4)     2.8 (-0.9 to 6.7)
+  Housing First                4.3 (-0.3 to 10.8)    -0.6 (-4.3 to 1.0)     0.1 (-1.2 to 2.2)     7.9 (3.0 to 13.2)     3.7 (-1.3 to 9.4)
+  Hearts to carers               4.3 (0.8 to 9.0)    -0.7 (-4.7 to 1.8)     0.0 (-1.3 to 1.6)    12.8 (5.9 to 20.2)      3.6 (0.2 to 9.6)
+  own word is enough            2.7 (-0.3 to 8.4)    -0.5 (-3.1 to 1.4)     0.2 (-0.8 to 1.9)    13.6 (6.3 to 22.0)     2.3 (-3.0 to 6.3)
+  job guarantee                 2.9 (-0.5 to 9.5)    -0.2 (-4.0 to 1.9)     0.2 (-1.0 to 2.8)    11.0 (3.8 to 20.6)     2.5 (-2.2 to 8.4)
+  full basic income             0.0 (-1.9 to 5.2)     0.0 (-4.5 to 0.3)     0.0 (-0.1 to 1.8)    13.5 (3.0 to 26.5)     0.5 (-2.0 to 5.2)
+
+MORE ILL, NO SAVINGS: months (of 36) per person hit
+                                         job loss               illness             care need             lost home             recession
+  Swedish-like                   2.8 (0.0 to 9.2)     6.9 (3.4 to 12.7)     0.2 (-1.0 to 2.0)    10.9 (3.1 to 18.0)      3.1 (0.4 to 8.4)
+  stricter demands              4.6 (0.0 to 14.3)     6.9 (3.5 to 11.9)     0.2 (-1.1 to 2.3)    10.4 (3.6 to 17.9)     4.8 (0.7 to 12.0)
+  families carry the care        3.0 (0.5 to 7.7)     6.6 (3.5 to 11.8)     0.4 (-0.5 to 2.1)    10.7 (3.5 to 18.1)      2.9 (0.6 to 6.8)
+  Housing First                  2.7 (0.0 to 8.8)     6.8 (3.3 to 12.4)     0.2 (-0.8 to 2.0)     6.8 (1.8 to 13.9)      3.1 (0.4 to 8.0)
+  Hearts to carers               3.0 (0.0 to 9.4)     6.9 (3.4 to 13.4)     0.2 (-0.6 to 1.9)    11.0 (3.7 to 19.1)      3.0 (0.0 to 8.2)
+  own word is enough            1.2 (-0.2 to 5.9)     5.9 (3.2 to 10.7)     0.2 (-0.6 to 1.1)    13.3 (3.9 to 21.0)     1.2 (-0.8 to 5.2)
+  job guarantee                 0.0 (-0.8 to 6.8)     7.2 (3.2 to 14.4)     0.0 (-0.7 to 2.4)     8.9 (0.3 to 18.6)     1.1 (-1.2 to 6.4)
+  full basic income             0.0 (-0.5 to 0.3)     5.2 (2.8 to 11.7)      0.0 (0.0 to 0.9)    12.4 (1.8 to 25.1)     0.0 (-0.5 to 1.0)
+
+  others in trouble = not secure, ill or exhausted, among people who were not hit;
+  no savings = the same setback for those with less than a month of basic need saved
+
+HOW SURE ARE THE DIFFERENCES? Share of combinations with less than the Swedish-like
+  not secure                     job loss     illness   care need   lost home   recession
+    stricter demands                  24%         50%         44%         53%         22%
+    families carry the care           41%         55%         14%         66%         50%
+    Housing First                     44%         36%         30%        100%         54%
+    Hearts to carers                  64%         50%         52%         45%         72%
+    own word is enough                95%         49%         39%         32%         94%
+    job guarantee                     98%         39%         41%         90%         98%
+    full basic income                 98%         61%         52%         28%         98%
+  ill or exhausted               job loss     illness   care need   lost home   recession
+    stricter demands                  14%         50%         40%         64%         11%
+    families carry the care           38%         34%         36%         44%         39%
+    Housing First                     42%         35%         28%        100%         48%
+    Hearts to carers                  64%         59%         46%         48%         68%
+    own word is enough                96%         61%         51%         26%         98%
+    job guarantee                     98%         62%         56%         88%         98%
+    full basic income                 98%         68%         57%         29%         97%
+  not in work                    job loss     illness   care need   lost home   recession
+    stricter demands                  37%         56%         43%         56%         38%
+    families carry the care           42%         56%         52%         42%         38%
+    Housing First                     28%         26%         18%         92%         37%
+    Hearts to carers                  46%         57%         44%         47%         48%
+    own word is enough                46%         63%         43%         79%         50%
+    job guarantee                    100%         46%         46%         56%        100%
+    full basic income                 44%         57%         63%         92%         42%
+  too long days                  job loss     illness   care need   lost home   recession
+    stricter demands                  57%         50%         48%         44%         53%
+    families carry the care           75%         59%         42%         72%         84%
+    Housing First                     12%          9%         22%         16%         25%
+    Hearts to carers                  36%         39%         60%         42%         40%
+    own word is enough                61%         39%         77%         32%         56%
+    job guarantee                     20%         48%         17%         44%         16%
+    full basic income                 28%         30%         96%         14%         14%
+  income lost                    job loss     illness   care need   lost home   recession
+    stricter demands                  56%         57%         50%         49%         62%
+    families carry the care           46%         49%          2%         52%         30%
+    Housing First                     33%         49%         46%         30%         42%
+    Hearts to carers                  70%         56%         62%         38%         74%
+    own word is enough                57%         55%         56%         73%         77%
+    job guarantee                     71%         47%         57%         50%         92%
+    full basic income                100%         93%         82%         98%         98%

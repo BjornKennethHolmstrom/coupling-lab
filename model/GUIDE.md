@@ -25,7 +25,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `measure.py` | following a society, and comparing it with and without a shock |
 | `conclusions.py` | our claims, written so that each can turn out to be false |
 
-Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`: start from those for new questions. `care_currency.py` adds guesses of its own about Hearts, which nothing can be fitted to yet.
+Beside the folder, `calibrate.py` compares a Swedish-like society with ten Swedish figures, repeats three real trials of money without conditions inside it, and keeps the numbers that fit; `sweden.py` and `third_way.py` use them. `housing.py` adds the evidence on homes and keeps its own list, `housing_numbers.csv`. `who_decides.py` adds the Dutch and Irish trials and keeps the numbers that fit all of it, in `judging_numbers.csv`. `unpaid_care.py` adds nine figures on care, in `care_numbers.csv`: start from those for new questions. `care_currency.py` adds guesses of its own about Hearts, which nothing can be fitted to yet. `atlas.py` puts eight societies through the same setbacks; add your own to `SOCIETIES` there. It also writes `v092_atlas.json`, which the website shows (copy it to `site/src/lib/atlas-results.json`).
 
 ## What you can do
 
@@ -42,6 +42,7 @@ python3 housing.py           # does a home come first, and what does a poor one 
 python3 who_decides.py       # who decides whose path counts, and what comes back? (v0.8.3)
 python3 unpaid_care.py       # who gives the unpaid care, and what helps? (v0.9)
 python3 care_currency.py     # would a local currency for care help them? (v0.9.1)
+python3 atlas.py             # the same setbacks under eight sets of rules (v0.9.2)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.

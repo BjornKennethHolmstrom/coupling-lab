@@ -9,13 +9,13 @@
 <h1>{t({ en: 'Explorations', sv: 'Utforskningar' })}</h1>
 <p class="lead">
 	{t({
-		en: 'Each version of the model asks one new question. Newest first. The findings describe the simulated societies, built from invented numbers, so read them as "here is a mechanism worth checking", not as facts about the world.',
-		sv: 'Varje version av modellen ställer en ny fråga. Senaste först. Resultaten beskriver de simulerade samhällena, byggda på påhittade siffror, så läs dem som "här är en mekanism värd att pröva", inte som fakta om världen.'
+		en: 'Each version of the model asks one new question. Newest first. The findings describe simulated societies, so read them as "here is a mechanism worth checking", not as facts about the world. Until v0.7.1 all numbers were invented. Since v0.8 they are fitted to Swedish figures and real trials where we have found any.',
+		sv: 'Varje version av modellen ställer en ny fråga. Senaste först. Resultaten beskriver simulerade samhällen, så läs dem som "här är en mekanism värd att pröva", inte som fakta om världen. Till och med v0.7.1 var alla siffror påhittade. Sedan v0.8 är de anpassade till svenska uppgifter och verkliga försök där vi har hittat några.'
 	})}
 </p>
 
 {#each explorations as e}
-	<section class="not-prose my-12 border-t border-stone-200 pt-8">
+	<section id={e.version} class="not-prose my-12 scroll-mt-4 border-t border-stone-200 pt-8">
 		<p class="text-xs font-medium uppercase tracking-wide text-emerald-800">{e.version}</p>
 		<h2 class="mt-1 text-xl font-semibold text-stone-900">{t(e.question)}</h2>
 		<p class="mt-3 leading-relaxed text-stone-700">{t(e.finding)}</p>

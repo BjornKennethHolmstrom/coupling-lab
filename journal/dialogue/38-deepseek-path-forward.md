@@ -1,3 +1,12 @@
+Björn:
+
+We are doing first an institutional coupling lab. I'll share the log and roadmap with you.
+What do you think about the later step of making it into a systems atlas? Could you list the possible systems we should incorporate (as comprehensive as possible, divided in parts/stages perhaps).
+
+---
+
+DeepSeek:
+
 ## On the atlas step: yes, but as a comparative instrument, not a taxonomy
 
 The atlas is the right long-term container for what the log has been doing piecemeal—but only if it stays a **set of contestable rule-configurations with coupling fingerprints**, not a list of topics. The roadmap's "modest atlas of 10–20 systems after v0.8" is the correct instinct: v0.8–v0.9 already give you several configurations (Swedish-like, means-tested, guarantee, basic income, commons, Housing First, care regime). The risk is that "system" becomes a vague domain label ("education," "migration") rather than a rule configuration with a fingerprint. The safeguard is to require every atlas entry to specify: **(a) the rules \(\mathcal{R}\), (b) the coupling fingerprint under matched disturbances, (c) the evidence base, (d) one distinguishing prediction that rivals would get wrong.** If an entry can't do (d), it's a sketch, not an atlas entry.

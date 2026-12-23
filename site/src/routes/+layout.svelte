@@ -14,6 +14,7 @@
 	const nav = [
 		['/', { en: 'The inquiry', sv: 'Frågan' }],
 		['/explorations', { en: 'Explorations', sv: 'Utforskningar' }],
+		['/atlas', { en: 'Atlas', sv: 'Atlas' }],
 		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
 		['/journal', { en: 'Research journal', sv: 'Forskningsjournal' }],
 		['/collaborate', { en: 'Collaborate', sv: 'Medverka' }]
@@ -60,8 +61,8 @@
 	<footer class="border-t border-stone-200">
 		<div class="mx-auto max-w-3xl px-5 py-6 text-xs text-stone-500">
 			{t({
-				en: 'An open, evolving inquiry. Simulated results from invented parameters: they show how mechanisms behave, not how any real society works.',
-				sv: 'En öppen undersökning under utveckling. Simulerade resultat från påhittade parametrar: de visar hur mekanismer beter sig, inte hur något verkligt samhälle fungerar.'
+				en: 'An open, evolving inquiry. The results are simulated, with numbers that are partly fitted to real figures and partly guesses. They show how mechanisms behave, not how any real society works.',
+				sv: 'En öppen undersökning under utveckling. Resultaten är simulerade, med siffror som dels är anpassade till verkliga uppgifter, dels är gissningar. De visar hur mekanismer beter sig, inte hur något verkligt samhälle fungerar.'
 			})}
 			<a href={site.repo} class="underline">{t({ en: 'Source on GitHub', sv: 'Källkod på GitHub' })}</a
 			>.
