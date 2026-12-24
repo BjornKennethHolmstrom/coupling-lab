@@ -1,7 +1,7 @@
 """Who the simulated people are, and how they choose what to do with their time."""
 import numpy as np
 
-from . import care
+from . import care, ownership
 from .changeover import by_rules
 from .settings import NEED, RENT
 
@@ -69,9 +69,10 @@ def income_at(w, hours):
     net = w.wage * w.auto_wages * w.wage_level * hours * (1 - w.tax)
     if s.generations:                        # comes whatever one does
         net = net + s.child_benefit * w.kids * w.price_indexed
+    net = ownership.kept(w, net)             # some of the pay goes to old debts
     support = np.zeros(w.n)
     if s.guarantee > 0:
-        support += np.maximum(0, s.guarantee * w.need_indexed - s.withdrawal * net)
+        support += np.maximum(0, s.guarantee * w.need_alike - s.withdrawal * net)
     if s.income_floor > 0:
         support += np.maximum(0, s.income_floor * w.need_indexed - net)
     if s.housing_provided:

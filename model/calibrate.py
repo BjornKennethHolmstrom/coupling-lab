@@ -173,9 +173,12 @@ CHANGE = ["change_errors", "change_learning", "change_scale", "relief", "relief_
 GROWING = ["child_cost", "follows_parents", "childhood_pay", "childhood_health",
            "first_hurts_most", "hard_when_short", "hard_no_home", "hard_parents_ill",
            "hard_poor_home", "early_years", "preschool_helps"]                      # growing_up.py
+OWNING = ["place_rent", "home_yield", "rent_follows", "usual_income", "mortgage_rate", "loan_rate",
+          "credit_limit", "garnish", "down_payment", "rate_power",
+          "would_own", "buy_rate", "stress_debt"]                          # owning.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING] \
+            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING + OWNING] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

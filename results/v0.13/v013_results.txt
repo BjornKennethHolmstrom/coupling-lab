@@ -1,0 +1,177 @@
+Coupling model v0.13: debt, rent and ownership, and what limits public money
+26 combinations of numbers with homes and debts as in Sweden; 2000 people, 100 years.
+Simulated. Medians, with the middle 90% in brackets. Levels are averages of the last 50 years.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 2e-15, goods used beyond goods made 9e-13,
+  money that came from nowhere 5e-09
+
+HOMES AND DEBTS in the Swedish-like society, by budget
+  own their home           66.6 (57.9 to 72.1)   Sweden: 59
+  enforced debts              6.1 (4.6 to 7.7)   Sweden: 5
+  tenants pay              22.8 (20.6 to 27.5)   Sweden: 27
+  owners pay               14.0 (11.9 to 18.5)   Sweden: 19
+  inflation                   2.3 (2.1 to 2.5)   Sweden: 2
+  dear loans                  4.2 (2.6 to 4.9)   Sweden: 0
+  richest tenth            24.7 (20.7 to 27.4)   Sweden: 57   (not used to choose)
+  no wealth                   3.7 (2.4 to 5.0)   Sweden: 16   (not used to choose)
+
+THE SOCIETIES, by resources
+                                       secure  tenants   unwell      own    young enforced  rent, %     left    rents  top 10%  in work   output      tax
+  Swedish-like                           98.5     96.5      6.6       66       37      6.1       24     1.85     1.00       23       80     2.49       12
+  market rents                           98.5     96.4      6.5       66       38      6.1       23     1.87     0.98       23       80     2.49       12
+  homes at cost                          98.7     97.6      6.3       66       39      5.3        8     2.16     1.00       21       80     2.48       14
+  land shared                            99.0     97.6      5.5       75       51      2.8       21     2.11     1.00       21       81     2.52       13
+  no debt relief                         98.5     96.4      6.6       66       37      6.6       24     1.85     1.00       23       80     2.49       12
+  early debt relief                      98.6     96.8      6.1       66       38      4.3       23     1.87     1.00       22       80     2.50       12
+  inheritance shared at 20               98.0     96.2      7.2       52       49      7.6       23     1.92     1.00       24       80     2.48       12
+  job guarantee                          99.1     97.8      5.2       68       40      4.5       23     1.89     1.00       21       91     2.60       14
+  full basic income                      99.9    100.0      3.9       68       38      0.2       27     1.66     1.00       21       74     2.21       63
+  ... with market rents                  99.9    100.0      3.9       69       39      0.1       24     1.70     0.87       21       74     2.21       63
+  ... market rents, land shared          99.9     99.9      4.1       69       43      0.0       22     2.10     0.95       19       74     2.20       66
+  ... market rents, land pays part      100.0     99.9      4.3       76       49      0.5       23     1.94     1.03       18       75     2.29       48
+  hardly any safety net                  78.0     62.5     31.2       46       32     30.7       35     0.91     0.67       42       63     1.96       11
+  ... but homes at cost                  80.0     69.2     30.4       40       28     28.3       16     1.07     1.00       42       64     1.97       13
+  ... but early debt relief              80.0     65.3     28.8       48       32     24.2       34     0.98     0.70       33       65     2.01       10
+
+THE SOCIETIES, by budget
+                                       secure  tenants   unwell      own    young enforced  rent, %     left    rents  top 10%  in work   output      tax
+  Swedish-like                           98.4     96.1      6.7       72       49      6.3       23     1.85     1.00       22       80     2.49       11
+  market rents                           98.5     96.1      6.7       72       49      6.3       23     1.87     0.98       22       80     2.49       11
+  homes at cost                          98.8     97.5      6.3       74       51      5.3        8     2.21     1.00       20       80     2.48       13
+  land shared                            98.8     97.6      5.6       69       40      3.0       21     2.10     1.00       23       81     2.51       13
+  no debt relief                         98.5     96.0      6.8       72       49      6.9       23     1.84     1.00       22       80     2.49       11
+  early debt relief                      98.6     96.6      6.2       73       49      4.2       23     1.88     1.00       22       80     2.51       11
+  inheritance shared at 20               97.8     95.9      7.5       59       53      7.9       23     1.93     1.00       25       80     2.44       11
+  job guarantee                          99.1     97.6      5.4       74       50      4.6       23     1.90     1.00       21       91     2.60       13
+  full basic income                      99.9    100.0      4.4       71       43      0.3       26     2.00     1.00       20       74     2.22       62
+  ... with market rents                  99.9    100.0      4.3       70       41      0.2       23     1.90     0.88       20       74     2.22       62
+  ... market rents, land shared          99.9     99.9      4.2       66       38      0.0       22     2.18     0.96       21       74     2.20       66
+  ... market rents, land pays part      100.0     99.9      4.3       73       43      0.6       23     1.95     1.03       19       75     2.28       49
+  hardly any safety net                  79.2     60.5     29.5       51       42     28.4       39     0.78     0.66       53       63     1.99       10
+  ... but homes at cost                  80.6     65.9     29.7       50       39     27.3       20     0.90     1.00       55       64     1.98       11
+  ... but early debt relief              80.6     63.8     28.6       50       39     23.7       35     0.88     0.70       32       64     2.02       10
+
+THE SOCIETIES, by budget, with cuts
+                                       secure  tenants   unwell      own    young enforced  rent, %     left    rents  top 10%  in work   output      tax
+  Swedish-like                           97.2     91.5      7.8       70       49      7.9       25     1.73     1.00       23       80     2.47       11
+  job guarantee                          97.9     93.4      6.3       73       49      5.6       24     1.77     1.00       21       90     2.58       13
+  full basic income                      99.9     99.9      4.6       71       43      0.4       27     2.03     1.00       20       74     2.23       59
+  hardly any safety net                  74.6     54.0     32.7       48       38     31.6       49     0.58     0.59       64       61     1.92       10
+  secure basics, everyone and tenants, %; own a home, everyone and at 20-35, %; debts enforced, %;
+  tenants: housing, % of income, and what is left after it, months of basic need; rents compared with today's;
+  the richest tenth's share of wealth in homes and money, %
+
+HOW OFTEN IT FALLS APART: combinations with fewer than 60% secure, or prices rising by more than 10% a year
+  full basic income                 by budget: 6; by resources: 3; by budget, with cuts: 6   (of 26)
+  ... with market rents             by budget: 8; by resources: 8   (of 26)
+  ... market rents, land shared     by budget: 12; by resources: 12   (of 26)
+  hardly any safety net             by budget: 7; by resources: 1; by budget, with cuts: 12   (of 26)
+  ... but homes at cost             by budget: 6; by resources: 1   (of 26)
+  ... but early debt relief         by budget: 1; by resources: 1   (of 26)
+
+CHANGE FROM THE SAME SOCIETY WITHOUT IT, by budget: points secure, all and tenants; points with enforced debts;
+  points of wealth held by the richest tenth. Only where both hold together (last column: how many)
+  market rents                           -0.0 (-0.1 to +0.1)     +0.0 (-0.2 to +0.2)     -0.1 (-0.2 to +0.1)     +0.0 (-0.1 to +0.2)   26
+  homes at cost                          +0.4 (+0.2 to +0.7)     +1.5 (+0.9 to +2.7)     -1.1 (-1.8 to -0.3)     -2.2 (-3.5 to -0.5)   26
+  land shared                            +0.4 (-0.0 to +0.8)     +1.5 (+0.6 to +2.7)     -2.8 (-5.3 to -1.5)     +1.1 (-2.3 to +5.2)   26
+  no debt relief                         -0.0 (-0.1 to +0.1)     -0.1 (-0.5 to +0.2)     +0.5 (+0.2 to +0.8)     +0.2 (-0.2 to +0.4)   26
+  early debt relief                      +0.2 (+0.1 to +0.3)     +0.4 (+0.3 to +1.2)     -2.2 (-2.9 to -1.4)     -0.5 (-0.9 to -0.2)   26
+  inheritance shared at 20               -0.6 (-1.0 to -0.2)     -0.0 (-0.7 to +0.4)     +1.6 (+0.8 to +2.9)     +2.5 (+1.5 to +4.3)   26
+  job guarantee                          +0.6 (+0.4 to +0.9)     +1.4 (+1.1 to +2.9)     -1.8 (-2.7 to -1.3)     -1.0 (-1.4 to -0.3)   26
+  full basic income                      +1.5 (+1.2 to +1.7)     +3.7 (+2.9 to +4.9)     -6.1 (-7.2 to +3.0)-3.7 (-4.8 to +37035334782783.9)   20
+  ... with market rents                  +0.0 (+0.0 to +0.0)     +0.0 (+0.0 to +0.0)     -0.0 (-0.6 to +0.0)-0.0 (-148141339131026.5 to +0.3)   17
+  ... market rents, land shared          +0.0 (+0.0 to +0.0)     +0.0 (-0.0 to +0.0)     -0.2 (-0.3 to -0.1)     +0.4 (-0.2 to +2.7)   14
+  ... market rents, land pays part       -0.0 (-0.1 to +0.0)     -0.2 (-0.4 to +0.0)     +0.3 (-8.2 to +0.9)+0.3 (-37035334782785.3 to +1.3)   20
+  hardly any safety net                -18.2 (-22.8 to -9.3)  -34.9 (-44.6 to -22.2)  +21.6 (+12.8 to +25.4)   +20.0 (+8.1 to +41.7)   19
+  ... but homes at cost                  +2.1 (-5.7 to +3.0)    +4.6 (+2.8 to +10.6)     -1.8 (-3.8 to +6.0)   -1.9 (-10.3 to +70.9)   19
+  ... but early debt relief              +1.4 (+0.6 to +2.1)     +3.2 (+2.3 to +6.2)     -5.0 (-5.9 to -4.1)   -14.6 (-30.5 to -4.1)   19
+
+BY RESOURCES MINUS BY BUDGET, where both hold together
+                                                      secure                 in work               young own                enforced                     tax               inflation              dear loans
+  Swedish-like                           -0.0 (-0.2 to +0.3)     +0.0 (-0.5 to +0.3)    -9.9 (-17.1 to -1.7)     -0.2 (-1.1 to +0.3)     +0.6 (-0.0 to +1.0)     -0.0 (-0.1 to +0.1)     -5.0 (-6.5 to -2.7)
+  market rents                           -0.0 (-0.2 to +0.3)     +0.0 (-0.3 to +0.4)    -9.5 (-16.7 to -1.5)     -0.1 (-1.1 to +0.2)     +0.5 (+0.0 to +1.0)     +0.0 (-0.1 to +0.2)     -4.9 (-6.3 to -2.6)
+  homes at cost                          -0.1 (-0.3 to +0.0)     +0.0 (-0.3 to +0.3)   -10.5 (-19.2 to -2.8)     +0.1 (-0.7 to +0.6)     +0.9 (+0.4 to +1.6)     -0.1 (-0.1 to +0.1)     -5.1 (-6.6 to -3.0)
+  land shared                            +0.1 (+0.0 to +0.3)     -0.2 (-0.4 to +0.1)    +8.5 (+1.1 to +19.8)     -0.3 (-0.6 to +0.1)     -0.1 (-0.3 to +0.1)     +1.0 (+0.0 to +1.7)     +1.8 (+0.5 to +2.0)
+  no debt relief                         -0.0 (-0.2 to +0.3)     +0.0 (-0.6 to +0.3)   -10.1 (-18.3 to -2.6)     -0.3 (-1.2 to +0.3)     +0.5 (-0.1 to +1.1)     -0.0 (-0.1 to +0.1)     -5.4 (-7.1 to -2.9)
+  early debt relief                      -0.1 (-0.2 to +0.1)     -0.0 (-0.6 to +0.3)    -9.2 (-16.5 to -2.5)     +0.1 (-0.3 to +0.4)     +0.5 (-0.0 to +1.0)     -0.0 (-0.1 to +0.1)     -4.6 (-5.9 to -2.4)
+  inheritance shared at 20               +0.0 (-0.6 to +0.5)     +0.1 (-0.5 to +0.2)     -1.9 (-7.3 to +0.8)     -0.3 (-2.3 to +1.6)     +0.8 (+0.1 to +1.2)     -0.1 (-0.2 to +0.1)     -4.9 (-7.0 to -2.6)
+  job guarantee                          +0.0 (-0.2 to +0.2)     +0.1 (-0.3 to +0.3)    -8.2 (-15.5 to -1.9)     -0.1 (-0.6 to +0.4)     +0.4 (+0.0 to +1.1)     -0.0 (-0.1 to +0.1)     -4.5 (-6.0 to -2.4)
+  full basic income                      +0.0 (-0.0 to +0.0)     -0.1 (-0.7 to +0.4)    -7.0 (-16.4 to +1.3)     -0.0 (-0.3 to +0.1)     +0.6 (-0.5 to +1.8)     +0.1 (-0.0 to +2.2)     -4.4 (-6.3 to -1.7)
+  ... with market rents                  +0.0 (-0.0 to +0.0)     -0.1 (-0.7 to +0.1)    -5.9 (-15.4 to +0.9)     -0.0 (-0.1 to +0.0)     +0.6 (-0.0 to +1.7)     +0.1 (-0.0 to +1.0)     -4.0 (-5.0 to -1.3)
+  ... market rents, land shared          +0.0 (+0.0 to +0.0)     +0.0 (-0.1 to +0.2)    +6.6 (+4.7 to +21.2)     +0.0 (+0.0 to +0.0)     +0.1 (-0.2 to +0.2)     +1.0 (+0.7 to +1.1)     +1.8 (+1.3 to +1.9)
+  ... market rents, land pays part       +0.0 (-0.0 to +0.0)     +0.0 (-0.1 to +0.4)    +4.8 (+0.7 to +15.3)     -0.1 (-0.2 to +0.0)     +0.1 (-1.0 to +0.6)     +0.9 (+0.3 to +1.7)     +1.3 (-1.0 to +1.8)
+  hardly any safety net                  -1.2 (-2.1 to -0.6)     -0.2 (-0.9 to +0.1)   -10.5 (-19.6 to -7.7)     +1.3 (+0.6 to +3.4)     +1.1 (+0.4 to +1.9)     -0.2 (-7.6 to +0.1)   -11.1 (-14.9 to -6.1)
+  ... but homes at cost                  -0.9 (-2.3 to +5.4)     -0.3 (-1.5 to +2.1)  -12.2 (-24.3 to +16.3)     +0.7 (-6.1 to +3.0)     +1.7 (-0.7 to +2.3)     -0.6 (-4.1 to +0.6)   -11.2 (-14.7 to +1.9)
+  ... but early debt relief              -0.5 (-1.3 to +2.6)     -0.2 (-0.5 to +1.5)   -5.4 (-15.3 to +17.6)     +0.8 (-2.6 to +1.4)     +0.4 (-0.3 to +0.7)     +0.1 (-0.0 to +2.2)     -3.0 (-4.6 to +1.5)
+  output, public and private debt (years of output)
+  Swedish-like                        -0.00 (-0.01 to +0.01)  -0.28 (-0.51 to -0.11)  +0.13 (+0.00 to +0.27)
+  market rents                        -0.00 (-0.01 to +0.01)  -0.26 (-0.50 to -0.10)  +0.12 (+0.01 to +0.27)
+  homes at cost                       -0.01 (-0.02 to +0.00)  -0.28 (-0.53 to -0.13)  +0.15 (-0.02 to +0.27)
+  land shared                         +0.01 (-0.00 to +0.02)  +0.10 (+0.03 to +0.16)  -0.03 (-0.05 to +0.01)
+  no debt relief                      -0.00 (-0.01 to +0.01)  -0.29 (-0.52 to -0.12)  +0.12 (+0.01 to +0.27)
+  early debt relief                   -0.00 (-0.01 to +0.00)  -0.27 (-0.50 to -0.10)  +0.13 (-0.01 to +0.27)
+  inheritance shared at 20            +0.00 (-0.02 to +0.01)  -0.29 (-0.54 to -0.16)  +0.17 (+0.03 to +0.44)
+  job guarantee                       -0.00 (-0.01 to +0.01)  -0.25 (-0.48 to -0.09)  +0.14 (+0.01 to +0.25)
+  full basic income                   -0.00 (-0.03 to +0.01)  -0.29 (-0.55 to +6.40)  +0.18 (-3.01 to +0.34)
+  ... with market rents               -0.00 (-0.03 to +0.00)  -0.19 (-0.45 to +0.14)  +0.11 (-0.15 to +0.25)
+  ... market rents, land shared       +0.00 (-0.00 to +0.01)  +0.18 (+0.12 to +0.20)  -0.04 (-0.07 to -0.01)
+  ... market rents, land pays part    -0.00 (-0.00 to +0.01)  +0.08 (+0.01 to +0.12)  -0.02 (-0.05 to +0.00)
+  hardly any safety net               -0.02 (-0.04 to -0.01)  -0.35 (-0.55 to -0.22)  +0.03 (-0.02 to +0.16)
+  ... but homes at cost               -0.02 (-0.06 to +0.10)  -0.42 (-0.69 to -0.14)  +0.14 (+0.01 to +0.31)
+  ... but early debt relief           -0.01 (-0.02 to +0.05)  -0.14 (-0.29 to +0.16)  +0.06 (-0.01 to +0.13)
+  By budget, with cuts, minus by budget: points secure; support left, % of what was promised
+  Swedish-like                     -1.4 (-3.2 to -0.4)         88 (84 to 95)
+  job guarantee                    -1.1 (-2.1 to -0.5)         84 (82 to 91)
+  full basic income               -0.0 (-48.7 to -0.0)         97 (80 to 99)
+  hardly any safety net            -4.9 (-7.7 to -1.8)         82 (80 to 85)
+
+DO RENTS EAT THE BASIC INCOME? What tenants have left after housing, months of need
+  only the 14 combinations where all these societies hold together
+  in the middle:      1.94 with Swedish-like rules; basic income +0.07 (-0.16 to +0.16);
+    with market rents +0.07 (-0.13 to +0.16); and land shared +0.23 (+0.03 to +0.35);
+    and if land pays part of the basic income +0.25 (+0.05 to +0.38);
+    rents take -5 (-35 to 54) % of the gain
+  the poorest fifth:  0.79 with Swedish-like rules; basic income +0.25 (+0.02 to +0.37);
+    with market rents +0.25 (+0.04 to +0.37); and land shared +0.43 (+0.24 to +0.53);
+    and if land pays part of the basic income +0.33 (+0.07 to +0.43);
+    rents take -2 (-11 to 7) % of the gain
+  market rents                      rents -2.7 (-5.1 to -0.4) %
+  ... with market rents             rents -4.3 (-14.3 to -1.7) %
+  ... market rents, land shared     rents +4.8 (-2.3 to +7.3) %
+  ... market rents, land pays part  rents +6.1 (-1.1 to +10.8) %
+
+WHEN PEOPLE STOP SPENDING, compared with a twin that was spared
+                                                    secure, worst year       secure, 5 years      work lost, 5 years                 output lost
+  Swedish-like, by resources                       -0.3 (-0.9 to -0.0)   +0.1 (-0.0 to +0.3)  -1.39 (-3.19 to -0.36)   +0.038 (-0.045 to +0.127)
+  Swedish-like, by budget                          -0.2 (-0.4 to -0.0)   +0.1 (-0.0 to +0.2) -1.60 (-10.49 to -0.29)   -0.001 (-0.229 to +0.042)
+  Swedish-like, by budget, with cuts               -0.1 (-0.3 to +0.1)   +0.2 (+0.0 to +0.5)  -1.25 (-9.59 to -0.21)   +0.002 (-0.194 to +0.067)
+  hardly any safety net, by resources              -0.4 (-1.9 to +0.1)   +0.9 (+0.3 to +1.3)  -1.59 (-3.94 to -0.44)   +0.020 (-0.053 to +0.106)
+  hardly any safety net, by budget                 -0.2 (-0.8 to +0.1)   +0.3 (-0.5 to +0.9)  -0.36 (-5.84 to +0.82)   +0.006 (-0.132 to +0.048)
+  hardly any safety net, by budget, with cuts      -0.1 (-0.9 to +0.2)   +0.4 (-0.3 to +1.0)  -0.65 (-4.58 to +1.28)   -0.006 (-0.109 to +0.051)
+
+WHEN JOBS DISAPPEAR, compared with a twin that was spared
+                                                    secure, worst year       secure, 5 years      work lost, 5 years                 output lost
+  Swedish-like, by resources                       -0.9 (-1.1 to -0.3)   -0.6 (-0.8 to -0.2)-19.81 (-28.42 to -5.06)   -0.602 (-0.967 to -0.115)
+  Swedish-like, by budget                          -0.7 (-1.1 to -0.2)   -0.5 (-0.7 to -0.1)-20.72 (-27.62 to -4.98)   -0.595 (-0.959 to -0.102)
+  Swedish-like, by budget, with cuts               -1.4 (-2.2 to -0.3)   -0.7 (-1.3 to -0.2)-20.33 (-28.30 to -4.80)   -0.590 (-0.963 to -0.100)
+  hardly any safety net, by resources              -2.6 (-4.1 to -0.5)   -1.5 (-2.7 to -0.3)-17.85 (-22.47 to -3.92)   -0.490 (-0.702 to -0.085)
+  hardly any safety net, by budget                 -2.2 (-3.8 to -0.4)   -1.4 (-2.2 to -0.2)-16.82 (-22.56 to -3.72)   -0.488 (-0.704 to -0.073)
+  hardly any safety net, by budget, with cuts      -2.6 (-3.9 to -0.6)   -1.5 (-2.3 to -0.2)-15.89 (-21.36 to -3.67)   -0.470 (-0.704 to -0.073)
+
+WHEN GOODS ARE MISSING, compared with a twin that was spared
+                                                    secure, worst year       secure, 5 years      work lost, 5 years                 output lost
+  Swedish-like, by resources                    -98.2 (-98.8 to -48.4) -20.0 (-20.9 to -9.6)  +3.31 (-0.72 to +7.56)   -0.178 (-0.653 to +0.176)
+  Swedish-like, by budget                       -98.3 (-98.8 to -46.8) -19.8 (-20.3 to -9.1) +1.08 (-10.98 to +6.27)   -0.247 (-0.963 to +0.172)
+  Swedish-like, by budget, with cuts            -97.5 (-98.5 to -49.7) -19.7 (-20.4 to -9.8) +1.14 (-10.14 to +6.74)   -0.237 (-0.936 to +0.174)
+  hardly any safety net, by resources           -80.1 (-89.5 to -43.9) -18.4 (-20.4 to -9.1) -7.66 (-14.75 to +2.60)   -0.316 (-0.894 to +0.101)
+  hardly any safety net, by budget              -80.5 (-89.9 to -49.2)-17.5 (-18.8 to -10.0) -7.51 (-17.91 to +1.91)   -0.367 (-1.010 to +0.074)
+  hardly any safety net, by budget, with cuts   -76.8 (-86.3 to -44.2) -16.3 (-17.4 to -9.2) -5.79 (-15.68 to +2.60)   -0.359 (-0.931 to +0.088)
+  work: years of work per 100 people; output: years of output per person, in months of need a month

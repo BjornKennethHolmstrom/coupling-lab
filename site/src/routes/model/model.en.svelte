@@ -32,6 +32,10 @@
 		with them.
 	</li>
 	<li>
+		<strong>Homes and debts</strong>: some own, others rent from them, and people borrow for homes
+		and to get by.
+	</li>
+	<li>
 		<strong>A real economy</strong>: goods have to be produced, shared resources have to be built
 		and maintained, and money has prices attached.
 	</li>

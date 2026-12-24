@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.13',
+		kind: 'discovery',
+		title: {
+			en: 'Two sides, one limit',
+			sv: 'Två sidor, en gräns'
+		},
+		text: {
+			en: 'Should a state balance its budget, or can it spend as long as there are people and materials to do the work? The question divides people, so we ran every society both ways. We expected a clear difference. In ordinary times there was hardly any: about as many had what they needed. What did matter was how the budget was kept. When support was cut to balance it, more people went without. And there was one place where the two sides met. When a society promised more than it could produce, prices ran away whichever rule it followed. Those who warn of deficits and those who say that money is not the limit both expect that. More surprising was that it went worse with the budget rule: loans became dearer and dearer without stopping the prices. But we must be careful. In our model a slump hardly costs any jobs, and real ones do. It is just there that the two sides disagree the most, so the hardest test is still ahead.',
+			sv: 'Ska en stat hålla balans i budgeten, eller kan den spendera så länge det finns människor och material som kan göra jobbet? Frågan delar människor, så vi körde varje samhälle på båda sätten. Vi väntade oss en tydlig skillnad. I vanliga tider fanns det knappt någon: ungefär lika många hade det de behövde. Det som spelade roll var hur budgeten hölls. När stödet skars ner för att få balans blev fler utan. Och på en punkt möttes de två sidorna. När ett samhälle lovade mer än det kunde producera skenade priserna, vilken regel det än följde. Både de som varnar för underskott och de som säger att pengar inte är gränsen räknar med det. Mer förvånande var att det gick sämre med budgetregeln: lånen blev dyrare och dyrare utan att priserna stannade. Men vi måste vara försiktiga. I vår modell kostar en svacka i ekonomin knappt några jobb, och det gör de i verkligheten. Det är just där de två sidorna är som mest oense, så det svåraste provet återstår.'
+		}
+	},
+	{
 		when: 'v0.12',
 		kind: 'mistake',
 		title: {

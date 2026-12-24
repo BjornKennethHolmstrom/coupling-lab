@@ -143,6 +143,22 @@ NUMBERS = {
     "early_years":        (1.5, "how much more the first six years count"),
     "preschool_helps":    (0.2, "share of the harm of a hard childhood that preschool prevents"),
 
+    # --- homes, rents and debts (v0.13), only used if `ownership` is on ---------------------------
+    "place_rent":         (0.3, "rent for the place itself, beside upkeep, as a share of need"),
+    "home_yield":         (0.04, "what owners expect a home to give each year, share of its price"),
+    "rent_follows":       (1.0, "how much market rents rise when people can pay more (1: as much)"),
+    "usual_income":       (1.5, "tenants' income after tax when market rents are as today"),
+    "mortgage_rate":      (0.02, "yearly interest on home loans above inflation"),
+    "loan_rate":          (0.12, "... on loans for living"),
+    "credit_limit":       (2.0, "the most that people can borrow for living, in months of need"),
+    "garnish":            (0.8, "share of income above the minimum that is taken for old debts"),
+    "down_payment":       (0.10, "share of the price that a buyer must have saved"),
+    "rate_power":         (4.0, "how much more of any surplus is saved when interest is one point "
+                                "higher, in points"),
+    "would_own":          (0.7, "share of people who would buy a home if they could"),
+    "buy_rate":           (0.02, "chance per month that tenants who can afford it buy their home"),
+    "stress_debt":        (0.2, "stress from debts that are enforced"),
+
     # --- a local currency for care (v0.9.1), only used if `hearts` is on ----------------------
     "hand_over":          (0.5, "share of care at home that someone else could do"),
     "asks_for_help":      (0.6, "share of people who would accept help from outside the family"),
@@ -282,6 +298,13 @@ CHOICES = {
     "elder_care": 0.0,            # share of relatives' need for care covered by public care
     "generations": False,         # do children grow up and take over, marked by childhood?
     "child_benefit": 0.0,         # for each child, share of a grown-up's need
+    "ownership": False,           # are homes owned by some and let to others, and do people borrow?
+    "rents": "regulated",         # follow prices, or the "market", or let at "cost" for no gain
+    "public_homes": 0.5,          # share of the homes to let that are public
+    "land_tax": 0.0,              # share of what places earn that goes to everyone
+    "land_to_all": 1.0,           # ... shared out alike, or kept by the state (0)
+    "relief_chance": 0.002,       # chance per month of debt relief, for debts enforced for a year
+    "relief_months": 60,          # months on a minimum before the rest is written off
     "inheritance": "children",    # savings go to one's "children", or to "all" who turn 20
     "kin_growth": 1.0,            # their need compared with today (an ageing population: more)
     "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
@@ -319,7 +342,14 @@ CHOICES = {
     "right_closes": 1,            # months in which jobs opened as a right close again
     # --- taxes and public money --------------------------------------------------------------
     "tax": 0.0,                   # starting tax on earnings
-    "tax_rule": "functional",     # "fixed", "balanced" (budget) or "functional" (economy)
+    "tax_rule": "functional",     # "fixed", "balanced" (budget), "functional" (economy), or
+                                  # "cycle": balance over some years and debt near an anchor
+    "debt_anchor": 0.35,          # ... no more public debt than this, in years of output
+    "rule_from": 0,               # month when that rule begins; until then, "functional"
+    "budget_cuts": 0.0,           # share of the adjusting done by cutting support, not by taxes
+    "support_floor": 0.8,         # ... but never below this share of the support promised
+    "tax_delay": 0,               # months before the government sees how the economy is doing
+    "central_bank": False,        # does somebody set interest to keep prices stable? (ownership)
     "tax_max": 0.95,              # the rules never tax more than this (or the starting tax)
     "inflation_target": 0.0017,   # per month: about 2% a year
     "interest": 0.02,             # yearly interest on public debt above inflation; None = none

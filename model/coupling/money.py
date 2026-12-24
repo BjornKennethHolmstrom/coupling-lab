@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import changeover, childhood, government, hearts, leaves
+from . import changeover, childhood, government, hearts, leaves, ownership
 from . import people as p
 from .settings import NEED
 
@@ -14,7 +14,10 @@ def start(w):
     w.tax = w.s.tax
     w.debt = 0.0                             # public debt
     w.deficit = 0.0
-    w.deficit_trend = 0.0
+    w.deficit_trend = w.deficit_long = 0.0
+    w.support_level = 1.0                    # support left after cuts to keep to a budget
+    w.known_economy = (0.0, 0.0)             # demand and inflation, as those who decide see them
+    w.past = []                              # what a late government will see
     w.excess_demand = 0.0                    # demand / output - 1
     w.output_value = 0.0
     w.firm_cash = 0.0
@@ -24,10 +27,13 @@ def start(w):
 
 def update_need(w):
     """What a month's needs cost now, after what the commons provide for free."""
-    w.need_cost = w.auto_prices * w.price * (NEED + w.child_need - w.commons_given)
+    ownership.costs(w)
+    w.need_cost = (w.auto_prices * w.price * (NEED - w.land_need + w.child_need
+                                              - w.commons_given) + w.home_cost)
     if w.month % w.s.index_every == 0:
         w.price_indexed = w.price
     w.need_indexed = w.need_cost * (w.price_indexed / w.price)     # what benefits are based on
+    w.need_alike = ownership.need_alike(w)   # what a basic income is based on
 
 
 def pay_people(w):
@@ -72,10 +78,12 @@ def pay_people(w):
     w.interest_cost, interest = 0.0, np.zeros(n)
     savings = float(w.savings.sum())
     if s.interest is not None and savings > 0:
-        rate = max(0.0, s.interest / 12 + w.expected_inflation)
+        rate = max(0.0, (s.interest + w.rate_gap) / 12 + w.expected_inflation)
         w.interest_cost = rate * max(0.0, w.debt)
         interest = w.savings * (w.interest_cost / savings)
         w.other_income = w.other_income + interest
+    ownership.hand_out(w)                    # rents, what lenders earn, and the land tax
+    w.other_income = w.other_income + w.rent_income + w.land_share_out
 
     # who has just lost a job, and what did they earn? (for unemployment insurance)
     out_now = w.worked_last_month & ~w.employed & (w.months_worked >= s.insurance_work)
@@ -100,6 +108,8 @@ def pay_people(w):
     w.locked = locked(w)
     w.support[w.barred_months > 0] = 0
     w.barred_months = np.maximum(0, w.barred_months - 1)
+    if w.support_level < 1:
+        w.support = w.support * w.support_level
     w.support_cost = w.support.sum()
 
     w.from_kin, w.to_kin, w.caring = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -110,8 +120,9 @@ def pay_people(w):
         childhood.couples_share(w)
     changeover.volunteers(w)                 # help from people who are not relatives
     w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits
-                + dividend + interest + w.nature_income)
+                + dividend + interest + w.nature_income + w.rent_income + w.land_share_out)
     w.income_seen = (w.earnings + w.support) / w.wage_level      # for studies of incomes
+    ownership.pay_debts(w)
 
 
 @changeover.by_rules
@@ -128,22 +139,27 @@ def balance_budgets(w):
     w.savings_before = float(w.savings.sum())
     gap = w.need_cost - w.income
     from_savings = np.minimum(np.clip(gap, 0, None), w.savings)
-    w.savings += w.save_rate * np.clip(-gap, 0, None) - from_savings
+    w.savings += w.saves * np.clip(-gap, 0, None) - from_savings
     w.money_gap = np.clip(gap - from_savings, 0, None)       # needs they cannot pay for
+    ownership.borrow(w)
 
 
 def balance_books(w):
     """Every krona must come from somewhere: households + firms gain what the state spends."""
     saved = float(w.savings.sum()) - w.savings_before
-    spent = float(w.income.sum()) - saved
+    spent = float(w.income.sum()) - saved + w.new_loans
     firms = (spent + w.materials_cost - w.private_wages - float(w.profits.sum())
-             - w.charge_paid)
-    w.firm_cash += spent + w.materials_cost - w.private_wages - w.charge_paid
+             - w.charge_paid - w.home_paid)
+    w.firm_cash += spent + w.materials_cost - w.private_wages - w.charge_paid - w.home_paid
     w.deficit = (w.support_cost + w.jg_cost + w.hearts_money_cost - w.tax_income
-                 + w.materials_cost + w.interest_cost + w.nature_cost - w.charge_paid)
+                 + w.materials_cost + w.interest_cost + w.nature_cost - w.charge_paid
+                 + w.land_share_out * w.n - w.public_rent)
+    # what passes between people by way of rents and loans is neither made nor lost
+    between = (w.new_loans - w.home_paid - w.debts_paid + float(w.rent_income.sum())
+               + w.public_rent)
     size = max(1.0, abs(w.deficit), w.n * w.price)
     households = saved - w.gifts_from_savings        # gifts to relatives are no new money
-    w.books_error = max(w.books_error, abs(households + firms - w.deficit) / size)
+    w.books_error = max(w.books_error, abs(households + firms - w.deficit - between) / size)
     w.debt += w.deficit
 
 
@@ -167,9 +183,26 @@ def update_tax(w):
     s = w.s
     w.output_value = max(w.output, 1e-9) * w.price
     w.deficit_trend = 0.9 * w.deficit_trend + 0.1 * w.deficit / max(w.output_value, 1e-9)
-    if s.tax_rule == "balanced":
+    w.known_economy = (w.excess_demand, w.expected_inflation)
+    if s.tax_delay > 0:                      # a government sees the economy as it was
+        w.past.append(w.known_economy)
+        w.known_economy = w.past[max(0, len(w.past) - 1 - s.tax_delay)]
+    rule = s.tax_rule if w.month >= s.rule_from else "functional"
+    if rule == "balanced":
         w.tax += s.rule_deficit * w.deficit_trend
-    elif s.tax_rule == "functional":         # cool the economy when it overheats, and vice versa
-        w.tax += (s.rule_demand * float(np.clip(w.excess_demand, -0.3, 0.3))
-                  + s.rule_inflation * (w.expected_inflation - s.inflation_target))
+    elif rule == "cycle":                    # balance over some years, and debt near an anchor
+        w.deficit_long += (w.deficit / max(w.output_value, 1e-9) - w.deficit_long) / 60
+        years = w.debt / max(12 * w.output_value, 1e-9)
+        more = (0.02 * w.deficit_long + 0.01 * w.deficit_trend
+                + 0.002 * float(np.clip(years - s.debt_anchor, 0, 1)))
+        if s.budget_cuts > 0:                # part of the sum is taken from support instead
+            before = w.support_level
+            share = w.support_cost / max(w.output_value * before, 1e-9)
+            w.support_level = float(np.clip(before - s.budget_cuts * more / max(share, 0.05),
+                                            s.support_floor, 1.0))
+            more -= (before - w.support_level) * share
+        w.tax += more
+    elif rule == "functional":               # cool the economy when it overheats, and vice versa
+        w.tax += (s.rule_demand * float(np.clip(w.known_economy[0], -0.3, 0.3))
+                  + s.rule_inflation * (w.known_economy[1] - s.inflation_target))
     w.tax = float(np.clip(w.tax, 0.0, max(s.tax_max, s.tax)))

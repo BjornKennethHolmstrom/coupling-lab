@@ -31,6 +31,10 @@
 		barndom.
 	</li>
 	<li>
+		<strong>Hem och skulder</strong>: några äger, andra hyr av dem, och människor lånar till hem och
+		för att klara sig.
+	</li>
+	<li>
 		<strong>En verklig ekonomi</strong>: varor måste produceras, gemensamma resurser måste byggas
 		och underhållas, och pengar har priser.
 	</li>

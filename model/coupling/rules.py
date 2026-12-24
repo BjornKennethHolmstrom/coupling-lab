@@ -201,7 +201,7 @@ def housing_provided(s):
 
 def guarantee(s):
     def pay(w, who):
-        w.support[who] += np.maximum(0, s.guarantee * w.need_indexed[who]
+        w.support[who] += np.maximum(0, s.guarantee * w.need_alike[who]
                                      - s.withdrawal * w.earnings[who])
     if s.withdrawal == 0:
         name, what, forms = "Basic income", "whatever they earn", 0.0

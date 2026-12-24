@@ -1,7 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
-from . import nature
+from . import nature, ownership
 from .settings import NEED
 
 
@@ -18,7 +18,7 @@ def share_out(w):
     """Output goes first to essentials, then to materials and upkeep, then to everything else."""
     s = w.s
     # what people want and can pay for
-    need = NEED + w.child_need - w.commons_given
+    need = NEED - w.land_need + w.child_need - w.commons_given
     can_pay = np.clip(1 - w.money_gap / np.maximum(w.need_cost, 1e-12), 0, 1)
     want_essentials = need * can_pay
     want_extras = _extra_spending(w) / (w.auto_prices * w.price)
@@ -82,12 +82,13 @@ def _extra_spending(w):
     """Money spent beyond basic needs: from this month's surplus, profits and large savings."""
     s = w.s
     slump = w.slump_months > 0
-    save_rate = np.minimum(0.9, w.save_rate + s.slump_saving) if slump else w.save_rate
+    save_rate = np.minimum(0.9, w.saves + s.slump_saving) if slump else w.saves
     from_profits = np.maximum(0, w.profits) * (1 - s.owner_saving)
     spending = (np.maximum(0, (w.income - w.profits) - w.need_cost) * (1 - save_rate)
                 + from_profits)
     share = s.wealth_spend * (0.5 if slump else 1.0)
-    from_wealth = share * np.maximum(0, w.savings - s.wealth_buffer * w.need_cost)
+    keeps = np.maximum(s.wealth_buffer * w.need_cost, ownership.saving_for(w))
+    from_wealth = share * np.maximum(0, w.savings - keeps)
     w.savings -= from_wealth
     return spending + from_wealth
 

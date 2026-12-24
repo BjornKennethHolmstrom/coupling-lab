@@ -3,6 +3,46 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.13',
+		question: {
+			en: 'Who owns the homes, who is in debt, and what limits public money?',
+			sv: 'Vem äger hemmen, vem har skulder och vad sätter gränsen för offentliga pengar?'
+		},
+		finding: {
+			en: 'Until now nobody in our model owned a home or owed money for one. Now some own, others rent from them, and debts can follow people for years. We ran every society in two ways: with a state that balances its budget, as in Sweden, and with one that only asks whether there are people and materials enough. In ordinary times it hardly mattered for how many had secure basics. What mattered was whether support was cut to balance the budget. Where more was promised than could be produced, prices ran away in both, though more often with the budget rule. We had feared that rents would swallow a basic income. They did not, as long as taxes paid for it. And when everyone shared what land is worth, about half as many people had debts that the authorities collect.',
+			sv: 'Hittills har ingen i vår modell ägt ett hem eller varit skyldig pengar för ett. Nu äger några, andra hyr av dem, och skulder kan följa människor i åratal. Vi körde varje samhälle på två sätt: med en stat som håller balans i budgeten, som i Sverige, och med en som bara frågar om det finns människor och material nog. I vanliga tider spelade det knappt någon roll för hur många som hade grundbehoven tryggade. Det som spelade roll var om stödet skars ner för att få balans. Där mer hade lovats än som kunde produceras skenade priserna på båda sätten, men oftare med budgetregeln. Vi hade befarat att hyrorna skulle sluka en basinkomst. Det gjorde de inte, så länge den betalades med skatt. Och när alla delade på vad marken är värd hade ungefär hälften så många skulder som drivs in med tvång.'
+		},
+		details: {
+			en: [
+				'We wrote down ten predictions first. Two were right, two half right and five wrong. One could not be tested.',
+				'The second way is close to what supporters of modern monetary theory (MMT) want. Taxes rise when prices rise too fast, and fall when people and machines stand idle. With rules like Sweden’s, 98 of 100 people had secure basics either way.',
+				'If half of what the budget needed was taken from support instead of taxes, 1.4 more people in a hundred lost their security. Among tenants it was 5 in a hundred.',
+				'The two ways gave different home prices and debts. With a balanced budget, dear loans had to keep prices still, and homes became cheaper. So 49% of people aged 20 to 35 owned a home, against 37% the other way. When the state owed less, households owed more.',
+				'A full basic income, large enough to cover everyone’s rent too, was more than some versions of our society could produce. Prices ran away in 6 of 26 versions with a balanced budget, and about half the people then lost their security. The other way it happened in 3, and there prices rose more slowly and nearly everyone stayed secure. We do not yet know how much of this is due to how simple our central bank is.',
+				'In the other versions, the poorest fifth of the tenants had a third more left after housing with a basic income. Market rents did not change that, because taxes paid for it: tenants together had no more to spend. If a tax on land paid part of it, they gained a little more, and work could be taxed less.',
+				'In Finland, researchers have found that [higher housing allowances did little to rents](https://research.aalto.fi/en/publications/the-incidence-of-housing-allowances-quasi-experimental-evidence/). But our model has a single market for all homes. If cheap homes are scarce, their rents could still rise.',
+				'With rules like Sweden’s, 6.3% of people had debts that are collected by force. With land shared by all it was 3.0%, with early debt relief 4.2% and with homes let at cost 5.3%. With hardly any safety net it was 28%. In Sweden it is about 5%: [nearly 450,000 people](https://via.tt.se/pressmeddelande/4224217/skulderna-hos-kronofogden-fortsatter-att-oka).',
+				'We cannot say who is right about MMT. Our society has no trade, no exchange rate and nobody who loses faith in the money, and its government always raises taxes in time. Critics doubt all of that. And in our model a slump hardly costs any jobs, so what supporters care about most is not tested either.',
+				'Wealth is far too evenly spread here. The richest tenth own 25% of it, and in Sweden 57%, since people in our model cannot own companies.'
+			],
+			sv: [
+				'Vi skrev först ner tio förutsägelser. Två var rätt, två halvt rätt och fem fel. En gick inte att pröva.',
+				'Det andra sättet ligger nära vad anhängare av modern monetär teori (MMT) vill. Skatterna höjs när priserna stiger för fort och sänks när människor och maskiner står stilla. Med regler som liknar Sveriges hade 98 av 100 människor grundbehoven tryggade vilket sätt som än användes.',
+				'Om hälften av det som budgeten krävde togs från stödet i stället för från skatter förlorade 1,4 fler av hundra sin trygghet. Bland hyresgäster var det 5 av hundra.',
+				'De två sätten gav olika bostadspriser och skulder. Med balans i budgeten fick dyra lån hålla priserna stilla, och hemmen blev billigare. Därför ägde 49 % av alla mellan 20 och 35 år sitt hem, mot 37 % på det andra sättet. När staten var skyldig mindre var hushållen skyldiga mer.',
+				'En full basinkomst, stor nog att täcka allas hyra också, var mer än vad några varianter av vårt samhälle kunde producera. Priserna skenade i 6 av 26 varianter med balans i budgeten, och då förlorade ungefär hälften av människorna sin trygghet. På det andra sättet hände det i 3, och där steg priserna långsammare och nästan alla förblev trygga. Vi vet inte än hur mycket av detta som beror på hur enkel vår centralbank är.',
+				'I de andra varianterna hade den fattigaste femtedelen av hyresgästerna en tredjedel mer kvar efter boendet med en basinkomst. Marknadshyror ändrade inte det, eftersom den betalades med skatt: hyresgästerna hade tillsammans inte mer att röra sig med. Om en skatt på mark betalade en del av den vann de lite mer, och arbete kunde beskattas mindre.',
+				'I Finland har forskare funnit att [högre bostadsbidrag knappt påverkade hyrorna](https://research.aalto.fi/en/publications/the-incidence-of-housing-allowances-quasi-experimental-evidence/). Men vår modell har en enda marknad för alla hem. Om det är ont om billiga hem kan deras hyror ändå stiga.',
+				'Med regler som liknar Sveriges hade 6,3 % av människorna skulder som drivs in med tvång. När alla delade på markens värde var det 3,0 %, med tidig skuldsanering 4,2 % och med hem som hyrs ut till självkostnad 5,3 %. Med knappt något skyddsnät var det 28 %. I Sverige är det ungefär 5 %: [nästan 450 000 människor](https://via.tt.se/pressmeddelande/4224217/skulderna-hos-kronofogden-fortsatter-att-oka).',
+				'Vi kan inte säga vem som har rätt om MMT. Vårt samhälle har ingen handel, ingen växelkurs och ingen som tappar tron på pengarna, och regeringen höjer alltid skatten i tid. Kritiker tvivlar på allt det. Och i vår modell kostar en svacka i ekonomin knappt några jobb, så det som anhängarna bryr sig mest om är inte heller prövat.',
+				'Förmögenheterna är alldeles för jämnt fördelade här. Den rikaste tiondelen äger 25 %, och i Sverige 57 %, eftersom människor i vår modell inte kan äga företag.'
+			]
+		},
+		figure: 'v0.13/v013_owning.png',
+		code: 'model/owning.py',
+		results: 'results/v0.13/v013_results.txt'
+	},
+	{
 		version: 'v0.12',
 		question: {
 			en: 'Does insecurity pass from parents to children?',
