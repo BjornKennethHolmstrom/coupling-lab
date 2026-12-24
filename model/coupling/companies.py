@@ -3,7 +3,7 @@
 People with machines make more than people without. What is left when wages are paid is profit:
 part of it is spent on new machines, and the rest goes to the owners. Companies buy fewer machines
 when sales fall or loans are dear, and that is how a small slump can become a large one.
-The owners are either a few who hold shares, those who work there, or everyone alike."""
+The owners are a few who hold shares, those who work there, everyone alike, or a mix of these."""
 import numpy as np
 
 
@@ -17,12 +17,20 @@ def start(w):
     w.investment_wanted = w.invested = 0.0
     w.busy = 0.0                             # how well things sell, lately
     w.paid_out, w.profit_tax, w.shared_profit = 0.0, 0.0, 0.0
+    w.for_all = 0.0                          # what each person got this month as one of all owners
     w.yearly_profit = 0.0                    # what owners got lately, per year in months of need
     w.shorter_hours = np.zeros(w.n_regions)  # work shared instead of jobs lost
     w.sold, w.usual_output, w.usual_demand = 0.0, 0.0, 1.0
     if s.companies:
         likely = w.likes_shares * w.wage * (0.2 + w.life / 552)
         w.shares = likely / likely.sum()
+
+
+def parts(s):
+    """Which part of the companies is owned by a few, by those who work there, and by all?"""
+    if s.company_owners == "mixed":
+        return max(0.0, 1 - s.workers_part - s.all_part), s.workers_part, s.all_part
+    return tuple(float(s.company_owners == who) for who in ("few", "workers", "all"))
 
 
 def make_more(w):
@@ -65,25 +73,32 @@ def share_profits(w, payout):
     w.profit_tax = s.profit_tax * payout
     net = payout - w.profit_tax
     w.yearly_profit += (12 * net / w.price - w.yearly_profit) / 24
-    if s.company_owners == "few":
+    few, workers, everyone = parts(s)
+    w.for_all = net * everyone / n
+    if few == 1:
         return net * w.shares / w.shares.sum(), np.zeros(n)
-    part = w.wage * w.hours if s.company_owners == "workers" else np.ones(n)
-    part = part if part.sum() > 0 else np.ones(n)
-    return np.zeros(n), net * part / part.sum()
+    work = w.wage * w.hours
+    work = work if work.sum() > 0 else np.ones(n)
+    if workers == 1:
+        return np.zeros(n), net * work / work.sum()
+    if everyone == 1:
+        return np.zeros(n), net * np.ones(n) / n
+    return few * net * w.shares / w.shares.sum(), workers * net * work / work.sum() + w.for_all
 
 
 def value(w):
-    """What all companies are worth: what they give a year, compared with what else one can get."""
+    """What all shares are worth: what they give a year, compared with what else one can get."""
     s = w.s
-    if not s.companies or s.company_owners != "few":
+    if not s.companies or parts(s)[0] == 0:
         return 0.0
-    return w.yearly_profit * w.price / max(0.02, s.share_yield + 0.5 * w.rate_gap_long)
+    gives = parts(s)[0] * w.yearly_profit * w.price
+    return gives / max(0.02, s.share_yield + 0.5 * w.rate_gap_long)
 
 
 def month(w, leaving=None):
     """Shares change hands: some are always for sale, and those with money to spare buy them."""
     s = w.s
-    if not s.companies or s.company_owners != "few":
+    if not s.companies or parts(s)[0] == 0:
         return
     total = value(w)
     if total <= 0:
@@ -116,7 +131,7 @@ def month(w, leaving=None):
 def leave(w, leaves):
     """Shares go to the children, or are sold when nobody takes over."""
     s = w.s
-    if not s.companies or s.company_owners != "few":
+    if not s.companies or parts(s)[0] == 0:
         return
     if s.inheritance == "children":
         for i in np.nonzero(leaves & (w.shares > 0))[0]:
@@ -132,6 +147,9 @@ def keep_jobs(w):
     s = w.s
     if s.company_owners == "workers" and s.companies:
         return s.workers_keep
+    if s.company_owners == "mixed" and s.companies:
+        say = 1 if s.workers_say == "full" else s.workers_part
+        return max(s.workers_keep * say, s.short_work)
     return s.short_work
 
 

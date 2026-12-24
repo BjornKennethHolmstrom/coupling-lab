@@ -1,7 +1,15 @@
 // Puts what the page "Try it yourself" needs to run the model into static/run/:
 // Python for the browser (Pyodide, from node_modules), numpy (runtime/), and the model itself.
 // Runs before `npm run dev` and `npm run build`, so the page always runs the model in ../model/.
-import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+	cpSync,
+	existsSync,
+	mkdirSync,
+	readFileSync,
+	readdirSync,
+	rmSync,
+	writeFileSync
+} from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +17,12 @@ const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const model = join(site, '..', 'model');
 const dest = join(site, 'static', 'run');
 
+if (!existsSync(join(site, 'node_modules', 'pyodide', 'pyodide.mjs'))) {
+	console.error(
+		'\nA package is missing. Run `npm install` in this folder (site/), then try again.\n'
+	);
+	process.exit(1);
+}
 rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
 for (const file of [

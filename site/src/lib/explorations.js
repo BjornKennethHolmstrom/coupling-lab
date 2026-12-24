@@ -3,6 +3,50 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.15',
+		question: {
+			en: 'What if everyone had a base to stand on, and a share in the companies?',
+			sv: 'Tänk om alla hade en bas att stå på, och en del i företagen?'
+		},
+		finding: {
+			en: 'We gave everyone 60% of what basic needs cost, whatever they earn, and let those who had too little get more. That made more people secure than rules like Sweden’s, in every version of the model. Where there was hardly any safety net the difference was enormous. But the tax on work became much higher, though most of it comes straight back, and somewhat fewer worked. Then we let each company belong half to those who work there and half to everyone. That hardly changed how many were secure, but wealth became far more even and fewer jobs were lost in a slump. So the two do different things, and they go together. One thing surprised us: we thought the base would free people from asking for help, but more people asked.',
+			sv: 'Vi gav alla 60 % av vad grundbehoven kostar, vad de än tjänar, och lät dem som hade för lite få mer. Det gjorde fler människor trygga än regler som Sveriges, i varje variant av modellen. Där det knappt fanns något skyddsnät var skillnaden enorm. Men skatten på arbete blev mycket högre, även om det mesta kommer direkt tillbaka, och något färre arbetade. Sedan lät vi varje företag ägas till hälften av dem som arbetar där och till hälften av alla. Det ändrade knappt hur många som var trygga, men förmögenheterna blev mycket jämnare och färre jobb försvann i en svacka. De två gör alltså olika saker, och de går bra ihop. En sak förvånade oss: vi trodde att basen skulle göra att människor slapp be om hjälp, men fler bad.'
+		},
+		details: {
+			en: [
+				'We wrote down twelve predictions first. Six were right, four half right and two wrong.',
+				'With the base 99.7 of 100 had secure basics, against 98.5 with rules like Sweden’s. Where there was hardly any safety net it went from 81 to 98.9.',
+				'The tax on work that pays for support rose from 6% to 34%. The model has no schools, roads or defence, so the levels cannot be compared with real taxes, but the difference is large. 77 of 100 were in work, not 82, and 3% less was sold.',
+				'5 of 100 asked to have their base filled up, while 3 of 100 needed social assistance with rules like Sweden’s. Nobody had to look for work, so more chose to be without it. When they did have to, 1 of 100 asked.',
+				'A simpler kind did as well: the same base beside insurance and sick pay, and no social assistance at all. It cost one point more in tax, and the poorest tenants had more left.',
+				'With companies shared, the richest tenth had 24% of all private wealth, not 39%. In a deep slump 39% less work was lost. But that follows from our guess that those who own half of a company save half as many jobs as those who own all of it.',
+				'With both, 99.6 of 100 were secure, the richest tenth had 21% and 65% less work was lost in a deep slump. What everyone owned paid about 13% of the base. With a job guarantee as well, 99.9 were secure and 88 of 100 in work, more than with rules like Sweden’s.',
+				'A base of up to 80% of basic needs held in all 24 versions of the model. At 95% society fell apart in 9 or 10 of them, because more was promised than could be made. With companies shared it was 4.',
+				'Researchers who simulated a basic income in Belgium and the Netherlands also found that [a small one beside existing support makes more sense than a full one instead of it](https://docs.iza.org/dp15952.pdf). They warn that many would lose from it, too. We have not looked at who gains and who loses.',
+				'How people respond to money without conditions was fitted to real trials. In the largest American one, [people worked one to two hours less a week](https://www.nber.org/papers/w32719). In a small German one [they worked as much as before](https://www.diw.de/de/diw_01.c.945271.de/pilotprojekt_grundeinkommen__feldstudie_entkraeftet_mythos_von_der_sozialen_haengematte.html). Nobody knows what a whole society would do over many years.',
+				'The base with more for those who need it comes from the Adaptive Universal Basic Income (AUBI) in the Global Governance Frameworks, which is our own proposal. Its local currency for care, its local prices and its rules for real shortages are not in this version.',
+				'We do not show how the companies would change hands, who would pay for it, or what owners would do. There are no other countries to move to.'
+			],
+			sv: [
+				'Vi skrev först ner tolv förutsägelser. Sex var rätt, fyra halvt rätt och två fel.',
+				'Med basen hade 99,7 av 100 grundbehoven tryggade, mot 98,5 med regler som Sveriges. Där det knappt fanns något skyddsnät gick det från 81 till 98,9.',
+				'Skatten på arbete som betalar stödet steg från 6 till 34 %. Modellen har inga skolor, vägar eller försvar, så nivåerna går inte att jämföra med verkliga skatter, men skillnaden är stor. 77 av 100 hade arbete, inte 82, och 3 % mindre såldes.',
+				'5 av 100 bad om att få sin bas påfylld, medan 3 av 100 behövde försörjningsstöd med regler som Sveriges. Ingen behövde söka arbete, så fler valde att vara utan. När de måste göra det bad 1 av 100.',
+				'En enklare sort klarade sig lika bra: samma bas vid sidan av försäkring och sjukpenning, och inget försörjningsstöd alls. Den kostade en procentenhet mer i skatt, och de fattigaste hyresgästerna hade mer kvar.',
+				'När företagen delades hade den rikaste tiondelen 24 % av alla privata förmögenheter, inte 39 %. I en djup svacka gick 39 % mindre arbete förlorat. Men det följer av vår gissning att de som äger halva företaget räddar hälften så många jobb som de som äger hela.',
+				'Med båda var 99,6 av 100 trygga, den rikaste tiondelen hade 21 % och 65 % mindre arbete gick förlorat i en djup svacka. Det som alla ägde betalade ungefär 13 % av basen. Med en jobbgaranti dessutom var 99,9 trygga och 88 av 100 hade arbete, fler än med regler som Sveriges.',
+				'En bas på upp till 80 % av grundbehoven höll i alla 24 varianter av modellen. Vid 95 % föll samhället samman i 9 eller 10 av dem, eftersom mer hade lovats än vad som kunde tillverkas. Med delade företag var det 4.',
+				'Forskare som simulerade en basinkomst i Belgien och Nederländerna kom också fram till att [en liten vid sidan av befintligt stöd är rimligare än en full i stället för det](https://docs.iza.org/dp15952.pdf). De varnar också för att många skulle förlora på den. Vi har inte tittat på vem som vinner och vem som förlorar.',
+				'Hur människor påverkas av pengar utan villkor har vi anpassat till verkliga försök. I det största amerikanska [arbetade människor en till två timmar mindre i veckan](https://www.nber.org/papers/w32719). I ett litet tyskt [arbetade de lika mycket som förut](https://www.diw.de/de/diw_01.c.945271.de/pilotprojekt_grundeinkommen__feldstudie_entkraeftet_mythos_von_der_sozialen_haengematte.html). Ingen vet vad ett helt samhälle skulle göra under många år.',
+				'Basen med mer till dem som behöver det kommer från Adaptive Universal Basic Income (AUBI) i Global Governance Frameworks, som är vårt eget förslag. Dess lokala valuta för omsorg, lokala priser och regler för verklig brist är inte med i den här versionen.',
+				'Vi visar inte hur företagen skulle byta ägare, vem som skulle betala för det eller vad ägarna skulle göra. Det finns inga andra länder att flytta till.'
+			]
+		},
+		figure: 'v0.15/v015_shares.png',
+		code: 'model/sharing.py',
+		results: 'results/v0.15/v015_results.txt'
+	},
+	{
 		version: 'v0.14',
 		question: {
 			en: 'What saves jobs in a slump, and does it matter who owns the companies?',

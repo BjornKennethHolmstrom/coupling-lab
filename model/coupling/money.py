@@ -22,6 +22,7 @@ def start(w):
     w.output_value = 0.0
     w.firm_cash = 0.0
     w.books_error = 0.0                      # should stay (almost) zero, see balance_books
+    w.fund_part, w.on_benefit = 0.0, np.zeros(w.n, bool)
     w.other_income = np.zeros(w.n)           # profits, dividends and interest
 
 
@@ -102,7 +103,8 @@ def pay_people(w):
 
     # support, by the rules of this society
     w.support = np.zeros(n)
-    w.on_sick_pay = np.zeros(n, bool)
+    w.on_sick_pay, w.on_benefit = np.zeros(n, bool), np.zeros(n, bool)
+    w.basic, w.fund_part = np.zeros(n), 0.0  # basic income, and what all get as owners towards it
     changeover.apply(w, "support")
     if w.trial_pay.any():                    # a trial of money without conditions, for some
         trial = w.trial_pay * w.need_indexed

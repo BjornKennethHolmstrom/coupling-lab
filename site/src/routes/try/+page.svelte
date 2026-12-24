@@ -46,7 +46,7 @@
 			.map((k) => ({ k: k.toUpperCase(), times: lab.broken(shown[k]) }))
 			.filter((x) => x.times > 0)
 	);
-	const usualIncome = { half: 60, full: 95 };
+	const usualIncome = { half: 60, base: 60, full: 95 };
 
 	const number = (value, digits = 0) =>
 		(Object.is(Math.round(value * 10 ** digits), -0) ? 0 : value).toLocaleString(
@@ -452,8 +452,14 @@
 		</li>
 		<li>
 			{t({
-				en: 'Basic income: money for everyone, whatever they earn. The full one covers 95% of basic needs with rent, the smaller one 60%. They replace social assistance. The insurance and sick pay remain.',
-				sv: 'Basinkomst: pengar till alla, vad de än tjänar. Den fulla täcker 95 % av grundbehoven med hyra, den mindre 60 %. De ersätter försörjningsstödet. Försäkringen och sjukpenningen finns kvar.'
+				en: 'Basic income: money for everyone, whatever they earn. The full one covers 95% of basic needs with rent, the smaller one 60%. They replace social assistance and come on top of insurance and sick pay.',
+				sv: 'Basinkomst: pengar till alla, vad de än tjänar. Den fulla täcker 95 % av grundbehoven med hyra, den mindre 60 %. De ersätter försörjningsstödet och kommer utöver försäkring och sjukpenning.'
+			})}
+		</li>
+		<li>
+			{t({
+				en: 'A base for all, more if you need it: everyone gets 60%. Insurance and sick pay only add what is lacking up to their usual level, and those who still have too little can ask for the rest. What everyone owns pays part of it.',
+				sv: 'En bas för alla, mer vid behov: alla får 60 %. Försäkring och sjukpenning lägger bara till det som saknas upp till sin vanliga nivå, och den som ändå har för lite kan be om resten. Det som alla äger betalar en del av den.'
 			})}
 		</li>
 		<li>
@@ -464,8 +470,8 @@
 		</li>
 		<li>
 			{t({
-				en: 'Companies owned by those who work there already share the work when there is less of it, so for them the next question changes nothing.',
-				sv: 'Företag som ägs av dem som arbetar där delar redan på arbetet när det finns mindre av det, så för dem ändrar nästa fråga ingenting.'
+				en: 'Companies owned by those who work there already share the work when there is less of it, so for them the next question changes nothing. Where they own half, we guess that they save half as many jobs.',
+				sv: 'Företag som ägs av dem som arbetar där delar redan på arbetet när det finns mindre av det, så för dem ändrar nästa fråga ingenting. Där de äger hälften gissar vi att de räddar hälften så många jobb.'
 			})}
 		</li>
 		<li>
@@ -519,8 +525,8 @@
 	<ul class="list-disc space-y-1 pl-5">
 		<li>
 			{t({
-				en: `We ran all 96 combinations of rules beforehand, with ${results.people} people and ${results.versions} versions of the numbers we do not know. Every version is like Sweden in what we compare. Each society lived for 50 years before we looked.`,
-				sv: `Vi körde alla 96 kombinationer av regler i förväg, med ${results.people} personer och ${results.versions} varianter av de siffror vi inte vet. Varje variant liknar Sverige i det vi jämför. Varje samhälle fick leva i 50 år innan vi tittade.`
+				en: `We ran all 160 combinations of rules beforehand, with ${results.people} people and ${results.versions} versions of the numbers we do not know. Every version is like Sweden in what we compare. Each society lived for 50 years before we looked.`,
+				sv: `Vi körde alla 160 kombinationer av regler i förväg, med ${results.people} personer och ${results.versions} varianter av de siffror vi inte vet. Varje variant liknar Sverige i det vi jämför. Varje samhälle fick leva i 50 år innan vi tittade.`
 			})}
 		</li>
 		<li>
@@ -547,8 +553,8 @@
 			{t({ en: 'Model code', sv: 'Modellkod' })}
 		</a>
 		·
-		<a class="underline" href={`${resolve('/explorations')}#v0.14`}>
-			{t({ en: 'The exploration behind it', sv: 'Utforskningen bakom' })} (v0.14)
+		<a class="underline" href={`${resolve('/explorations')}#v0.15`}>
+			{t({ en: 'The exploration behind it', sv: 'Utforskningen bakom' })} (v0.15)
 		</a>
 	</p>
 </Deeper>

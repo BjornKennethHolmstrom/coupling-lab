@@ -14,6 +14,7 @@ export const questions = [
 			['sweden', { en: 'Rules like Sweden’s', sv: 'Regler som Sveriges' }],
 			['little', { en: 'Hardly any help', sv: 'Knappt någon hjälp' }],
 			['half', { en: 'Smaller basic income', sv: 'Mindre basinkomst' }],
+			['base', { en: 'A base for all, more if you need it', sv: 'En bas för alla, mer vid behov' }],
 			['full', { en: 'Full basic income', sv: 'Full basinkomst' }]
 		]
 	},
@@ -31,7 +32,8 @@ export const questions = [
 		options: [
 			['few', { en: 'A few', sv: 'Några få' }],
 			['workers', { en: 'Those who work there', sv: 'De som arbetar där' }],
-			['all', { en: 'Everyone, equally', sv: 'Alla, lika mycket' }]
+			['all', { en: 'Everyone, equally', sv: 'Alla, lika mycket' }],
+			['mixed', { en: 'Half each: workers and everyone', sv: 'Hälften var: de anställda och alla' }]
 		]
 	},
 	{
@@ -74,6 +76,11 @@ export const ideas = [
 		name: { en: 'Everyone owns the companies', sv: 'Alla äger företagen' },
 		event: 'calm',
 		b: { owners: 'all' }
+	},
+	{
+		name: { en: 'A base and a share for all', sv: 'En bas och en andel till alla' },
+		event: 'deep',
+		b: { support: 'base', owners: 'mixed' }
 	},
 	{
 		name: { en: 'Hardly any safety net', sv: 'Knappt något skyddsnät' },

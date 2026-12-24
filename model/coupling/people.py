@@ -72,7 +72,7 @@ def income_at(w, hours):
     net = ownership.kept(w, net)             # some of the pay goes to old debts
     support = np.zeros(w.n)
     if s.guarantee > 0:
-        support += np.maximum(0, s.guarantee * w.need_alike - s.withdrawal * net)
+        support += np.maximum(0, s.guarantee * w.need_alike - s.withdrawal * net) - w.fund_part
     if s.income_floor > 0:
         support += np.maximum(0, s.income_floor * w.need_indexed - net)
     if s.housing_provided:
@@ -82,12 +82,15 @@ def income_at(w, hours):
     if s.kin_pay > 0:                        # paid time off to care for a relative
         full = np.minimum(w.wage * w.wage_level * (1 - w.tax), s.insurance_cap * w.price)
         support += s.kin_pay * full * care.kin_time_off(w, hours)
+    if s.care_bonus > 0:
+        support += s.care_bonus * w.price_indexed * (w.care_load + w.given)
     if hours == 0 and s.last_resort > 0:
         support += s.last_resort * w.need_indexed * (w.savings < 0.5 * w.price)
     # a benefit that requires job search is lost by choosing not to work; one that doesn't, isn't
     if s.benefit > 0 and (s.benefit_in_work if hours > 0
                           else not s.must_search or s.other_ways_count):
-        support += (np.maximum(0, s.benefit * w.need_indexed - net)
+        has = net + w.fund_part + support if s.guarantee_first else net
+        support += (np.maximum(0, s.benefit * w.need_indexed - has)
                     * (w.savings < s.savings_limit * w.price)
                     * (w.may_plan if hours == 0 and s.must_search else 1))
     trial = w.trial_pay * w.need_indexed

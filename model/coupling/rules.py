@@ -55,6 +55,11 @@ class Rule:
 
 
 # ---- support in money ----------------------------------------------------------------------
+def fill_up(w, amount):
+    """If a basic income comes first, other support only pays what is lacking."""
+    return np.maximum(0, amount - w.basic) if w.s.guarantee_first else amount
+
+
 def benefit(s):
     """Support for people without a job, with up to five conditions. With none of them left it
     is an income guarantee."""
@@ -68,8 +73,10 @@ def benefit(s):
         return w.complied | w.employed | w.in_jg       # only the jobless have to search
 
     def pay(w, who):
-        w.support[who] += np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who]
-                                     - w.support[who])
+        paid = np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who] - w.support[who]
+                          - w.fund_part)
+        w.support[who] += paid
+        w.on_benefit[who] = paid > 0
 
     def sanction(w, who):
         w.sanctioned[who] = s.sanction_months
@@ -101,7 +108,7 @@ def insurance(s):
         rate[w.insurance_used >= w.insurance_length] = 0
         amount = np.minimum(rate * w.last_pay, s.insurance_cap * w.price)
         amount = np.maximum(amount, s.insurance_after * w.need_indexed)
-        w.support[who] += amount[who]
+        w.support[who] += fill_up(w, amount)[who]
         w.insurance_used[who] += 1
     steps = ", then ".join(f"{share:.0%}" for _, share in s.insurance)
     return Rule("Unemployment insurance", "members who have lost a job", "may",
@@ -117,7 +124,7 @@ def sick_pay(s):
     """For people without a job who are ill or exhausted. It ends when they are well again."""
     def pay(w, who):
         amount = np.minimum(s.sick_pay * w.last_pay, s.insurance_cap * w.price)
-        w.support[who] += np.maximum(amount, s.sick_floor * w.need_indexed)[who]
+        w.support[who] += fill_up(w, np.maximum(amount, s.sick_floor * w.need_indexed))[who]
         w.on_sick_pay[who] = True
     until = f" or were so in the last {s.grace_months} months" if s.grace_months else ""
     return Rule("Sick pay", "people without a job who are ill or exhausted" + until, "may",
@@ -140,7 +147,7 @@ def absence_pay(s):
 def leave_pay(s):
     def pay(w, who):
         amount = np.minimum(s.leave_pay * w.last_pay, s.insurance_cap * w.price)
-        w.support[who] += amount[who]
+        w.support[who] += fill_up(w, amount)[who]
     return Rule("Parental leave", "parents during a child's first year", "may",
                 f"stay at home with {s.leave_pay:.0%} of their pay and keep the job", "always",
                 "-", applies_to=lambda w: w.on_leave, condition=everyone, effect=pay)
@@ -161,6 +168,14 @@ def kin_pay(s):
     return Rule("Care leave", "people who care for a relative", "may",
                 f"receive {s.kin_pay:.0%} of their pay for the time it takes", "always", "-",
                 applies_to=lambda w: w.kin_load > 0, condition=everyone, effect=pay)
+
+
+def care_bonus(s):
+    def pay(w, who):
+        w.support[who] += (s.care_bonus * w.price_indexed * (w.care_load + w.given))[who]
+    return Rule("Care bonus", "people who care for others without pay", "may",
+                f"receive {s.care_bonus:.0%} of need for each full-time week of it", "always", "-",
+                applies_to=lambda w: w.care_load + w.given > 0, condition=everyone, effect=pay)
 
 
 def last_resort(s):
@@ -201,8 +216,12 @@ def housing_provided(s):
 
 def guarantee(s):
     def pay(w, who):
-        w.support[who] += np.maximum(0, s.guarantee * w.need_alike[who]
-                                     - s.withdrawal * w.earnings[who])
+        amount = np.maximum(0, s.guarantee * w.need_alike - s.withdrawal * w.earnings)
+        w.basic = amount
+        if s.fund_pays:                      # people already have this part as owners
+            w.fund_part = min(w.for_all, float(amount.min()))
+            amount = amount - w.fund_part
+        w.support[who] += amount[who]
     if s.withdrawal == 0:
         name, what, forms = "Basic income", "whatever they earn", 0.0
     else:
@@ -286,7 +305,9 @@ def rules_for(s):
         support.append(housing_allowance(s))
     if s.housing_provided:
         support.append(housing_provided(s))
+    if s.care_bonus > 0:
+        support.append(care_bonus(s))
     if s.guarantee > 0:
-        support.append(guarantee(s))
+        support.insert(0 if s.guarantee_first else len(support), guarantee(s))
     return {"support": support, "family": [kin_duty(s)] if s.kin_duty else [],
             "housing": [rent(s)], "health": [health_care(s)]}

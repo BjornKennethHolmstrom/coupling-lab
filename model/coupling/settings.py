@@ -290,6 +290,9 @@ CHOICES = {
     "last_resort": 0.0,           # minimal assistance to the destitute, share of need
     "guarantee": 0.0,             # income guaranteed to everyone, share of need
     "withdrawal": 1.0,            # how fast it shrinks with earnings (0 = basic income)
+    "guarantee_first": False,     # other support fills up a basic income (off: comes on top)
+    "fund_pays": False,           # what everyone owns pays part of it (off: comes on top)
+    "care_bonus": 0.0,            # paid for unpaid care, per full-time job, in months of need
     "income_floor": 0.0,          # simple top-up to this share of need
     "housing_allowance": False,   # help with the rent when income is too low
     "housing_provided": False,    # housing in kind for everyone
@@ -321,7 +324,10 @@ CHOICES = {
     "relief_months": 60,          # months on a minimum before the rest is written off
     "inheritance": "children",    # savings go to one's "children", or to "all" who turn 20
     "companies": False,           # do companies have machines, investments and owners?
-    "company_owners": "few",      # those who buy shares, the "workers", or "all"
+    "company_owners": "few",      # those who buy shares, the "workers", "all", or "mixed":
+    "workers_part": 0.5,          # ... the part of each company that those who work there own
+    "all_part": 0.5,              # ... and the part that everyone owns (the rest: shares)
+    "workers_say": "part",        # does owning half keep half as many jobs, or as many ("full")?
     "profit_tax": 0.3,            # tax on what companies pay out
     "slump_size": 1.0,            # how worried people get in a slump, if `sticky` is on
     "sticky": False,              # do prices fall slowly and wages never, so slumps cost jobs?

@@ -1,11 +1,12 @@
-"""The model behind the page "Try it yourself" on the website. (v0.14.1)
+"""The model behind the page "Try it yourself" on the website. (v0.14.1, more choices in v0.15)
 
-    python3 browser.py            run every society on the page and save the results (about an hour)
+    python3 browser.py            run every society on the page (about 90 minutes)
     python3 browser.py --quick    a rough look, saved nowhere
 
 The page shows saved results at once, for every combination of the choices below. It can also run
 this very file in the visitor's own browser, with new people: `live` is what the page calls.
-Nothing in the model is new here. Numbers, companies and slumps are those of slumps.py.
+Nothing in the model is new here. Numbers, companies and slumps are those of slumps.py, and the
+base that is filled up and mixed ownership those of sharing.py.
 """
 import argparse
 import copy
@@ -15,6 +16,7 @@ import os
 
 import numpy as np
 
+import sharing
 import slumps
 from coupling import shocks
 from coupling.world import World
@@ -22,9 +24,10 @@ from slumps import ALL, BARE, FULL, JOBS, SLUMPS, WORKERS
 
 # what a visitor can choose. The first letter of each choice gives a society its name: "snfkb"
 CHOICES = {
-    "support": {"sweden": {}, "little": BARE, "half": {**FULL, "guarantee": 0.60}, "full": FULL},
+    "support": {"sweden": {}, "little": BARE, "half": sharing.ON_TOP, "full": FULL,
+                "base": {**sharing.FILLED, "fund_pays": True}},
     "jobs": {"none": {}, "guarantee": JOBS},
-    "owners": {"few": {}, "workers": WORKERS, "all": ALL},
+    "owners": {"few": {}, "workers": WORKERS, "all": ALL, "mixed": sharing.MIXED},
     "hours": {"keep": {}, "share": {"short_work": 0.5}},
     "money": {"budget": "by budget", "resources": "by resources"},
 }

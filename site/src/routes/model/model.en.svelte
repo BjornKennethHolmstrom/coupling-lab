@@ -37,7 +37,7 @@
 	</li>
 	<li>
 		<strong>Companies</strong>: they hire and let go, buy machines, and are owned by a few, by those
-		who work there, or by everyone.
+		who work there, by everyone, or by a mix of them.
 	</li>
 	<li>
 		<strong>A real economy</strong>: goods have to be produced, shared resources have to be built

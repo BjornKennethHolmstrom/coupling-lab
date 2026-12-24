@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.15',
+		kind: 'discovery',
+		title: {
+			en: 'To not have to ask',
+			sv: 'Att slippa be'
+		},
+		text: {
+			en: 'Last time we asked who stands outside the circle. This time we drew two: a floor for everyone, and companies shared by those who work there and by all. They turned out to do different things. The floor carries those who fall. The sharing evens out what lies above it, and keeps some of the jobs when times are bad. Neither can do the other’s work. But one thing went another way than we thought. We gave everyone a base, and more to those who need it, partly so that fewer would have to ask for help. More people asked. Perhaps that is no failure, for nobody made them prove anything except that they had too little. Still, there is a difference between a hand that is held out and one that must be reached for. How small can that part be made, without letting anyone go?',
+			sv: 'Förra gången frågade vi vem som står utanför cirkeln. Den här gången ritade vi två: ett golv för alla, och företag som delas av dem som arbetar där och av alla. De visade sig göra olika saker. Golvet bär dem som faller. Delandet jämnar ut det som ligger ovanför, och räddar en del av jobben när tiderna är dåliga. Ingen av dem kan göra den andras arbete. Men en sak gick åt ett annat håll än vi trodde. Vi gav alla en bas, och mer till dem som behöver det, delvis för att färre skulle behöva be om hjälp. Fler bad. Kanske är det inget misslyckande, för ingen krävde att de skulle bevisa något annat än att de hade för lite. Ändå är det skillnad på en hand som räcks fram och en som man måste sträcka sig efter. Hur liten kan den delen bli, utan att någon släpps?'
+		}
+	},
+	{
 		when: 'v0.14',
 		kind: 'discovery',
 		title: {
