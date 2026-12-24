@@ -31,7 +31,7 @@ def hit(w, shock, who):
     elif shock == "lost entitlement":
         w.barred_months[who] = 12
     elif shock == "slump":                   # 12 months of worried saving
-        w.slump_months = 13
+        w.slump_months = w.slump_length = 13 if not w.s.sticky else 37
     elif shock == "long recession":          # jobs vanish for a year and return after three
         w.recession_month = 1
         w.jobs_before = np.bincount(w.region, w.employed, minlength=w.n_regions)
@@ -42,6 +42,13 @@ def hit(w, shock, who):
         w.late_supply_in = LATE
     else:
         raise ValueError(f"unknown shock: {shock}")
+
+
+def worry(w):
+    """How much more people save in a slump: 1 = fully. With sticky prices the worry fades."""
+    if w.slump_months <= 0:
+        return 0.0
+    return w.s.slump_size * w.slump_months / w.slump_length if w.s.sticky else 1.0
 
 
 def pass_month(w):

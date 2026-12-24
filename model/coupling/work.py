@@ -1,6 +1,7 @@
 """Jobs: losing them, looking for them, and how many there are."""
 import numpy as np
 
+from . import companies
 from . import people as p
 from . import shocks, sickness
 from .changeover import by_rules
@@ -10,6 +11,7 @@ def start(w):
     w.jobs_normal = w.region_size + w.s.vacancies * w.region_size
     w.jobs_wanted = w.jobs_normal.copy()             # jobs the economy can sustain, per region
     w.vacancies = w.s.vacancies * w.region_size
+    w.usual_work = w.region_size.copy()              # people who usually have a job, per region
     w.own_jobs = np.zeros(w.n_regions)               # jobs people created themselves
     w.labour_demand = 1.0                            # grows when demand exceeds output
 
@@ -91,7 +93,7 @@ def month(w):
     w.trained[found | started] = False
     adjust_jobs(w, left, found, started)
     w.jobless_months = np.where(w.employed, 0, w.jobless_months + 1)
-    w.hours = np.where(w.employed, w.hours_wanted, 0.0)
+    w.hours = np.where(w.employed, w.hours_wanted * (1 - w.shorter_hours[w.region]), 0.0)
 
 
 def adjust_jobs(w, left, found, started):
@@ -102,8 +104,14 @@ def adjust_jobs(w, left, found, started):
         return np.bincount(w.region, who, minlength=w.n_regions)
     w.vacancies = np.maximum(0, w.vacancies - per_region(found)) + per_region(left)
     w.own_jobs += per_region(started)
-    w.jobs_wanted = np.minimum(w.jobs_normal * w.auto_demand * w.labour_demand,
+    normal = w.jobs_normal
+    if s.sticky:                             # employers plan for as many as usually work for them
+        w.usual_work += (per_region(w.employed) - w.usual_work) / 120
+        normal = np.minimum(normal, w.usual_work * (1 + s.vacancies))
+    w.jobs_wanted = np.minimum(normal * w.auto_demand * w.labour_demand,
                                shocks.most_jobs(w)) + w.own_jobs
+    work_for = w.jobs_wanted
+    w.jobs_wanted = work_for + companies.share_work(w, normal)
     working = per_region(w.employed)
     surplus = np.maximum(0, working - w.jobs_wanted)
     risk = np.divide(s.layoff_speed * surplus, working, out=np.zeros(w.n_regions),
@@ -111,12 +119,16 @@ def adjust_jobs(w, left, found, started):
     w.employed &= ~(w.employed & (w.luck.layoff < risk[w.region]))
     w.vacancies = np.minimum(w.vacancies, np.maximum(0, w.jobs_wanted - working))
     working = per_region(w.employed)
+    companies.shorten(w, work_for, working)
     missing = np.maximum(0, w.jobs_wanted - working - w.vacancies)
     w.vacancies += s.job_recovery * missing
 
 
 def follow_demand(w):
     """Employers hire more when demand exceeds output, and less when it falls short."""
-    change = 1 + w.s.hiring_speed * np.clip(
-        w.excess_demand if w.nature_gap == 0 else -w.nature_gap, -0.2, 0.2)
-    w.labour_demand = float(np.clip(w.labour_demand * change, 0.5, 1.5))
+    s = w.s
+    gap = np.clip(w.excess_demand if w.nature_gap == 0 else -w.nature_gap, -0.2, 0.2)
+    speed = s.jobs_follow if s.sticky else s.hiring_speed
+    w.labour_demand = float(np.clip(w.labour_demand * (1 + speed * gap), 0.5, 1.5))
+    if s.sticky:                             # in time new companies find use for idle people
+        w.labour_demand += s.jobs_return * (1 - w.labour_demand)

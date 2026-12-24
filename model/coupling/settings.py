@@ -159,6 +159,20 @@ NUMBERS = {
     "buy_rate":           (0.02, "chance per month that tenants who can afford it buy their home"),
     "stress_debt":        (0.2, "stress from debts that are enforced"),
 
+    # --- companies and slumps (v0.14), only used if `companies` or `sticky` is on -----------------
+    "machines_add":       (0.42, "what machines add to what people make (1 = twice as much)"),
+    "invest_share":       (0.2, "share of what is made that goes to new machines in normal times"),
+    "wear":               (0.08, "share of the machines that wears out each year"),
+    "invest_swing":       (2.0, "how much more companies invest when sales are 1% better, in %"),
+    "invest_rate":        (5.0, "how much less when interest is one point higher, in %"),
+    "share_yield":        (0.07, "what owners expect shares to give each year, part of the price"),
+    "share_spread":       (1.5, "how much people differ in how willingly they buy shares"),
+    "share_turnover":     (0.01, "part of all shares that is for sale each month"),
+    "price_down":         (0.15, "how easily prices fall, compared with how easily they rise"),
+    "jobs_follow":        (0.1, "how fast jobs follow sales: at 1% too little, share lost a month"),
+    "jobs_return":        (0.03, "share of the missing jobs that come back by themselves a month"),
+    "workers_keep":       (0.5, "share of the lost jobs that worker-owned companies avoid"),
+
     # --- a local currency for care (v0.9.1), only used if `hearts` is on ----------------------
     "hand_over":          (0.5, "share of care at home that someone else could do"),
     "asks_for_help":      (0.6, "share of people who would accept help from outside the family"),
@@ -306,6 +320,12 @@ CHOICES = {
     "relief_chance": 0.002,       # chance per month of debt relief, for debts enforced for a year
     "relief_months": 60,          # months on a minimum before the rest is written off
     "inheritance": "children",    # savings go to one's "children", or to "all" who turn 20
+    "companies": False,           # do companies have machines, investments and owners?
+    "company_owners": "few",      # those who buy shares, the "workers", or "all"
+    "profit_tax": 0.3,            # tax on what companies pay out
+    "slump_size": 1.0,            # how worried people get in a slump, if `sticky` is on
+    "sticky": False,              # do prices fall slowly and wages never, so slumps cost jobs?
+    "short_work": 0.0,            # share of lost jobs avoided by sharing the work that is left
     "kin_growth": 1.0,            # their need compared with today (an ageing population: more)
     "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
     "share_kin": False,           # couples share the care for each other's relatives
@@ -348,6 +368,7 @@ CHOICES = {
     "rule_from": 0,               # month when that rule begins; until then, "functional"
     "budget_cuts": 0.0,           # share of the adjusting done by cutting support, not by taxes
     "support_floor": 0.8,         # ... but never below this share of the support promised
+    "tax_steps": 1.0,             # how large steps "functional" taxes take (less = gently)
     "tax_delay": 0,               # months before the government sees how the economy is doing
     "central_bank": False,        # does somebody set interest to keep prices stable? (ownership)
     "tax_max": 0.95,              # the rules never tax more than this (or the starting tax)

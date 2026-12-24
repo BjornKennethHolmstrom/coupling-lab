@@ -36,6 +36,10 @@
 		and to get by.
 	</li>
 	<li>
+		<strong>Companies</strong>: they hire and let go, buy machines, and are owned by a few, by those
+		who work there, or by everyone.
+	</li>
+	<li>
 		<strong>A real economy</strong>: goods have to be produced, shared resources have to be built
 		and maintained, and money has prices attached.
 	</li>

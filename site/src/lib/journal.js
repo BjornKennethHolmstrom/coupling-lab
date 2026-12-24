@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.14',
+		kind: 'discovery',
+		title: {
+			en: 'Who is inside?',
+			sv: 'Vem är innanför?'
+		},
+		text: {
+			en: 'We gave the companies to those who work in them. It sounds like the fairest thing one can do, and in some ways it was: wealth was shared much more evenly, and when hard times came people worked a little less each instead of some losing their jobs. But the poorest had less than before. They had no job, and so no company. When everyone owned the companies together, the poorest gained as well, but then the jobs were as fragile in a slump as with a few owners. Each way of sharing draws a circle, and it is worth asking who stands outside it. Perhaps the two could be joined: companies that care for those who work there, and a share for everyone. We have not tried that yet.',
+			sv: 'Vi gav företagen till dem som arbetar i dem. Det låter som det rättvisaste man kan göra, och på flera sätt var det så: förmögenheterna blev mycket jämnare fördelade, och när svåra tider kom arbetade alla lite mindre i stället för att några förlorade jobbet. Men de fattigaste hade mindre än förut. De hade inget jobb, och därför inget företag. När alla ägde företagen tillsammans fick även de fattigaste det bättre, men då var jobben lika sköra i en svacka som med några få ägare. Varje sätt att dela drar en cirkel, och det är värt att fråga vem som står utanför. Kanske går de två att förena: företag som tar hand om dem som arbetar där, och en andel till alla. Det har vi inte prövat än.'
+		}
+	},
+	{
 		when: 'v0.13',
 		kind: 'discovery',
 		title: {

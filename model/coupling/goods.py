@@ -1,7 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
-from . import nature, ownership
+from . import companies, nature, ownership, shocks
 from .settings import NEED
 
 
@@ -25,11 +25,13 @@ def share_out(w):
     order = _materials_order(w)
     want_materials = float(order.sum())
     want_upkeep = 0.2 * w.auto_gain          # machines need looking after
-    want_investment = want_upkeep + want_materials + w.services_wanted
 
     # what is produced
-    private = float((w.wage * w.hours).sum()) * (1 + w.auto_level) * w.auto_hours
+    private = (float((w.wage * w.hours).sum()) * (1 + w.auto_level) * w.auto_hours
+               * companies.make_more(w))
     output = (private + w.jg_essentials) / w.goods_cost
+    want_machines = companies.plan(w, output)
+    want_investment = want_upkeep + want_materials + w.services_wanted + want_machines
     most_essentials = (1.0 * private + w.jg_essentials) / w.goods_cost
     if w.supply_months > 0:
         most_essentials = min(most_essentials, (1 - s.supply_cut) * w.normal_essentials
@@ -70,6 +72,8 @@ def share_out(w):
     w.essentials_met_before = w.essentials_met
     w.essentials, w.essentials_met = essentials, met
     w.output, w.demand = output, wanted + want_investment + extras_wanted
+    companies.after_sales(w, investment * want_machines / max(want_investment, 1e-9),
+                          essentials + investment + extras)
     # employers do not hire for goods that nature cannot give
     w.nature_gap = (could_make - output) / max(could_make, 1e-9)
     w.goods_error = max(w.goods_error, essentials + investment + extras - output,
@@ -82,11 +86,12 @@ def _extra_spending(w):
     """Money spent beyond basic needs: from this month's surplus, profits and large savings."""
     s = w.s
     slump = w.slump_months > 0
-    save_rate = np.minimum(0.9, w.saves + s.slump_saving) if slump else w.saves
+    worry = shocks.worry(w)
+    save_rate = np.minimum(0.9, w.saves + s.slump_saving * worry) if slump else w.saves
     from_profits = np.maximum(0, w.profits) * (1 - s.owner_saving)
     spending = (np.maximum(0, (w.income - w.profits) - w.need_cost) * (1 - save_rate)
                 + from_profits)
-    share = s.wealth_spend * (0.5 if slump else 1.0)
+    share = s.wealth_spend * (1 - 0.5 * worry)
     keeps = np.maximum(s.wealth_buffer * w.need_cost, ownership.saving_for(w))
     from_wealth = share * np.maximum(0, w.savings - keeps)
     w.savings -= from_wealth

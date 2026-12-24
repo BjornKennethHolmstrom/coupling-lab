@@ -1,7 +1,7 @@
 """Money: wages, taxes, support, household budgets, prices and public debt."""
 import numpy as np
 
-from . import changeover, childhood, government, hearts, leaves, ownership
+from . import changeover, childhood, companies, government, hearts, leaves, ownership
 from . import people as p
 from .settings import NEED
 
@@ -70,7 +70,12 @@ def pay_people(w):
         dividend[:] = w.auto_gain / n
     payout = s.firm_payout * max(0.0, w.firm_cash)
     w.firm_cash -= payout
-    if payout > 0:
+    if s.companies:
+        profits, shared = companies.share_profits(w, payout)
+        w.profits, dividend = w.profits + profits, dividend + shared
+        w.shared_profit = float(shared.sum())
+        w.tax_income += w.profit_tax
+    elif payout > 0:
         w.profits = w.profits + w.owner * (payout / w.owner.sum())
     w.other_income = w.profits + dividend
 
@@ -149,7 +154,7 @@ def balance_books(w):
     saved = float(w.savings.sum()) - w.savings_before
     spent = float(w.income.sum()) - saved + w.new_loans
     firms = (spent + w.materials_cost - w.private_wages - float(w.profits.sum())
-             - w.charge_paid - w.home_paid)
+             - w.charge_paid - w.home_paid - w.shared_profit - w.profit_tax)
     w.firm_cash += spent + w.materials_cost - w.private_wages - w.charge_paid - w.home_paid
     w.deficit = (w.support_cost + w.jg_cost + w.hearts_money_cost - w.tax_income
                  + w.materials_cost + w.interest_cost + w.nature_cost - w.charge_paid
@@ -169,13 +174,17 @@ def update_prices(w):
     s = w.s
     w.excess_demand = w.demand / max(w.output, 1e-9) - 1
     habit = (1 - s.expect_anchor) * w.expected_inflation + s.expect_anchor * s.inflation_target
-    inflation = (habit + s.price_demand * float(np.clip(w.excess_demand, -0.3, 0.3))
+    push = s.price_demand * float(np.clip(w.excess_demand, -0.3, 0.3))
+    if s.sticky and push < 0:                # prices rise more easily than they fall
+        push *= s.price_down
+    inflation = (habit + push
                  + s.price_shortage * (1 - w.essentials_met_before))
     w.inflation = float(np.clip(inflation, -s.price_floor, s.price_ceiling))
     w.expected_inflation = ((1 - s.expect_speed) * w.expected_inflation
                             + s.expect_speed * w.inflation)
     w.price *= 1 + w.inflation
-    w.wage_level *= (1 + (1 - s.wage_lag) * w.inflation + s.wage_lag * w.expected_inflation)
+    raises = 1 + (1 - s.wage_lag) * w.inflation + s.wage_lag * w.expected_inflation
+    w.wage_level *= max(1.0, raises) if s.sticky else raises             # pay is hardly ever cut
 
 
 def update_tax(w):
@@ -203,6 +212,6 @@ def update_tax(w):
             more -= (before - w.support_level) * share
         w.tax += more
     elif rule == "functional":               # cool the economy when it overheats, and vice versa
-        w.tax += (s.rule_demand * float(np.clip(w.known_economy[0], -0.3, 0.3))
-                  + s.rule_inflation * (w.known_economy[1] - s.inflation_target))
+        w.tax += s.tax_steps * (s.rule_demand * float(np.clip(w.known_economy[0], -0.3, 0.3))
+                                + s.rule_inflation * (w.known_economy[1] - s.inflation_target))
     w.tax = float(np.clip(w.tax, 0.0, max(s.tax_max, s.tax)))

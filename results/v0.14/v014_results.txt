@@ -1,0 +1,178 @@
+Coupling model v0.14: slumps that cost jobs, and who owns the companies
+24 combinations of numbers with homes, companies and slumps as in Sweden; 2000 people.
+Simulated. Medians, with the middle 90% in brackets.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 2e-15, goods used beyond goods made 2e-12,
+  money that came from nowhere 2e-11
+
+THE SWEDISH-LIKE SOCIETY, by budget
+  own their home             57.2 (53.1 to 67.9)   Sweden: 59.0
+  enforced debts                5.4 (4.1 to 6.1)   Sweden: 5.3
+  tenants pay                23.3 (20.8 to 24.5)   Sweden: 27.0
+  owners pay                 11.2 (10.3 to 12.4)   Sweden: 19.0
+  inflation                     2.7 (2.5 to 3.1)   Sweden: 2.0
+  dear loans                    2.5 (1.9 to 2.9)   Sweden: 0.0
+  richest tenth              46.1 (41.9 to 49.5)   Sweden: 57.0
+  pay                        70.3 (67.6 to 72.4)   Sweden: 70.6
+  machines                   20.4 (15.9 to 24.1)   Sweden: 25.0
+  slump: sales               -6.2 (-8.6 to -3.9)   Sweden: -5.0
+  slump: in work             -1.6 (-2.9 to -1.3)   Sweden: -2.1
+  slump: jobs per sale       27.4 (22.8 to 36.7)   Sweden: 42.0
+  slump: 6-8 years later     -1.0 (-1.4 to -0.5)   Sweden: 0.0
+  no wealth                     3.4 (3.2 to 4.2)   Sweden: 16.0   (not used to choose)
+  worth of companies       105.0 (51.3 to 164.9)   Sweden: nan   (not used to choose)
+
+A SLUMP LIKE 2009, compared with a twin that was spared
+                                                     sales, worst year     in work, worst year        work lost, 5 years              ... 10 years      secure, worst year         enforced, worst         public debt, most
+  Swedish-like, by resources                       -4.5 (-8.2 to -2.7)     -1.7 (-4.6 to -0.7)       +2.5 (-0.7 to +6.9)      +5.9 (-1.7 to +19.4)     -0.3 (-0.6 to -0.1)     +0.4 (+0.1 to +1.4)    +0.02 (+0.01 to +0.03)
+  Swedish-like, by budget                          -5.2 (-7.1 to -3.4)     -1.6 (-3.9 to -0.8)      +3.1 (+1.4 to +11.0)      +7.1 (+3.0 to +16.3)     -0.2 (-0.5 to -0.1)     +0.4 (+0.3 to +0.9)    +0.01 (+0.01 to +0.04)
+  Swedish-like, by budget, with cuts               -5.3 (-7.2 to -3.4)     -1.7 (-3.9 to -0.7)      +3.0 (+1.6 to +10.7)      +7.5 (+2.9 to +14.0)     -0.4 (-0.9 to -0.2)     +0.6 (+0.2 to +1.4)    +0.01 (+0.01 to +0.04)
+  Swedish-like, by resources, at once              -3.1 (-5.0 to -2.5)     -0.8 (-2.4 to -0.3)       +1.5 (+0.4 to +4.5)       +2.7 (-0.1 to +6.9)     -0.1 (-0.3 to -0.1)     +0.3 (+0.0 to +0.6)    +0.01 (+0.01 to +0.02)
+  Swedish-like, by resources, calmly               -4.5 (-6.7 to -2.7)     -1.4 (-5.1 to -0.7)       +3.2 (+1.3 to +7.1)      +4.2 (+0.8 to +11.5)     -0.2 (-0.6 to -0.1)     +0.3 (+0.1 to +1.1)    +0.01 (+0.00 to +0.03)
+  hardly any safety net, by resources              -4.1 (-8.0 to -2.6)     -1.1 (-4.5 to -0.3)      +1.5 (+0.3 to +14.5)      +3.4 (-0.2 to +23.3)     -0.5 (-1.6 to -0.1)     +0.6 (+0.1 to +2.0)    +0.02 (+0.00 to +0.04)
+  hardly any safety net, by budget                 -6.3 (-8.1 to -3.4)     -1.6 (-4.2 to -0.6)      +3.5 (+0.7 to +14.8)      +7.1 (+1.7 to +17.4)     -0.5 (-1.8 to -0.3)     +0.7 (+0.2 to +2.3)    +0.02 (+0.01 to +0.03)
+  hardly any safety net, by budget, with cuts      -6.3 (-8.1 to -3.5)     -1.5 (-4.1 to -0.7)      +3.3 (+0.6 to +14.9)      +6.8 (+2.1 to +21.2)     -0.8 (-2.0 to -0.3)     +0.8 (+0.3 to +2.1)    +0.02 (+0.01 to +0.03)
+  hardly any safety net, by resources, at once     -3.3 (-7.1 to -2.2)     -0.5 (-4.1 to -0.3)      +1.2 (+0.4 to +15.0)      +1.9 (-0.4 to +21.2)     -0.3 (-1.5 to +0.0)     +0.4 (-0.0 to +1.9)    +0.02 (+0.00 to +0.02)
+  hardly any safety net, by resources, calmly      -4.1 (-8.5 to -2.0)     -0.9 (-4.2 to -0.3)      +2.6 (+0.5 to +13.1)      +3.1 (-2.3 to +16.6)     -0.3 (-1.6 to -0.1)     +0.4 (+0.1 to +1.9)    +0.02 (-0.00 to +0.03)
+  job guarantee, by budget                         -4.5 (-6.1 to -3.0)     -0.3 (-0.8 to -0.2)       +0.6 (-0.3 to +2.2)       +1.0 (-0.1 to +2.9)     -0.1 (-0.4 to -0.0)     +0.3 (+0.1 to +0.5)    +0.01 (+0.00 to +0.03)
+  job guarantee, by resources                      -4.9 (-9.3 to -2.7)     -0.5 (-0.8 to -0.2)       +0.6 (+0.0 to +1.5)       +1.0 (-0.3 to +3.5)     -0.1 (-0.6 to -0.0)     +0.3 (+0.0 to +1.0)    +0.02 (+0.01 to +0.04)
+  shorter hours, by budget                        -5.6 (-10.5 to -3.4)     -0.5 (-2.0 to -0.3)       +0.8 (+0.4 to +5.2)       +2.0 (+0.4 to +9.2)     -0.2 (-0.3 to -0.0)     +0.3 (+0.1 to +0.6)    +0.01 (+0.00 to +0.03)
+  shorter hours, by resources                      -4.5 (-8.5 to -2.8)     -0.5 (-2.1 to -0.3)       +1.0 (+0.2 to +3.7)       +1.7 (-0.6 to +8.1)     -0.1 (-0.6 to -0.1)     +0.3 (+0.0 to +1.2)    +0.02 (+0.01 to +0.04)
+  owned by workers, by budget                      -6.5 (-8.2 to -3.2)     -0.6 (-1.0 to -0.2)       +1.0 (-0.0 to +2.7)       +2.2 (+0.2 to +4.6)     -0.2 (-0.4 to -0.1)     +0.3 (+0.2 to +0.6)    +0.01 (-0.00 to +0.02)
+  owned by workers, by resources                  -5.4 (-14.5 to -2.7)     -0.5 (-1.5 to -0.2)       +0.4 (-0.7 to +1.8)       +1.6 (-1.5 to +3.2)     -0.2 (-0.7 to -0.0)     +0.5 (+0.0 to +1.4)    +0.02 (+0.01 to +0.07)
+  owned by all, by budget                          -5.7 (-7.3 to -3.4)     -1.9 (-3.6 to -0.9)       +4.8 (+1.2 to +9.4)      +9.8 (+3.0 to +23.4)     -0.3 (-0.5 to -0.1)     +0.6 (+0.1 to +1.1)    +0.02 (+0.00 to +0.03)
+  owned by all, by resources                       -3.9 (-9.5 to -2.9)     -1.5 (-5.2 to -0.6)       +1.4 (-4.3 to +5.1)     +3.1 (-12.7 to +21.6)     -0.3 (-1.3 to -0.0)     +0.4 (+0.0 to +2.6)    +0.02 (+0.01 to +0.04)
+  full basic income, by budget                     -2.7 (-6.8 to -0.4)     -0.6 (-2.5 to -0.1)       +1.0 (-0.6 to +5.7)      +1.4 (-0.5 to +10.0)     -0.0 (-1.3 to +0.0)     +0.1 (+0.0 to +0.8)    +0.01 (+0.00 to +0.09)
+  full basic income, by resources                  -2.2 (-6.0 to -0.7)     -0.6 (-2.4 to -0.1)       +0.6 (-2.5 to +1.8)       +1.3 (-4.9 to +4.4)     -0.1 (-0.4 to +0.0)     +0.1 (+0.0 to +0.8)    +0.01 (-0.00 to +0.03)
+  Differences in work lost over five and ten years (minus = less is lost), and in how many combinations it is less
+   5 Swedish-like, by resources                   than Swedish-like, by budget                -0.6 (-6.0 to +1.4) (19 of 24), -21%; hours -0.8 (-4.9 to +0.9)
+   5 Swedish-like, by resources, at once          than Swedish-like, by resources             -0.6 (-2.0 to +1.4) (18 of 24), -38%; hours -0.6 (-1.6 to +1.7)
+   5 Swedish-like, by resources, at once          than Swedish-like, by budget                -1.4 (-5.5 to +0.6) (22 of 24), -51%; hours -1.5 (-4.5 to +0.2)
+   5 Swedish-like, by resources, calmly           than Swedish-like, by resources             +0.5 (-1.3 to +3.1) (6 of 24), +28%; hours +0.5 (-1.9 to +3.1)
+   5 Swedish-like, by resources, calmly           than Swedish-like, by budget                -0.1 (-2.9 to +1.7) (15 of 24), +1%; hours -0.1 (-3.4 to +1.1)
+   5 Swedish-like, by budget, with cuts           than Swedish-like, by budget                +0.0 (-0.9 to +1.0) (12 of 24), -5%; hours +0.0 (-0.7 to +1.2)
+   5 hardly any safety net, by resources          than hardly any safety net, by budget       -1.9 (-5.5 to +2.5) (18 of 24), -57%; hours -1.5 (-3.7 to +2.0)
+   5 hardly any safety net, by budget             than Swedish-like, by budget                +0.3 (-2.4 to +4.6) (9 of 24), +13%; hours -0.2 (-1.9 to +3.7)
+   5 job guarantee, by budget                     than Swedish-like, by budget                -2.5 (-8.9 to -0.7) (23 of 24), -82%; hours -2.0 (-7.9 to -0.2)
+   5 shorter hours, by budget                     than Swedish-like, by budget                -2.4 (-5.8 to -0.9) (23 of 24), -74%; hours -1.6 (-3.0 to -0.4)
+   5 owned by workers, by budget                  than Swedish-like, by budget                -2.1 (-8.4 to -0.6) (23 of 24), -68%; hours -1.5 (-3.5 to +0.1)
+   5 owned by all, by budget                      than Swedish-like, by budget                +0.8 (-1.4 to +4.5) (8 of 24), +53%; hours +0.6 (-0.9 to +3.3)
+   5 full basic income, by budget                 than Swedish-like, by budget                -2.6 (-6.5 to +1.0) (20 of 24), -68%; hours -2.2 (-5.0 to +1.1)
+  10 Swedish-like, by resources                   than Swedish-like, by budget              -0.8 (-12.5 to +12.3) (13 of 24), -17%; hours -0.5 (-10.4 to +9.4)
+  10 Swedish-like, by resources, at once          than Swedish-like, by resources            -2.6 (-12.5 to +1.8) (21 of 24), -55%; hours -1.8 (-9.8 to +2.2)
+  10 Swedish-like, by resources, at once          than Swedish-like, by budget               -3.9 (-14.4 to +2.2) (21 of 24), -62%; hours -4.0 (-11.3 to +3.2)
+  10 Swedish-like, by resources, calmly           than Swedish-like, by resources            -1.7 (-14.4 to +3.1) (17 of 24), -29%; hours -1.6 (-10.5 to +2.6)
+  10 Swedish-like, by resources, calmly           than Swedish-like, by budget                -3.2 (-8.9 to +5.2) (18 of 24), -41%; hours -2.8 (-8.6 to +7.1)
+  10 Swedish-like, by budget, with cuts           than Swedish-like, by budget                -0.1 (-2.5 to +2.2) (12 of 24), +6%; hours +0.1 (-1.8 to +2.2)
+  10 hardly any safety net, by resources          than hardly any safety net, by budget       -2.5 (-8.6 to +7.0) (14 of 24), -52%; hours -2.1 (-7.4 to +7.1)
+  10 hardly any safety net, by budget             than Swedish-like, by budget                +0.3 (-9.2 to +5.6) (12 of 24), -0%; hours +0.4 (-8.3 to +5.2)
+  10 job guarantee, by budget                     than Swedish-like, by budget               -6.4 (-16.3 to -1.6) (24 of 24), -85%; hours -4.6 (-13.4 to -0.3)
+  10 shorter hours, by budget                     than Swedish-like, by budget               -4.8 (-12.9 to -2.3) (23 of 24), -72%; hours -4.0 (-8.6 to +2.3)
+  10 owned by workers, by budget                  than Swedish-like, by budget               -5.6 (-12.5 to -1.2) (23 of 24), -68%; hours -2.5 (-8.2 to +1.0)
+  10 owned by all, by budget                      than Swedish-like, by budget               +1.2 (-3.0 to +12.0) (7 of 24), +39%; hours +2.2 (-1.9 to +11.3)
+  10 full basic income, by budget                 than Swedish-like, by budget               -5.3 (-14.3 to +2.4) (20 of 24), -80%; hours -3.7 (-12.8 to +2.5)
+
+A SLUMP DEEP, compared with a twin that was spared
+                                                     sales, worst year     in work, worst year        work lost, 5 years              ... 10 years      secure, worst year         enforced, worst         public debt, most
+  Swedish-like, by resources                     -12.7 (-17.7 to -8.1)    -5.1 (-12.6 to -3.3)     +14.6 (+8.6 to +27.2)     +24.5 (+9.9 to +42.8)     -0.5 (-1.1 to -0.3)     +1.2 (+0.7 to +2.3)    +0.05 (+0.02 to +0.05)
+  Swedish-like, by budget                        -15.1 (-20.8 to -9.9)    -7.0 (-11.8 to -3.6)     +17.0 (+9.0 to +37.2)    +25.2 (+12.6 to +51.2)     -0.6 (-1.2 to -0.4)     +1.3 (+0.7 to +2.4)    +0.03 (+0.01 to +0.05)
+  Swedish-like, by budget, with cuts             -15.2 (-21.1 to -9.8)    -7.2 (-11.7 to -3.6)     +17.5 (+8.9 to +38.0)    +25.5 (+11.2 to +50.4)     -0.8 (-1.6 to -0.4)     +1.5 (+0.9 to +3.0)    +0.03 (+0.01 to +0.05)
+  Swedish-like, by resources, at once            -11.3 (-15.0 to -7.1)    -4.4 (-11.3 to -2.6)     +12.6 (+7.5 to +25.9)     +18.2 (+8.0 to +33.5)     -0.4 (-0.7 to -0.2)     +0.7 (+0.4 to +1.6)    +0.03 (+0.01 to +0.05)
+  Swedish-like, by resources, calmly             -13.0 (-17.7 to -8.0)    -6.2 (-11.3 to -3.3)     +17.4 (+9.7 to +25.2)     +24.6 (+9.0 to +35.8)     -0.5 (-1.6 to -0.3)     +1.1 (+0.8 to +2.5)    +0.04 (+0.01 to +0.06)
+  hardly any safety net, by resources            -11.6 (-19.9 to -8.1)    -4.5 (-13.7 to -2.0)     +10.1 (+5.9 to +49.0)     +20.7 (+8.6 to +74.4)     -1.5 (-4.7 to -0.8)     +2.3 (+0.9 to +6.7)    +0.04 (-0.01 to +0.07)
+  hardly any safety net, by budget               -17.9 (-22.5 to -9.8)    -7.1 (-13.3 to -3.3)     +17.9 (+7.6 to +49.0)    +28.3 (+10.7 to +63.6)     -1.8 (-5.6 to -1.0)     +2.4 (+0.9 to +7.2)    +0.03 (+0.01 to +0.05)
+  hardly any safety net, by budget, with cuts   -17.8 (-23.2 to -10.4)    -7.0 (-13.5 to -3.4)     +18.9 (+7.7 to +49.7)    +28.9 (+11.1 to +72.7)     -2.2 (-7.0 to -1.0)     +2.4 (+0.9 to +7.6)    +0.03 (+0.01 to +0.05)
+  hardly any safety net, by resources, at once   -10.4 (-20.3 to -6.4)    -3.1 (-14.3 to -1.6)     +10.9 (+4.6 to +51.5)     +16.6 (+4.9 to +74.4)     -1.0 (-5.0 to -0.3)     +1.2 (+0.7 to +6.7)    +0.02 (-0.02 to +0.05)
+  hardly any safety net, by resources, calmly    -12.4 (-19.1 to -7.4)    -4.8 (-12.4 to -2.1)     +12.1 (+7.2 to +46.1)     +21.5 (+6.6 to +61.9)     -1.5 (-4.9 to -0.6)     +1.8 (+1.0 to +6.6)    +0.06 (+0.01 to +0.09)
+  job guarantee, by budget                       -12.6 (-18.1 to -8.8)     -1.1 (-1.9 to -0.7)       +3.3 (+1.7 to +5.8)       +5.0 (+2.8 to +6.9)     -0.3 (-0.5 to -0.1)     +0.7 (+0.5 to +1.2)    +0.03 (+0.01 to +0.05)
+  job guarantee, by resources                    -12.1 (-15.5 to -8.0)     -1.1 (-1.8 to -0.9)       +3.1 (+2.2 to +4.9)       +4.8 (+2.9 to +8.6)     -0.4 (-0.8 to -0.2)     +0.7 (+0.5 to +1.5)    +0.06 (+0.04 to +0.09)
+  shorter hours, by budget                      -17.1 (-28.0 to -10.0)     -2.0 (-6.1 to -1.2)      +5.4 (+2.7 to +20.0)      +7.0 (+3.6 to +24.1)     -0.3 (-0.5 to -0.2)     +0.6 (+0.4 to +1.0)    +0.02 (+0.00 to +0.04)
+  shorter hours, by resources                    -13.2 (-20.4 to -9.2)     -1.6 (-5.7 to -1.0)      +4.4 (+3.3 to +20.1)      +6.2 (+2.6 to +24.9)     -0.3 (-0.5 to -0.1)     +0.5 (+0.1 to +1.3)    +0.04 (+0.01 to +0.06)
+  owned by workers, by budget                   -19.0 (-23.2 to -10.4)     -1.9 (-3.6 to -0.8)       +4.6 (+2.3 to +9.9)      +7.3 (+2.6 to +12.8)     -0.3 (-0.5 to -0.1)     +0.6 (+0.2 to +1.0)    +0.01 (+0.01 to +0.03)
+  owned by workers, by resources                 -13.9 (-20.4 to -8.9)     -1.6 (-2.8 to -0.7)       +3.5 (+0.9 to +7.7)      +5.8 (+2.0 to +12.4)     -0.5 (-0.9 to -0.2)     +1.0 (+0.5 to +1.9)    +0.07 (+0.04 to +0.09)
+  owned by all, by budget                        -16.5 (-21.0 to -9.9)    -7.7 (-11.6 to -3.8)     +19.3 (+9.0 to +34.7)    +26.6 (+13.8 to +63.9)     -0.6 (-0.9 to -0.3)     +1.1 (+0.3 to +2.2)    +0.03 (+0.01 to +0.06)
+  owned by all, by resources                     -12.8 (-16.8 to -8.9)     -6.0 (-8.5 to -3.5)     +12.2 (+8.4 to +17.8)     +20.0 (+8.2 to +43.7)     -0.7 (-1.9 to -0.2)     +1.3 (+0.2 to +4.3)    +0.06 (+0.04 to +0.08)
+  full basic income, by budget                    -8.5 (-19.3 to -0.8)     -2.7 (-8.0 to -0.3)      +6.8 (-0.0 to +22.8)      +8.5 (-0.0 to +27.1)     -0.0 (-2.9 to +0.0)     +0.1 (+0.0 to +3.3)    +0.03 (+0.01 to +0.17)
+  full basic income, by resources                 -7.9 (-14.7 to -1.8)     -2.0 (-6.6 to -0.4)       +3.0 (-0.9 to +8.9)      +3.8 (-0.2 to +20.1)     -0.0 (-1.0 to +0.0)     +0.1 (-0.1 to +1.3)    +0.04 (-0.01 to +0.10)
+  Differences in work lost over five and ten years (minus = less is lost), and in how many combinations it is less
+   5 Swedish-like, by resources                   than Swedish-like, by budget               -2.2 (-13.7 to +3.4) (18 of 24), -14%; hours -2.6 (-11.9 to +4.0)
+   5 Swedish-like, by resources, at once          than Swedish-like, by resources             -1.6 (-4.0 to +1.9) (21 of 24), -14%; hours -1.4 (-4.2 to +2.2)
+   5 Swedish-like, by resources, at once          than Swedish-like, by budget               -4.0 (-15.2 to +3.6) (21 of 24), -26%; hours -4.1 (-13.5 to +2.3)
+   5 Swedish-like, by resources, calmly           than Swedish-like, by resources             +2.2 (-3.5 to +5.4) (5 of 24), +19%; hours +1.9 (-2.9 to +4.6)
+   5 Swedish-like, by resources, calmly           than Swedish-like, by budget                -0.5 (-8.9 to +2.8) (13 of 24), +2%; hours -0.9 (-8.0 to +2.1)
+   5 Swedish-like, by budget, with cuts           than Swedish-like, by budget                -0.1 (-1.1 to +1.4) (13 of 24), +3%; hours +0.2 (-0.8 to +0.9)
+   5 hardly any safety net, by resources          than hardly any safety net, by budget      -6.0 (-13.3 to +4.8) (21 of 24), -44%; hours -5.3 (-10.9 to +4.9)
+   5 hardly any safety net, by budget             than Swedish-like, by budget               +1.2 (-6.2 to +12.8) (10 of 24), +5%; hours +0.8 (-6.0 to +11.5)
+   5 job guarantee, by budget                     than Swedish-like, by budget              -14.5 (-31.3 to -6.7) (24 of 24), -81%; hours -11.4 (-26.5 to -5.2)
+   5 shorter hours, by budget                     than Swedish-like, by budget              -12.1 (-22.8 to -6.4) (24 of 24), -68%; hours -5.4 (-9.3 to -0.4)
+   5 owned by workers, by budget                  than Swedish-like, by budget              -13.1 (-27.4 to -4.3) (24 of 24), -73%; hours -5.4 (-10.6 to -1.4)
+   5 owned by all, by budget                      than Swedish-like, by budget                +0.5 (-3.6 to +6.6) (9 of 24), +13%; hours +1.0 (-2.6 to +5.8)
+   5 full basic income, by budget                 than Swedish-like, by budget              -13.4 (-30.9 to +1.3) (22 of 24), -60%; hours -10.6 (-25.2 to +2.0)
+  10 Swedish-like, by resources                   than Swedish-like, by budget              -3.2 (-19.5 to +10.2) (17 of 24), -3%; hours -3.2 (-17.4 to +11.2)
+  10 Swedish-like, by resources, at once          than Swedish-like, by resources            -5.9 (-12.9 to +0.9) (22 of 24), -26%; hours -4.4 (-10.8 to +1.0)
+  10 Swedish-like, by resources, at once          than Swedish-like, by budget               -7.7 (-25.4 to +3.9) (22 of 24), -28%; hours -7.6 (-21.8 to +4.4)
+  10 Swedish-like, by resources, calmly           than Swedish-like, by resources            -1.7 (-11.2 to +3.3) (18 of 24), +0%; hours -1.6 (-10.1 to +2.8)
+  10 Swedish-like, by resources, calmly           than Swedish-like, by budget               -6.3 (-15.1 to +4.0) (20 of 24), -2%; hours -6.7 (-15.1 to +2.6)
+  10 Swedish-like, by budget, with cuts           than Swedish-like, by budget                +0.0 (-3.3 to +2.5) (12 of 24), +1%; hours -0.0 (-2.3 to +3.1)
+  10 hardly any safety net, by resources          than hardly any safety net, by budget     -7.9 (-15.9 to +12.7) (17 of 24), -27%; hours -6.9 (-14.9 to +18.5)
+  10 hardly any safety net, by budget             than Swedish-like, by budget              +4.7 (-16.5 to +12.1) (8 of 24), +12%; hours +2.7 (-15.1 to +10.6)
+  10 job guarantee, by budget                     than Swedish-like, by budget              -21.2 (-44.5 to -9.8) (24 of 24), -80%; hours -16.1 (-36.8 to -8.2)
+  10 shorter hours, by budget                     than Swedish-like, by budget              -17.5 (-36.6 to -8.9) (24 of 24), -72%; hours -9.3 (-17.4 to -3.8)
+  10 owned by workers, by budget                  than Swedish-like, by budget              -18.7 (-41.4 to -6.2) (24 of 24), -71%; hours -8.5 (-21.5 to -2.2)
+  10 owned by all, by budget                      than Swedish-like, by budget               +3.0 (-7.2 to +21.9) (6 of 24), +6%; hours +3.0 (-1.6 to +20.4)
+  10 full basic income, by budget                 than Swedish-like, by budget              -18.7 (-47.9 to +3.7) (22 of 24), -66%; hours -12.6 (-39.4 to +4.0)
+  work lost: years of work per 100 people; public debt in years of all that is made
+
+WHO OWNS THE COMPANIES? 100 years, by budget; the last 50 years
+                                 secure  tenants   unwell  in work     sold  poorest   middle  top 10%  nothing enforced      own      tax interest   prices   profit machines  falls apart
+  Swedish-like                     98.5     96.4      6.6       82     3.30     0.86     2.02       39        4      5.7       63        6      3.6      2.4     0.23     0.78       0 of 24
+  owned by workers                 97.9     95.0      7.2       84     3.14     0.76     1.96       24        4      6.9       64        8      4.1      2.5     0.17     0.76       0 of 24
+  owned by all                     99.0     97.7      5.7       82     3.32     0.94     2.06       23        2      3.3       66        7      3.6      2.4     0.19     0.77       0 of 24
+  job guarantee                    99.2     98.0      5.4       90     3.60     0.91     2.03       39        2      3.5       65        8      2.6      2.4     0.26     0.86       0 of 24
+  shorter hours                    98.5     96.3      6.4       84     3.01     0.85     2.03       38        3      5.5       71        6      4.5      2.5     0.23     0.69       0 of 24
+  full basic income                99.9    100.0      4.4       76     3.54     1.27     2.15       33        0      0.2       65       51      2.4      2.3     0.21     0.88      10 of 24
+  ... companies owned by all       99.9    100.0      4.4       76     3.55     1.38     2.31       20        0      0.0       67       51      2.7      2.4     0.22     0.85      11 of 24
+  hardly any safety net            81.1     65.0     27.0       65     2.60    -0.19     0.86       60       23     25.9       46        6      9.1      2.7     0.13     0.58       3 of 24
+  ... but owned by workers         75.9     59.3     32.4       60     2.57    -0.18     0.75       61       28     30.7       43        5      8.3      2.6     0.16     0.59      11 of 24
+  ... but owned by all             84.2     65.8     24.7       68     2.61    -0.05     0.92       40       21     23.0       52        6      6.8      2.6     0.16     0.70       1 of 24
+
+WHO OWNS THE COMPANIES? 100 years, by resources; the last 50 years
+                                 secure  tenants   unwell  in work     sold  poorest   middle  top 10%  nothing enforced      own      tax interest   prices   profit machines  falls apart
+  Swedish-like                     98.5     97.0      6.4       83     3.37     0.97     2.01       38        3      5.4       54        5      0.0      3.1     0.26     1.00       0 of 24
+  owned by workers                 97.6     95.2      7.5       83     3.24     0.83     1.97       25        4      7.5       57        8      0.0      4.1     0.15     1.00       1 of 24
+  owned by all                     98.7     97.2      6.2       81     3.31     0.93     1.86       24        3      4.4       59        7      0.0      4.0     0.16     1.00       1 of 24
+  job guarantee                    99.2     98.4      5.0       93     3.44     1.00     2.01       38        2      3.3       59        6      0.0      3.3     0.31     1.00       0 of 24
+  shorter hours                    98.5     97.1      6.2       84     3.38     0.98     2.02       38        3      5.3       55        5      0.0      3.2     0.26     1.00       0 of 24
+  full basic income                99.9    100.0      4.4       76     3.73     1.40     2.22       33        0      0.2       56       50      0.0      3.0     0.23     1.00      10 of 24
+  ... companies owned by all       99.9    100.0      4.4       76     3.77     1.40     2.28       21        0      0.0       64       51      0.0      3.0     0.20     1.00      11 of 24
+  hardly any safety net            79.7     69.7     29.5       65     2.73    -0.18     1.00       56       21     27.5       38        7      0.0      3.3     0.18     1.00       0 of 24
+  ... but owned by workers         75.8     61.2     32.6       62     2.66    -0.18     0.84       48       26     33.7       38       11      0.0      4.1     0.09     1.00       1 of 24
+  ... but owned by all             78.3     63.4     31.4       65     2.73    -0.07     0.92       46       23     30.6       43        9      0.0      3.8     0.10     1.00       1 of 24
+  poorest, middle: what the poorest fifth of tenants and tenants in the middle have left after housing, months of need;
+  richest tenth's share of all wealth; share with none; interest above the usual; yearly rise of prices;
+  profit per person a month, after tax. Only combinations where the society holds together
+
+CHANGE WITH OTHER OWNERS
+                                                                 secure           tenants secure                poor left            richest tenth                 enforced               dear loans                  in work
+  owned by workers, by budget                       -0.5 (-1.3 to -0.1)      -1.2 (-3.9 to -0.8)   -0.08 (-0.20 to -0.02)    -14.8 (-20.4 to -9.2)      +1.1 (+0.4 to +3.3)      +0.2 (-1.3 to +4.7)      +0.2 (-0.1 to +0.5)  24
+  owned by all, by budget                           +0.6 (+0.2 to +1.1)      +1.5 (+0.5 to +3.5)   +0.10 (-0.03 to +0.18)    -16.6 (-22.1 to -8.6)      -2.1 (-3.3 to -1.6)      -0.3 (-2.3 to +0.7)      +0.3 (-0.2 to +1.3)  24
+  job guarantee, by budget                          +0.7 (-4.1 to +1.0)      +1.6 (-6.1 to +2.8)   +0.07 (-0.15 to +0.18)      +0.5 (-1.2 to +1.9)      -2.0 (-3.3 to +6.7)      -0.7 (-6.7 to -0.0)     +9.8 (+7.8 to +10.9)  24
+  shorter hours, by budget                          +0.0 (-0.2 to +0.4)      +0.1 (-1.0 to +0.8)   +0.01 (-0.02 to +0.08)      -0.1 (-1.4 to +0.2)      -0.1 (-0.5 to +0.5)      +0.1 (-0.1 to +6.5)      +0.2 (+0.1 to +0.7)  24
+  ... companies owned by all, by budget             +0.0 (-0.0 to +0.1)      +0.0 (-0.0 to +0.2)   +0.09 (-0.19 to +0.14)    -11.1 (-14.8 to -5.1)      -0.2 (-0.9 to +0.1)      +0.3 (-0.3 to +4.3)      +0.1 (-6.5 to +0.8)  13
+  ... but owned by workers, by budget               -1.3 (-2.4 to +9.5)      -1.1 (-3.1 to -0.2)   +0.00 (-0.46 to +0.01)     -6.9 (-35.3 to +2.2)     +1.4 (-13.0 to +2.6)      +0.0 (-0.8 to +9.0)      -0.6 (-1.2 to +6.2)  13
+  ... but owned by all, by budget                   +2.7 (-1.1 to +7.1)      +3.3 (-2.6 to +5.2)   +0.13 (-0.03 to +0.21)   -21.4 (-27.6 to -11.4)      -3.4 (-9.5 to -0.4)      -2.8 (-5.3 to +5.6)      +1.9 (-1.3 to +3.3)  21
+  owned by workers, by resources                    -0.7 (-1.2 to -0.2)      -1.8 (-2.6 to -1.3)   -0.15 (-0.23 to -0.09)    -13.2 (-19.5 to -8.3)      +1.4 (+0.3 to +3.5)      +0.0 (+0.0 to +0.0)      +0.3 (-0.1 to +2.0)  23
+  owned by all, by resources                        +0.3 (-1.0 to +0.7)      +0.3 (-3.4 to +1.0)   +0.01 (-0.37 to +0.08)    -14.1 (-18.4 to -9.6)      -1.6 (-2.2 to +2.5)      +0.0 (+0.0 to +0.0)      +0.2 (-3.9 to +0.7)  23
+  job guarantee, by resources                       +0.7 (+0.6 to +1.0)      +1.4 (+1.0 to +1.9)   +0.02 (-0.07 to +0.06)      -0.4 (-1.2 to +0.3)      -2.0 (-2.9 to -1.2)      +0.0 (+0.0 to +0.0)     +9.8 (+9.1 to +10.9)  24
+  shorter hours, by resources                       +0.1 (-0.0 to +0.5)      +0.1 (-0.1 to +0.8)   +0.01 (-0.01 to +0.07)      -0.2 (-0.9 to +0.0)      -0.1 (-0.9 to +0.2)      +0.0 (+0.0 to +0.0)      +0.3 (+0.0 to +1.6)  24
+  ... companies owned by all, by resources          +0.0 (+0.0 to +0.0)      +0.0 (-0.0 to +0.1)   -0.04 (-0.18 to +0.01)    -11.2 (-15.7 to -7.5)      -0.2 (-0.3 to -0.1)      +0.0 (+0.0 to +0.0)      -0.1 (-7.2 to +0.1)  13
+  ... but owned by workers, by resources            -3.3 (-7.6 to -1.2)     -7.0 (-13.4 to -1.3)   +0.01 (-0.02 to +0.02)     -5.1 (-19.9 to +5.8)     +3.6 (+1.8 to +10.1)      +0.0 (+0.0 to +0.0)      -1.4 (-5.0 to +0.2)  23
+  ... but owned by all, by resources               -0.2 (-16.1 to +3.7)     -2.1 (-21.3 to +3.6)   +0.10 (+0.06 to +0.24)   -12.2 (-22.0 to +25.1)     -0.1 (-6.1 to +20.5)      +0.0 (+0.0 to +0.0)     +0.1 (-14.7 to +3.0)  23

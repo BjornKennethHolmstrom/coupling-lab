@@ -3,6 +3,50 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.14',
+		question: {
+			en: 'What saves jobs in a slump, and does it matter who owns the companies?',
+			sv: 'Vad räddar jobb i en svacka, och spelar det någon roll vem som äger företagen?'
+		},
+		finding: {
+			en: 'In the last version prices fell in a slump and nearly everyone kept their job. Real slumps are not like that. Now jobs disappear about as in Sweden in 2009, when people buy less. A state that looks to what people and machines can do, and not to its budget, saved about a fifth of the work that was lost in the first five years. To act half a year earlier saved about as much. But a promise to people did far more: a job guarantee saved four fifths, whichever rule the money followed. Sharing the work that was left saved nearly as many jobs. We also let the companies be owned by a few, by those who work there or by everyone. With a safety net like Sweden’s it hardly changed how many had secure basics, but it changed who was rich.',
+			sv: 'I förra versionen sjönk priserna i en svacka, och nästan alla behöll jobbet. Så är det inte i verkligheten. Nu försvinner jobb ungefär som i Sverige 2009, när människor köper mindre. En stat som ser till vad människor och maskiner kan göra, och inte till sin budget, räddade ungefär en femtedel av det arbete som gick förlorat de första fem åren. Att agera ett halvår tidigare räddade ungefär lika mycket. Men ett löfte till människor gjorde långt mer: en jobbgaranti räddade fyra femtedelar, vilken regel pengarna än följde. Att dela på det arbete som fanns kvar räddade nästan lika många jobb. Vi lät också företagen ägas av några få, av dem som arbetar där eller av alla. Med ett skyddsnät som liknar Sveriges ändrade det knappt hur många som hade grundbehoven tryggade, men det ändrade vem som var rik.'
+		},
+		details: {
+			en: [
+				'We wrote down ten predictions first. Two were right, four half right and four wrong.',
+				'In Sweden in 2009 the economy shrank by 5% and [2 people in a hundred lost their place in working life](https://www.ilo.org/publications/labour-market-measures-sweden-2008%E2%80%9313-crisis-and-beyond). In our slump “like 2009” sales fall by 5% and work by 1.6 people in a hundred. In our deep slump 7 in a hundred lose theirs.',
+				'Jobs disappear since pay hardly ever falls. In the Swedish crisis of the 1990s [only about 1% of workers had their pay cut](https://core.ac.uk/works/2640126).',
+				'Money limited by resources and not by a budget meant 21% less work lost over five years in the slump like 2009, and 14% less in the deep one. It was better in about three of four versions of our society. Over ten years we cannot say, as large and late tax changes can lead to a new, smaller slump.',
+				'If the state also saw at once how things were going, 51% less work was lost in the slump like 2009, and 26% less in the deep one.',
+				'With a job guarantee about 81% less work was lost. When the work was shared, about 70% fewer lost their jobs. They worked and earned less, but fewer hours were lost in all, as people went on buying.',
+				'If support was cut to balance the budget in the slump, about as many jobs were lost. But in the worst year one and a half times as many lost their secure basics.',
+				'The richest tenth had 39% of all private wealth when a few owned the companies, 24% when those who work there did, and 23% when everyone did. In Sweden it is 57%.',
+				'Debts that are collected by force fell from 5.7% to 3.3% of people when everyone owned the companies. When those who work there owned them they rose to 6.9%, as those without a job got no share.',
+				'With hardly any safety net, 81% had secure basics when a few owned the companies, 84% when everyone did and 76% when those who work there did. That was with a balanced budget. When resources set the limit, it was 80, 78 and 76%, so there nothing was gained by letting everyone own them.',
+				'In Italy, companies owned by those who work there have [pay that goes up and down more, and jobs that do so less](https://docs.iza.org/dp2188.pdf). We built that in, so it is no discovery. We also assume that companies work equally well whoever owns them. [Over a hundred studies](https://wol.iza.org/articles/does-employee-ownership-improve-performance/long) link ownership by employees to better results, but it is hard to show what causes what.',
+				'The question of modern monetary theory (MMT) has now had a fairer test, but not a full one. Our society still has no trade and no exchange rate, and its government always dares to raise taxes when it has to.'
+			],
+			sv: [
+				'Vi skrev först ner tio förutsägelser. Två var rätt, fyra halvt rätt och fyra fel.',
+				'I Sverige krympte ekonomin med 5 % år 2009, och [2 personer av hundra förlorade sin plats i arbetslivet](https://www.ilo.org/publications/labour-market-measures-sweden-2008%E2%80%9313-crisis-and-beyond). I vår svacka ”som 2009” sjunker försäljningen med 5 % och arbetet med 1,6 personer av hundra. I vår djupa svacka förlorar 7 av hundra sin plats.',
+				'Jobben försvinner eftersom löner nästan aldrig sjunker. I den svenska krisen på 1990-talet fick [bara omkring 1 % av de anställda sänkt lön](https://core.ac.uk/works/2640126).',
+				'När resurserna satte gränsen för pengarna, och inte en budget, gick 21 % mindre arbete förlorat under fem år i svackan som 2009, och 14 % mindre i den djupa. Det var bättre i ungefär tre av fyra varianter av vårt samhälle. Över tio år kan vi inte säga något säkert, eftersom stora och sena skatteändringar kan leda till en ny, mindre svacka.',
+				'Om staten dessutom genast såg hur det gick förlorades 51 % mindre arbete i svackan som 2009, och 26 % mindre i den djupa.',
+				'Med en jobbgaranti gick ungefär 81 % mindre arbete förlorat. När arbetet delades förlorade ungefär 70 % färre jobbet. De arbetade och tjänade mindre, men färre timmar gick förlorade totalt, eftersom människor fortsatte att handla.',
+				'Om stödet skars ner för att få balans i budgeten under svackan försvann ungefär lika många jobb. Men under det värsta året förlorade en och en halv gång så många tryggheten i grundbehoven.',
+				'Den rikaste tiondelen hade 39 % av alla privata förmögenheter när några få ägde företagen, 24 % när de som arbetar där gjorde det och 23 % när alla gjorde det. I Sverige är det 57 %.',
+				'Andelen med skulder som drivs in med tvång sjönk från 5,7 till 3,3 % när alla ägde företagen. När de som arbetar där ägde dem steg den till 6,9 %, eftersom de utan jobb inte fick någon del.',
+				'Med knappt något skyddsnät hade 81 % grundbehoven tryggade när några få ägde företagen, 84 % när alla gjorde det och 76 % när de som arbetar där gjorde det. Det var med en budget i balans. När resurserna satte gränsen var det 80, 78 och 76 %, så där vanns inget på att alla ägde dem.',
+				'I Italien har företag som ägs av dem som arbetar där [löner som svänger mer och jobb som svänger mindre](https://docs.iza.org/dp2188.pdf). Det byggde vi in, så det är ingen upptäckt. Vi antar också att företag fungerar lika bra vem som än äger dem. [Över hundra studier](https://wol.iza.org/articles/does-employee-ownership-improve-performance/long) kopplar anställdas ägande till bättre resultat, men det är svårt att visa vad som orsakar vad.',
+				'Frågan om modern monetär teori (MMT) har nu prövats mer rättvist, men inte fullt ut. Vårt samhälle har fortfarande ingen handel och ingen växelkurs, och regeringen vågar alltid höja skatten när det behövs.'
+			]
+		},
+		figure: 'v0.14/v014_slumps.png',
+		code: 'model/slumps.py',
+		results: 'results/v0.14/v014_results.txt'
+	},
+	{
 		version: 'v0.13',
 		question: {
 			en: 'Who owns the homes, who is in debt, and what limits public money?',

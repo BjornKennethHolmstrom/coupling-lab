@@ -7,6 +7,7 @@ People who run out of money can borrow, too. If they cannot pay back, what they 
 minimum is taken from them, until the debt is paid or written off."""
 import numpy as np
 
+from . import companies
 from .settings import NEED, RENT
 
 UPKEEP = 0.5                            # the part of the usual rent that is work and materials
@@ -297,6 +298,7 @@ def leave(w, leaves):
             pays = min(1.0, rich.sum() / (w.land_value * held.sum())) * w.land_value
             w.savings += held * pays - rich * (held.sum() * pays / rich.sum())
             w.lets = w.lets * ~leaves + held.sum() * rich / rich.sum()
+    companies.leave(w, leaves)
     debt = w.owed * leaves                   # debts are paid as far as the money goes
     pay = np.minimum(debt, w.savings)
     w.savings -= pay
@@ -308,7 +310,8 @@ def leave(w, leaves):
 
 
 def net_wealth(w):
-    return (w.savings + (w.owns_home + w.lets) * w.land_value - w.mortgage - w.owed) / w.price
+    return (w.savings + (w.owns_home + w.lets) * w.land_value + w.shares * companies.value(w)
+            - w.mortgage - w.owed) / w.price
 
 
 def kept(w, net):

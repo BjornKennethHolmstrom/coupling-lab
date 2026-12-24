@@ -35,6 +35,10 @@
 		för att klara sig.
 	</li>
 	<li>
+		<strong>Företag</strong>: de anställer och säger upp, köper maskiner och ägs av några få, av dem
+		som arbetar där eller av alla.
+	</li>
+	<li>
 		<strong>En verklig ekonomi</strong>: varor måste produceras, gemensamma resurser måste byggas
 		och underhållas, och pengar har priser.
 	</li>

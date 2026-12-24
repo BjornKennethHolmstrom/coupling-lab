@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from . import automation, care, changeover, childhood, commons, goods, government, hearts, \
-    homes, judging, leaves, money, nature, ownership, people, shocks, sickness, trust, wellbeing, \
-    work
+from . import automation, care, changeover, childhood, commons, companies, goods, government, \
+    hearts, homes, judging, leaves, money, nature, ownership, people, shocks, sickness, trust, \
+    wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -52,6 +52,7 @@ class World:
         work.start(self)
         shocks.start(self)
         childhood.start(self)
+        companies.start(self)
         ownership.start(self)
         self.rules = rules_for(s)
         # everyone starts in work, with a home and good health
@@ -112,6 +113,7 @@ class World:
         money.update_tax(self)
 
         homes.month(self)                   # rent, eviction, a new home, a better or worse one
+        companies.month(self)               # shares are bought and sold
         ownership.month(self)               # homes are bought and sold
         wellbeing.health(self)              # stress and recovery
         wellbeing.capacity(self)            # the energy to cope

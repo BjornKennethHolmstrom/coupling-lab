@@ -25,6 +25,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `care.py` | unpaid care for children, relatives and each other: who needs it, how much is public, and who does the rest |
 | `sickness.py` | falling ill while one has a job: staying at home, with or without pay |
 | `childhood.py` | growing up: what a hard childhood is, what it leaves behind, and who takes over from the old |
+| `companies.py` | machines, investment, profits and shares, who owns the companies, and sharing the work |
 | `ownership.py` | who owns the homes, who pays rent to whom, who is in debt, and what interest does |
 | `hearts.py` | a local currency for care: who gets it, who helps, and what that costs |
 | `judging.py` | who decides whether a plan of one's own counts, or whether one is ill enough; and what people on a path of their own give |
@@ -63,11 +64,12 @@ python3 telling_apart.py  # can a rough start be told from a real failure? (v0.1
 python3 real_reforms.py  # seventeen real reforms, their first years and their sources (v0.11.3)
 python3 growing_up.py  # does insecurity pass from parents to children? (v0.12)
 python3 owning.py  # who owns, who owes, and what limits public money? (v0.13)
+python3 slumps.py  # what helps in a slump, and who owns the companies? (v0.14)
 ```
 
 You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
-**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. `relief=0.5` lets volunteers cover half of what people lack. `generations=True` lets children grow up in the model and take over (follow it for at least a hundred years); use `growing_up.build` and `childhood_numbers.csv` for that. `owning.build` and `owning_numbers.csv` add homes that are owned or rented, and debts: try `rents="market"`, `land_tax=0.8` or `relief_chance=0.1`, and `purse="by resources"` or `"by budget"`. Any name from `settings.py` works, and a misspelled one gives an error.
+**Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. `relief=0.5` lets volunteers cover half of what people lack. `generations=True` lets children grow up in the model and take over (follow it for at least a hundred years); use `growing_up.build` and `childhood_numbers.csv` for that. `owning.build` and `owning_numbers.csv` add homes that are owned or rented, and debts: try `rents="market"`, `land_tax=0.8` or `relief_chance=0.1`, and `purse="by resources"` or `"by budget"`. `slumps.build` and `slumps_numbers.csv` add companies and slumps that cost jobs: try `company_owners="all"` or `"workers"`, or `short_work=0.5`. Any name from `settings.py` works, and a misspelled one gives an error.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 

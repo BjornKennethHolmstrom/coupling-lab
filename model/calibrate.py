@@ -176,9 +176,12 @@ GROWING = ["child_cost", "follows_parents", "childhood_pay", "childhood_health",
 OWNING = ["place_rent", "home_yield", "rent_follows", "usual_income", "mortgage_rate", "loan_rate",
           "credit_limit", "garnish", "down_payment", "rate_power",
           "would_own", "buy_rate", "stress_debt"]                          # owning.py
+COMPANIES = ["machines_add", "invest_share", "wear", "invest_swing", "invest_rate", "share_yield",
+             "share_spread", "share_turnover", "price_down",
+             "jobs_follow", "jobs_return", "workers_keep"]   # slumps.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING + OWNING] \
+            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING + OWNING + COMPANIES] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 
