@@ -8,7 +8,7 @@ When someone loses a job, does that stay a money problem, or does it spread into
 
 It is an evolving, openly documented inquiry, not a finished theory. The numbers come from invented parameters: they show how mechanisms behave, not how any real country works.
 
-Website: *(add the GitHub Pages link here once it is live)*
+Website: https://bjornkennethholmstrom.github.io/coupling-lab/
 
 ## What's here
 

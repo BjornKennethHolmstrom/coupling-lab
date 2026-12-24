@@ -110,6 +110,7 @@
 </figure>
 
 <p>
+	<a href={resolve('/try')}>Try it yourself: choose the rules for two societies →</a><br />
 	<a href={resolve('/explorations')}>See what we've found so far →</a><br />
 	<a href={resolve('/first-year')}>
 		The first hard year: questions for anyone who judges a reform →

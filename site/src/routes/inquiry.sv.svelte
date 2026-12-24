@@ -112,6 +112,7 @@
 </figure>
 
 <p>
+	<a href={resolve('/try')}>Prova själv: välj reglerna för två samhällen →</a><br />
 	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a><br />
 	<a href={resolve('/first-year')}>
 		Det första svåra året: frågor till den som bedömer en reform →

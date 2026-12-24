@@ -15,6 +15,7 @@ site/node_modules/
 site/.svelte-kit/
 site/build/
 site/static/figures/
+site/static/run/
 
 # misc
 .DS_Store

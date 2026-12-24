@@ -22,6 +22,7 @@
 				['/first-year', { en: 'The first hard year', sv: 'Det första svåra året' }]
 			]
 		],
+		['/try', { en: 'Try it yourself', sv: 'Prova själv' }],
 		['/atlas', { en: 'Atlas', sv: 'Atlas' }],
 		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
 		['/journal', { en: 'Research journal', sv: 'Forskningsjournal' }],
