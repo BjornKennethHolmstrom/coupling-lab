@@ -3,12 +3,20 @@
 	import { t } from '#lib/i18n.svelte.js';
 	import { journal, kinds } from '#lib/journal.js';
 	import Linked from '#lib/components/Linked.svelte';
+	import Overview from '#lib/components/Overview.svelte';
 
 	const badge = {
 		discovery: 'bg-emerald-50 text-emerald-800',
 		mistake: 'bg-amber-50 text-amber-800',
 		direction: 'bg-sky-50 text-sky-800'
 	};
+
+	// Some versions have two entries. Counted from the oldest, so that old links keep working.
+	const ids = journal.map((j, k) => {
+		const older = journal.slice(k + 1).filter((other) => other.when === j.when).length;
+		return older ? `${j.when}-${older + 1}` : j.when;
+	});
+	const items = journal.map((j, k) => ({ id: ids[k], tag: j.when, text: j.title }));
 </script>
 
 <h1>{t({ en: 'Research journal', sv: 'Forskningsjournal' })}</h1>
@@ -19,11 +27,16 @@
 	})}
 </p>
 
-{#each journal as j}
-	<article class="not-prose my-8">
+<Overview {items} />
+
+{#each journal as j, k (ids[k])}
+	<article id={ids[k]} class="not-prose my-8 scroll-mt-4">
 		<p class="text-xs text-stone-500">
 			{j.when}
 			<span class={`ml-2 rounded px-1.5 py-0.5 ${badge[j.kind]}`}>{t(kinds[j.kind])}</span>
+			<a class="ml-3 text-stone-500 normal-case hover:text-stone-900" href="#overview">
+				{t({ en: '↑ To the list', sv: '↑ Till listan' })}
+			</a>
 		</p>
 		<h2 class="mt-1 text-lg font-semibold text-stone-900">{t(j.title)}</h2>
 		<p class="mt-2 leading-relaxed text-stone-700"><Linked text={t(j.text)} /></p>

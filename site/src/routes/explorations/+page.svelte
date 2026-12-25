@@ -5,6 +5,9 @@
 	import { explorations } from '#lib/explorations.js';
 	import Deeper from '#lib/components/Deeper.svelte';
 	import Linked from '#lib/components/Linked.svelte';
+	import Overview from '#lib/components/Overview.svelte';
+
+	const items = explorations.map((e) => ({ id: e.version, tag: e.version, text: e.question }));
 </script>
 
 <h1>{t({ en: 'Explorations', sv: 'Utforskningar' })}</h1>
@@ -25,9 +28,16 @@
 	</a>.
 </p>
 
+<Overview {items} />
+
 {#each explorations as e}
 	<section id={e.version} class="not-prose my-12 scroll-mt-4 border-t border-stone-200 pt-8">
-		<p class="text-xs font-medium tracking-wide text-emerald-800 uppercase">{e.version}</p>
+		<p class="text-xs font-medium tracking-wide text-emerald-800 uppercase">
+			{e.version}
+			<a class="ml-3 text-stone-500 normal-case hover:text-stone-900" href="#overview">
+				{t({ en: '↑ To the list', sv: '↑ Till listan' })}
+			</a>
+		</p>
 		<h2 class="mt-1 text-xl font-semibold text-stone-900">{t(e.question)}</h2>
 		<p class="mt-3 leading-relaxed text-stone-700"><Linked text={t(e.finding)} /></p>
 
