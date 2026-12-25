@@ -18,6 +18,7 @@ def start(w):
     s, n = w.s, w.n
     r = w.random_owning = np.random.default_rng(290_000 + w.seed)
     w.owns_home = np.zeros(n, bool)
+    w.plot, w.plot_let = np.ones(n), 1.0     # what each one's place is worth, 1 = the average
     w.would_buy = r.random(n) < s.would_own  # the others prefer to rent, or never get the chance
     w.lets = np.zeros(n)                     # homes that each person owns and lets to others
     w.mortgage, w.owed = np.zeros(n), np.zeros(n)     # borrowed for the home, and for living
@@ -35,14 +36,19 @@ def start(w):
     w.rate_gap = w.rate_gap_long = 0.0       # how far interest is from the usual, now and lately
     w.saves = w.save_rate                    # share of any surplus that is saved this month
     w.total_before, w.money_error = None, 0.0
+    w.must_sell = np.zeros(n, bool)          # estates that have to be sold to pay the tax on them
+    w.estates_now = w.estates = 0.0          # what people leave above the limit, now and lately
+    w.estate_due = w.estate_paid = 0.0       # the tax on them, before and after it is counted
     if not s.ownership:
         return
     w.land_need = (1 - UPKEEP) * RENT
+    places(w)
     # at the start the better paid and the older own; it takes some decades to forget this
     place = np.argsort(np.argsort(w.wage * (0.5 + w.life / 552) * r.lognormal(0, 0.5, n))) / n
     w.owns_home = (place > 0.2) & w.would_buy
     w.land_value = value(w)
     w.mortgage = np.where(w.owns_home, 0.7 * w.land_value * np.clip(1 - w.life / 480, 0, 1), 0.0)
+    w.mortgage = w.mortgage * w.plot
     w.savings = w.savings + w.mortgage.sum() / n      # what was borrowed is somebody's money
     give_out(w, private_homes(w))
 
@@ -62,12 +68,25 @@ def give_out(w, homes):
     w.lets = homes * lot / lot.sum()
 
 
+def places(w):
+    """Those who earn more live in dearer places. A home changes with those who live in it."""
+    if w.s.home_follows > 0:
+        pay = np.where(w.apart, w.wage, (w.wage + w.wage[w.partner]) / 2)
+        likes = pay ** w.s.home_follows
+        w.plot = likes / likes.mean()
+        rents = ~w.owns_home
+        w.plot_let = float(w.plot[rents].mean()) if rents.any() else 1.0
+
+
 def value(w):
-    """What a place is worth: its yearly rent, after land tax, compared with what else one can
-    get for one's money. When interest has been high for some time, homes become cheaper."""
+    """What an average place is worth: its yearly rent, after land tax, compared with what else one
+    can get for one's money. When interest has been high for some time, homes become cheaper."""
     s = w.s
     wanted = max(0.01, s.home_yield + 0.5 * w.rate_gap_long)
-    return 12 * s.place_rent * w.rent_level * w.price * (1 - s.land_tax) / wanted
+    tax = s.land_tax
+    if s.land_tax_goal > tax:                # buyers know that it will rise
+        tax += (s.land_tax_goal - tax) * companies.soon(wanted, s.taxes_grow)
+    return 12 * s.place_rent * w.rent_level * w.price * (1 - tax) / wanted
 
 
 def rate(w, usual):
@@ -93,7 +112,7 @@ def saving_for(w):
     """Tenants who could own save for a first payment instead of spending."""
     if not w.s.ownership:
         return 0.0
-    goal = w.s.down_payment * w.land_value + 2 * w.price
+    goal = w.s.down_payment * w.land_value * w.plot + 2 * w.price
     return np.where(w.owns_home | w.enforced | ~w.would_buy, 0.0, goal)
 
 
@@ -103,11 +122,13 @@ def costs(w):
     if not s.ownership:
         return
     w.total_before = total(w)
+    w.estate_paid, w.estate_due = w.estate_due, 0.0
     if s.rents == "market" and np.isfinite(w.real_income):
         goal = np.clip(w.real_income / s.usual_income, 0.3, 4) ** s.rent_follows
         w.rent_level += (goal - w.rent_level) / 24        # it takes a couple of years
+    places(w)
     w.land_value = value(w)
-    land = s.place_rent * w.rent_level * w.price
+    land = s.place_rent * w.rent_level * w.price * w.plot
     rent = 0.0 if s.rents == "cost" else land
     set_interest(w)
     w.interest_due = w.mortgage * rate(w, s.mortgage_rate)
@@ -206,6 +227,8 @@ def month(w):
     s = w.s
     if not s.ownership:
         return
+    w.estates += (w.estates_now / w.price - w.estates) / 120
+    w.estates_now = 0.0
     forced_sales(w)
     buy(w)
     landlords_follow(w)
@@ -221,9 +244,9 @@ def sell(w, who):
     """Owners sell to those who have the most money. Those who still live there become tenants."""
     if not who.any():
         return
-    price = w.land_value
+    price = w.land_value * w.plot
     rich = np.where(who, 0.0, np.maximum(0, w.savings - 6 * w.price))
-    cost = price * who.sum()
+    cost = w.land_value * w.plot[who].sum()
     part = min(1.0, rich.sum() / cost) if cost > 0 else 0.0      # few buyers: a low price
     if part > 0:
         w.savings -= rich * (cost * part / rich.sum())
@@ -248,16 +271,17 @@ def buy(w):
     s = w.s
     if w.land_value <= 0:
         return
-    down = s.down_payment * w.land_value
-    interest = (w.land_value - down) * rate(w, s.mortgage_rate)
+    price = w.land_value * w.plot
+    down = s.down_payment * price
+    interest = (price - down) * rate(w, s.mortgage_rate)
     able = (w.would_buy & ~w.owns_home & ~w.homeless & ~w.enforced & (w.owed == 0) & w.employed
             & (w.savings > down + w.price) & (w.income > w.need_cost + 1.2 * interest))
     who = able & (w.random_owning.random(w.n) < s.buy_rate)
     if not who.any():
         return
-    paid = w.land_value * who.sum()
-    w.savings[who] -= down
-    w.mortgage[who] = w.land_value - down
+    paid = w.land_value * w.plot[who].sum()
+    w.savings[who] -= down[who]
+    w.mortgage[who] = (price - down)[who]
     w.owns_home[who] = True
     homes = w.lets.sum()                     # the landlords get the money, and own fewer homes
     public = public_part(w) if homes > 0 else 1.0
@@ -279,13 +303,15 @@ def leave(w, leaves):
     """At 66 the estate is settled: homes go to children who rent, or are sold; debts are paid."""
     if not w.s.ownership:
         return
+    due = estate_tax(w, leaves)
     if w.s.inheritance == "children":
-        for i in np.nonzero(leaves & w.owns_home)[0]:      # a child who rents takes over the home
+        keeps = leaves & ~w.must_sell
+        for i in np.nonzero(keeps & w.owns_home)[0]:       # a child who rents takes over the home
             heirs = np.nonzero((w.parents_place == i // 2) & ~leaves & ~w.owns_home)[0]
             if len(heirs):
                 w.owns_home[heirs[0]], w.mortgage[heirs[0]] = True, w.mortgage[i]
                 w.owns_home[i], w.mortgage[i] = False, 0.0
-        for i in np.nonzero(leaves & (w.lets > 0))[0]:
+        for i in np.nonzero(keeps & (w.lets > 0))[0]:
             heirs = np.nonzero((w.parents_place == i // 2) & ~leaves)[0]
             if len(heirs):
                 w.lets[heirs] += w.lets[i] / len(heirs)
@@ -295,7 +321,8 @@ def leave(w, leaves):
     if held.sum() > 0:
         rich = np.where(leaves, 0.0, np.maximum(0, w.savings - 6 * w.price))
         if rich.sum() > 0:
-            pays = min(1.0, rich.sum() / (w.land_value * held.sum())) * w.land_value
+            worth = w.land_value * w.plot_let
+            pays = min(1.0, rich.sum() / (worth * held.sum())) * worth
             w.savings += held * pays - rich * (held.sum() * pays / rich.sum())
             w.lets = w.lets * ~leaves + held.sum() * rich / rich.sum()
     companies.leave(w, leaves)
@@ -307,10 +334,36 @@ def leave(w, leaves):
     for old in (w.late, w.enforced_months, w.plan_left):
         old[leaves] = 0
     w.enforced[leaves] = False
+    paid = np.minimum(due, w.savings)        # the rest goes to the children, see childhood.py
+    if paid.any():
+        w.savings -= paid
+        w.debt -= paid.sum()
+        w.beside -= paid.sum()
+        w.estate_due += float(paid.sum())
+
+
+def estate_tax(w, leaves):
+    """What is due for those who leave. If the money is not enough, a child who takes over the
+    home can borrow on it. Otherwise everything is sold to pay the tax."""
+    s = w.s
+    above = np.maximum(0, net_wealth(w) - s.estate_free) * w.price * leaves
+    w.estates_now += above.sum()
+    due = s.estate_tax * above
+    short = np.maximum(0, due - w.savings)
+    for i in np.nonzero((short > 0) & w.owns_home)[0]:
+        takes_over = (w.parents_place == i // 2) & ~leaves & ~w.owns_home
+        room = (1 - s.down_payment) * w.land_value * w.plot[i] - w.mortgage[i]
+        if s.inheritance == "children" and takes_over.any() and short[i] <= room:
+            w.mortgage[i] += short[i]
+            w.savings[i] += short[i]
+            short[i] = 0.0
+    w.must_sell = short > 0
+    return due
 
 
 def net_wealth(w):
-    return (w.savings + (w.owns_home + w.lets) * w.land_value + w.shares * companies.value(w)
+    return (w.savings + (w.owns_home * w.plot + w.lets * w.plot_let) * w.land_value
+            + w.shares * companies.value(w)
             - w.mortgage - w.owed) / w.price
 
 

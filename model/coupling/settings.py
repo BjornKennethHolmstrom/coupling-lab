@@ -319,6 +319,7 @@ CHOICES = {
     "ownership": False,           # are homes owned by some and let to others, and do people borrow?
     "rents": "regulated",         # follow prices, or the "market", or let at "cost" for no gain
     "public_homes": 0.5,          # share of the homes to let that are public
+    "home_follows": 0.0,          # 0: all homes are worth alike; 1: as much more as the pay is more
     "land_tax": 0.0,              # share of what places earn that goes to everyone
     "land_to_all": 1.0,           # ... shared out alike, or kept by the state (0)
     "relief_chance": 0.002,       # chance per month of debt relief, for debts enforced for a year
@@ -330,6 +331,14 @@ CHOICES = {
     "all_part": 0.5,              # ... and the part that everyone owns (the rest: shares)
     "workers_say": "part",        # does owning half keep half as many jobs, or as many ("full")?
     "profit_tax": 0.3,            # tax on what companies pay out
+    "top_tax": 0.0,               # extra tax on the part of anybody's pay that is above ...
+    "top_from": 1.3,              # ... this many times the average full-time pay
+    "estate_tax": 0.0,            # tax on what people leave at 66, above ...
+    "estate_free": 12.0,          # ... this much (months of need)
+    "land_tax_goal": 0.0,         # if a tax is being raised year by year, everybody knows where it
+    "profit_tax_goal": 0.0,       # will end, so homes and shares become cheaper at once ...
+    "taxes_grow": 0.0,            # ... in this many years
+    "tax_scares": 0.0,            # how much less companies invest if profits are taxed 100% more
     "fund": "",                   # a fund takes over shares for all: "new" shares are given to it,
                                   # they are "bought" with public money, or come from "estates"
     "fund_goal": 0.5,             # ... until all together own this part of the companies

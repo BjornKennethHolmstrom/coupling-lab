@@ -3,6 +3,52 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.17',
+		question: {
+			en: 'Who should pay for the base?',
+			sv: 'Vem ska betala basen?'
+		},
+		finding: {
+			en: 'Last time a tax on work paid for the base income, and it was the same share for everyone. The poorest then paid for half of it themselves. Now we let others help: those with high pay, land, what people leave behind when they are gone, and the profits of companies. No single one of them was enough. What helped people with the lowest pay most was a milder tax on low pay and a higher one on the rest. They could then buy 8% more over the rest of their working lives, instead of 3%. The tax on land surprised us. We thought it would be the best one for the poorest, but it made them lose. Homes became about 40% cheaper the day the tax was decided, and four of ten among the poorest own their home. Those who rent were not hurt, and those who came later did a little better. What is best for the poorest today was not always best for those who come after them.',
+			sv: 'Förra gången betalade en skatt på arbete basinkomsten, och den var lika stor andel för alla. De fattigaste betalade då hälften av den själva. Nu låter vi andra hjälpa till: de med hög lön, marken, det människor lämnar efter sig och företagens vinster. Ingen av dem räckte ensam. Det som hjälpte människor med lägst lön mest var en mildare skatt på låg lön och en högre på resten. De kunde då köpa 8 % mer under resten av sitt arbetsliv, i stället för 3 %. Skatten på mark förvånade oss. Vi trodde att den skulle vara bäst för de fattigaste, men den fick dem att förlora. Hemmen blev ungefär 40 % billigare den dag skatten bestämdes, och fyra av tio bland de fattigaste äger sitt hem. De som hyr skadades inte, och de som kom senare fick det lite bättre. Det som är bäst för de fattigaste i dag var inte alltid bäst för dem som kommer efter dem.'
+		},
+		details: {
+			en: [
+				'We wrote down eighteen predictions first. Six were right, five half right and seven wrong. It is our worst result so far. Most of the mistakes came from believing that a land tax is good for the poorest.',
+				'The change is the same as last time: for 25 years a fund takes over half of the companies, and a base income grows to 60% of what basic needs cost. Gain or loss means everything a person buys until 66, or for 50 years, and what that person owns then.',
+				'When only work paid, the tax on it rose from 8% to 33%. With an extra tax on high pay it was 31%, with land 26%, with estates 29%, with a higher tax on profits 32%, and with all four 22%. In our model taxes only pay for support, not for schools or health care, so the levels cannot be compared with real ones.',
+				'Milder on low pay means 18% on all pay and another 35% on the part above half of the average. The poorest tenth then gained 5%, and the best-off tenth lost 19% instead of 15%. If estates were taxed as well, the lowest paid gained 11%.',
+				'With the land tax the poorest tenth lost 3%. In the poorest fifth, those who rent could buy as much as when work paid. Those who own their home could buy less, and what they owned was worth less. Home owners as a whole lost 14%, and people aged 50 to 61 lost 18%.',
+				'Something like this has been seen in reality. When land taxes changed in Danish municipalities in 2007, [house prices moved by about as much as all future taxes](https://doi.org/10.1111/1475-5890.12163). Whoever owns when it is decided pays, and not those who buy later. A later study of the same reform finds a smaller effect.',
+				'In our first run all homes had equally valuable land. Then the tax takes as much from a poor home owner as from a rich one, which is not how it is. So we let those who earn more live in dearer places, guided by [Statistics Sweden](https://www.scb.se/contentassets/bc1d1b15b0c0462e960a1f6bc88a4b90/he0106_2005i10_br_he70op0701.pdf). It made the land tax less bad for the poorest, but they still lost.',
+				'A home that becomes cheaper is still the same home. The loss is real for the one who wants to sell it or leave it to someone, but nothing has been destroyed. A land tax that only starts when a home gets a new owner, or help for owners with little to live on, could give another answer. We have not tried that yet.',
+				'Those who became adults after the change had begun did somewhat better when all four taxes paid, in 22 of 24 versions of the model. With the milder tax on low pay they did somewhat worse, in 23 of 24: people saved less, and companies had fewer machines.',
+				'More was made with the land tax: homes were cheaper, people borrowed less, interest fell and companies bought more machines. But when we let interest not matter for companies, that disappeared. So it rests on one of our guesses.',
+				'Taxing profits more did little, since the fund that everyone owns lost what the state gained.',
+				'Who paid made hardly any difference to security. Whoever paid, the poorest tenth were without secure basics about 4 months of 100, against 8 if nothing changes. With a job guarantee as well it was 3.',
+				'The weakest point is that people with high pay in our model hardly work less when they are taxed more. [In Sweden their earnings have been found to fall](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) by 1.3 to 1.6% when they keep 10% less. By our rough reckoning, about half of what the tax on high pay brings in would then be lost. And owners still cannot move their money abroad. That comes next.'
+			],
+			sv: [
+				'Vi skrev först ner arton förutsägelser. Sex var rätt, fem halvt rätt och sju fel. Det är vårt sämsta resultat hittills. De flesta misstagen kom av att vi trodde att en markskatt är bra för de fattigaste.',
+				'Förändringen är densamma som förra gången: under 25 år tar en fond över hälften av företagen, och en basinkomst växer till 60 % av vad grundbehoven kostar. Vinst eller förlust är allt en person köper fram till 66, eller under 50 år, och det personen äger då.',
+				'När bara arbete betalade steg skatten på det från 8 % till 33 %. Med en extra skatt på hög lön blev den 31 %, med mark 26 %, med arv 29 %, med högre skatt på vinster 32 % och med alla fyra 22 %. I vår modell betalar skatterna bara stöd, inte skola eller vård, så nivåerna kan inte jämföras med verklighetens.',
+				'Mildare på låg lön betyder 18 % på all lön och ytterligare 35 % på den del som är över hälften av genomsnittet. Då vann den fattigaste tiondelen 5 %, och den tiondel som har det bäst förlorade 19 % i stället för 15 %. Om arv också beskattades vann de lägst betalda 11 %.',
+				'Med markskatten förlorade den fattigaste tiondelen 3 %. I den fattigaste femtedelen kunde de som hyr köpa lika mycket som när arbete betalade. De som äger sitt hem kunde köpa mindre, och det de ägde var värt mindre. Alla som äger sitt hem förlorade tillsammans 14 %, och människor mellan 50 och 61 år förlorade 18 %.',
+				'Något liknande har setts i verkligheten. När markskatterna ändrades i danska kommuner 2007 [ändrades huspriserna ungefär lika mycket som alla framtida skatter](https://doi.org/10.1111/1475-5890.12163). Den som äger när det bestäms betalar, och inte de som köper senare. En senare studie av samma reform finner en mindre effekt.',
+				'I vår första körning var marken lika mycket värd under alla hem. Då tar skatten lika mycket från en fattig som äger sitt hem som från en rik, och så är det inte. Därför lät vi dem som tjänar mer bo på dyrare platser, med ledning av [Statistiska centralbyrån](https://www.scb.se/contentassets/bc1d1b15b0c0462e960a1f6bc88a4b90/he0106_2005i10_br_he70op0701.pdf). Det gjorde markskatten mindre dålig för de fattigaste, men de förlorade ändå.',
+				'Ett hem som blir billigare är fortfarande samma hem. Förlusten är verklig för den som vill sälja det eller lämna det till någon, men ingenting har förstörts. En markskatt som börjar först när ett hem får en ny ägare, eller hjälp till ägare som har lite att leva på, skulle kunna ge ett annat svar. Det har vi inte prövat än.',
+				'De som blev vuxna efter att förändringen hade börjat fick det något bättre när alla fyra skatterna betalade, i 22 av 24 varianter av modellen. Med den mildare skatten på låg lön fick de det något sämre, i 23 av 24: människor sparade mindre, och företagen hade färre maskiner.',
+				'Mer tillverkades med markskatten: hemmen var billigare, människor lånade mindre, räntan sjönk och företagen köpte fler maskiner. Men när vi lät räntan vara utan betydelse för företagen försvann det. Så det vilar på en av våra gissningar.',
+				'Att beskatta vinster mer gjorde liten skillnad, eftersom fonden som alla äger förlorade det staten vann.',
+				'Vem som betalade spelade knappt någon roll för tryggheten. Vem som än betalade var den fattigaste tiondelen utan trygga grundbehov ungefär 4 månader av 100, mot 8 om ingenting ändras. Med en jobbgaranti dessutom var det 3.',
+				'Den svagaste punkten är att människor med hög lön i vår modell knappt arbetar mindre när de beskattas mer. [I Sverige har man sett att deras inkomster sjunker](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) med 1,3 till 1,6 % när de får behålla 10 % mindre. Enligt vår grova beräkning skulle då ungefär hälften av det skatten på hög lön ger gå förlorat. Och ägarna kan fortfarande inte flytta sina pengar utomlands. Det kommer härnäst.'
+			]
+		},
+		figure: 'v0.17/v017_who_pays.png',
+		code: 'model/who_pays.py',
+		results: 'results/v0.17/v017_results.txt'
+	},
+	{
 		version: 'v0.16',
 		question: {
 			en: 'If we share a little more each year, who gains and who loses?',

@@ -66,7 +66,11 @@ def create(w):
 def income_at(w, hours):
     """What each person would have to live on if they worked these hours."""
     s = w.s
-    net = w.wage * w.auto_wages * w.wage_level * hours * (1 - w.tax)
+    pay = w.wage * w.auto_wages * w.wage_level * hours
+    net = pay * (1 - w.tax)
+    if s.top_tax > 0:
+        net = net - min(s.top_tax, max(0.0, 0.9 - w.tax)) * np.maximum(
+            0, pay - s.top_from * float(w.wage.mean()) * w.wage_level)
     if s.generations:                        # comes whatever one does
         net = net + s.child_benefit * w.kids * w.price_indexed
     net = ownership.kept(w, net)             # some of the pay goes to old debts

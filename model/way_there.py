@@ -88,9 +88,10 @@ def change(w, way, year):
     kind, years = way.pop("base", None), way.pop("years", GROWS)
     planned = way.pop("planned", True)
     way.pop("other_luck", None)
+    goal = way.pop("goal", BASE)
     part = 1.0 if years == 0 else min(1.0, (year + 1) / years)
     if kind:
-        way.update(guarantee=BASE * part, withdrawal=0.0, guarantee_first="assistance")
+        way.update(guarantee=goal * part, withdrawal=0.0, guarantee_first="assistance")
     if kind == "by need":
         way["guarantee_first"] = True
         if part >= 0.5:                              # half-way, nobody has to look for work

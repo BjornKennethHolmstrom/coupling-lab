@@ -25,7 +25,7 @@ def start(w):
     w.workers_own, w.all_own = {"workers": (1.0, 0.0), "all": (0.0, 1.0),
                                 "mixed": (s.workers_part, s.all_part)}.get(s.company_owners,
                                                                           (0.0, 0.0))
-    w.fund_bill = 0.0                        # what the fund has bought shares for this month
+    w.beside = 0.0                           # public money spent or taken in beside the budget
     if s.companies:
         likely = w.likes_shares * w.wage * (0.2 + w.life / 552)
         w.shares = likely / likely.sum()
@@ -62,7 +62,7 @@ def fund_grows(w):
         cost = value(w) * part / max(parts(w)[0], 1e-9)
         w.savings += cost * w.shares
         w.debt += cost
-        w.fund_bill = cost
+        w.beside += cost
     take_over(w, part)
 
 
@@ -83,6 +83,7 @@ def plan(w, output):
     mood = 1 + s.invest_swing * w.busy - s.invest_rate * w.rate_gap_long
     if still_to_take(w) > 0:                 # owners who are losing their companies hold back
         mood -= s.fund_scares
+    mood -= s.tax_scares * max(0.0, s.profit_tax - 0.3)
     w.investment_wanted = s.invest_share * w.usual_output * float(np.clip(mood, 0.2, 1.8))
     return w.investment_wanted
 
@@ -121,6 +122,12 @@ def share_profits(w, payout):
     return few * net * w.shares / w.shares.sum(), workers * net * work / work.sum() + w.for_all
 
 
+def soon(wanted, years):
+    """Something changes a little each year for some years, and then stays. How much does it count
+    today, compared with a change at once, for those who want a return of `wanted` a year?"""
+    return (1 - np.exp(-wanted * years)) / (wanted * years) if years > 0 else 1.0
+
+
 def value(w):
     """What all shares are worth: what they give a year, compared with what else one can get."""
     s = w.s
@@ -132,7 +139,10 @@ def value(w):
     left = still_to_take(w)
     if s.fund == "new" and left > 0:         # buyers know that each share will soon give less
         years = left * s.fund_years / (s.fund_goal + s.fund_workers)
-        gives *= 1 - left / few * (1 - np.exp(-wanted * years)) / (wanted * years)
+        gives *= 1 - left / few * soon(wanted, years)
+    if s.profit_tax_goal > s.profit_tax:     # ... or that the tax on profits will rise
+        gives *= 1 - ((s.profit_tax_goal - s.profit_tax) / (1 - s.profit_tax)
+                      * soon(wanted, s.taxes_grow))
     return gives / wanted
 
 
@@ -183,7 +193,7 @@ def leave(w, leaves):
         w.shares[leaves] *= 1 - gives
         w.shares /= w.shares.sum()
     if s.inheritance == "children":
-        for i in np.nonzero(leaves & (w.shares > 0))[0]:
+        for i in np.nonzero(leaves & (w.shares > 0) & ~w.must_sell)[0]:
             heirs = np.nonzero((w.parents_place == i // 2) & ~leaves)[0]
             if len(heirs):
                 w.shares[heirs] += w.shares[i] / len(heirs)

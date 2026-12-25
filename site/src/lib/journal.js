@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.17',
+		kind: 'mistake',
+		title: {
+			en: 'The poor who owned a home',
+			sv: 'De fattiga som ägde sitt hem'
+		},
+		text: {
+			en: 'Nobody made the land. So let what it earns belong to everyone, and let it pay for a floor. I have always found that thought beautiful, and I was sure that it would be good for the poorest. In our model they lost. I did not like that, so I looked for the error. I found one, corrected it, and they still lost. Four of ten among the poorest owned the home they lived in, and it became much cheaper the day the tax was decided. I had thought of the poor as people who rent. Those who had nothing were not hurt, and those who came later did a little better. So the thought may still be right, but the way there goes through somebody’s kitchen. And there is something else I want to remember: I looked harder for errors because the answer went against me. I should look just as hard when it agrees with me.',
+			sv: 'Ingen har tillverkat marken. Låt då det den ger tillhöra alla, och låt det betala för ett golv. Den tanken har jag alltid tyckt är vacker, och jag var säker på att den skulle vara bra för de fattigaste. I vår modell förlorade de. Det tyckte jag inte om, så jag letade efter felet. Jag hittade ett, rättade det, och de förlorade ändå. Fyra av tio bland de fattigaste ägde hemmet de bodde i, och det blev mycket billigare den dag skatten bestämdes. Jag hade tänkt på de fattiga som människor som hyr. De som inget hade skadades inte, och de som kom senare fick det lite bättre. Så tanken kan fortfarande vara rätt, men vägen dit går genom någons kök. Och en sak till vill jag komma ihåg: jag letade noggrannare efter fel för att svaret gick mig emot. Jag borde leta lika noga när det håller med mig.'
+		}
+	},
+	{
 		when: 'v0.16',
 		kind: 'discovery',
 		title: {

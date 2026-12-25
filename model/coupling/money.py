@@ -59,6 +59,10 @@ def pay_people(w):
     pay = pay + jg_pay
     w.tax_income = w.tax * pay.sum()
     w.earnings = pay * (1 - w.tax)
+    if s.top_tax > 0:                        # higher pay is taxed more
+        extra = top_tax(w, pay)
+        w.tax_income += extra.sum()
+        w.earnings = w.earnings - extra
 
     # owners (the best-paid tenth) receive the gains of automation, if they own them,
     # and half of any cash that firms hold
@@ -132,6 +136,15 @@ def pay_people(w):
     ownership.pay_debts(w)
 
 
+def high_pay(w, pay):
+    """The part of each person's pay that is above the limit for high pay."""
+    return np.maximum(0, pay - w.s.top_from * float(w.wage.mean()) * w.wage_level)
+
+
+def top_tax(w, pay):
+    return min(w.s.top_tax, max(0.0, 0.9 - w.tax)) * high_pay(w, pay)
+
+
 @changeover.by_rules
 def locked(w):
     """Would they lose their support by getting well?"""
@@ -168,9 +181,9 @@ def balance_books(w):
     households = saved - w.gifts_from_savings        # gifts to relatives are no new money
     w.books_error = max(w.books_error, abs(households + firms - w.deficit - between) / size)
     w.debt += w.deficit
-    if w.fund_bill > 0:                      # shares bought for all: in the debt already, but the
-        w.deficit += w.fund_bill             # tax has to cover it, too
-        w.fund_bill = 0.0
+    if w.beside != 0:                        # shares bought for all, or taxes on estates: in the
+        w.deficit += w.beside                # debt already, but the budget has to count them, too
+        w.beside = 0.0
 
 
 def update_prices(w):
