@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.16',
+		kind: 'discovery',
+		title: {
+			en: 'What a floor is for',
+			sv: 'Vad ett golv är till för'
+		},
+		text: {
+			en: 'We followed people through the change, one by one, and counted what they gained and lost. I expected the poorest to gain a lot. They gained a little. Most of them work, now and then or all the time, and the tax that paid for the floor was taken from their pay, too. So they had paid for half of it themselves. Counted in goods, much of it evened out. But the time they spent without what they need was cut in half. Perhaps that is what a floor is for. One does not become rich from it, but one can fall without breaking. And those who had most did lose, more than others gained. It would be dishonest to leave that out. What do we owe someone who has to give something up for a change that we believe is right? At least to say it before, and not after.',
+			sv: 'Vi följde människor genom förändringen, en och en, och räknade vad de vann och förlorade. Jag väntade mig att de fattigaste skulle vinna mycket. De vann lite. De flesta av dem arbetar, då och då eller hela tiden, och skatten som betalade golvet togs från deras lön också. Hälften av det hade de alltså betalat själva. Räknat i varor jämnade mycket ut sig. Men tiden utan det de behöver halverades. Kanske är det vad ett golv är till för. Man blir inte rik av det, men man kan falla utan att gå sönder. Och de som hade mest förlorade faktiskt, mer än vad andra vann. Det vore oärligt att utelämna det. Vad är vi skyldiga den som måste ge upp något för en förändring som vi tror är rätt? Åtminstone att säga det före, och inte efter.'
+		}
+	},
+	{
 		when: 'v0.15',
 		kind: 'discovery',
 		title: {

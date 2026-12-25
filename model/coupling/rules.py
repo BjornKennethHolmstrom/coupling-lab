@@ -57,7 +57,7 @@ class Rule:
 # ---- support in money ----------------------------------------------------------------------
 def fill_up(w, amount):
     """If a basic income comes first, other support only pays what is lacking."""
-    return np.maximum(0, amount - w.basic) if w.s.guarantee_first else amount
+    return np.maximum(0, amount - w.basic) if w.s.guarantee_first is True else amount
 
 
 def benefit(s):

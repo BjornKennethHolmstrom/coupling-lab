@@ -60,6 +60,7 @@ def share_out(w):
 
     received = _ration(w, want_essentials, essentials, met)
     w.shortfall = np.where(need > 0, 1 - received / np.maximum(need, 1e-12), 0.0)
+    w.goods_each = received + want_extras * extras_met       # goods, in months of basic needs
     # money for goods that were not there goes back into savings
     w.savings += ((want_essentials - received) * w.auto_prices
                   + want_extras * (1 - extras_met) * w.auto_prices) * w.price

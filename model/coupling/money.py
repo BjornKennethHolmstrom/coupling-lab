@@ -168,6 +168,9 @@ def balance_books(w):
     households = saved - w.gifts_from_savings        # gifts to relatives are no new money
     w.books_error = max(w.books_error, abs(households + firms - w.deficit - between) / size)
     w.debt += w.deficit
+    if w.fund_bill > 0:                      # shares bought for all: in the debt already, but the
+        w.deficit += w.fund_bill             # tax has to cover it, too
+        w.fund_bill = 0.0
 
 
 def update_prices(w):

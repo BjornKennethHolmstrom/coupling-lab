@@ -3,6 +3,54 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.16',
+		question: {
+			en: 'If we share a little more each year, who gains and who loses?',
+			sv: 'Om vi delar lite mer för varje år, vem vinner och vem förlorar?'
+		},
+		finding: {
+			en: 'Last time we compared finished societies. Now we follow the way there. For 25 years a fund takes over half of the companies for everyone, and a base income grows to 60% of what basic needs cost. We compare each person with the same person in a society where nothing changes. Over the rest of their working lives the poorest tenth could buy 4% more, those in the middle about as much as before, and the best-off tenth 14% less. The poorest gained less than we thought, since the tax that pays for the base is taken from their pay, too. But their time without secure basics was cut in half. That is what the base is good for. The fund moved wealth from the richest, but hardly changed how people live. And the taxes have to come along with the base: when they came later, prices ran away.',
+			sv: 'Förra gången jämförde vi färdiga samhällen. Nu följer vi vägen dit. Under 25 år tar en fond över hälften av företagen åt alla, och en basinkomst växer till 60 % av vad grundbehoven kostar. Vi jämför varje person med samma person i ett samhälle där ingenting ändras. Under resten av sitt arbetsliv kunde den fattigaste tiondelen köpa 4 % mer, de i mitten ungefär lika mycket som förut och den tiondel som har det bäst 14 % mindre. De fattigaste vann mindre än vi trodde, eftersom skatten som betalar basen tas från deras lön också. Men deras tid utan trygga grundbehov halverades. Det är vad basen är bra för. Fonden flyttade förmögenhet från de rikaste, men ändrade knappt hur människor lever. Och skatterna måste komma samtidigt som basen: när de kom efteråt skenade priserna.'
+		},
+		details: {
+			en: [
+				'We wrote down fifteen predictions first. Seven were right, six half right and two wrong. DeepSeek, another AI, suggested the question.',
+				'Gain or loss means everything a person buys until 66, or for 50 years, and what that person owns then. Security and free time are not in the sum. Couples share what they have.',
+				'On average people lost almost 5%. Nearly half of that is ownership that has passed to the fund, where it belongs to everyone. The rest is goods, partly because people worked almost 2% less.',
+				'The poorest tenth were without secure basics 4.6 months of 100, not 9.0. After 25 years the poorest fifth had almost twice as much left when tax and housing were paid.',
+				'For the poorest tenth the base was worth 26% of what they buy during the rest of their working lives. But 14 of this went back as higher tax on their own pay, and 5 took the place of other support. In our model only a tax on work pays for the base, and it is the same share for everyone. Another kind of tax would give another result.',
+				'After 25 years the fund gave each person about 9% of what basic needs cost. That paid about a sixth of the base.',
+				'How the fund gets its shares decides which owners pay. The wealthiest tenth lost 10 percentage points through the fund if companies had to give it new shares, 4 if it bought them with tax money and 2 if half of the shares that people leave behind went to it. For the poorest it made no difference.',
+				'When everything was done at once the poorest gained most, 10%. The wealthiest tenth lost 28%, and people aged 50 to 61 lost 15%. Our model has no votes, no payments that go wrong and no owners who leave, so this does not show that it could be done.',
+				'With a job guarantee as well, the poorest tenth gained 8% and people lost 2% on average, since more was made.',
+				'If taxes were raised only after the money had been paid out, society fell apart in 18 of 24 versions of the model.',
+				'Where there was hardly any safety net the poorest tenth could buy 44% more. But they were still without secure basics most of the time: the base alone is not enough.',
+				'For a single person luck meant as much as the reform. 27 of 100 lost at least 5% and 22 gained as much. When nothing changed but luck it was 25 and 25.',
+				'New shares are an old Swedish idea. Rudolf Meidner proposed in 1975 that companies should give a fifth of their profits as shares to funds, which was reckoned to [give them a majority after 20 to 35 years](https://newpol.org/why-no-socialism-in-sweden/). With our numbers it would take 20 to 33. In Britain researchers have proposed a fund for everyone that [after 25 years could pay 40 to 60 pounds a week](https://www.citystgeorges.ac.uk/news-and-events/news/2018/05/a-pioneering-new-citizens-wealth-fund-in-the-uk-could-provide-a-universal-annual-cash-dividend-and-eventually-a-weekly-basic-income-says-report).',
+				'The weakest point is that owners do nothing: they do not sell, resist or move their money abroad. When we let them invest a quarter less, 6% less was sold after 25 years. Other countries come in the next version.'
+			],
+			sv: [
+				'Vi skrev först ner femton förutsägelser. Sju var rätt, sex halvt rätt och två fel. DeepSeek, en annan AI, föreslog frågan.',
+				'Vinst eller förlust är allt en person köper fram till 66, eller under 50 år, och det personen äger då. Trygghet och fri tid ingår inte i summan. Par delar på det de har.',
+				'I genomsnitt förlorade människor nästan 5 %. Nästan hälften av det är ägande som har gått över till fonden, där det tillhör alla. Resten är varor, delvis för att människor arbetade nästan 2 % mindre.',
+				'Den fattigaste tiondelen var utan trygga grundbehov 4,6 månader av 100, inte 9,0. Efter 25 år hade den fattigaste femtedelen nästan dubbelt så mycket kvar när skatt och boende var betalda.',
+				'För den fattigaste tiondelen var basen värd 26 % av det de köper under resten av sitt arbetsliv. Men 14 av dem gick tillbaka som högre skatt på deras egen lön, och 5 ersatte annat stöd. I vår modell är det bara en skatt på arbete som betalar basen, och den är lika stor andel för alla. En annan sorts skatt skulle ge ett annat resultat.',
+				'Efter 25 år gav fonden varje person ungefär 9 % av vad grundbehoven kostar. Det betalade ungefär en sjättedel av basen.',
+				'Hur fonden får sina aktier avgör vilka ägare som betalar. Den mest förmögna tiondelen förlorade 10 procentenheter genom fonden om företagen måste ge den nya aktier, 4 om den köpte dem för skattepengar och 2 om hälften av de aktier som människor lämnar efter sig gick till den. För de fattigaste spelade det ingen roll.',
+				'När allt gjordes på en gång vann de fattigaste mest, 10 %. Den mest förmögna tiondelen förlorade 28 %, och människor mellan 50 och 61 år förlorade 15 %. Vår modell har inga val, inga utbetalningar som går fel och inga ägare som lämnar landet, så det här visar inte att det skulle gå att göra.',
+				'Med en jobbgaranti dessutom vann den fattigaste tiondelen 8 %, och människor förlorade 2 % i genomsnitt, eftersom mer tillverkades.',
+				'Om skatterna höjdes först efter att pengarna hade betalats ut föll samhället samman i 18 av 24 varianter av modellen.',
+				'Där det knappt fanns något skyddsnät kunde den fattigaste tiondelen köpa 44 % mer. Men de var fortfarande utan trygga grundbehov för det mesta: basen räcker inte ensam.',
+				'För en enskild person betydde turen lika mycket som reformen. 27 av 100 förlorade minst 5 % och 22 vann lika mycket. När inget ändrades utom turen var det 25 och 25.',
+				'Nya aktier är en gammal svensk idé. Rudolf Meidner föreslog 1975 att företagen skulle ge en femtedel av vinsten som aktier till fonder, vilket beräknades [ge dem majoritet efter 20 till 35 år](https://newpol.org/why-no-socialism-in-sweden/). Med våra siffror skulle det ta 20 till 33. I Storbritannien har forskare föreslagit en fond för alla som [efter 25 år skulle kunna betala 40 till 60 pund i veckan](https://www.citystgeorges.ac.uk/news-and-events/news/2018/05/a-pioneering-new-citizens-wealth-fund-in-the-uk-could-provide-a-universal-annual-cash-dividend-and-eventually-a-weekly-basic-income-says-report).',
+				'Den svagaste punkten är att ägarna inte gör något: de säljer inte, gör inte motstånd och flyttar inte sina pengar utomlands. När vi lät dem investera en fjärdedel mindre såldes 6 % mindre efter 25 år. Andra länder kommer i nästa version.'
+			]
+		},
+		figure: 'v0.16/v016_way.png',
+		code: 'model/way_there.py',
+		results: 'results/v0.16/v016_results.txt'
+	},
+	{
 		version: 'v0.15',
 		question: {
 			en: 'What if everyone had a base to stand on, and a share in the companies?',

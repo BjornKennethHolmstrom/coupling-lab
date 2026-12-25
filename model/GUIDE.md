@@ -25,7 +25,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `care.py` | unpaid care for children, relatives and each other: who needs it, how much is public, and who does the rest |
 | `sickness.py` | falling ill while one has a job: staying at home, with or without pay |
 | `childhood.py` | growing up: what a hard childhood is, what it leaves behind, and who takes over from the old |
-| `companies.py` | machines, investment, profits and shares, who owns the companies (one kind of owners or several), and sharing the work |
+| `companies.py` | machines, investment, profits and shares, who owns the companies (one kind of owners or several), a fund that takes over shares, and sharing the work |
 | `ownership.py` | who owns the homes, who pays rent to whom, who is in debt, and what interest does |
 | `hearts.py` | a local currency for care: who gets it, who helps, and what that costs |
 | `judging.py` | who decides whether a plan of one's own counts, or whether one is ill enough; and what people on a path of their own give |
@@ -66,6 +66,7 @@ python3 growing_up.py  # does insecurity pass from parents to children? (v0.12)
 python3 owning.py  # who owns, who owes, and what limits public money? (v0.13)
 python3 slumps.py  # what helps in a slump, and who owns the companies? (v0.14)
 python3 sharing.py  # a share for everyone: a base income, and companies with two kinds of owners (v0.15)
+python3 way_there.py  # a fund and a base that grow year by year: who gains, who loses? (v0.16)
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
 ```
 

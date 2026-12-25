@@ -3,7 +3,8 @@
 People with machines make more than people without. What is left when wages are paid is profit:
 part of it is spent on new machines, and the rest goes to the owners. Companies buy fewer machines
 when sales fall or loans are dear, and that is how a small slump can become a large one.
-The owners are a few who hold shares, those who work there, everyone alike, or a mix of these."""
+The owners are a few who hold shares, those who work there, everyone alike, or a mix of these.
+A fund can also take over a part for all, a little each month. (v0.16)"""
 import numpy as np
 
 
@@ -21,16 +22,48 @@ def start(w):
     w.yearly_profit = 0.0                    # what owners got lately, per year in months of need
     w.shorter_hours = np.zeros(w.n_regions)  # work shared instead of jobs lost
     w.sold, w.usual_output, w.usual_demand = 0.0, 0.0, 1.0
+    w.workers_own, w.all_own = {"workers": (1.0, 0.0), "all": (0.0, 1.0),
+                                "mixed": (s.workers_part, s.all_part)}.get(s.company_owners,
+                                                                          (0.0, 0.0))
+    w.fund_bill = 0.0                        # what the fund has bought shares for this month
     if s.companies:
         likely = w.likes_shares * w.wage * (0.2 + w.life / 552)
         w.shares = likely / likely.sum()
 
 
-def parts(s):
+def parts(w):
     """Which part of the companies is owned by a few, by those who work there, and by all?"""
-    if s.company_owners == "mixed":
-        return max(0.0, 1 - s.workers_part - s.all_part), s.workers_part, s.all_part
-    return tuple(float(s.company_owners == who) for who in ("few", "workers", "all"))
+    return max(0.0, 1 - w.workers_own - w.all_own), w.workers_own, w.all_own
+
+
+def still_to_take(w):
+    """How much of the companies is the fund still to take over?"""
+    if not w.s.fund or not w.s.companies:
+        return 0.0
+    return max(0.0, w.s.fund_goal + w.s.fund_workers - w.all_own - w.workers_own)
+
+
+def take_over(w, part):
+    """A part of all companies passes from those who hold shares to the fund and the workers."""
+    goal = w.s.fund_goal + w.s.fund_workers
+    w.all_own += part * w.s.fund_goal / goal
+    w.workers_own += part * w.s.fund_workers / goal
+
+
+def fund_grows(w):
+    """New shares are given to the fund, so that all others own a smaller part; or it buys shares
+    from everyone who has some, at what they are worth, with public money."""
+    s = w.s
+    left = still_to_take(w)
+    if left <= 0 or s.fund == "estates":     # estates: see `leave`
+        return
+    part = min(left, (s.fund_goal + s.fund_workers) / (12 * s.fund_years))
+    if s.fund == "bought":
+        cost = value(w) * part / max(parts(w)[0], 1e-9)
+        w.savings += cost * w.shares
+        w.debt += cost
+        w.fund_bill = cost
+    take_over(w, part)
 
 
 def make_more(w):
@@ -48,6 +81,8 @@ def plan(w, output):
         w.usual_output = output
     w.usual_output += (output - w.usual_output) / 120
     mood = 1 + s.invest_swing * w.busy - s.invest_rate * w.rate_gap_long
+    if still_to_take(w) > 0:                 # owners who are losing their companies hold back
+        mood -= s.fund_scares
     w.investment_wanted = s.invest_share * w.usual_output * float(np.clip(mood, 0.2, 1.8))
     return w.investment_wanted
 
@@ -73,7 +108,7 @@ def share_profits(w, payout):
     w.profit_tax = s.profit_tax * payout
     net = payout - w.profit_tax
     w.yearly_profit += (12 * net / w.price - w.yearly_profit) / 24
-    few, workers, everyone = parts(s)
+    few, workers, everyone = parts(w)
     w.for_all = net * everyone / n
     if few == 1:
         return net * w.shares / w.shares.sum(), np.zeros(n)
@@ -89,17 +124,25 @@ def share_profits(w, payout):
 def value(w):
     """What all shares are worth: what they give a year, compared with what else one can get."""
     s = w.s
-    if not s.companies or parts(s)[0] == 0:
+    few = parts(w)[0]
+    if not s.companies or few == 0:
         return 0.0
-    gives = parts(s)[0] * w.yearly_profit * w.price
-    return gives / max(0.02, s.share_yield + 0.5 * w.rate_gap_long)
+    gives = few * w.yearly_profit * w.price
+    wanted = max(0.02, s.share_yield + 0.5 * w.rate_gap_long)
+    left = still_to_take(w)
+    if s.fund == "new" and left > 0:         # buyers know that each share will soon give less
+        years = left * s.fund_years / (s.fund_goal + s.fund_workers)
+        gives *= 1 - left / few * (1 - np.exp(-wanted * years)) / (wanted * years)
+    return gives / wanted
 
 
 def month(w, leaving=None):
     """Shares change hands: some are always for sale, and those with money to spare buy them."""
     s = w.s
-    if not s.companies or parts(s)[0] == 0:
+    if not s.companies or parts(w)[0] == 0:
         return
+    if leaving is None:
+        fund_grows(w)
     total = value(w)
     if total <= 0:
         return
@@ -131,8 +174,14 @@ def month(w, leaving=None):
 def leave(w, leaves):
     """Shares go to the children, or are sold when nobody takes over."""
     s = w.s
-    if not s.companies or parts(s)[0] == 0:
+    if not s.companies or parts(w)[0] == 0:
         return
+    if s.fund == "estates" and still_to_take(w) > 0 and w.shares[leaves].sum() > 0:
+        few, held = parts(w)[0], w.shares[leaves].sum()
+        gives = min(s.fund_estates, still_to_take(w) / (few * held))     # part of what they leave
+        take_over(w, few * held * gives)
+        w.shares[leaves] *= 1 - gives
+        w.shares /= w.shares.sum()
     if s.inheritance == "children":
         for i in np.nonzero(leaves & (w.shares > 0))[0]:
             heirs = np.nonzero((w.parents_place == i // 2) & ~leaves)[0]
@@ -147,8 +196,8 @@ def keep_jobs(w):
     s = w.s
     if s.company_owners == "workers" and s.companies:
         return s.workers_keep
-    if s.company_owners == "mixed" and s.companies:
-        say = 1 if s.workers_say == "full" else s.workers_part
+    if (s.company_owners == "mixed" or w.workers_own > 0) and s.companies:
+        say = 1 if s.workers_say == "full" else w.workers_own
         return max(s.workers_keep * say, s.short_work)
     return s.short_work
 
