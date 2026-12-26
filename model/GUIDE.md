@@ -27,6 +27,7 @@ The model is a small simulated society: a few thousand made-up people who work, 
 | `childhood.py` | growing up: what a hard childhood is, what it leaves behind, and who takes over from the old |
 | `companies.py` | machines, investment, profits and shares, who owns the companies (one kind of owners or several), a fund that takes over shares, and sharing the work |
 | `ownership.py` | who owns the homes, who pays rent to whom, who is in debt, and what interest does |
+| `abroad.py` | trade with other countries, what the krona is worth, and savings that leave |
 | `hearts.py` | a local currency for care: who gets it, who helps, and what that costs |
 | `judging.py` | who decides whether a plan of one's own counts, or whether one is ill enough; and what people on a path of their own give |
 | `automation.py`, `shocks.py` | productivity gains, and things that go wrong |
@@ -68,6 +69,7 @@ python3 slumps.py  # what helps in a slump, and who owns the companies? (v0.14)
 python3 sharing.py  # a share for everyone: a base income, and companies with two kinds of owners (v0.15)
 python3 way_there.py  # a fund and a base that grow year by year: who gains, who loses? (v0.16)
 python3 who_pays.py   # taxes on work, high pay, land, estates and profits: who pays for the base? (v0.17)
+python3 other_countries.py  # trade, a krona, and owners who can leave (v0.17.1)
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
 ```
 

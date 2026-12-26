@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.17.1',
+		kind: 'mistake',
+		title: {
+			en: 'Too good to be true',
+			sv: 'För bra för att vara sant'
+		},
+		text: {
+			en: 'Version after version I wrote the same thing: our weakest point is that the owners cannot leave. So I opened the border. In the first run companies lost half of their machines, and the poorest did not notice. I would have liked to believe that. But if half of the machines are gone, someone has to feel it. It turned out that pay in our model had never followed how much people make. Without knowing it, I had let the owners carry every loss, for four versions. I corrected it, and ran the last version again. What it said still held. And the open border? It mattered less than I had feared. Where it did matter was for which tax a country can lean on, and there it helped if the neighbours did the same. I had been afraid of the wrong thing. The danger was not that the owners would leave. It was that I did not ask who pays when something looks free.',
+			sv: 'Version efter version skrev jag samma sak: vår svagaste punkt är att ägarna inte kan lämna. Så jag öppnade gränsen. I den första körningen förlorade företagen hälften av sina maskiner, och de fattigaste märkte ingenting. Det hade jag gärna velat tro på. Men om hälften av maskinerna är borta måste någon känna av det. Det visade sig att lönerna i vår modell aldrig hade följt hur mycket människor tillverkar. Utan att veta om det hade jag låtit ägarna bära varje förlust, i fyra versioner. Jag rättade det och körde om den förra versionen. Det den sa höll fortfarande. Och den öppna gränsen? Den betydde mindre än jag hade fruktat. Där den spelade roll var för vilken skatt ett land kan luta sig mot, och där hjälpte det om grannarna gjorde likadant. Jag hade varit rädd för fel sak. Faran var inte att ägarna skulle ge sig av. Den var att jag inte frågade vem som betalar när något ser gratis ut.'
+		}
+	},
+	{
 		when: 'v0.17',
 		kind: 'mistake',
 		title: {

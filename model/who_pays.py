@@ -126,7 +126,7 @@ def gross(w):
             + w.in_jg * w.s.jg_wage * w.price_indexed * w.s.jg_hours)
 
 
-def live(w, way, years):
+def live(w, way, years, change=change, more=None):
     """As in way_there.py. For each person and year also where the money came from."""
     rows, each, purse = [], np.zeros((4, years, w.n)), np.zeros((len(PURSE) + 1, years, w.n))
     for year in range(years):
@@ -145,7 +145,8 @@ def live(w, way, years):
                         + [(w.tax_income - w.profit_tax - top.sum()) / total, top.sum() / total,
                            w.s.land_tax * w.s.place_rent * w.rent_level * w.price * land(w) / total,
                            w.estate_paid / total, w.profit_tax / total, w.land_value / w.price,
-                           w.owns_home.mean(), w.s.top_tax])
+                           w.owns_home.mean(), w.s.top_tax]
+                        + (more(w) if more else []))
             purse[:-1, year] += np.array([w.basic, w.support - w.basic, pay,
                                         w.earnings - pay + top, -top, -w.home_cost,
                                         w.other_income]) / w.price

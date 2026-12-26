@@ -7,7 +7,7 @@ People who run out of money can borrow, too. If they cannot pay back, what they 
 minimum is taken from them, until the debt is paid or written off."""
 import numpy as np
 
-from . import companies
+from . import abroad, companies
 from .settings import NEED, RENT
 
 UPKEEP = 0.5                            # the part of the usual rent that is work and materials
@@ -98,7 +98,11 @@ def set_interest(w):
     """A central bank raises interest when prices rise too fast, and lowers it when they do not.
     Dear loans make people save more and spend less. The rate cannot go below zero."""
     s = w.s
-    if s.central_bank and w.month >= s.rule_from:
+    if s.trade > 0 and s.krona == "fixed":
+        w.rate_gap = abroad.interest(w)
+        w.rate_gap_long += (w.rate_gap - w.rate_gap_long) / 24
+        w.saves = np.clip(w.save_rate + s.rate_power * w.rate_gap * (1 - w.save_rate), 0, 0.95)
+    elif s.central_bank and w.month >= s.rule_from:
         demand, inflation = w.known_economy   # as late as the government sees them
         w.rate_gap += (0.03 * 12 * (inflation - s.inflation_target)
                        + 0.02 * float(np.clip(demand, -0.1, 0.1)))
@@ -219,7 +223,7 @@ def borrow(w):
 def total(w):
     """All money and what lenders have earned, minus all debt. This must never change."""
     return (w.savings.sum() + w.firm_cash + w.rent_pot + w.bank
-            - w.mortgage.sum() - w.owed.sum() - w.debt)
+            - w.mortgage.sum() - w.owed.sum() - w.debt + w.outside)
 
 
 def month(w):
@@ -303,6 +307,7 @@ def leave(w, leaves):
     """At 66 the estate is settled: homes go to children who rent, or are sold; debts are paid."""
     if not w.s.ownership:
         return
+    abroad.bring_home(w, leaves)
     due = estate_tax(w, leaves)
     if w.s.inheritance == "children":
         keeps = leaves & ~w.must_sell
@@ -364,7 +369,7 @@ def estate_tax(w, leaves):
 def net_wealth(w):
     return (w.savings + (w.owns_home * w.plot + w.lets * w.plot_let) * w.land_value
             + w.shares * companies.value(w)
-            - w.mortgage - w.owed) / w.price
+            - w.mortgage - w.owed) / w.price + w.away * w.weak
 
 
 def kept(w, net):

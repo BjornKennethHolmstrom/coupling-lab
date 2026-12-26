@@ -71,6 +71,12 @@ def make_more(w):
     return 1 + w.s.machines_add * w.machines if w.s.companies else 1.0
 
 
+def pay_gap(w):
+    """How far is pay from what it can be, with the machines there are?"""
+    made = make_more(w) / (1 + w.s.machines_add) if w.s.companies else 1.0
+    return w.s.pay_follows * np.log(made) - np.log(w.wage_level / w.price)
+
+
 def plan(w, output):
     """How much do companies want to invest this month?"""
     s = w.s
@@ -84,6 +90,8 @@ def plan(w, output):
     if still_to_take(w) > 0:                 # owners who are losing their companies hold back
         mood -= s.fund_scares
     mood -= s.tax_scares * max(0.0, s.profit_tax - 0.3)
+    if s.invest_moves > 0 and parts(w)[0] > 0:
+        mood -= s.invest_moves * worse_here(w)
     w.investment_wanted = s.invest_share * w.usual_output * float(np.clip(mood, 0.2, 1.8))
     return w.investment_wanted
 
@@ -128,22 +136,42 @@ def soon(wanted, years):
     return (1 - np.exp(-wanted * years)) / (wanted * years) if years > 0 else 1.0
 
 
-def value(w):
-    """What all shares are worth: what they give a year, compared with what else one can get."""
-    s = w.s
-    few = parts(w)[0]
-    if not s.companies or few == 0:
-        return 0.0
-    gives = few * w.yearly_profit * w.price
-    wanted = max(0.02, s.share_yield + 0.5 * w.rate_gap_long)
+def kept(w):
+    """How much of what a share gives today can its owner count on in the years to come? Two parts:
+    what the fund leaves, and what coming taxes leave."""
+    s, fund, tax, wanted = w.s, 1.0, 1.0, wants(w)
     left = still_to_take(w)
     if s.fund == "new" and left > 0:         # buyers know that each share will soon give less
         years = left * s.fund_years / (s.fund_goal + s.fund_workers)
-        gives *= 1 - left / few * soon(wanted, years)
+        fund = 1 - left / parts(w)[0] * soon(wanted, years)
     if s.profit_tax_goal > s.profit_tax:     # ... or that the tax on profits will rise
-        gives *= 1 - ((s.profit_tax_goal - s.profit_tax) / (1 - s.profit_tax)
-                      * soon(wanted, s.taxes_grow))
-    return gives / wanted
+        tax = 1 - ((s.profit_tax_goal - s.profit_tax) / (1 - s.profit_tax)
+                   * soon(wanted, s.taxes_grow))
+    return fund, tax
+
+
+def wants(w):
+    """The return that owners of shares want: more when interest is high, or when they worry."""
+    return max(0.02, w.s.share_yield + 0.5 * w.rate_gap_long + w.s.fear)
+
+
+def worse_here(w):
+    """How much less can owners keep of what a new machine gives, compared with abroad?"""
+    s = w.s
+    if s.together:
+        return 0.0
+    usual = wants(w) - s.fear
+    fund, tax = kept(w)
+    return 1 - (1 - s.profit_tax) / (1 - 0.3) * fund * tax * usual / (usual + s.fear)
+
+
+def value(w):
+    """What all shares are worth: what they give a year, compared with what else one can get."""
+    few = parts(w)[0]
+    if not w.s.companies or few == 0:
+        return 0.0
+    fund, tax = kept(w)
+    return few * w.yearly_profit * w.price * fund * tax / wants(w)
 
 
 def month(w, leaving=None):

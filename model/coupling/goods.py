@@ -1,7 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
-from . import companies, nature, ownership, shocks
+from . import abroad, companies, nature, ownership, shocks
 from .settings import NEED
 
 
@@ -49,6 +49,10 @@ def share_out(w):
         most_essentials = min(most_essentials, enough)
         output -= goods - enough
 
+    made = output                            # goods from abroad come in, and others are sold there
+    net = abroad.trade(w, made, wanted + want_investment + extras_wanted)
+    output, most_essentials = output + net, most_essentials + net
+
     # who gets it, in order of priority
     essentials = min(wanted, most_essentials)
     met = essentials / wanted if wanted > 0 else 1.0
@@ -72,9 +76,9 @@ def share_out(w):
 
     w.essentials_met_before = w.essentials_met
     w.essentials, w.essentials_met = essentials, met
-    w.output, w.demand = output, wanted + want_investment + extras_wanted
+    w.output, w.demand = made, wanted + want_investment + extras_wanted - net
     companies.after_sales(w, investment * want_machines / max(want_investment, 1e-9),
-                          essentials + investment + extras)
+                          essentials + investment + extras - net)
     # employers do not hire for goods that nature cannot give
     w.nature_gap = (could_make - output) / max(could_make, 1e-9)
     w.goods_error = max(w.goods_error, essentials + investment + extras - output,

@@ -203,6 +203,8 @@ def update_prices(w):
     w.price *= 1 + w.inflation
     raises = 1 + (1 - s.wage_lag) * w.inflation + s.wage_lag * w.expected_inflation
     w.wage_level *= max(1.0, raises) if s.sticky else raises             # pay is hardly ever cut
+    if s.pay_follows > 0:                    # some years after people got more or fewer machines
+        w.wage_level *= np.exp(companies.pay_gap(w) / 36)
 
 
 def update_tax(w):

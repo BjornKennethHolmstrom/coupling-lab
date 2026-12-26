@@ -330,6 +330,8 @@ CHOICES = {
     "workers_part": 0.5,          # ... the part of each company that those who work there own
     "all_part": 0.5,              # ... and the part that everyone owns (the rest: shares)
     "workers_say": "part",        # does owning half keep half as many jobs, or as many ("full")?
+    "pay_follows": 0.0,           # does pay follow what each person makes, with more or fewer
+                                  # machines? 1 = fully, so that their share stays the same
     "profit_tax": 0.3,            # tax on what companies pay out
     "top_tax": 0.0,               # extra tax on the part of anybody's pay that is above ...
     "top_from": 1.3,              # ... this many times the average full-time pay
@@ -346,6 +348,15 @@ CHOICES = {
     "fund_years": 25,             # ... after this many years (estates: as fast as they come)
     "fund_estates": 0.5,          # ... the part of the shares left at 66 that goes to the fund
     "fund_scares": 0.0,           # ... how much less companies invest until it has reached its goal
+    # --- other countries --------------------------------------------------------------------------
+    "trade": 0.0,                 # part of what is made that is sold abroad (0 = no trade)
+    "krona": "floats",            # what it is worth is set by buyers and sellers, or is "fixed"
+    "money_moves": 0.0,           # how much more of their savings people place abroad, in %, when
+                                  # they get 0.1 points more there
+    "invest_moves": 0.0,          # how much less companies invest, in %, if owners can keep 1% less
+                                  # of what a new machine gives than in other countries
+    "fear": 0.0,                  # what owners want in extra return for keeping their money here
+    "together": False,            # do other countries change their rules in the same way?
     "slump_size": 1.0,            # how worried people get in a slump, if `sticky` is on
     "sticky": False,              # do prices fall slowly and wages never, so slumps cost jobs?
     "short_work": 0.0,            # share of lost jobs avoided by sharing the work that is left

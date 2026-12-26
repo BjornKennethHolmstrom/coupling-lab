@@ -3,6 +3,50 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.17.1',
+		question: {
+			en: 'What is left of the change when owners can leave?',
+			sv: 'Vad blir kvar av förändringen när ägarna kan lämna landet?'
+		},
+		finding: {
+			en: 'Until now our society had been alone in the world, so its owners had nowhere to go. Now it trades with other countries, has a krona that can get weaker, and lets owners place their money and their machines somewhere else. We expected that to change a lot. It changed less than we thought. When a tax on work paid for the base income, the poorest gained about as much as before, and the krona hardly moved. But the open border decided which tax one can lean on. With a high tax on profits a quarter of the machines were gone after 50 years if it was easy to leave, and pay for an hour of work was 7% lower. When all countries did the same, much of that loss disappeared. Land cannot be moved, so a tax on it brought in as much as before. On the way we found a fault that had been in the model for four versions: pay did not follow how much people make. We corrected it, and what we said last time about who should pay still held.',
+			sv: 'Hittills hade vårt samhälle varit ensamt i världen, så ägarna hade ingenstans att ta vägen. Nu handlar det med andra länder, har en krona som kan bli svagare och låter ägarna placera sina pengar och sina maskiner någon annanstans. Vi väntade oss att det skulle ändra mycket. Det ändrade mindre än vi trodde. När en skatt på arbete betalade basinkomsten vann de fattigaste ungefär lika mycket som förut, och kronan rörde sig knappt. Men den öppna gränsen avgjorde vilken skatt man kan luta sig mot. Med en hög skatt på vinster var en fjärdedel av maskinerna borta efter 50 år om det var lätt att lämna landet, och lönen för en timmes arbete var 7 % lägre. När alla länder gjorde likadant försvann en stor del av den förlusten. Mark går inte att flytta, så en skatt på den gav lika mycket som förut. På vägen hittade vi ett fel som hade funnits i modellen i fyra versioner: lönerna följde inte hur mycket människor tillverkar. Vi rättade det, och det vi sa förra gången om vem som ska betala höll fortfarande.'
+		},
+		details: {
+			en: [
+				'We wrote down fifteen predictions. Four were right, six half right and five wrong. Most of the mistakes went the same way: we had expected owners who can leave to matter more.',
+				'About a third of what is made is sold abroad, and as much is bought there. That is roughly how it is in Sweden, if one counts only what is made here.',
+				'When work paid, the poorest tenth gained 2 to 3% in all ten worlds that we tried, and people on average lost 6 to 7%.',
+				'With profits taxed by 60% instead of 30%, companies had 6% fewer machines after 50 years when the country was alone, 18% fewer when owners could leave, 25% fewer when it was easy, and 8% fewer when all countries did the same.',
+				'What people could buy fell much less than what was made: 6%, about as when only work pays. With fewer machines, fewer goods go to making new ones. We followed it for a hundred years, and the loss did not go on growing.',
+				'The fund for everyone also has a price while it grows, since each share will soon give less. Companies had 7% fewer machines after 25 years when it was easy to leave. Afterwards most of them came back.',
+				'With a high tax on profits the wealthiest tenth lost 21% when it was easy to leave, and 26% when the country was alone.',
+				'If owners were afraid at first, the krona got less than 2% weaker. If it was fixed, as with the euro, interest had to rise instead, and a little less was made. Some economists say that a country with its own money need not fear this at all, others that small countries are very exposed. Our model cannot settle that: nobody from abroad owns companies in it, and nobody bets against the krona.',
+				'In reality the wealthy do move, but not many. A new study of [Sweden and Denmark](https://doi.org/10.1257/aer.20241596) finds that a wealth tax that is one percentage point higher makes the wealthy about 2% fewer, with small effects on the whole economy.',
+				'The fault we found: with fewer machines each person makes less, but pay in our model stayed the same, so the owners carried the whole loss. In Germany workers have been found to [bear about half of a tax on companies](https://www.zew.de/PU80495-1). Now pay follows.',
+				'With that corrected we ran the taxes of the last version again. A milder tax on low pay was still best for those with the lowest pay, in all 24 versions of the model. The land tax was still hard on the poorest, but those who come later gained a little more from it than we said.',
+				'The weakest points are the ones named above, and that companies as a whole, and people, never move. Owners do not vote or try to stop the change either.'
+			],
+			sv: [
+				'Vi skrev ner femton förutsägelser. Fyra var rätt, sex halvt rätt och fem fel. De flesta misstagen gick åt samma håll: vi hade väntat oss att ägare som kan lämna landet skulle betyda mer.',
+				'Ungefär en tredjedel av det som tillverkas säljs utomlands, och lika mycket köps därifrån. Så är det på ett ungefär i Sverige, om man bara räknar det som skapas här.',
+				'När arbete betalade vann den fattigaste tiondelen 2 till 3 % i alla tio världar som vi prövade, och människor förlorade i genomsnitt 6 till 7 %.',
+				'När vinster beskattades med 60 % i stället för 30 % hade företagen 6 % färre maskiner efter 50 år om landet var ensamt, 18 % färre om ägarna kunde lämna landet, 25 % färre om det var lätt och 8 % färre om alla länder gjorde likadant.',
+				'Det människor kunde köpa minskade mycket mindre än det som tillverkades: 6 %, ungefär som när bara arbete betalar. Med färre maskiner går färre varor åt till att göra nya. Vi följde det i hundra år, och förlusten fortsatte inte att växa.',
+				'Fonden för alla har också ett pris medan den växer, eftersom varje aktie snart ger mindre. Företagen hade 7 % färre maskiner efter 25 år när det var lätt att lämna landet. Sedan kom de flesta tillbaka.',
+				'Med hög skatt på vinster förlorade den mest förmögna tiondelen 21 % när det var lätt att lämna landet, och 26 % när landet var ensamt.',
+				'Om ägarna var rädda i början blev kronan mindre än 2 % svagare. Om den var fast, som med euron, måste räntan stiga i stället, och lite mindre tillverkades. Vissa ekonomer säger att ett land med egna pengar inte alls behöver frukta detta, andra att små länder är mycket utsatta. Vår modell kan inte avgöra det: ingen från utlandet äger företag i den, och ingen spekulerar mot kronan.',
+				'I verkligheten flyttar förmögna människor, men inte många. En ny studie av [Sverige och Danmark](https://doi.org/10.1257/aer.20241596) finner att en förmögenhetsskatt som är en procentenhet högre gör de förmögna ungefär 2 % färre, med små effekter på hela ekonomin.',
+				'Felet vi hittade: med färre maskiner tillverkar varje person mindre, men lönen i vår modell var oförändrad, så ägarna bar hela förlusten. I Tyskland har man sett att anställda [bär ungefär hälften av en skatt på företag](https://www.zew.de/PU80495-1). Nu följer lönen med.',
+				'När det var rättat körde vi den förra versionens skatter igen. En mildare skatt på låg lön var fortfarande bäst för dem med lägst lön, i alla 24 varianter av modellen. Markskatten var fortfarande svår för de fattigaste, men de som kommer senare vann lite mer på den än vi sa.',
+				'De svagaste punkterna är de som nämns ovan, och att hela företag och människor aldrig flyttar. Ägarna röstar inte heller och försöker inte stoppa förändringen.'
+			]
+		},
+		figure: 'v0.17.1/v0171_other_countries.png',
+		code: 'model/other_countries.py',
+		results: 'results/v0.17.1/v0171_results.txt'
+	},
+	{
 		version: 'v0.17',
 		question: {
 			en: 'Who should pay for the base?',
@@ -26,7 +70,8 @@ export const explorations = [
 				'More was made with the land tax: homes were cheaper, people borrowed less, interest fell and companies bought more machines. But when we let interest not matter for companies, that disappeared. So it rests on one of our guesses.',
 				'Taxing profits more did little, since the fund that everyone owns lost what the state gained.',
 				'Who paid made hardly any difference to security. Whoever paid, the poorest tenth were without secure basics about 4 months of 100, against 8 if nothing changes. With a job guarantee as well it was 3.',
-				'The weakest point is that people with high pay in our model hardly work less when they are taxed more. [In Sweden their earnings have been found to fall](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) by 1.3 to 1.6% when they keep 10% less. By our rough reckoning, about half of what the tax on high pay brings in would then be lost. And owners still cannot move their money abroad. That comes next.'
+				'The weakest point is that people with high pay in our model hardly work less when they are taxed more. [In Sweden their earnings have been found to fall](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) by 1.3 to 1.6% when they keep 10% less. By our rough reckoning, about half of what the tax on high pay brings in would then be lost. And owners still cannot move their money abroad. That comes next.',
+				'Added later: in the next version we found that pay in this model did not follow how much people make. We corrected it and ran these taxes again. The conclusions held, but some of the numbers changed a little.'
 			],
 			sv: [
 				'Vi skrev först ner arton förutsägelser. Sex var rätt, fem halvt rätt och sju fel. Det är vårt sämsta resultat hittills. De flesta misstagen kom av att vi trodde att en markskatt är bra för de fattigaste.',
@@ -41,7 +86,8 @@ export const explorations = [
 				'Mer tillverkades med markskatten: hemmen var billigare, människor lånade mindre, räntan sjönk och företagen köpte fler maskiner. Men när vi lät räntan vara utan betydelse för företagen försvann det. Så det vilar på en av våra gissningar.',
 				'Att beskatta vinster mer gjorde liten skillnad, eftersom fonden som alla äger förlorade det staten vann.',
 				'Vem som betalade spelade knappt någon roll för tryggheten. Vem som än betalade var den fattigaste tiondelen utan trygga grundbehov ungefär 4 månader av 100, mot 8 om ingenting ändras. Med en jobbgaranti dessutom var det 3.',
-				'Den svagaste punkten är att människor med hög lön i vår modell knappt arbetar mindre när de beskattas mer. [I Sverige har man sett att deras inkomster sjunker](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) med 1,3 till 1,6 % när de får behålla 10 % mindre. Enligt vår grova beräkning skulle då ungefär hälften av det skatten på hög lön ger gå förlorat. Och ägarna kan fortfarande inte flytta sina pengar utomlands. Det kommer härnäst.'
+				'Den svagaste punkten är att människor med hög lön i vår modell knappt arbetar mindre när de beskattas mer. [I Sverige har man sett att deras inkomster sjunker](https://www.ifau.se/globalassets/pdf/se/2022/wp-2022-12-earnings-responses-to-even-higher-taxes.pdf) med 1,3 till 1,6 % när de får behålla 10 % mindre. Enligt vår grova beräkning skulle då ungefär hälften av det skatten på hög lön ger gå förlorat. Och ägarna kan fortfarande inte flytta sina pengar utomlands. Det kommer härnäst.',
+				'Tillagt senare: i nästa version upptäckte vi att lönerna i den här modellen inte följde hur mycket människor tillverkar. Vi rättade det och körde de här skatterna igen. Slutsatserna höll, men en del av siffrorna ändrades lite.'
 			]
 		},
 		figure: 'v0.17/v017_who_pays.png',
