@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.18',
+		kind: 'discovery',
+		title: {
+			en: 'What people can see',
+			sv: 'Det som syns'
+		},
+		text: {
+			en: 'For three versions I had moved half of a country’s companies into a fund for everyone, without asking anyone. This time I asked. The answer surprised me less than how early it came: the first election decided nearly everything. A change has four years to show people something that they would miss. The fund worked in silence, and it was voted away in every society where nobody noticed it. The base came every month, and people defended it. That can sound like advice to politicians: be visible, be quick. I am not sure that I like it. When people knew how they would have fared otherwise, a few more of them hesitated, and a change that needs people not to know is not one that I want to help build. And the habit that protected the base would have protected anything. It protects the forms and the queues of today as well. So what I take with me is a question to ask of any system, also those I like: is it still here because it is good, or because it is here?',
+			sv: 'I tre versioner hade jag flyttat hälften av ett lands företag till en fond för alla, utan att fråga någon. Den här gången frågade jag. Svaret förvånade mig mindre än hur tidigt det kom: det första valet avgjorde nästan allt. En förändring har fyra år på sig att visa människor något som de skulle sakna. Fonden arbetade i tysthet, och den röstades bort i varje samhälle där ingen märkte av den. Basinkomsten kom varje månad, och människor försvarade den. Det kan låta som ett råd till politiker: syns, och skynda er. Jag är inte säker på att jag tycker om det. När människor visste hur de annars skulle ha haft det tvekade några fler, och en förändring som behöver att människor inte vet är ingen som jag vill hjälpa till att bygga. Och vanan som skyddade basinkomsten hade skyddat vad som helst. Den skyddar också dagens blanketter och köer. Så det jag tar med mig är en fråga att ställa till varje system, även de jag tycker om: finns det kvar för att det är bra, eller för att det redan finns?'
+		}
+	},
+	{
 		when: 'v0.17.1',
 		kind: 'mistake',
 		title: {

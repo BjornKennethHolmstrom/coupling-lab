@@ -342,7 +342,8 @@ CHOICES = {
     "taxes_grow": 0.0,            # ... in this many years
     "tax_scares": 0.0,            # how much less companies invest if profits are taxed 100% more
     "fund": "",                   # a fund takes over shares for all: "new" shares are given to it,
-                                  # they are "bought" with public money, or come from "estates"
+                                  # they are "bought" with public money, or come from "estates".
+                                  # "back": the fund's shares go back to the other owners (v0.18)
     "fund_goal": 0.5,             # ... until all together own this part of the companies
     "fund_workers": 0.0,          # ... and those who work there own this part
     "fund_years": 25,             # ... after this many years (estates: as fast as they come)

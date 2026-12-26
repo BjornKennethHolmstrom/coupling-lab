@@ -70,6 +70,7 @@ python3 sharing.py  # a share for everyone: a base income, and companies with tw
 python3 way_there.py  # a fund and a base that grow year by year: who gains, who loses? (v0.16)
 python3 who_pays.py   # taxes on work, high pay, land, estates and profits: who pays for the base? (v0.17)
 python3 other_countries.py  # trade, a krona, and owners who can leave (v0.17.1)
+python3 making_it_last.py  # elections: does a change last, stop half-way or get undone? (v0.18)
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
 ```
 

@@ -38,7 +38,7 @@ def parts(w):
 
 def still_to_take(w):
     """How much of the companies is the fund still to take over?"""
-    if not w.s.fund or not w.s.companies:
+    if w.s.fund in ("", "back") or not w.s.companies:
         return 0.0
     return max(0.0, w.s.fund_goal + w.s.fund_workers - w.all_own - w.workers_own)
 
@@ -54,6 +54,8 @@ def fund_grows(w):
     """New shares are given to the fund, so that all others own a smaller part; or it buys shares
     from everyone who has some, at what they are worth, with public money."""
     s = w.s
+    if s.fund == "back":                     # undone: its shares go back to the other owners
+        w.all_own = max(0.0, w.all_own - s.fund_goal / (12 * s.fund_years))
     left = still_to_take(w)
     if left <= 0 or s.fund == "estates":     # estates: see `leave`
         return

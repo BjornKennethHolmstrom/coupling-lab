@@ -3,6 +3,50 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.18',
+		question: {
+			en: 'What makes a change last?',
+			sv: 'Vad får en förändring att hålla?'
+		},
+		finding: {
+			en: 'Until now our change was always carried through, whatever people thought of it. Now there is an election every fourth year. If most people want more, the change goes on. If they only want to keep what there is, it stops there. Otherwise it is undone. And those who lose can campaign against it. The first election decided almost everything. A base income that people could see every month was still there after fifty years in 97 or 98 of 100 societies. A fund for everyone that nobody noticed in their own purse was gone in all of them. And the tax on land was voted away in 91 of 100, because homes became cheaper before the base had grown. But what lasted often got stuck: people defended what they had, and about half did not want more. All of this rests on two things that we have had to assume, how fast people get used to something new and how many like the idea to begin with. And that something lasts does not mean that it is good. The same habit protects any system that is already there.',
+			sv: 'Hittills genomfördes vår förändring alltid, vad människor än tyckte om den. Nu är det val vart fjärde år. Om de flesta vill ha mer fortsätter förändringen. Om de bara vill behålla det som finns stannar den där. Annars rivs den upp. Och de som förlorar kan driva kampanj mot den. Det första valet avgjorde nästan allt. En basinkomst som människor såg varje månad fanns kvar efter femtio år i 97 eller 98 av 100 samhällen. En fond för alla som ingen märkte av i sin egen plånbok var borta i vartenda ett. Och skatten på mark röstades bort i 91 av 100, eftersom hemmen blev billigare innan basinkomsten hade hunnit växa. Men det som höll fastnade ofta på vägen: människor försvarade det de hade, och ungefär hälften ville inte ha mer. Allt detta vilar på två saker som vi har fått anta: hur fort människor vänjer sig vid något nytt, och hur många som gillar tanken från början. Och att något håller betyder inte att det är bra. Samma vana skyddar vilket system som helst som redan finns.'
+		},
+		details: {
+			en: [
+				'We wrote down fourteen predictions. Eleven were right, one half right and two wrong. That is better than usual, partly because we had tried the program on two of the 24 variants first.',
+				'How do people vote in the model? They look at what the change gives them and takes from them, how the last year has been, and whether others have become more secure. In Sweden [parents of small children](https://doi.org/10.1016/j.euroecorev.2015.01.010) moved about 14 votes of 100 when they were promised cheaper childcare. We used that to decide how much one’s own purse counts.',
+				'We also let people get used to what comes every month. That comes from Alaska, where everyone has received a part of the oil money since 1982. In 1984, 29 of 100 would rather pay more tax than lose it. In 2017, 64 of 100 would.',
+				'The change with a milder tax on low pay was still there after 50 years in 98 of 100 societies. After 25 years 61% of it was in place, and after 50 years 86%.',
+				'Faster was safer. When it was done in ten years instead of 25 it lasted in all societies and was carried through. People had received more before the first election. But the best-off tenth then lost 29% instead of 14, and people on average 8% instead of 5. In forty years it lasted in 93 of 100, but only 59% of it came about.',
+				'A strong campaign seldom had the change undone, but it stopped it: 39% of it was in place after 50 years. Without any campaign it was 99%.',
+				'The tax on land hangs on what people notice. If home owners only react to the yearly bill, and not to cheaper homes, it lasts in 95 of 100 instead of 9. When Sweden cut its property tax in 2008, the prices of [most houses did not move](https://ifn.se/media/1ypfa304/wp1029.pdf). So the truth is probably somewhere between. But that tax was also a main question in the election of 2006.',
+				'When people knew how they would have fared if nothing had changed, support was a little lower: it lasted in 93 of 100, and 70% of it came about. They see the base each month, but not that people on average buy a little less. We have not counted that they also have more free time.',
+				'If people never get used to it, it lasts in 14 of 100. If 45 of 100 like the idea to begin with, instead of 50, it lasts in 53. If 55 do, it always lasts.',
+				'It resembles what has happened, but that proves little. The dividend in Alaska is paid out to each person and is still there. The [Swedish wage-earner funds](https://researchonline.lse.ac.uk/id/eprint/87963) began in 1983, met strong resistance from companies, and were dismantled in 1991.',
+				'On the way we found a mistake. When the change was undone, the fund’s shares were to be sold, but nobody had money left to buy them. Now they go back to the other owners.',
+				'The weakest points: nobody changes their mind about the idea itself, through experience, conversations or new generations. There are no parties, those who gain do not organise, and what has been undone never comes back in a new shape.'
+			],
+			sv: [
+				'Vi skrev ner fjorton förutsägelser. Elva var rätt, en halvt rätt och två fel. Det är bättre än vanligt, delvis för att vi först hade provat programmet på två av de 24 varianterna.',
+				'Hur röstar människor i modellen? De ser på vad förändringen ger dem och tar från dem, hur det senaste året har varit och om andra har fått det tryggare. I Sverige flyttade [småbarnsföräldrar](https://doi.org/10.1016/j.euroecorev.2015.01.010) ungefär 14 röster av 100 när de lovades billigare barnomsorg. Det använde vi för att bestämma hur mycket den egna plånboken betyder.',
+				'Vi lät också människor vänja sig vid det som kommer varje månad. Det kommer från Alaska, där alla har fått en del av oljepengarna sedan 1982. År 1984 ville 29 av 100 hellre betala mer skatt än förlora den. År 2017 ville 64 av 100 det.',
+				'Förändringen med en mildare skatt på låg lön fanns kvar efter 50 år i 98 av 100 samhällen. Efter 25 år var 61 % av den på plats, och efter 50 år 86 %.',
+				'Snabbare var säkrare. När den gjordes på tio år i stället för 25 höll den i alla samhällen och genomfördes helt. Människor hade hunnit få mer före det första valet. Men den bäst ställda tiondelen förlorade då 29 % i stället för 14, och människor i genomsnitt 8 % i stället för 5. På fyrtio år höll den i 93 av 100, men bara 59 % av den blev av.',
+				'En stark kampanj fick sällan förändringen att rivas upp, men den stoppade den: 39 % var på plats efter 50 år. Helt utan kampanj var det 99 %.',
+				'Skatten på mark hänger på vad människor märker. Om de som äger sitt hem bara reagerar på den årliga räkningen, och inte på att hemmen blir billigare, håller den i 95 av 100 i stället för 9. När Sverige sänkte fastighetsskatten 2008 rörde sig priserna på [de flesta hus inte](https://ifn.se/media/1ypfa304/wp1029.pdf). Så sanningen ligger nog någonstans mitt emellan. Men den skatten var också en huvudfråga i valet 2006.',
+				'När människor visste hur de skulle ha haft det om inget hade ändrats blev stödet lite svagare: förändringen höll i 93 av 100, och 70 % av den blev av. De ser basinkomsten varje månad, men inte att människor i genomsnitt köper lite mindre. Att de också har mer fri tid har vi inte räknat med.',
+				'Om människor aldrig vänjer sig håller den i 14 av 100. Om 45 av 100 gillar tanken från början, i stället för 50, håller den i 53. Om 55 gör det håller den alltid.',
+				'Det liknar det som har hänt, men det bevisar inte mycket. Utdelningen i Alaska betalas ut till var och en och finns kvar. De [svenska löntagarfonderna](https://researchonline.lse.ac.uk/id/eprint/87963) började 1983, mötte starkt motstånd från företagen och avvecklades 1991.',
+				'På vägen hittade vi ett misstag. När förändringen revs upp skulle fondens aktier säljas, men ingen hade pengar kvar att köpa dem för. Nu går de tillbaka till de andra ägarna.',
+				'De svagaste punkterna: ingen ändrar sig om själva tanken, genom erfarenhet, samtal eller nya generationer. Det finns inga partier, de som vinner organiserar sig inte, och det som har rivits upp kommer aldrig tillbaka i ny form.'
+			]
+		},
+		figure: 'v0.18/v018_votes.png',
+		code: 'model/making_it_last.py',
+		results: 'results/v0.18/v018_results.txt'
+	},
+	{
 		version: 'v0.17.1',
 		question: {
 			en: 'What is left of the change when owners can leave?',

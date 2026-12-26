@@ -81,12 +81,16 @@ def places(w):
 def value(w):
     """What an average place is worth: its yearly rent, after land tax, compared with what else one
     can get for one's money. When interest has been high for some time, homes become cheaper."""
-    s = w.s
-    wanted = max(0.01, s.home_yield + 0.5 * w.rate_gap_long)
-    tax = s.land_tax
-    if s.land_tax_goal > tax:                # buyers know that it will rise
-        tax += (s.land_tax_goal - tax) * companies.soon(wanted, s.taxes_grow)
-    return 12 * s.place_rent * w.rent_level * w.price * (1 - tax) / wanted
+    wanted = max(0.01, w.s.home_yield + 0.5 * w.rate_gap_long)
+    return 12 * w.s.place_rent * w.rent_level * w.price * (1 - land_tax(w, wanted)) / wanted
+
+
+def land_tax(w, wanted):
+    """The tax on land that buyers count on: today's, and what they know that it will rise to."""
+    tax = w.s.land_tax
+    if w.s.land_tax_goal > tax:
+        tax += (w.s.land_tax_goal - tax) * companies.soon(wanted, w.s.taxes_grow)
+    return tax
 
 
 def rate(w, usual):
