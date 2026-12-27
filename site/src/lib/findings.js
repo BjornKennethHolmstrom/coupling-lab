@@ -158,10 +158,10 @@ export const findings = {
 				sv: 'Där skyddsnätet är tunt är partnern skyddsnätet.'
 			},
 			why: {
-				en: 'With hardly any support the partner pays more than six times as much as support does when someone loses a job. Those who live alone have the most trouble. We have tried it with other numbers, but not yet with other ideas of how couples share.',
-				sv: 'Med knappt något stöd betalar partnern mer än sex gånger så mycket som stödet gör när någon förlorar jobbet. De som lever ensamma får mest svårigheter. Vi har prövat det med andra siffror, men ännu inte med andra idéer om hur par delar.'
+				en: 'With hardly any support the partner pays more than six times as much as support does when someone loses a job. Those who live alone have the most trouble, and so do those whose partner has no work either. What the partner earns hardly matters. We have tried it with other numbers and with partners who resemble each other, but not yet with couples who do not share.',
+				sv: 'Med knappt något stöd betalar partnern mer än sex gånger så mycket som stödet gör när någon förlorar jobbet. De som lever ensamma får mest svårigheter, och de vars partner inte heller har arbete. Vad partnern tjänar spelar knappt någon roll. Vi har prövat det med andra siffror och med partner som liknar varandra, men ännu inte med par som inte delar.'
 			},
-			versions: ['v0.21']
+			versions: ['v0.21', 'v0.21.1']
 		},
 		{
 			kind: 'holds',

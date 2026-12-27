@@ -75,6 +75,7 @@ python3 rival_ideas.py     # do our conclusions stand if the world works in anot
 python3 earlier_again.py   # v0.14 to v0.16 again, when pay follows what people make (v0.19)
 python3 fingerprints.py    # how strongly are the areas of life coupled? (v0.20)
 python3 living_together.py  # who carries a setback at home? (v0.21)
+python3 like_finds_like.py  # who has a partner that can help? (v0.21.1)
 python3 measure_coupling.py mydata.csv  # the same measure on data of your own (v0.20)
 python3 tests.py           # does everything still do what it did?
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)

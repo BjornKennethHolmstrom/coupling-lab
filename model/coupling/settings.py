@@ -134,6 +134,9 @@ NUMBERS = {
     "shared_costs":       (0.755, "what each needs when two share a home, compared with one alone"),
     "worry_shared":       (0.3, "how much of what weighs on one weighs on the other"),
     "trouble_parts":      (3.0, "how much more often couples separate when one is out of work"),
+    "partners_alike":     (0.0, "how alike partners are in pay, 0 to 1"),
+    "same_luck":          (0.0, "how alike partners are in how easily they find a job, 0 to 1"),
+    "weak_part":          (0.0, "how much more often couples separate if both are badly placed"),
 
     # --- growing up (v0.12), only used if `generations` is on --------------------------------
     "child_cost":         (0.35, "what a child needs, compared with a grown-up"),

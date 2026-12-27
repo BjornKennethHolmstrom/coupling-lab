@@ -36,6 +36,7 @@ class World:
 
         money.start(self)
         people.create(self)
+        together.place(self)
         self.owner = self.wage >= np.quantile(self.wage, 0.9)     # the best-paid tenth own firms
         goods.start(self)
         commons.start(self)

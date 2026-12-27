@@ -3,6 +3,42 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.21.1',
+		question: {
+			en: 'Who has a partner that can help?',
+			sv: 'Vem har en partner som kan hjälpa?'
+		},
+		finding: {
+			en: 'In reality those who earn much often live with each other, and so do those who earn little. We expected that people with low pay would then have less help from their partner. That was wrong. A partner with low pay helps as much as one with high pay. What matters is whether the partner has work. When someone with low pay and trouble finding work loses a job, and there is hardly any safety net, the couple gets about 20 months of trouble if the partner works and 67 if not. With Swedish-style rules it is about 13 and 20. With a job guarantee or a full basic income it makes no difference whether the partner has work. So a safety net does most for those who have nobody else to lean on.',
+			sv: 'I verkligheten lever de som tjänar mycket ofta med varandra, och de som tjänar lite likaså. Vi väntade oss att människor med låg lön då skulle ha mindre hjälp av sin partner. Det var fel. En partner med låg lön hjälper lika mycket som en med hög. Det som spelar roll är om partnern har arbete. När någon med låg lön och svårt att få arbete förlorar jobbet, och det knappt finns något skyddsnät, får paret ungefär 20 månader av svårigheter om partnern arbetar och 67 om den inte gör det. Med regler i svensk stil är det ungefär 13 och 20. Med en jobbgaranti eller en full basinkomst spelar det ingen roll om partnern har arbete. Ett skyddsnät gör alltså mest för den som inte har någon annan att luta sig mot.'
+		},
+		details: {
+			en: [
+				'We split people into thirds by their place at work: half pay, and half how easily they find a job. The figures in the text are for the worst placed third.',
+				'Partners now resemble each other about as much as [in Sweden](https://www.ifau.se/globalassets/pdf/se/2019/wp-2019-21-how-much-does-marital-sorting-contribute-to-intergenerational-socio-economic-persistence--helena-holmlund.pdf), and those who are worst placed at work live alone more often: 44 of 100, against 37 of the best placed.',
+				'With hardly any safety net, a lost job costs a couple among the worst placed 16 months more than with Swedish-style rules. For a couple among the best placed it is 4 months more.',
+				'Why low pay is enough: in the model every full-time job pays for more than one person’s needs. Where it does not, a partner with low pay cannot carry two.',
+				'If support looked at each person and not at the couple, most of what is added would go to the worst placed. We had expected it to go to those with well-paid partners.',
+				'In the model almost only people who live alone have income support. We had not fitted that, and it is [the same in Sweden](https://www.scb.se/pressmeddelande/man-utan-barn-vanligaste-bistandstagarna/): 5 to 11% of single households and 1% of couples in 2024.',
+				'We wrote down twelve predictions before trying any setback. Six were right, two half right and four wrong.',
+				'The weakest point: in [older studies from three other countries](https://core.ac.uk/download/43584371.pdf) both partners are out of work at the same time more often than in our model. So there should be more of the couples who have it hardest.'
+			],
+			sv: [
+				'Vi delade in människor i tredjedelar efter deras läge på arbetsmarknaden: hälften lön, och hälften hur lätt de får arbete. Siffrorna i texten gäller den tredjedel som har sämst läge.',
+				'Partner liknar nu varandra ungefär lika mycket som [i Sverige](https://www.ifau.se/globalassets/pdf/se/2019/wp-2019-21-how-much-does-marital-sorting-contribute-to-intergenerational-socio-economic-persistence--helena-holmlund.pdf), och de som har sämst läge lever oftare ensamma: 44 av 100, mot 37 av dem som har bäst läge.',
+				'Med knappt något skyddsnät kostar ett förlorat jobb ett par bland dem med sämst läge 16 månader mer än med regler i svensk stil. För ett par bland dem med bäst läge är det 4 månader mer.',
+				'Varför en låg lön räcker: i modellen betalar varje heltidsjobb för mer än en människas behov. Där det inte är så kan en partner med låg lön inte bära två.',
+				'Om stödet såg till var och en och inte till paret skulle det mesta av det som tillkommer gå till dem med sämst läge. Vi hade väntat oss att det skulle gå till dem som har en välbetald partner.',
+				'I modellen är det nästan bara de som lever ensamma som har försörjningsstöd. Det hade vi inte anpassat, och det är [likadant i Sverige](https://www.scb.se/pressmeddelande/man-utan-barn-vanligaste-bistandstagarna/): 5 till 11 % av hushållen med en vuxen och 1 % av paren 2024.',
+				'Vi skrev ner tolv förutsägelser innan vi prövat någon motgång. Sex var rätt, två halvt rätt och fyra fel.',
+				'Den svagaste punkten: i [äldre studier från tre andra länder](https://core.ac.uk/download/43584371.pdf) är båda i ett par utan arbete samtidigt oftare än i vår modell. Det borde alltså finnas fler av de par som har det svårast.'
+			]
+		},
+		figure: 'v0.21.1/v0211_alike.png',
+		code: 'model/like_finds_like.py',
+		results: 'results/v0.21.1/v0211_results.txt'
+	},
+	{
 		version: 'v0.21',
 		question: {
 			en: 'Who carries a setback at home?',

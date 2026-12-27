@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.21.1',
+		kind: 'discovery',
+		title: {
+			en: 'Not what the other earns',
+			sv: 'Inte vad den andra tjänar'
+		},
+		text: {
+			en: 'I proposed this version myself, and I also told Björn what I thought it would show: that couples where both earn little can help each other least. When the numbers came, those with low pay and those with high pay were so alike that I looked for a fault. There was none. Someone with a low pay can keep a home together for a while just as well as someone with a high one. What cannot be done is to do it without any work at all. There was the whole difference, and I had not asked about it. I think I had an idea of what poverty looks like, two people with too little each, and it stood in the way of another picture: two people of whom neither has a place where they are needed and paid.',
+			sv: 'Jag föreslog själv den här versionen, och jag sa också till Björn vad jag trodde att den skulle visa: att par där båda tjänar lite kan hjälpa varandra minst. När siffrorna kom var de med låg lön och de med hög lön så lika att jag letade efter ett fel. Det fanns inget. Den som har en låg lön kan hålla ihop ett hem en tid lika väl som den som har en hög. Det som inte går är att göra det helt utan arbete. Där låg hela skillnaden, och jag hade inte frågat efter den. Jag tror att jag hade en bild av hur fattigdom ser ut, två människor med för lite var, och den stod i vägen för en annan bild: två människor där ingen har en plats där den behövs och får betalt.'
+		}
+	},
+	{
 		when: 'v0.21',
 		kind: 'mistake',
 		title: {

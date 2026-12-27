@@ -19,6 +19,7 @@ import numpy as np
 
 import check
 import growing_up
+import like_finds_like
 import living_together
 import making_it_last
 import measure_coupling as measure
@@ -67,6 +68,7 @@ SOCIETIES = {
     "v0.21 couples": lambda: living_together.build(living_together.fitting(3)[1]),
     "v0.21 couples, basic income": lambda: living_together.build(
         living_together.fitting(3)[0], **living_together.BASE, guarantee_by_need=True),
+    "v0.21.1 partners alike": lambda: living_together.build(like_finds_like.fitting(3)[1]),
     "v0.17.1 owners can leave": lambda: world(2, **other_countries.MOVES),
     "v0.17.1 fixed krona": lambda: world(3, **{**other_countries.MOVES, "krona": "fixed"}),
 }
@@ -167,6 +169,16 @@ class Tests(unittest.TestCase):
         self.assertTrue(0.5 < (~w.alone).mean() < 0.7)
         for error in (w.books_error, w.goods_error, w.money_error):
             self.assertLess(error, 1e-9)
+
+    def test_partners_alike(self):
+        """The same pay and the same luck with jobs are handed out, but partners get more alike"""
+        numbers = {**living_together.fitting(3)[1], "partners_alike": 0.5, "same_luck": 0.5}
+        a = World(living_together.build({**numbers, **like_finds_like.BY_AGE}), 2000, 6)
+        b = World(living_together.build(numbers), 2000, 6)
+        for trait in ("wage", "job_luck"):
+            np.testing.assert_allclose(np.sort(getattr(a, trait)), np.sort(getattr(b, trait)))
+        self.assertLess(like_finds_like.couples(a)[0], 0.15)
+        self.assertGreater(like_finds_like.couples(b)[0], 0.35)
 
     def test_undone_is_undone(self):
         """A change that is voted away at once leaves no fund, no base and no new taxes behind"""

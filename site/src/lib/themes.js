@@ -26,7 +26,7 @@ export const themes = [
 			en: 'What is nearest to us: who looks after whom, how we live, and what children take with them.',
 			sv: 'Det som är närmast oss: vem som tar hand om vem, hur vi bor och vad barnen får med sig.'
 		},
-		versions: ['v0.21', 'v0.12', 'v0.9.1', 'v0.9', 'v0.8.2']
+		versions: ['v0.21.1', 'v0.21', 'v0.12', 'v0.9.1', 'v0.9', 'v0.8.2']
 	},
 	{
 		key: 'nature',

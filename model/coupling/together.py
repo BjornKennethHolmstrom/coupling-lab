@@ -22,6 +22,31 @@ def by_age(w, values):
     return np.asarray(values)[np.searchsorted(UNTIL, w.life, side="right")]
 
 
+def by_rank(x):
+    """From 0 for the lowest to 1 for the highest."""
+    ranks = np.empty(len(x))
+    ranks[np.argsort(x, kind="stable")] = np.arange(len(x))
+    return (ranks + 0.5) / len(x)
+
+
+def place(w):
+    """How well placed is everyone at work? Half of it is pay, half is how easily they find a job.
+    If partners are alike, the same places are handed out in another way, so that those who may
+    have children with each other get places that resemble each other (v0.21.1)."""
+    s, n = w.s, w.n
+    if s.live_together and max(s.partners_alike, s.same_luck) > 0:
+        w.random_alike = np.random.default_rng(330_000 + w.seed)
+        for trait, near in (("wage", s.partners_alike), ("job_luck", s.same_luck)):
+            first, other = w.random_alike.normal(size=(2, (n + 1) // 2))
+            other = near * first + np.sqrt(1 - near ** 2) * other
+            order = np.argsort(np.stack([first, other], axis=1).ravel()[:n])
+            handed_out = np.empty(n)
+            handed_out[order] = np.sort(getattr(w, trait))
+            setattr(w, trait, handed_out)
+    w.pay_place, w.luck_place = by_rank(w.wage), by_rank(w.job_luck)
+    w.position = by_rank(w.pay_place + w.luck_place)        # 0 = worst placed, 1 = best
+
+
 def start(w):
     s, n = w.s, w.n
     w.mate, w.alone = w.partner, w.apart                    # as before v0.21
@@ -69,6 +94,8 @@ def month(w):
     family = ~w.apart & w.parents & (w.life >= care.BIRTHS[0]) & (w.life < care.BIRTHS[1] + 216)
     risk = np.where(family, PARENTS_PART, by_age(w, PART)) / 12 \
         * (1 + s.trouble_parts * trouble)
+    if s.weak_part > 0:                                     # as often as before on average
+        risk = risk * np.exp(s.weak_part * (1 - w.position - w.position[w.mate]) * 1.7)
     new = w.life == 0                                       # 20 years old, and on one's own
     leave = ~w.alone & ((first & (parts < risk)) | new)
     leave |= leave[w.mate]
@@ -108,9 +135,30 @@ def move_in(w, lot):
     join(w, here[ready & (here < w.partner)], w.partner[ready & (here < w.partner)])
     who = np.nonzero(w.looking & ~coming & (w.mate == here))[0]
     who = who[np.argsort(w.life[who], kind="stable")]
+    if max(w.s.partners_alike, w.s.same_luck) > 0:
+        find_alike(w, who)
+        return
     a, b = who[:len(who) // 2 * 2:2], who[1::2]
     near = np.abs(w.life[a] - w.life[b]) < 120
     join(w, a[near], b[near])
+
+
+def find_alike(w, who):
+    """Everyone who is looking has an idea of whom they want: someone of about their own age,
+    placed more or less like themselves. If nobody is close to that, they wait."""
+    s, noise = w.s, w.random_alike.random((2, w.n))
+    pay = s.partners_alike * w.pay_place + (1 - s.partners_alike) * noise[0]
+    luck = s.same_luck * w.luck_place + (1 - s.same_luck) * noise[1]
+    left = list(who)
+    while len(left) > 1:
+        a = left.pop(0)
+        others = np.array(left)
+        far = np.hypot(w.pay_place[others] - pay[a], w.luck_place[others] - luck[a]) \
+            + (np.abs(w.life[others] - w.life[a]) >= 120)
+        if far.min() < 0.3:
+            b = int(others[np.argmin(far)])
+            left.remove(b)
+            join(w, np.array([a]), np.array([b]))
 
 
 def join(w, a, b):
