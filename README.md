@@ -31,6 +31,8 @@ python3 tests.py              # does the model still do what it should? (GitHub 
 python3 run.py --jobs 16      # which conclusions survive if our numbers are wrong?
 ```
 
+`model/measure_coupling.py` can be used without the model: it measures, in any table of people, times and areas of life, how far trouble in one area goes together with later trouble in others.
+
 `tests.py` also runs `check.py`, which compares the model with v0.6.2 in `archive/`, so keep that folder. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
 
 ## Contributing

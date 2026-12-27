@@ -2,12 +2,18 @@
 	import { asset, resolve } from '$app/paths';
 	import { gh, site } from '#lib/site.js';
 	import { i18n, t } from '#lib/i18n.svelte.js';
-	import { setbacks, troubles, entries, next } from '#lib/atlas.js';
+	import { setbacks, troubles, entries, areas, noNet, next } from '#lib/atlas.js';
 	import results from '#lib/atlas-results.json';
+	import fingerprints from '#lib/fingerprints.json';
 	import Deeper from '#lib/components/Deeper.svelte';
 	import Zoomable from '#lib/components/Zoomable.svelte';
 
 	let chosen = $state(setbacks[0]);
+	const societies = [...entries, noNet];
+	let society = $state(entries[0].key);
+	const print = $derived(fingerprints[society]);
+	const strength = (months) =>
+		`background-color: rgb(217 119 6 / ${(0.6 * Math.sqrt(Math.min(1, Math.max(0, months / 15)))).toFixed(2)})`;
 
 	const most = Object.fromEntries(
 		troubles.map(({ key }) => [
@@ -137,6 +143,87 @@
 		</a>
 	</p>
 </Deeper>
+
+<h2>
+	{t({ en: 'The coupling fingerprint of a society', sv: 'Ett samhälles kopplingsavtryck' })}
+</h2>
+<p>
+	{t({
+		en: 'A setback begins in one part of life. How much trouble does it bring in the others? The outlined squares show where it began, and the rest of the row where it spread.',
+		sv: 'En motgång börjar i en del av livet. Hur mycket svårigheter för den med sig i de andra? De inramade rutorna visar var den började, och resten av raden vart den spred sig.'
+	})}
+</p>
+<div class="not-prose">
+	<label class="text-sm text-stone-700">
+		{t({ en: 'Choose a society:', sv: 'Välj ett samhälle:' })}
+		<select
+			bind:value={society}
+			class="ml-1 max-w-full rounded border border-stone-300 bg-white px-2 py-1.5 text-stone-900"
+		>
+			{#each societies as s (s.key)}
+				<option value={s.key}>{t(s.name)}</option>
+			{/each}
+		</select>
+	</label>
+	<table class="mt-4 w-full table-fixed border-collapse text-sm">
+		<thead>
+			<tr class="align-bottom text-[0.68rem] text-stone-600 sm:text-xs">
+				<th class="w-[30%] py-2 text-left font-medium">{t({ en: 'Setback', sv: 'Motgång' })}</th>
+				{#each areas as a (a.name.en)}
+					<th class="py-2 text-center font-medium">{t(a.name)}</th>
+				{/each}
+				<th class="py-2 text-center font-medium">{t({ en: 'in all', sv: 'totalt' })}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{#each areas as start, k (start.name.en)}
+				<tr class="border-t border-white">
+					<th class="py-1 pr-2 text-left leading-tight font-normal text-stone-800">
+						{t(start.setback)}
+						{#if print.half[k] !== null && print.total[k] >= 1}
+							<span class="block text-[0.65rem] text-stone-500">
+								{t({
+									en: `half is over after ${print.half[k]} months`,
+									sv: `hälften över efter ${print.half[k]} mån`
+								})}
+							</span>
+						{/if}
+					</th>
+					{#each areas as to, i (to.name.en)}
+						<td class="border-l border-white p-0.5 text-center tabular-nums">
+							<span
+								class={['block py-2', i === k && 'outline outline-2 outline-stone-500']}
+								style={strength(print.months[i][k])}
+							>
+								{number(print.months[i][k]).replace('-', '−')}
+							</span>
+						</td>
+					{/each}
+					<td class="py-2 text-center font-semibold tabular-nums">{number(print.total[k])}</td>
+				</tr>
+			{/each}
+		</tbody>
+	</table>
+	<p class="mt-2 text-xs text-stone-500">
+		{t({
+			en: 'Extra months of trouble in five years, per person hit. Work: no paid work. Money: cannot pay for the basics, or owes rent. Home: no home. Health: ill or worn out. Time: too long days. One month can count in several columns.',
+			sv: 'Extra månader av svårigheter på fem år, per drabbad person. Arbete: inget betalt arbete. Pengar: kan inte betala det nödvändigaste, eller är skyldig hyra. Hem: inget hem. Hälsa: sjuk eller utsliten. Tid: för långa dagar. Samma månad kan räknas i flera kolumner.'
+		})}
+	</p>
+	<p class="mt-3 text-sm leading-relaxed text-stone-700" aria-live="polite">
+		{t({
+			en: `When you lose your job, each month without work brings ${number(print.spread[0])} months of trouble in the rest of life.`,
+			sv: `När man förlorar jobbet för varje månad utan arbete med sig ${number(print.spread[0])} månader av svårigheter i resten av livet.`
+		})}
+		{t({
+			en: 'Try the job guarantee and the full basic income: one makes the first trouble short, the other stops it from spreading.',
+			sv: 'Pröva jobbgarantin och den fulla basinkomsten: den ena gör den första svårigheten kort, den andra hindrar den från att sprida sig.'
+		})}
+		<a class="text-emerald-800 underline" href={`${resolve('/explorations')}#v0.20`}>
+			{t({ en: 'How we measured', sv: 'Så mätte vi' })}
+		</a>
+	</p>
+</div>
 
 <h2>{t({ en: 'The nine entries', sv: 'De nio uppslagen' })}</h2>
 <p>

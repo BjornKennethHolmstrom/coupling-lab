@@ -73,6 +73,8 @@ python3 other_countries.py  # trade, a krona, and owners who can leave (v0.17.1)
 python3 making_it_last.py  # elections: does a change last, stop half-way or get undone? (v0.18)
 python3 rival_ideas.py     # do our conclusions stand if the world works in another way? (v0.19)
 python3 earlier_again.py   # v0.14 to v0.16 again, when pay follows what people make (v0.19)
+python3 fingerprints.py    # how strongly are the areas of life coupled? (v0.20)
+python3 measure_coupling.py mydata.csv  # the same measure on data of your own (v0.20)
 python3 tests.py           # does everything still do what it did?
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
 ```
@@ -88,6 +90,8 @@ You need Python 3.10 or later with numpy, and matplotlib for the figure.
 **Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest. For newer parts, add a question to `ABOUT_MONEY` or `ABOUT_VOTES` in `rival_ideas.py`.
 
 **Try a rival idea.** Do you think that people, companies or voters behave in another way than we assume? Add it to `IDEAS` in `rival_ideas.py`, or as a new kind of voter in `coupling/voting.py`, and see which conclusions fall. That is worth more than another set of numbers. Look as hard for errors in results that you like as in those that you do not.
+
+**Measure coupling in data of your own.** `measure_coupling.py` needs only numpy and a file with the columns `person` and `time` and one for each area of life, with 1 for trouble and 0 for none. It shows how many times in trouble elsewhere follow on each time in one area. That is what goes together, not proof of what causes what. If you have the same people with and without a setback, use `extra` and `Coupling`. If you know when things happened, month by month, use `from_events`: in our tests it came closest.
 
 **After a change.** Run `tests.py`. If a society ends somewhere else on purpose, write down why in `DESIGN_LOG.md` and run `python3 tests.py --accept`.
 

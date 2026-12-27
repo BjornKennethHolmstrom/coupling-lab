@@ -1,5 +1,6 @@
 // The Structural Systems Atlas, page one. Plain words here; the numbers come from
-// atlas-results.json, which model/atlas.py writes (copy v092_atlas.json here after a new run).
+// atlas-results.json, which model/atlas.py writes (copy v093_atlas.json here after a new run),
+// and fingerprints.json, which model/fingerprints.py writes (copy v020_atlas.json here).
 // The `key`s are the names used by the model. Each text has en and sv versions.
 
 export const setbacks = [
@@ -208,6 +209,36 @@ export const entries = [
 		version: 'v0.9.3'
 	}
 ];
+
+// The coupling fingerprints (v0.20): areas of life, and the setback that begins in each of them.
+export const areas = [
+	{
+		name: { en: 'work', sv: 'arbete' },
+		setback: { en: 'You lose your job', sv: 'Man förlorar jobbet' }
+	},
+	{
+		name: { en: 'money', sv: 'pengar' },
+		setback: { en: 'You get a large bill', sv: 'Man får en stor räkning' }
+	},
+	{
+		name: { en: 'home', sv: 'hem' },
+		setback: { en: 'You lose your home', sv: 'Man förlorar hemmet' }
+	},
+	{
+		name: { en: 'health', sv: 'hälsa' },
+		setback: { en: 'You fall ill', sv: 'Man blir sjuk' }
+	},
+	{
+		name: { en: 'time', sv: 'tid' },
+		setback: { en: 'A relative needs care', sv: 'En anhörig behöver vård' }
+	}
+];
+
+// A tenth society, only for comparison: it has no entry of its own yet.
+export const noNet = {
+	key: 'hardly any safety net',
+	name: { en: 'Hardly any safety net', sv: 'Knappt något skyddsnät' }
+};
 
 export const next = [
 	{

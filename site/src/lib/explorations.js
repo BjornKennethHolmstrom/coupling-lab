@@ -3,6 +3,44 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.20',
+		question: {
+			en: 'How far does a setback spread, and can it be measured?',
+			sv: 'Hur långt sprider sig en motgång, och går det att mäta?'
+		},
+		finding: {
+			en: 'From the start we have asked how problems spread from one part of life to another. Now we have a measure for it. We follow a setback through work, money, home, health and time, and count the months of trouble in each. That shows that there are two ways to protect someone who loses a job. One is to make it short. With a job guarantee it takes one and a half months to get work again, and not almost eight. The other is to stop it from spreading. With a full basic income people are without paid work as long as before, but hardly anything else goes wrong. With hardly any safety net neither is done, and there the setback becomes twice as large as with Swedish-style rules. We also found a place where the measure fails. With Swedish-style rules it is not ill health that takes people’s homes. But it is ill health that keeps them without one. What leads into trouble is not always what holds one there.',
+			sv: 'Från början har vi frågat hur problem sprider sig från en del av livet till en annan. Nu har vi ett mått på det. Vi följer en motgång genom arbete, pengar, hem, hälsa och tid och räknar månaderna av svårigheter i var och en. Då syns det att det finns två sätt att skydda den som förlorar jobbet. Det ena är att göra det kort. Med en jobbgaranti tar det en och en halv månad att få arbete igen, och inte nästan åtta. Det andra är att hindra det från att sprida sig. Med en full basinkomst är människor utan betalt arbete lika länge som förut, men nästan inget annat går fel. Med knappt något skyddsnät görs inget av detta, och där blir motgången dubbelt så stor som med regler i svensk stil. Vi hittade också ett ställe där måttet inte räcker till. Med regler i svensk stil är det inte ohälsa som tar hemmet från människor. Men det är ohälsa som håller dem kvar utan ett. Det som leder in i svårigheter är inte alltid det som håller en kvar.'
+		},
+		details: {
+			en: [
+				'The measure is a small file that does not need our model. Anyone who has data on people over time can use it. ChatGPT Sol suggested that we make one, and Claude had proposed something like it before our first model.',
+				'Ten societies, five setbacks, 90 variants of the model and five years. We wrote down fourteen predictions after a rough first look: nine were right, two half right and three wrong.',
+				'A lost job with Swedish-style rules: 7.7 months without work and 4.1 months of other trouble. With a job guarantee 1.5 and 1.7. With a full basic income 8.3 and 0.2. With hardly any safety net 9.3 and 14.',
+				'Without sick pay, an illness spreads twice as much to the rest of life, and it also lasts longer.',
+				'To lose the home is the setback that spreads most, everywhere, and above all to health. An American study of evictions also found [more hospital visits and lower earnings](https://doi.org/10.1093/qje/qjad042). Getting a new home at once makes it a third shorter.',
+				'To lose a job and fall ill at the same time is worse than the two added together: 12% worse with Swedish-style rules and 45% with hardly any safety net.',
+				'Can it be seen in real data, where nobody can live twice? We let the model answer yearly questions, as in surveys, and keep a monthly register. The register showed almost exactly how far a lost job spreads and put the ten societies in nearly the right order. The surveys were about right with Swedish-style rules but could not put societies in order. For lost homes there were too few cases.',
+				'Others have been here before us. The philosophers Wolff and de-Shalit have written about [disadvantages that breed new ones](https://ndpr.nd.edu/reviews/disadvantage/), and a new study shows [how deprivations go together over time](https://doi.org/10.1111/roiw.70031) in more than twenty European countries.',
+				'The weakest points: a month without a home counts as much as a month of too long days. To be without paid work counts as trouble also for those who want it. Nobody in the model lives with anybody, so we cannot see what a family carries. And the measure has not been tried on real people.'
+			],
+			sv: [
+				'Måttet är en liten fil som inte behöver vår modell. Den som har uppgifter om människor över tid kan använda den. ChatGPT Sol föreslog att vi skulle göra ett, och Claude hade föreslagit något liknande före vår första modell.',
+				'Tio samhällen, fem motgångar, 90 varianter av modellen och fem år. Vi skrev ner fjorton förutsägelser efter en första grov titt: nio var rätt, två halvt rätt och tre fel.',
+				'Ett förlorat jobb med regler i svensk stil: 7,7 månader utan arbete och 4,1 månader av andra svårigheter. Med en jobbgaranti 1,5 och 1,7. Med en full basinkomst 8,3 och 0,2. Med knappt något skyddsnät 9,3 och 14.',
+				'Utan sjukpenning sprider sig en sjukdom dubbelt så mycket till resten av livet, och den varar också längre.',
+				'Att förlora hemmet är den motgång som sprider sig mest, överallt, och framför allt till hälsan. En amerikansk studie av vräkningar fann också [fler sjukhusbesök och lägre inkomster](https://doi.org/10.1093/qje/qjad042). Att få ett nytt hem direkt gör det en tredjedel kortare.',
+				'Att förlora jobbet och bli sjuk samtidigt är värre än de två var för sig tillsammans: 12 % värre med regler i svensk stil och 45 % med knappt något skyddsnät.',
+				'Går det att se i verkliga data, där ingen kan leva två gånger? Vi lät modellen svara på frågor en gång om året, som i enkäter, och föra ett register varje månad. Registret visade nästan exakt hur långt ett förlorat jobb sprider sig och satte de tio samhällena i nästan rätt ordning. Enkäterna var ungefär rätt med regler i svensk stil men kunde inte sätta samhällena i ordning. För förlorade hem fanns för få fall.',
+				'Andra har varit här före oss. Filosoferna Wolff och de-Shalit har skrivit om [nackdelar som föder nya](https://ndpr.nd.edu/reviews/disadvantage/), och en ny studie visar [hur brister hänger ihop över tid](https://doi.org/10.1111/roiw.70031) i mer än tjugo europeiska länder.',
+				'De svagaste punkterna: en månad utan hem räknas lika mycket som en månad med för långa dagar. Att vara utan betalt arbete räknas som en svårighet också för den som vill det. Ingen i modellen lever med någon, så vi kan inte se vad en familj bär. Och måttet har inte prövats på verkliga människor.'
+			]
+		},
+		figure: 'v0.20/v020_fingerprints.png',
+		code: 'model/measure_coupling.py',
+		results: 'results/v0.20/v020_results.txt'
+	},
+	{
 		version: 'v0.19',
 		question: {
 			en: 'Do our conclusions stand if the world works in another way than we think?',

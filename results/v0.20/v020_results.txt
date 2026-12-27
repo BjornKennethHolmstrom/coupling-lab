@@ -1,0 +1,300 @@
+Coupling model v0.20: how strongly are the areas of life coupled in ten societies?
+90 combinations of numbers that fit Sweden, six trials and the care figures; 2000 people
+(6 more left out, where somewhere nobody could be hit).
+Simulated. Averages, with the middle 90% in brackets when the combinations are drawn anew.
+The same people, who are doing well, meet one setback each. Extra months of trouble during 60 months.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 1e-15, goods used beyond goods made 9e-13
+
+HOW MANY ARE IN TROUBLE WITHOUT ANY SETBACK FROM US
+                                 work     money      home    health      time
+  Swedish-like                  15.0%      4.5%      0.6%      6.9%      7.5%
+  stricter demands              15.9%      5.3%      1.2%      8.5%      7.5%
+  families carry the care       15.5%      6.5%      1.1%      8.1%     13.8%
+  Housing First                 14.9%      4.5%      0.3%      6.7%      7.5%
+  Hearts to carers              14.9%      4.1%      0.5%      6.6%      7.3%
+  own word is enough            19.3%      4.2%      0.2%      5.6%      7.3%
+  job guarantee                  4.6%      2.3%      0.3%      4.5%      7.9%
+  full basic income             26.9%      1.2%      0.1%      3.2%      4.1%
+  no sick pay                   17.1%      6.5%      2.9%     10.4%      7.5%
+  hardly any safety net         29.0%     19.6%     15.1%     26.0%      6.8%
+
+TOTAL: extra months of trouble for each person hit
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                    11.8 [11.4, 12.3]          1.3 [1.0, 1.6]       27.8 [25.5, 30.0]          7.2 [6.7, 7.7]         8.8 [7.5, 10.0]
+  stricter demands                12.8 [12.3, 13.3]          1.4 [1.1, 1.7]       27.9 [25.6, 30.0]          7.3 [6.8, 7.8]         8.8 [7.5, 10.0]
+  families carry the care         11.7 [11.3, 12.1]          1.1 [0.9, 1.3]       27.7 [25.5, 29.8]          7.1 [6.6, 7.5]       12.8 [12.3, 13.3]
+  Housing First                   11.8 [11.4, 12.2]          1.2 [1.0, 1.5]       19.2 [17.8, 20.5]          7.2 [6.7, 7.7]         8.7 [7.4, 10.0]
+  Hearts to carers                11.5 [11.1, 12.0]          1.2 [0.9, 1.4]       27.9 [25.6, 30.1]          7.2 [6.7, 7.7]          7.8 [6.6, 8.9]
+  own word is enough              10.6 [10.2, 11.0]          1.6 [1.4, 1.8]       27.6 [25.2, 29.9]          7.0 [6.5, 7.4]         8.9 [7.6, 10.2]
+  job guarantee                      3.2 [3.0, 3.4]          1.1 [0.8, 1.4]       25.9 [23.3, 28.3]          6.6 [6.2, 7.1]         9.0 [7.7, 10.2]
+  full basic income                  8.5 [8.2, 8.8]          0.1 [0.0, 0.3]       27.2 [24.7, 29.5]          6.5 [6.0, 6.9]          4.8 [3.9, 5.7]
+  no sick pay                     14.1 [13.5, 14.7]          1.4 [1.1, 1.8]       33.0 [30.1, 35.6]       11.7 [10.8, 12.7]         9.0 [7.7, 10.2]
+  hardly any safety net           23.3 [22.1, 24.7]          2.5 [2.0, 2.9]       39.1 [35.7, 42.0]       21.4 [19.8, 23.1]        10.0 [8.8, 11.1]
+
+SPREAD: months elsewhere for each month in the area where it began
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                    0.52 [0.50, 0.54]       0.64 [0.42, 0.87]       1.27 [1.22, 1.32]       0.34 [0.31, 0.36]       0.04 [0.03, 0.05]
+  stricter demands                0.62 [0.60, 0.64]       0.71 [0.52, 0.90]       1.28 [1.22, 1.32]       0.34 [0.32, 0.37]       0.04 [0.03, 0.06]
+  families carry the care         0.51 [0.49, 0.53]       0.52 [0.30, 0.73]       1.26 [1.21, 1.31]       0.32 [0.30, 0.36]       0.07 [0.06, 0.08]
+  Housing First                   0.52 [0.50, 0.54]       0.50 [0.32, 0.67]       1.35 [1.28, 1.42]       0.34 [0.31, 0.37]       0.04 [0.03, 0.05]
+  Hearts to carers                0.49 [0.47, 0.51]       0.61 [0.41, 0.79]       1.28 [1.23, 1.32]       0.35 [0.33, 0.38]       0.04 [0.03, 0.05]
+  own word is enough              0.31 [0.29, 0.33]       1.62 [1.43, 1.85]       1.27 [1.21, 1.31]       0.34 [0.31, 0.37]       0.05 [0.04, 0.06]
+  job guarantee                   1.14 [1.06, 1.23]       0.60 [0.38, 0.84]       1.29 [1.22, 1.34]       0.29 [0.27, 0.31]       0.04 [0.03, 0.05]
+  full basic income               0.02 [0.02, 0.03]                       –       1.23 [1.18, 1.29]       0.33 [0.31, 0.36]      0.01 [-0.00, 0.04]
+  no sick pay                     0.77 [0.73, 0.80]       0.81 [0.58, 1.09]       1.56 [1.50, 1.62]       0.70 [0.65, 0.74]       0.05 [0.03, 0.06]
+  hardly any safety net           1.51 [1.45, 1.57]       1.41 [1.17, 1.64]       1.87 [1.80, 1.93]       1.01 [0.96, 1.07]       0.08 [0.06, 0.10]
+
+HALF-TIME: after how many months half of it is over
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                          11 [10, 11]             22 [18, 25]             18 [18, 19]                6 [5, 6]             19 [19, 20]
+  stricter demands                      12 [12, 13]             23 [20, 25]             18 [18, 19]                6 [6, 7]             19 [19, 19]
+  families carry the care               11 [10, 11]             18 [15, 22]             18 [18, 19]                6 [5, 6]             19 [18, 19]
+  Housing First                         11 [10, 11]             20 [16, 23]             12 [12, 13]                6 [5, 6]             19 [19, 19]
+  Hearts to carers                      11 [10, 11]             23 [19, 26]             18 [18, 19]                6 [6, 6]             19 [19, 20]
+  own word is enough                    11 [10, 11]             25 [24, 27]             18 [18, 19]                6 [5, 6]             19 [19, 20]
+  job guarantee                         12 [11, 13]             26 [24, 28]             18 [18, 19]                5 [5, 6]             19 [19, 20]
+  full basic income                        8 [8, 8]               1 [0, 10]             18 [18, 19]                5 [5, 6]             19 [19, 20]
+  no sick pay                           14 [13, 15]             24 [21, 27]             21 [20, 21]             11 [11, 12]             19 [19, 20]
+  hardly any safety net                 23 [22, 24]             29 [27, 31]             24 [24, 25]             23 [22, 23]             20 [19, 20]
+
+OTHERS: extra months for people who were not hit, for each person hit
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                     -0.3 [-0.7, 0.1]         0.1 [-0.1, 0.2]       -1.2 [-1.6, -0.7]       -0.4 [-0.8, -0.1]       -1.2 [-1.6, -0.8]
+  stricter demands                  0.1 [-0.4, 0.6]         0.1 [-0.0, 0.2]       -1.1 [-1.6, -0.6]        -0.2 [-0.6, 0.2]       -1.0 [-1.4, -0.5]
+  families carry the care           0.3 [-0.0, 0.7]        -0.0 [-0.2, 0.1]       -0.4 [-0.7, -0.0]        -0.1 [-0.4, 0.2]        -0.1 [-0.2, 0.1]
+  Housing First                    -0.3 [-0.7, 0.1]          0.2 [0.0, 0.3]       -0.8 [-1.1, -0.4]       -0.5 [-0.8, -0.2]       -1.3 [-1.7, -1.0]
+  Hearts to carers                  0.2 [-0.2, 0.5]          0.1 [0.0, 0.2]       -0.6 [-1.0, -0.3]        -0.2 [-0.5, 0.1]       -0.8 [-1.2, -0.5]
+  own word is enough               -0.2 [-0.6, 0.2]        -0.0 [-0.1, 0.1]       -1.2 [-1.5, -0.8]        -0.3 [-0.6, 0.0]       -1.2 [-1.5, -0.9]
+  job guarantee                     0.1 [-0.3, 0.4]        -0.0 [-0.2, 0.1]          0.4 [0.1, 0.7]         0.1 [-0.2, 0.4]         0.1 [-0.2, 0.4]
+  full basic income               -1.5 [-2.3, -0.7]          0.5 [0.3, 0.6]       -3.2 [-3.9, -2.3]       -0.7 [-1.2, -0.2]       -3.8 [-4.7, -2.9]
+  no sick pay                       0.2 [-0.3, 0.6]         0.1 [-0.1, 0.2]       -0.6 [-0.9, -0.3]        -0.0 [-0.3, 0.3]       -1.0 [-1.5, -0.6]
+  hardly any safety net             0.2 [-0.3, 0.8]         0.2 [-0.0, 0.4]       -0.4 [-0.8, -0.1]        -0.0 [-0.4, 0.4]       -1.1 [-1.7, -0.5]
+
+LITTLE IN THE BANK: total for the poorer half, compared with all
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                    1.19 [1.17, 1.22]       1.94 [1.84, 2.05]       1.03 [1.01, 1.06]       1.08 [1.06, 1.11]       0.92 [0.87, 0.96]
+  stricter demands                1.21 [1.18, 1.23]       1.95 [1.86, 2.05]       1.04 [1.02, 1.06]       1.09 [1.06, 1.11]       0.90 [0.86, 0.95]
+  families carry the care         1.17 [1.14, 1.20]       1.78 [1.67, 1.90]       1.03 [1.01, 1.06]       1.07 [1.04, 1.10]       0.89 [0.86, 0.92]
+  Housing First                   1.19 [1.17, 1.22]       1.91 [1.81, 2.02]       1.06 [1.03, 1.08]       1.09 [1.06, 1.11]       0.91 [0.87, 0.96]
+  Hearts to carers                1.17 [1.14, 1.20]       1.89 [1.81, 1.98]       1.03 [1.01, 1.06]       1.08 [1.06, 1.11]       0.85 [0.80, 0.90]
+  own word is enough              1.16 [1.13, 1.18]       2.00 [1.94, 2.06]       1.03 [1.00, 1.05]       1.07 [1.04, 1.09]       0.92 [0.88, 0.97]
+  job guarantee                   1.33 [1.29, 1.37]       2.03 [1.96, 2.10]       1.01 [0.99, 1.04]       1.10 [1.08, 1.12]       0.93 [0.89, 0.98]
+  full basic income               1.04 [1.02, 1.06]       0.94 [0.43, 1.87]       1.00 [0.97, 1.03]       1.01 [0.99, 1.04]       0.75 [0.70, 0.80]
+  no sick pay                     1.22 [1.19, 1.25]       1.80 [1.71, 1.91]       1.03 [1.01, 1.05]       1.11 [1.08, 1.13]       0.91 [0.87, 0.96]
+  hardly any safety net           1.13 [1.10, 1.16]       1.65 [1.54, 1.78]       1.02 [1.00, 1.05]       1.05 [1.02, 1.08]       0.93 [0.89, 0.98]
+
+THE FIRST TROUBLE: months in the area where it began
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                                  7.7                     0.8                    12.2                     5.4                     8.4
+  stricter demands                              7.9                     0.8                    12.3                     5.4                     8.5
+  families carry the care                       7.8                     0.7                    12.2                     5.3                    12.0
+  Housing First                                 7.8                     0.8                     8.1                     5.4                     8.4
+  Hearts to carers                              7.7                     0.7                    12.2                     5.3                     7.5
+  own word is enough                            8.1                     0.6                    12.2                     5.2                     8.5
+  job guarantee                                 1.5                     0.7                    11.3                     5.1                     8.7
+  full basic income                             8.3                     0.2                    12.2                     4.9                     4.7
+  no sick pay                                   8.0                     0.8                    12.9                     6.9                     8.6
+  hardly any safety net                         9.3                     1.0                    13.6                    10.6                     9.3
+
+HOW SURE ARE THE DIFFERENCES? Share of combinations with a smaller total than the Swedish-like
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  stricter demands                              17%                     41%                     47%                     42%                     42%
+  families carry the care                       53%                     61%                     51%                     52%                     39%
+  Housing First                                 50%                     54%                    100%                     38%                     52%
+  Hearts to carers                              60%                     51%                     44%                     46%                     61%
+  own word is enough                            77%                     37%                     58%                     59%                     41%
+  job guarantee                                100%                     60%                     74%                     64%                     32%
+  full basic income                             98%                     79%                     61%                     77%                     98%
+  no sick pay                                   13%                     42%                      6%                      1%                     40%
+  hardly any safety net                          0%                     28%                      2%                      0%                     28%
+
+LOOPS: 0 = trouble gives no new trouble, 1 = it would go on for ever
+  Swedish-like                    0.39 [0.36, 0.42]
+  stricter demands                0.40 [0.38, 0.43]
+  families carry the care         0.37 [0.34, 0.41]
+  Housing First                   0.35 [0.33, 0.38]
+  Hearts to carers                0.36 [0.34, 0.39]
+  own word is enough              0.52 [0.49, 0.54]
+  job guarantee                   0.49 [0.45, 0.54]
+  full basic income               0.08 [0.06, 0.11]
+  no sick pay                     0.51 [0.49, 0.54]
+  hardly any safety net           0.69 [0.67, 0.71]
+
+TWO AT ONCE, compared with the sum of each alone
+                                 job loss + illness         job loss + bill     illness + care need
+  Swedish-like                    1.12 [1.10, 1.14]       1.16 [1.12, 1.19]       1.00 [0.99, 1.01]
+  stricter demands                1.12 [1.10, 1.14]       1.17 [1.13, 1.20]       1.00 [0.99, 1.01]
+  families carry the care         1.13 [1.11, 1.14]       1.16 [1.13, 1.20]       0.99 [0.98, 0.99]
+  Housing First                   1.12 [1.10, 1.14]       1.11 [1.08, 1.14]       1.00 [0.99, 1.00]
+  Hearts to carers                1.13 [1.11, 1.15]       1.17 [1.13, 1.21]       0.99 [0.98, 0.99]
+  own word is enough              1.14 [1.13, 1.16]       1.04 [1.02, 1.06]       0.99 [0.99, 1.00]
+  job guarantee                   1.44 [1.41, 1.47]       1.07 [1.03, 1.12]       1.00 [0.99, 1.01]
+  full basic income               1.15 [1.13, 1.16]       1.01 [0.99, 1.02]       1.00 [0.99, 1.01]
+  no sick pay                     1.08 [1.06, 1.11]       1.18 [1.14, 1.21]       0.99 [0.98, 0.99]
+  hardly any safety net           1.45 [1.41, 1.49]       1.29 [1.26, 1.32]       0.97 [0.97, 0.98]
+
+THE WHOLE TABLES: months in each area (rows) for each month where it began (columns)
+
+  Swedish-like
+  begins in:          work     money      home    health      time
+  to work             1.00      0.01      0.44      0.29      0.01
+  to money            0.29      1.00      0.01      0.05      0.01
+  to home             0.02      0.22      1.00     -0.00      0.00
+  to health           0.23      0.42      0.83      1.00      0.02
+  to time            -0.01     -0.02     -0.01     -0.00      1.00
+  spread              0.52      0.64      1.27      0.34      0.04
+  loops: 0.39
+
+  stricter demands
+  begins in:          work     money      home    health      time
+  to work             1.00      0.02      0.44      0.29      0.01
+  to money            0.31      1.00      0.01      0.05      0.01
+  to home             0.03      0.23      1.00      0.00      0.00
+  to health           0.29      0.48      0.83      1.00      0.02
+  to time            -0.01     -0.02     -0.01     -0.00      1.00
+  spread              0.62      0.71      1.28      0.34      0.04
+  loops: 0.40
+
+  families carry the care
+  begins in:          work     money      home    health      time
+  to work             1.00     -0.02      0.45      0.28      0.01
+  to money            0.28      1.00      0.00      0.05      0.03
+  to home             0.02      0.19      1.00      0.00      0.00
+  to health           0.23      0.38      0.83      1.00      0.02
+  to time            -0.02     -0.03     -0.02     -0.01      1.00
+  spread              0.51      0.52      1.26      0.32      0.07
+  loops: 0.37
+
+  Housing First
+  begins in:          work     money      home    health      time
+  to work             1.00     -0.00      0.49      0.29      0.01
+  to money            0.29      1.00      0.04      0.05      0.01
+  to home             0.01      0.15      1.00      0.00      0.00
+  to health           0.23      0.37      0.82      1.00      0.02
+  to time            -0.01     -0.02     -0.01     -0.00      1.00
+  spread              0.52      0.50      1.35      0.34      0.04
+  loops: 0.35
+
+  Hearts to carers
+  begins in:          work     money      home    health      time
+  to work             1.00      0.03      0.45      0.30      0.01
+  to money            0.27      1.00      0.01      0.05      0.01
+  to home             0.01      0.18      1.00     -0.00      0.00
+  to health           0.21      0.41      0.83      1.00      0.02
+  to time            -0.01     -0.02     -0.01      0.00      1.00
+  spread              0.49      0.61      1.28      0.35      0.04
+  loops: 0.36
+
+  own word is enough
+  begins in:          work     money      home    health      time
+  to work             1.00      1.31      0.44      0.30      0.02
+  to money            0.19      1.00      0.01      0.04      0.01
+  to home             0.01      0.07      1.00      0.00      0.00
+  to health           0.13      0.29      0.83      1.00      0.02
+  to time            -0.01     -0.04     -0.01     -0.00      1.00
+  spread              0.31      1.62      1.27      0.34      0.05
+  loops: 0.52
+
+  job guarantee
+  begins in:          work     money      home    health      time
+  to work             1.00      0.06      0.44      0.24      0.01
+  to money            0.73      1.00      0.01      0.05      0.01
+  to home             0.03      0.22      1.00      0.00      0.00
+  to health           0.35      0.35      0.84      1.00      0.02
+  to time             0.03     -0.02     -0.01     -0.00      1.00
+  spread              1.14      0.60      1.29      0.29      0.04
+  loops: 0.49
+
+  full basic income
+  begins in:          work     money      home    health      time
+  to work             1.00         –      0.42      0.34     -0.01
+  to money            0.01         –     -0.01     -0.01      0.00
+  to home             0.00         –      1.00     -0.00      0.00
+  to health           0.02         –      0.82      1.00      0.02
+  to time            -0.01         –     -0.00     -0.00      1.00
+  spread              0.02         –      1.23      0.33      0.01
+  loops: 0.08
+
+  no sick pay
+  begins in:          work     money      home    health      time
+  to work             1.00      0.07      0.54      0.49      0.01
+  to money            0.34      1.00      0.15      0.18      0.01
+  to home             0.09      0.24      1.00      0.04     -0.00
+  to health           0.35      0.51      0.89      1.00      0.02
+  to time            -0.01     -0.02     -0.01     -0.01      1.00
+  spread              0.77      0.81      1.56      0.70      0.05
+  loops: 0.51
+
+  hardly any safety net
+  begins in:          work     money      home    health      time
+  to work             1.00      0.24      0.59      0.49      0.01
+  to money            0.58      1.00      0.36      0.35      0.03
+  to home             0.30      0.45      1.00      0.18      0.01
+  to health           0.65      0.73      0.94      1.00      0.03
+  to time            -0.01     -0.01     -0.01     -0.01      1.00
+  spread              1.51      1.41      1.87      1.01      0.08
+  loops: 0.69
+
+IF ONE AREA COULD BE KEPT OUT OF IT: total, tried in the model / foretold by the table
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  nothing more goes wrong with the home
+  Swedish-like                          11.4 / 11.5               0.7 / 0.9                                       7.2 / 7.2               8.8 / 8.7
+  stricter demands                      11.9 / 12.2               0.8 / 1.0                                       7.3 / 7.3               8.8 / 8.8
+  families carry the care               11.2 / 11.4               0.6 / 0.8                                       7.1 / 7.1             12.7 / 12.7
+  Housing First                         11.4 / 11.6               0.7 / 0.9                                       7.2 / 7.2               8.7 / 8.7
+  Hearts to carers                      11.1 / 11.3               0.7 / 0.9                                       7.2 / 7.2               7.8 / 7.7
+  own word is enough                    10.3 / 10.5               1.4 / 1.5                                       6.9 / 7.0               8.9 / 8.9
+  job guarantee                           3.0 / 3.1               0.6 / 0.8                                       6.5 / 6.6               8.9 / 9.0
+  full basic income                       8.4 / 8.5               0.0 / 0.2                                       6.5 / 6.5               4.8 / 4.8
+  no sick pay                           12.1 / 12.3               0.8 / 0.9                                     11.0 / 11.1               9.0 / 9.0
+  hardly any safety net                 17.2 / 15.4               1.3 / 1.2                                     17.7 / 16.0               9.8 / 9.8
+  nothing more goes wrong with the health
+  Swedish-like                            8.4 / 9.4               0.5 / 0.9              7.0 / 14.2                                       8.5 / 8.5
+  stricter demands                        8.8 / 9.7               0.6 / 0.9              7.0 / 14.2                                       8.5 / 8.6
+  families carry the care                 8.5 / 9.3               0.5 / 0.7              7.0 / 14.2                                     12.4 / 12.5
+  Housing First                           8.4 / 9.4               0.5 / 0.8              6.6 / 10.2                                       8.5 / 8.5
+  Hearts to carers                        8.4 / 9.3               0.5 / 0.8              7.0 / 14.1                                       7.5 / 7.5
+  own word is enough                      8.5 / 9.2               1.3 / 1.4              6.9 / 14.0                                       8.7 / 8.7
+  job guarantee                           2.3 / 2.5               0.5 / 0.8              4.8 / 13.6                                       8.7 / 8.8
+  full basic income                       8.9 / 8.3               0.1 / 0.2              6.9 / 13.8                                       4.6 / 4.7
+  no sick pay                             8.2 / 9.3               0.5 / 0.7              6.9 / 13.5                                       8.6 / 8.7
+  hardly any safety net                  8.1 / 11.2               0.4 / 1.0              6.9 / 13.3                                       9.4 / 9.4
+
+INTERVIEWS ONCE A YEAR: spread as they show it (the right answer)
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                          0.57 (0.52)             0.33 (0.64)             1.56 (1.27)             0.31 (0.34)            -0.01 (0.04)
+  stricter demands                      0.57 (0.62)             0.77 (0.71)             1.25 (1.28)             0.49 (0.34)             0.00 (0.04)
+  families carry the care               0.49 (0.51)             0.74 (0.52)             0.98 (1.26)             0.45 (0.32)             0.23 (0.07)
+  Housing First                         0.44 (0.52)             0.47 (0.50)             0.48 (1.35)             0.35 (0.34)            -0.00 (0.04)
+  Hearts to carers                      0.62 (0.49)             1.78 (0.61)             1.66 (1.28)             0.53 (0.35)             0.01 (0.04)
+  own word is enough                    0.44 (0.31)             0.62 (1.62)             2.00 (1.27)             0.22 (0.34)             0.03 (0.05)
+  job guarantee                         0.38 (1.14)             0.79 (0.60)                – (1.29)             0.39 (0.29)            -0.01 (0.04)
+  full basic income                     0.11 (0.02)                0.62 (–)             1.75 (1.23)             0.10 (0.33)             0.08 (0.01)
+  no sick pay                           0.91 (0.77)             0.93 (0.81)             1.36 (1.56)             0.75 (0.70)             0.00 (0.05)
+  hardly any safety net                 2.05 (1.51)             1.49 (1.41)             1.64 (1.87)             1.72 (1.01)             0.09 (0.08)
+  off by, on average                           0.20                    0.35                    0.39                    0.17                    0.05
+  same order (1 = yes)                         0.53                    0.23                   -0.27                    0.67                    0.55
+
+A REGISTER FOR EVERY MONTH, 24 months ahead: spread as it shows it (the right answer)
+                                    work (job loss)            money (bill)         home (eviction)        health (illness)        time (care need)
+  Swedish-like                          0.27 (0.37)             0.25 (0.33)                – (1.05)             0.23 (0.25)            -0.34 (0.02)
+  stricter demands                      0.35 (0.43)             0.26 (0.37)             0.53 (1.05)             0.15 (0.25)            -0.35 (0.02)
+  families carry the care               0.23 (0.36)             0.46 (0.23)             1.20 (1.05)             0.03 (0.24)            -0.27 (0.03)
+  Housing First                         0.26 (0.37)             0.26 (0.28)                – (1.08)             0.23 (0.25)            -0.34 (0.02)
+  Hearts to carers                      0.25 (0.34)             0.27 (0.29)                – (1.05)             0.24 (0.26)            -0.38 (0.02)
+  own word is enough                    0.13 (0.22)             0.40 (1.08)                – (1.04)            -0.08 (0.24)            -0.37 (0.02)
+  job guarantee                         0.81 (0.83)             0.19 (0.27)                – (1.03)             0.39 (0.23)             0.04 (0.02)
+  full basic income                    -0.01 (0.02)                0.23 (–)             0.96 (1.01)             0.04 (0.22)           -0.28 (-0.02)
+  no sick pay                           0.41 (0.47)             0.83 (0.40)             0.56 (1.19)             0.41 (0.53)            -0.40 (0.02)
+  hardly any safety net                 0.91 (0.87)             1.38 (0.67)             0.22 (1.32)             0.69 (0.63)            -0.60 (0.03)
+  off by, on average                           0.07                    0.26                    0.49                    0.12                    0.35
+  same order (1 = yes)                         0.99                    0.48                   -0.80                    0.65                   -0.05

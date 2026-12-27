@@ -8,7 +8,7 @@ export const themes = [
 			en: 'Someone loses their job or falls ill. Does it stay one problem, or does it spread to the home, the health and the family?',
 			sv: 'Någon förlorar jobbet eller blir sjuk. Förblir det ett problem, eller sprider det sig till hemmet, hälsan och familjen?'
 		},
-		versions: ['v0.9.2', 'v0.9.3', 'v0.2', 'v0.1']
+		versions: ['v0.20', 'v0.9.2', 'v0.9.3', 'v0.2', 'v0.1']
 	},
 	{
 		key: 'support',

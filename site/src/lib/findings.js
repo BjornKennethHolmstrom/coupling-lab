@@ -64,6 +64,18 @@ export const findings = {
 			versions: ['v0.8.2', 'v0.9.2']
 		},
 		{
+			kind: 'holds',
+			claim: {
+				en: 'There are two ways to protect someone: make the trouble shorter, or stop it from spreading.',
+				sv: 'Det finns två sätt att skydda någon: göra svårigheterna kortare, eller hindra dem från att sprida sig.'
+			},
+			why: {
+				en: 'A job guarantee does the first and a basic income the second. To find it we needed a measure of how far a setback spreads. We have tried it with other numbers, but not yet with other ideas or real data.',
+				sv: 'En jobbgaranti gör det första och en basinkomst det andra. För att se det behövde vi ett mått på hur långt en motgång sprider sig. Vi har prövat det med andra siffror, men ännu inte med andra idéer eller verkliga data.'
+			},
+			versions: ['v0.20']
+		},
+		{
 			kind: 'changed',
 			claim: {
 				en: 'With rules like Sweden’s, a lost job leads to about two extra months of trouble.',

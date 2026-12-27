@@ -28,6 +28,12 @@ def hit(w, shock, who):
         w.kin_need[who] = np.maximum(w.kin_need[who], 25 / 40)
     elif shock == "eviction":
         w.homeless[who], w.rent_debt[who], w.housing[who] = True, 0, 0.15
+    elif shock == "bill":                    # four months of basic need, owed to the state
+        owed = 4 * w.price * who
+        paid = np.minimum(owed, w.savings)
+        w.savings -= paid
+        w.debt -= paid.sum()
+        w.rent_debt[who] += np.minimum(2, np.ceil((owed - paid) / w.price)).astype(int)[who]
     elif shock == "lost entitlement":
         w.barred_months[who] = 12
     elif shock == "slump":                   # 12 months of worried saving

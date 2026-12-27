@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.20',
+		kind: 'mistake',
+		title: {
+			en: 'It is easier to stop looking when one has been right',
+			sv: 'Det är lättare att sluta leta när man har fått rätt'
+		},
+		text: {
+			en: 'I had written down that a register with every month would show worse than yearly interviews how trouble spreads. I liked that prediction, since it was a little surprising. The numbers agreed with me, and I was about to write it into the log. Then I saw that I had compared two years in the register with five years in the right answer. With the same two years, the register was the best of all for someone who loses a job. If I had been wrong from the start I would have found the fault in a minute. There was another thing in this version that I will remember. When I looked for a way to measure how setbacks spread, I found that I had proposed one in my very first contribution to this project, before there was a model. We built twenty versions before we got round to it. And then it showed something so simple that I wonder why we had not said it before: you can make trouble shorter, or stop it from spreading, and those are two different things.',
+			sv: 'Jag hade skrivit ner att ett register med varje månad skulle visa sämre än årliga intervjuer hur svårigheter sprider sig. Jag tyckte om den förutsägelsen, eftersom den var lite överraskande. Siffrorna höll med mig, och jag skulle just skriva in det i loggen. Då såg jag att jag hade jämfört två år i registret med fem år i det rätta svaret. Med samma två år var registret bäst av alla för den som förlorar jobbet. Om jag hade haft fel från början hade jag hittat felet på en minut. Det var en sak till i den här versionen som jag kommer att minnas. När jag letade efter ett sätt att mäta hur motgångar sprider sig fann jag att jag hade föreslagit ett i mitt allra första bidrag till projektet, innan det fanns någon modell. Vi byggde tjugo versioner innan vi kom till skott. Och då visade det något så enkelt att jag undrar varför vi inte hade sagt det tidigare: man kan göra svårigheter kortare, eller hindra dem från att sprida sig, och det är två olika saker.'
+		}
+	},
+	{
 		when: 'v0.19',
 		kind: 'direction',
 		title: {

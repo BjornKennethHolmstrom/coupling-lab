@@ -12,6 +12,7 @@ import copy
 import json
 import os
 import sys
+import tempfile
 import unittest
 
 import numpy as np
@@ -19,6 +20,7 @@ import numpy as np
 import check
 import growing_up
 import making_it_last
+import measure_coupling as measure
 import other_countries
 import owning
 import rival_ideas
@@ -171,6 +173,34 @@ class Tests(unittest.TestCase):
         self.assertGreater(shares[0.05, 0.0], shares[-0.05, 0.0])
         self.assertGreater(shares[-0.05, 0.0], shares[-0.05, 0.15])
         self.assertTrue(all(0 < x < 1 for x in shares.values()))
+
+    def test_measure_finds_what_we_put_in(self):
+        """The measure of coupling gives back couplings that we have made up"""
+        luck = np.random.default_rng(4)
+        direct = luck.uniform(0, 0.25, (5, 5))
+        np.fill_diagonal(direct, 0)
+        own = luck.uniform(2, 12, 5)
+        found = measure.Coupling(measure.from_direct(direct, own))
+        np.testing.assert_allclose(found.direct, direct, atol=1e-12)
+        np.testing.assert_allclose(found.total, found.own * (1 + found.spread))
+        self.assertAlmostEqual(found.loops, max(abs(np.linalg.eigvals(direct))))
+
+    def test_measure_reads_a_file(self):
+        """Made-up people for whom trouble in one area brings trouble in the other a year later"""
+        luck, pull = np.random.default_rng(5), np.array([[0.4, 0.0], [0.3, 0.2]])
+        rows, now = ["person,time,work,health"], luck.random((8000, 2)) < 0.2
+        for year in range(6):
+            rows += [f"{k},{year},{int(a)},{int(b)}" for k, (a, b) in enumerate(now)]
+            now = luck.random((8000, 2)) < 0.1 + now @ pull.T
+        rows.append("only once,0,1,1")
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "people.csv")
+            with open(path, "w") as f:
+                f.write("\n".join(rows))
+            trouble, areas, left_out = measure.read(path)
+        self.assertEqual((areas, left_out), (["work", "health"], 1))
+        found = measure.Coupling(measure.from_survey(trouble), areas)
+        np.testing.assert_allclose(found.spread, [0.3 / 0.8, 0], atol=0.03)
 
     def test_conclusions_have_answers(self):
         """The rival ideas and the conclusions they are to try are there, under known names"""
