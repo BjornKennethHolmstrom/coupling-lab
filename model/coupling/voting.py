@@ -4,7 +4,10 @@ Every fourth year people answer two questions. Shall we keep what we have? If so
 more steps? People differ in what they think of the idea itself. Beyond that they look at what the
 change gives them and takes from them, as far as they can see it; at how the last year has been;
 and at whether others have become more secure. They get used to what comes every month. And those
-who lose much can campaign against it."""
+who lose much can campaign against it.
+
+That is one idea of how people vote. Below it are four rival ones, to see which of our conclusions
+stand whichever is true (v0.19)."""
 import math
 from statistics import NormalDist
 
@@ -21,11 +24,20 @@ OTHERS = 2.5        # 1 of 100 more people with secure basics: 1 more vote of 10
 CHANCE = 0.075      # all that nobody can foresee: about 3 votes of 100 up or down
 VOTE = 2.5          # near the middle, 0.025 on the scale of what people think is 1 vote of 100
 
+ENOUGH = 0.5        # (rivals) how differently people think about how much there should be
+LEARNS = 0.25       # what one goes through in a year moves what one thinks of the idea ...
+TALKS = 0.20        # ... and so do one's family and friends ...
+FORGETS = 0.10      # ... but everyone is also drawn back to what they thought from the start
+CAMPS = 0.40        # part of the voters who always follow the side for the change, or against it
+RULING = 0.0225     # votes that it costs to govern for one term (Nannestad and Paldam 1999)
+
 REASONS = ["last year", "others", "campaign", "chance", "habit", "own purse"]
 
 
 class Voters:
     """Remembers what people have noticed, and counts their votes."""
+    comes_back = False                       # once undone, it stays undone
+
     def __init__(self, w, begins=0.50, money=0.05, habit=True, losses=1.0, dividend=True,
                  prices=True, seed=0):
         self.idea = NormalDist().inv_cdf(begins)     # how many like the idea, money aside
@@ -80,19 +92,114 @@ class Voters:
         """`step`: the next four years, compared with what has been done so far. `knows`: the
         voters of the twin where nothing changed, if people here can see how they fare. Returns
         the part who want to keep what there is, the part who want more, and each person's yes."""
+        x, parts = self.reasons(w, knows)
+        common, purse = self.idea + sum(parts[:-1]), self.purse(x)
+        self.why = [*parts, float(purse.mean())]     # to look at afterwards: see REASONS
+        keep = yes(common + purse + parts[-1])
+        more = yes(common + self.purse(x * min(step, 1.0)))
+        return float(keep.mean()), float(more.mean()), keep
+
+    def reasons(self, w, knows=None):
+        """What the change gives each person (part of the income), and what all have in common."""
         x, growth, before = self.share, self.growth, self.secure_before
         if knows:
             x = at_home(w, self.last) / at_home(w, knows.last) - 1
             growth, before = growth - knows.growth, knows.secure
         rich = np.argsort(np.argsort(at_home(w, ownership.net_wealth(w)))) >= 0.9 * w.n
         hurt = float(np.clip(-self.share[rich].mean() / 0.10, 0, 1))
-        parts = [LAST_YEAR * growth, OTHERS * (self.secure - before), -VOTE * self.money * hurt,
-                 CHANCE * self.chance.normal(), min(self.used, 1.0) if self.habit else 0.0]
-        common, purse = self.idea + sum(parts[:-1]), self.purse(x)
-        self.why = [*parts, float(purse.mean())]     # to look at afterwards: see REASONS
-        keep = yes(common + purse + parts[-1])
-        more = yes(common + self.purse(x * min(step, 1.0)))
+        return x, [LAST_YEAR * growth, OTHERS * (self.secure - before),
+                   -VOTE * self.money * hurt, CHANCE * self.chance.normal(),
+                   min(self.used, 1.0) if self.habit else 0.0]
+
+
+class NotTheirOwn(Voters):
+    """Rival 1: people do not vote with their own purse, but for how society as a whole is doing."""
+    def purse(self, x):
+        return np.zeros(len(x))
+
+
+class Enough(Voters):
+    """Rival 2: everyone has an idea of how much there should be, and votes for what comes closest
+    to it. The more there is, the fewer want more (as with a thermostat). Nobody defends what they
+    have out of habit. Half of all would rather have the whole change than nothing."""
+    def __init__(self, w, seed=0, **how):
+        super().__init__(w, seed=seed, **{**how, "habit": False})
+
+    def election(self, w, step, knows=None):
+        x, parts = self.reasons(w, knows)
+        common = self.idea + sum(parts)
+        self.why = [*parts, float(self.purse(x).mean())]
+        adds = min(step * self.level, 1 - self.level)            # in the four years to come
+        keep = yes(common + self.purse(x) + (0.5 - self.level / 2) / ENOUGH)
+        more = yes(common + self.purse(x * min(step, 1.0))
+                   + (0.5 - self.level - adds / 2) / ENOUGH)
         return float(keep.mean()), float(more.mean()), keep
+
+
+class Talkers(Voters):
+    """Rival 3: people change their minds about the idea itself. What they go through moves them a
+    little every year, and so do their family and three friends. Those who like it want more."""
+    def __init__(self, w, seed=0, **how):
+        super().__init__(w, seed=seed, **{**how, "habit": False})
+        r = np.random.default_rng(270_000 + seed)
+        start = r.normal(0, 1, w.n)
+        self.start = self.idea + start - start.mean()            # what they thought at first
+        self.thinks = self.start.copy()
+        friends = r.integers(0, w.n, (3, w.n))
+        family = [np.arange(w.n) // 4 * 4 + (np.arange(w.n) + k) % 4 for k in (1, 2, 3)]
+        self.near = np.array([*family, *friends]) % w.n
+
+    def year_ends(self, w):
+        super().year_ends(w)
+        self.thinks = (self.thinks + LEARNS * self.purse(self.share)
+                       + TALKS * (self.thinks[self.near].mean(axis=0) - self.thinks)
+                       + FORGETS * (self.start - self.thinks))
+
+    def election(self, w, step, knows=None):
+        x, parts = self.reasons(w, knows)
+        self.why = [*parts, float(self.thinks.mean())]
+        if knows:                            # they have learnt what it gives them all things told
+            self.thinks = self.thinks + TERM * LEARNS * (self.purse(x) - self.purse(self.share))
+        # those who talk come to think more alike, but 1 vote of 100 should still be 1 vote
+        keep = (self.thinks / self.thinks.std() + sum(parts) > 0).astype(float)
+        return float(keep.mean()), float(keep.mean()), keep
+
+
+class Camps(Voters):
+    """Rival 4: most people follow their side. Two camps of equal size, one for the change and one
+    against it, and only those in between look at what it gives them. To govern costs votes. When
+    the camp against it wins it stops the change, and undoes it unless most people gain by it.
+    When the camp for it is back, so is the change."""
+    comes_back = True
+
+    def __init__(self, w, seed=0, **how):
+        super().__init__(w, seed=seed, **how)
+        self.rules, self.terms = 1, 0        # 1: the camp for the change governs; -1: the other
+
+    def election(self, w, step, knows=None):
+        x, parts = self.reasons(w, knows)
+        self.terms += 1
+        self.why = [*parts, float(self.purse(x).mean())]
+        habit = parts[-1] if self.rules > 0 else 0.0             # nobody campaigns to undo a habit
+        between = yes(self.idea + parts[0] + parts[1] + habit + self.purse(x))
+        luck = (parts[2] + parts[3]) / VOTE                      # all voters: campaign and chance
+        wins = (CAMPS + (1 - 2 * CAMPS) * float(between.mean()) + luck
+                - self.rules * RULING * self.terms)
+        self.gains = float((x > 0).mean())
+        return wins, wins, between
+
+    def decides(self, keep, more):
+        side = 1 if keep >= 0.5 else -1
+        self.terms = self.terms if side == self.rules else 0
+        self.rules = side
+        if side > 0:
+            return 1
+        return 0 if self.gains > 0.5 and self.level > 0 else -1
+
+
+TERM = 4            # years between elections
+KINDS = {"habit": Voters, "not their own purse": NotTheirOwn, "enough": Enough,
+         "talk": Talkers, "camps": Camps}
 
 
 def yes(x):

@@ -71,6 +71,9 @@ python3 way_there.py  # a fund and a base that grow year by year: who gains, who
 python3 who_pays.py   # taxes on work, high pay, land, estates and profits: who pays for the base? (v0.17)
 python3 other_countries.py  # trade, a krona, and owners who can leave (v0.17.1)
 python3 making_it_last.py  # elections: does a change last, stop half-way or get undone? (v0.18)
+python3 rival_ideas.py     # do our conclusions stand if the world works in another way? (v0.19)
+python3 earlier_again.py   # v0.14 to v0.16 again, when pay follows what people make (v0.19)
+python3 tests.py           # does everything still do what it did?
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
 ```
 
@@ -82,7 +85,11 @@ You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
 **Add a rule.** Copy a short function in `rules.py`, change it, and add it to `rules_for`. If it needs a new setting, add that to `CHOICES`.
 
-**Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest.
+**Add a claim.** Add a `Claim` to the list in `conclusions.py`. `run.py` will test it with the rest. For newer parts, add a question to `ABOUT_MONEY` or `ABOUT_VOTES` in `rival_ideas.py`.
+
+**Try a rival idea.** Do you think that people, companies or voters behave in another way than we assume? Add it to `IDEAS` in `rival_ideas.py`, or as a new kind of voter in `coupling/voting.py`, and see which conclusions fall. That is worth more than another set of numbers. Look as hard for errors in results that you like as in those that you do not.
+
+**After a change.** Run `tests.py`. If a society ends somewhere else on purpose, write down why in `DESIGN_LOG.md` and run `python3 tests.py --accept`.
 
 **Which numbers to use.** The standard numbers in `settings.py` are our first guesses, kept so that older results can be repeated. With them, the means-tested society is far harsher than any real one. For new questions, start from `sickness_numbers.csv` as `try_it.py` does.
 

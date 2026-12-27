@@ -103,6 +103,16 @@ def income_at(w, hours):
 
 
 def choose_hours(w):
+    """How much would each person like to work? If money does not matter for that (a rival idea,
+    v0.19), they answer as if the taxes and the support were still those of `w.decide_as`."""
+    if not w.decide_as:
+        return weigh_hours(w)
+    now, (w.s, w.tax) = (w.s, w.tax), w.decide_as
+    weigh_hours(w)
+    w.s, w.tax = now
+
+
+def weigh_hours(w):
     """Everyone weighs consumption and meaning against their time, and avoids shortfall.
 
     Sets w.hours_wanted (best working time if in work), w.wants_work (better than not working)

@@ -9,6 +9,7 @@ from .settings import NEED
 def start(w):
     w.price = 1.0 * w.price_at_start         # price level
     w.wage_level = w.price                   # wages follow prices with a lag
+    w.need_alike = 0.0                       # what a basic income is based on, set every month
     w.price_indexed = w.price                # the price level benefits were last adjusted to
     w.inflation = w.expected_inflation = 0.0       # per month
     w.tax = w.s.tax

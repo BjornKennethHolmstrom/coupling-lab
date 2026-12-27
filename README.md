@@ -6,9 +6,9 @@
 
 When someone loses a job, does that stay a money problem, or does it spread into their housing, health and sense of possibility? That depends less on the person than on how institutions are wired together: what is tied to what. This project builds small simulated societies to study that wiring, and how different rules spread or absorb hardship.
 
-It is an evolving, openly documented inquiry, not a finished theory. The numbers come from invented parameters: they show how mechanisms behave, not how any real country works.
+It is an evolving, openly documented inquiry, not a finished theory. Many numbers are fitted to Swedish figures and real trials, others are guesses. The results show how mechanisms behave, not how any real country works.
 
-Website: https://bjornkennethholmstrom.github.io/coupling-lab/
+Website: https://bjornkennethholmstrom.github.io/coupling-lab/. New here? [What we think we know](https://bjornkennethholmstrom.github.io/coupling-lab/findings) says what still stands, what we have changed our minds about, and what fell.
 
 ## What's here
 
@@ -21,17 +21,26 @@ Website: https://bjornkennethholmstrom.github.io/coupling-lab/
 
 ## Running the model
 
-Python 3.10 or later, with numpy and matplotlib.
+Python 3.10 or later, with numpy and matplotlib. `requirements.txt` has the versions we check with.
 
 ```
+pip install -r requirements.txt
 cd model
 python3 try_it.py             # a small script to play with
-python3 check.py              # does the model still do what it should?
+python3 tests.py              # does the model still do what it should? (GitHub runs this, too)
 python3 run.py --jobs 16      # which conclusions survive if our numbers are wrong?
 ```
 
-`check.py` compares the model with v0.6.2 in `archive/`, so keep that folder. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
+`tests.py` also runs `check.py`, which compares the model with v0.6.2 in `archive/`, so keep that folder. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
 
 ## Contributing
 
 Challenges to assumptions are the most valuable contribution. Open an issue naming the assumption (each has an ID in `model/DESIGN_LOG.md`, e.g. A54) and what evidence or reasoning would change it.
+
+## Licence
+
+- **Code** (the model, and the code of the website): [AGPL-3.0-or-later](LICENSE). You may use, change and share it. If you share a changed version, or let others use one over the internet, its code has to be open under the same licence.
+- **Texts, figures, result tables and the dialogue**: [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). You may use, change and share them if you say where they come from and share what you make under the same licence.
+- Figures taken from other studies and from Statistics Sweden keep the terms of their sources, which `model/DESIGN_LOG.md` names.
+
+How to cite: see [`CITATION.cff`](CITATION.cff).

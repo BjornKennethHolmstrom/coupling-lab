@@ -35,9 +35,10 @@
 	setback pulls down the next.
 </p>
 <p>
-	An example from our model: with rules like Sweden's, people who lose their job go about two months
-	without basic security during the next three years. With a job guarantee it is less than one
-	month. The same people, the same bad luck, different rules.
+	An example from our model: with rules like Sweden's, losing a job leads to about two extra months
+	without basic security during the next three years, compared with the same people if they had kept
+	it. With a job guarantee it is less than one month. The same people, the same bad luck, different
+	rules.
 	<a href={resolve('/atlas')}>Compare nine societies in the atlas</a>.
 </p>
 

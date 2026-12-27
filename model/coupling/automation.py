@@ -1,4 +1,5 @@
 """Automation raises productivity step by step. Who gets the gain is a choice."""
+import numpy as np
 
 
 def update(w):
@@ -12,3 +13,15 @@ def update(w):
     w.auto_prices = 1 / (1 + g) if to == "prices" else 1.0    # cheaper goods
     # gains that go to owners are partly saved, so demand and jobs shrink
     w.auto_demand = (1 + g * (1 - s.owner_saving)) / (1 + g) if to == "owners" else 1.0
+    if s.base_moves_pay != 0:
+        w.auto_wages = w.auto_wages * bargain(w)
+
+
+def bargain(w):
+    """What does an income guarantee do to low pay? (Rival ideas, v0.19.) Those who can say no are
+    paid more, or employers pay less when the state pays a part. Companies bear it, or gain by it.
+    Fully for those with half of the usual pay or less, and not at all above the usual pay."""
+    usual = float(np.median(w.wage))
+    low = np.clip(2 * (1 - w.wage / usual), 0, 1)
+    moves = w.s.base_moves_pay * w.s.guarantee * w.need_alike / (w.wage * w.wage_level)
+    return 1 + low * np.clip(moves, -0.4, 0.8)

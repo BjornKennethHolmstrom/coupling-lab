@@ -28,6 +28,7 @@ def start(w):
     w.home_cost = np.zeros(n)
     w.land_need = 0.0                        # part of the usual need that is not work
     w.rent_level, w.land_value = 1.0, 0.0
+    w.tenants_usual = None                   # what tenants had when we began to look
     w.rent_pot = 0.0                         # rents on their way to the landlords
     w.bank = 0.0                             # what lenders have earned and not yet handed out
     w.home_paid = w.new_loans = w.public_rent = w.debts_paid = 0.0
@@ -90,7 +91,7 @@ def land_tax(w, wanted):
     tax = w.s.land_tax
     if w.s.land_tax_goal > tax:
         tax += (w.s.land_tax_goal - tax) * companies.soon(wanted, w.s.taxes_grow)
-    return tax
+    return tax * w.s.land_noticed
 
 
 def rate(w, usual):
@@ -134,6 +135,8 @@ def costs(w):
     if s.rents == "market" and np.isfinite(w.real_income):
         goal = np.clip(w.real_income / s.usual_income, 0.3, 4) ** s.rent_follows
         w.rent_level += (goal - w.rent_level) / 24        # it takes a couple of years
+    if s.rents_take > 0:
+        landlords_take(w)
     places(w)
     w.land_value = value(w)
     land = s.place_rent * w.rent_level * w.price * w.plot
@@ -144,6 +147,17 @@ def costs(w):
                                                    * w.price), 0.0)
     w.home_cost = np.where(w.owns_home, w.interest_due + s.land_tax * land, rent)
     w.pays_off = pays_off * w.owns_home
+
+
+def landlords_take(w):
+    """A rival idea (v0.19): a part of all that tenants get more than before ends up as rent."""
+    rents = ~w.owns_home
+    if not rents.any() or w.month == 1:      # nobody has been paid yet
+        return
+    now = float((w.earnings + w.support + w.other_income)[rents].mean()) / w.price
+    w.tenants_usual = now if w.tenants_usual is None else w.tenants_usual
+    goal = 1 + w.s.rents_take * (now - w.tenants_usual) / w.s.place_rent
+    w.rent_level += (np.clip(goal, 0.5, 3) - w.rent_level) / 24
 
 
 def need_alike(w):

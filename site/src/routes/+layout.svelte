@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { site } from '#lib/site.js';
+	import { gh, site } from '#lib/site.js';
 	import { i18n, t, initLang } from '#lib/i18n.svelte.js';
 	import LangSwitch from '#lib/components/LangSwitch.svelte';
 	import NavMenu from '#lib/components/NavMenu.svelte';
@@ -22,6 +22,7 @@
 				['/first-year', { en: 'The first hard year', sv: 'Det första svåra året' }]
 			]
 		],
+		['/findings', { en: 'What we think we know', sv: 'Vad vi tror oss veta' }],
 		['/try', { en: 'Try it yourself', sv: 'Prova själv' }],
 		['/atlas', { en: 'Atlas', sv: 'Atlas' }],
 		['/model', { en: 'Model and assumptions', sv: 'Modell och antaganden' }],
@@ -84,6 +85,10 @@
 			})}
 			<a href={site.repo} class="underline">
 				{t({ en: 'Source on GitHub', sv: 'Källkod på GitHub' })}
+			</a>. {t({ en: 'Free to use, change and share:', sv: 'Fritt att använda, ändra och dela:' })}
+			<a href={gh('LICENSE')} class="underline">{t({ en: 'code AGPL', sv: 'kod AGPL' })}</a>,
+			<a href={gh('LICENSE-CC-BY-SA-4.0.txt')} class="underline">
+				{t({ en: 'texts and figures CC BY-SA', sv: 'texter och figurer CC BY-SA' })}
 			</a>.
 		</div>
 	</footer>

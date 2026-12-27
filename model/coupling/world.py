@@ -79,6 +79,7 @@ class World:
         self.locked = np.zeros(n, bool)                 # would lose support by getting well
         self.trial_pay = np.zeros(n)                    # money without conditions, share of need
         self.trial_on_top = False                       # ... on top of other support, or part of it
+        self.decide_as = None                           # see people.choose_hours
 
     def one_month(self):
         self.draw_luck()

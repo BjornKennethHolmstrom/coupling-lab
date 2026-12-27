@@ -25,7 +25,7 @@ import slumps
 import way_there
 import who_pays
 from coupling import ownership, shocks
-from coupling.voting import REASONS, VOTE, Voters
+from coupling.voting import KINDS, REASONS, TERM, VOTE
 from coupling.world import World
 from other_countries import AFRAID, MORE, MOVES
 from other_countries import more as see_more
@@ -35,7 +35,6 @@ from way_there import BEFORE, FLAT, FUND, GAINS, GROWS, NEED, PAYS, YEARS, at_ho
 from who_decides import middle
 from who_pays import ALL, BOTH, GROUPS, LAND, MILD, USUAL
 
-TERM = 4                                             # years between elections
 UNDO = 4                                             # years it takes to undo it all
 SLUMP = (1, 18)                                      # begins in the second year, lasts 18 months
 DRAWS = 4                                            # different luck in the elections
@@ -102,7 +101,8 @@ def step(w, way, level, before):
 
 def live(w, way, how, luck=0, others=None, seed=0, years=YEARS):
     """Fifty years with elections. As in who_pays.live, and what people answered."""
-    voters = Voters(w, seed=1000 * seed + luck, **{k: how[k] for k in VOTERS if k in how})
+    voters = KINDS[how.get("kind", "habit")](w, seed=1000 * seed + luck,
+                                             **{k: how[k] for k in VOTERS if k in how})
     pace, patience = how.get("pace", 1.0) / GROWS, how.get("patience", 1)
     votes, level, going, noes = [], 0.0, 1 if way else 0, 0
     rows, each, seen_by = [], np.zeros((4, years, w.n)), []
@@ -134,12 +134,16 @@ def live(w, way, how, luck=0, others=None, seed=0, years=YEARS):
         rows.append(np.nanmean(seen, axis=0))
         if (year + 1) % TERM or not way:
             continue
-        gone = level == 0.0
+        gone, voters.level = level == 0.0, level
         keep, more, yes = voters.election(w, TERM * pace / max(level, pace),
                                           others[year] if how.get("knows") else None)
         votes.append((year + 1, level, keep, more, *asked(w, yes), *asked(w, voters.share),
                       *voters.why))
-        if gone or not how.get("votes", True):
+        if gone and not voters.comes_back or not how.get("votes", True):
+            continue
+        if voters.comes_back:                        # those who govern decide
+            going, falls = voters.decides(keep, more), level / UNDO
+            going = 0 if going < 0 and gone else going if level < 1 or going < 0 else 0
             continue
         noes = noes + 1 if keep < 0.5 else 0
         if noes >= patience:

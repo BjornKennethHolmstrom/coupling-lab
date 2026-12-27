@@ -12,7 +12,7 @@
 	const most = Object.fromEntries(
 		troubles.map(({ key }) => [
 			key,
-			Math.max(...Object.values(results).flatMap((s) => Object.values(s).map((x) => x[key])))
+			Math.max(...Object.values(results).flatMap((s) => Object.values(s).map((x) => x[key][0])))
 		])
 	);
 	const shade = (value, key) =>
@@ -21,6 +21,11 @@
 		value.toLocaleString(i18n.lang === 'sv' ? 'sv-SE' : 'en-GB', {
 			minimumFractionDigits: value === 0 ? 0 : 1
 		});
+	const whole = (value) =>
+		(Math.abs(value) >= 10 ? Math.round(value) : value)
+			.toLocaleString(i18n.lang === 'sv' ? 'sv-SE' : 'en-GB')
+			.replace('-', '−');
+	const between = (low, high) => `${whole(low)}…${whole(high)}`;
 </script>
 
 <h1>Structural Systems Atlas</h1>
@@ -68,12 +73,17 @@
 						<a href={`#${e.key.replaceAll(' ', '-')}`} class="hover:underline">{t(e.name)}</a>
 					</th>
 					{#each troubles as tr (tr.key)}
-						{@const value = results[chosen.key][e.key][tr.key]}
+						{@const [value, low, high] = results[chosen.key][e.key][tr.key]}
 						<td
 							class="border-l border-white px-1 py-2 text-center tabular-nums"
 							style={shade(value, tr.key)}
 						>
 							{number(value)}
+							{#if low !== high}
+								<span class="block text-[0.65rem] leading-tight text-stone-600">
+									{between(low, high)}
+								</span>
+							{/if}
 						</td>
 					{/each}
 				</tr>
@@ -82,8 +92,8 @@
 	</table>
 	<p class="mt-2 text-xs text-stone-500">
 		{t({
-			en: 'Extra months of trouble during the three years after the setback, per person hit. Not secure means that basic needs, the rent or the home are not safe. Income is counted in months of basic need. Darker is worse, and a minus means less than without the setback: someone without a job has shorter days.',
-			sv: 'Extra månader av svårigheter under de tre åren efter motgången, per drabbad person. Otrygg betyder att grundbehoven, hyran eller hemmet inte är säkrade. Inkomst räknas i månader av grundbehov. Mörkare är värre, och minus betyder mindre än utan motgången: den som saknar jobb har kortare dagar.'
+			en: 'Extra months of trouble during the three years after the setback, per person hit. Not secure means that basic needs, the rent or the home are not safe. Income is counted in months of basic need. The small numbers show between what nine of ten versions of the model lie. Darker is worse, and a minus means less than without the setback: someone without a job has shorter days.',
+			sv: 'Extra månader av svårigheter under de tre åren efter motgången, per drabbad person. Otrygg betyder att grundbehoven, hyran eller hemmet inte är säkrade. Inkomst räknas i månader av grundbehov. De små siffrorna visar mellan vilka värden nio av tio varianter av modellen ligger. Mörkare är värre, och minus betyder mindre än utan motgången: den som saknar jobb har kortare dagar.'
 		})}
 	</p>
 </div>
@@ -92,8 +102,8 @@
 	<ul class="list-disc space-y-1 pl-5">
 		<li>
 			{t({
-				en: 'The numbers are medians over 200 versions of the model, all of which fit Sweden and the real trials we know of. Small differences between rows mean little: look for the large ones.',
-				sv: 'Siffrorna är medianer från 200 varianter av modellen, som alla stämmer med Sverige och de verkliga försök vi känner till. Små skillnader mellan raderna betyder lite: titta efter de stora.'
+				en: 'The large numbers are medians over 200 versions of the model, all of which fit Sweden and the real trials we know of, and the small ones show how much the versions differ. That is only the uncertainty in our numbers. If our ideas of how people behave are wrong, the truth can lie outside them.',
+				sv: 'De stora siffrorna är medianer från 200 varianter av modellen, som alla stämmer med Sverige och de verkliga försök vi känner till, och de små visar hur mycket varianterna skiljer sig åt. Det är bara osäkerheten i våra siffror. Om våra idéer om hur människor beter sig är fel kan sanningen ligga utanför dem.'
 			})}
 		</li>
 		<li>

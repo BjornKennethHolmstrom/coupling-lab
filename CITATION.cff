@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this model, its results or its texts, please cite it like this.
+title: Institutional Coupling Lab
+type: software
+authors:
+  - family-names: Holmström
+    given-names: Björn Kenneth
+    website: https://www.bjornkennethholmstrom.org
+repository-code: https://github.com/BjornKennethHolmstrom/coupling-lab
+url: https://bjornkennethholmstrom.github.io/coupling-lab/
+version: v0.19
+date-released: 2026-12-26
+license: AGPL-3.0-or-later
+abstract: >-
+  Small simulated societies that show how different rules pass hardship on or stop it. Built in
+  conversation with the AI models Claude, ChatGPT and DeepSeek; the dialogue, the assumptions and
+  the mistakes are published with it. Texts, figures and result tables are licensed under
+  CC BY-SA 4.0.

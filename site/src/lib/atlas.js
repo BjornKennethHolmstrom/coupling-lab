@@ -211,15 +211,11 @@ export const entries = [
 
 export const next = [
 	{
-		en: 'What each set of rules does to the nature it lives on.',
-		sv: 'Vad varje uppsättning regler gör med naturen den lever av.'
+		en: 'What the nine sets of rules do to nature, to children who grow up in them, and to debts and ownership. The model has learnt all this since the table was made (v0.10 to v0.17), and there is an exploration of each, but the table has not been run again with it.',
+		sv: 'Vad de nio uppsättningarna regler gör med naturen, med barn som växer upp i dem, och med skulder och ägande. Allt detta har modellen lärt sig sedan tabellen gjordes (v0.10 till v0.17), och det finns en utforskning av var och en, men tabellen har inte körts om med det.'
 	},
 	{
-		en: 'Children as people, and what crowded homes and tired parents do across generations.',
-		sv: 'Barn som människor, och vad trånga hem och trötta föräldrar gör över generationer.'
-	},
-	{
-		en: 'Debt, rent and ownership.',
-		sv: 'Skuld, hyra och ägande.'
+		en: 'The same table under rival ideas of how people and companies behave (v0.19).',
+		sv: 'Samma tabell med rivaliserande idéer om hur människor och företag beter sig (v0.19).'
 	}
 ];

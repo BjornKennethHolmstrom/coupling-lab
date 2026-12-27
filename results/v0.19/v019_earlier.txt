@@ -1,0 +1,80 @@
+Coupling model v0.19: v0.14 to v0.16 again, when pay follows what people make
+24 combinations of numbers. Medians (middle 90%). Simulated.
+
+'holds' = the first number is larger than the second, in this many combinations
+
+v0.14  The richest tenth own less when all own the companies (% of wealth)
+   as it was       38.7 (34.8 to 42.1) against    22.5 (20.0 to 26.5)   holds in 23 of 24
+   pay follows     41.8 (36.6 to 46.7) against    23.2 (20.1 to 48.8)   holds in 23 of 24
+
+v0.14  ... or those who work there
+   as it was       38.7 (34.8 to 42.1) against    24.3 (21.3 to 26.9)   holds in 23 of 24
+   pay follows     41.8 (36.6 to 46.7) against    24.2 (20.1 to 26.9)   holds in 24 of 24
+
+v0.14  More are secure when all own them than when a few do (of 100)
+   as it was       99.0 (98.3 to 99.3) against    98.5 (97.9 to 98.7)   holds in 23 of 24
+   pay follows     99.2 (89.0 to 99.5) against    98.4 (97.7 to 98.8)   holds in 20 of 24
+
+v0.14  ... and fewer when those who work there do
+   as it was       98.5 (97.9 to 98.7) against    97.9 (97.4 to 98.3)   holds in 23 of 24
+   pay follows     98.4 (97.7 to 98.8) against    97.8 (97.4 to 98.3)   holds in 22 of 24
+
+v0.14  A job guarantee saves most work in a deep slump (years of work lost per 100)
+   as it was       25.2 (12.6 to 51.2) against       5.0 (2.8 to 6.9)   holds in 24 of 24
+   pay follows     21.0 (11.3 to 46.4) against       4.5 (3.1 to 6.7)   holds in 24 of 24
+
+v0.14  Less work is lost by resources than by budget
+   as it was       25.2 (12.6 to 51.2) against     24.5 (9.9 to 42.8)   holds in 17 of 24
+   pay follows     21.0 (11.3 to 46.4) against     23.2 (8.7 to 40.5)   holds in 12 of 24
+
+v0.15  A base of 60% makes more people secure than today's rules (of 100)
+   as it was       99.7 (99.4 to 99.8) against    98.5 (97.9 to 98.7)   holds in 24 of 24
+   pay follows     99.7 (99.6 to 99.8) against    98.4 (97.7 to 98.8)   holds in 24 of 24
+
+v0.15  ... but fewer are in work
+   as it was       81.8 (78.8 to 85.1) against    77.4 (74.9 to 78.4)   holds in 24 of 24
+   pay follows     81.6 (79.0 to 84.9) against    77.0 (73.7 to 78.2)   holds in 24 of 24
+
+v0.15  The poorest tenants have more with the base on top of insurance than filled up
+   as it was          1.0 (0.9 to 1.2) against       0.8 (0.7 to 0.9)   holds in 24 of 24
+   pay follows        1.1 (0.8 to 1.3) against       0.8 (0.7 to 1.0)   holds in 24 of 24
+
+v0.15  Mixed ownership evens out wealth (the richest tenth, %)
+   as it was       38.7 (34.8 to 42.1) against    23.5 (20.5 to 27.4)   holds in 23 of 24
+   pay follows     41.8 (36.6 to 46.7) against    23.4 (20.3 to 48.9)   holds in 22 of 24
+
+v0.15  With a base and mixed ownership the tax is lower than with the base alone (%)
+   as it was       34.3 (31.4 to 41.5) against    32.2 (28.4 to 35.7)   holds in 24 of 24
+   pay follows     34.3 (31.1 to 42.1) against    30.0 (25.1 to 33.6)   holds in 24 of 24
+
+v0.16  The poorest tenth are without security for fewer months (of 100)
+   as it was         9.0 (6.5 to 16.4) against       4.6 (3.1 to 6.9)   holds in 24 of 24
+   pay follows       9.4 (6.2 to 15.4) against       4.7 (3.3 to 8.5)   holds in 24 of 24
+
+v0.16  The poorest tenth gain from the fund and the base (%)
+   as it was        4.3 (-1.5 to 10.5) against     -0.0 (0.0 to -0.0)   holds in 22 of 24
+   pay follows        3.8 (0.2 to 6.2) against     -0.0 (0.0 to -0.0)   holds in 23 of 24
+
+v0.16  The best-off tenth lose more than the poorest gain (%)
+   as it was       14.4 (11.6 to 19.2) against     4.3 (-1.5 to 10.5)   holds in 24 of 24
+   pay follows     18.0 (12.3 to 24.6) against       3.8 (0.2 to 6.2)   holds in 24 of 24
+
+v0.16  A flat base gives the poorest more than one by need (%)
+   as it was        4.3 (-1.5 to 10.5) against      1.2 (-3.3 to 5.5)   holds in 22 of 24
+   pay follows        3.8 (0.2 to 6.2) against      0.6 (-2.8 to 3.6)   holds in 21 of 24
+
+v0.16  With a job guarantee as well the poorest gain more (%)
+   as it was         7.6 (3.1 to 13.1) against     4.3 (-1.5 to 10.5)   holds in 22 of 24
+   pay follows       6.8 (1.9 to 12.3) against       3.8 (0.2 to 6.2)   holds in 23 of 24
+
+v0.16  All at once gives the poorest more than step by step (%)
+   as it was        10.3 (4.4 to 16.2) against     4.3 (-1.5 to 10.5)   holds in 24 of 24
+   pay follows       8.9 (0.4 to 14.5) against       3.8 (0.2 to 6.2)   holds in 22 of 24
+
+How many hold together?
+   v0.14  full basic income        as it was: 14 of 24, pay follows: 14 of 24
+   v0.15  60%, filled up           as it was: 24 of 24, pay follows: 24 of 24
+   v0.15  together                 as it was: 24 of 24, pay follows: 24 of 24
+   v0.16  fund + flat base         as it was: 24 of 24, pay follows: 24 of 24
+   v0.16  ... all at once          as it was: 24 of 24, pay follows: 24 of 24
+   v0.16  ... taxes come later     as it was: 6 of 24, pay follows: 7 of 24

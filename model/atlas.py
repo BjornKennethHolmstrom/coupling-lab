@@ -202,10 +202,13 @@ def draw(z, path):
 
 
 def for_the_site(z, path):
-    """The medians, for the table on the website."""
+    """For the table on the website: the median, and between what 90% of the versions lie."""
     r = Results(z)
-    table = {s: {name: {what: round(float(np.median(r.effect(name, s, what))), 1) + 0.0
-                        for what in SHOWN} for name in r.names} for s in SETBACKS}
+
+    def three(x):
+        return [round(float(np.percentile(x, k)), 1) + 0.0 for k in (50, 5, 95)]
+    table = {s: {name: {what: three(r.effect(name, s, what)) for what in SHOWN}
+                 for name in r.names} for s in SETBACKS}
     with open(path, "w") as f:
         json.dump(table, f, indent="\t")
         f.write("\n")

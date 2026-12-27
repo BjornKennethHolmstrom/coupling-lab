@@ -36,9 +36,10 @@
 	en del av livet till en annan, så att ett bakslag drar med sig nästa.
 </p>
 <p>
-	Ett exempel från vår modell: med regler som liknar Sveriges är människor som förlorar jobbet utan
-	grundtrygghet i ungefär två månader under de tre följande åren. Med en jobbgaranti är det mindre
-	än en månad. Samma människor, samma otur, olika regler.
+	Ett exempel från vår modell: med regler som liknar Sveriges leder ett förlorat jobb till ungefär
+	två extra månader utan grundtrygghet under de tre följande åren, jämfört med samma människor om de
+	hade haft jobbet kvar. Med en jobbgaranti är det mindre än en månad. Samma människor, samma otur,
+	olika regler.
 	<a href={resolve('/atlas')}>Jämför nio samhällen i atlasen</a>.
 </p>
 

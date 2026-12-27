@@ -358,6 +358,11 @@ CHOICES = {
                                   # of what a new machine gives than in other countries
     "fear": 0.0,                  # what owners want in extra return for keeping their money here
     "together": False,            # do other countries change their rules in the same way?
+    # --- rival ideas about how things work (v0.19); the first value is what we usually assume -----
+    "base_moves_pay": 0.0,        # how much of an income guarantee is added to low pay (or taken
+                                  # from it, if below 0) by employers
+    "rents_take": 0.0,            # how much of what tenants get more than before ends up as rent
+    "land_noticed": 1.0,          # how much of a tax on land do buyers of homes think of?
     "slump_size": 1.0,            # how worried people get in a slump, if `sticky` is on
     "sticky": False,              # do prices fall slowly and wages never, so slumps cost jobs?
     "short_work": 0.0,            # share of lost jobs avoided by sharing the work that is left

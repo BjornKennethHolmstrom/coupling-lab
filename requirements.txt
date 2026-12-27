@@ -1,0 +1,4 @@
+# The versions that the results are checked with, on Python 3.10 to 3.13. Later ones usually work,
+# and python3 tests.py in model/ tells whether they give the same societies.
+numpy==2.2.6
+matplotlib==3.10.7

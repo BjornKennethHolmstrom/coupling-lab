@@ -1,0 +1,188 @@
+"""Automatic tests, also for the newer parts of the model. Run them after every change:
+
+    python3 tests.py             about two minutes
+    python3 tests.py --accept    keep today's numbers as the right ones
+
+check.py compares the model with v0.6.2. Here societies from later versions live for some decades,
+and end up where they did when the test was written. If you change how the world works on purpose
+some of them will fail, as they should. Look at what changed, write it down in DESIGN_LOG.md, and
+then use --accept. GitHub runs both files whenever something is pushed.
+"""
+import copy
+import json
+import os
+import sys
+import unittest
+
+import numpy as np
+
+import check
+import growing_up
+import making_it_last
+import other_countries
+import owning
+import rival_ideas
+import sharing
+import sick_pay
+import slumps
+import way_there
+import who_pays
+from care_currency import BASIC
+from coupling import shocks
+from coupling.voting import KINDS, Voters
+from coupling.world import World
+from who_decides import JOBS
+
+EXPECTED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests_expected.json")
+PEOPLE, YEARS = 600, 25
+LOOK_AT = ["savings", "health", "capacity", "wage", "shortfall", "hours", "owed", "mortgage",
+           "shares", "price", "debt", "tax", "wage_level", "weak"]
+
+
+def sick(number, **rules):
+    return sick_pay.build(sick_pay.fitting(9)[number], **rules)
+
+
+def world(number, budget="by budget", **rules):
+    return slumps.build(slumps.fitting(6)[0][number], budget, **rules)
+
+
+SOCIETIES = {
+    "v0.9 care": lambda: sick(0),
+    "v0.9.1 Hearts": lambda: sick(1, hearts=True),
+    "v0.9.3 no sick pay": lambda: sick(2, **sick_pay.NONE),
+    "v0.9.3 job guarantee": lambda: sick(3, **JOBS),
+    "v0.9.3 basic income": lambda: sick(4, **{**BASIC, "guarantee": 0.95}),
+    "v0.10 living nature": lambda: sick(5, nature=True, nature_rule="neighbours"),
+    "v0.11 trust, late state": lambda: sick(6, trust=True, public_jobs="government"),
+    "v0.12 children": lambda: growing_up.society("hardly any safety net",
+                                                 growing_up.fitting(4)[0][1]),
+    "v0.13 homes and debts": lambda: owning.build(owning.fitting(4)[0][0], "by resources",
+                                                  **owning.SOCIETIES["full basic income"]),
+    "v0.14 owned by workers": lambda: world(0, **slumps.SOCIETIES["owned by workers"]),
+    "v0.15 together": lambda: sharing.build(slumps.fitting(6)[0][1], "by budget", "together"),
+    "v0.17.1 owners can leave": lambda: world(2, **other_countries.MOVES),
+    "v0.17.1 fixed krona": lambda: world(3, **{**other_countries.MOVES, "krona": "fixed"}),
+}
+
+
+def summary(w):
+    """A society in some numbers: averages, and how much people differ."""
+    found = {}
+    for name in LOOK_AT:
+        x = np.asarray(getattr(w, name), float)
+        found[name] = [float(x.mean()), float(x.std())]
+    found["secure"] = [float(w.secure().mean()), float(w.employed.mean())]
+    return found
+
+
+def live(settings):
+    w = World(settings, PEOPLE, 7)
+    for month in range(12 * YEARS):
+        if month == 200 and settings.companies:
+            shocks.hit(w, "slump", None)
+        w.one_month()
+    return w
+
+
+def change(way, how=None, **rules):
+    """Twelve years as today, and then twelve years of a change, with or without elections"""
+    w = World(world(4, **{**other_countries.MOVES, **rules}), PEOPLE, 8)
+    for _ in range(144):
+        w.one_month()
+    if how is None:
+        who_pays.live(w, way, 12)
+    else:
+        making_it_last.live(w, way, how, 0, None, 8, 12)
+    return w
+
+
+BOTH, MILD = who_pays.BOTH, {**who_pays.BOTH, **who_pays.MILD}
+CHANGES = {
+    "v0.16 fund and base": lambda: change(BOTH),
+    "v0.17 four taxes": lambda: change({**BOTH, **who_pays.ALL}),
+    "v0.17 base by need": lambda: change({**way_there.FUND, **way_there.NEED, **way_there.PAYS}),
+    **{f"v0.18 votes: {kind}": (lambda kind=kind: change(MILD, {"kind": kind})) for kind in KINDS},
+    "v0.19 low pay rises": lambda: change(BOTH, base_moves_pay=0.39),
+    "v0.19 landlords": lambda: change(BOTH, rents_take=1 / 3),
+    "v0.19 forgotten land tax": lambda: change({**BOTH, **who_pays.LAND}, land_noticed=0.0),
+}
+
+
+def all_numbers():
+    return {**{k: summary(live(build())) for k, build in SOCIETIES.items()},
+            **{k: summary(run()) for k, run in CHANGES.items()}}
+
+
+class Tests(unittest.TestCase):
+    def test_old_checks(self):
+        """Those of check.py: v0.6.2, prices, books, goods, benefits, misspellings"""
+        _, passed = check.run_all(quiet=True)
+        self.assertTrue(passed)
+
+    def test_societies_end_where_they_did(self):
+        with open(EXPECTED) as f:
+            expected = json.load(f)
+        found = all_numbers()
+        self.assertEqual(set(found), set(expected))
+        for society, numbers in expected.items():
+            for name, usual in numbers.items():
+                with self.subTest(society=society, what=name):
+                    np.testing.assert_allclose(found[society][name], usual, rtol=1e-6, atol=1e-9)
+
+    def test_nothing_from_nothing(self):
+        """Money, goods and books add up, also with everything switched on at once"""
+        rules = {"base_moves_pay": 0.39, "rents_take": 1 / 3, "krona": "fixed", "fear": 0.02}
+        w = change({**BOTH, **who_pays.ALL, **JOBS}, **rules)
+        for error in (w.books_error, w.goods_error, w.money_error):
+            self.assertLess(error, 1e-9)
+
+    def test_twins_are_alike(self):
+        """Two societies with the same rules, people and luck have the same history"""
+        a = World(world(1, **other_countries.MOVES), 400, 3)
+        for _ in range(60):
+            a.one_month()
+        b = copy.deepcopy(a)
+        for w in (a, b):
+            for _ in range(60):
+                w.one_month()
+        np.testing.assert_array_equal(a.savings, b.savings)
+        self.assertEqual(a.price, b.price)
+
+    def test_undone_is_undone(self):
+        """A change that is voted away at once leaves no fund, no base and no new taxes behind"""
+        w = change(who_pays.BOTH, {"begins": 0.2})
+        self.assertEqual((w.s.guarantee, round(w.all_own, 9), w.s.top_tax), (0, 0, 0))
+
+    def test_votes(self):
+        """More votes when people gain, fewer with a campaign, and none are counted twice"""
+        w = World(world(0, **other_countries.MOVES), 400, 2)
+        for _ in range(12):
+            w.one_month()
+        shares = {}
+        for gain in (-0.05, 0.05):
+            for money in (0.0, 0.15):
+                voters = Voters(w, money=money)
+                for _ in range(12):
+                    voters.month(w)
+                voters.year_ends(w)
+                voters.share = np.full(w.n, gain)
+                shares[gain, money] = voters.election(w, 1.0)[0]
+        self.assertGreater(shares[0.05, 0.0], shares[-0.05, 0.0])
+        self.assertGreater(shares[-0.05, 0.0], shares[-0.05, 0.15])
+        self.assertTrue(all(0 < x < 1 for x in shares.values()))
+
+    def test_conclusions_have_answers(self):
+        """The rival ideas and the conclusions they are to try are there, under known names"""
+        self.assertEqual(set(rival_ideas.KINDS), set(KINDS))
+        self.assertIn(rival_ideas.COMES, rival_ideas.VOTED)
+
+
+if __name__ == "__main__":
+    if "--accept" in sys.argv:
+        numbers = all_numbers()
+        with open(EXPECTED, "w") as f:
+            json.dump(numbers, f, indent=1)
+        print("Kept today's numbers in tests_expected.json")
+    else:
+        unittest.main()

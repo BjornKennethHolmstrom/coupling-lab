@@ -18,7 +18,12 @@
 	})}
 </p>
 <p>
-	{t({ en: 'For use outside the lab: ', sv: 'Att använda utanför labbet: ' })}<a
+	{t({
+		en: 'If you would rather have the short version, read ',
+		sv: 'Den som hellre vill ha den korta versionen kan läsa '
+	})}<a href={resolve('/findings')}>
+		{t({ en: 'what we think we know', sv: 'vad vi tror oss veta' })}
+	</a>. {t({ en: 'For use outside the lab: ', sv: 'Att använda utanför labbet: ' })}<a
 		href={resolve('/first-year')}
 	>
 		{t({
