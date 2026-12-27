@@ -2,10 +2,14 @@
 	import { resolve } from '$app/paths';
 	import { gh, site } from '#lib/site.js';
 	import { t } from '#lib/i18n.svelte.js';
-	import { themes, kinds } from '#lib/findings.js';
+	import { findings, kinds } from '#lib/findings.js';
+	import { themes as every } from '#lib/themes.js';
 	import Linked from '#lib/components/Linked.svelte';
 
 	let shown = $state('all');
+	const themes = every
+		.filter((theme) => findings[theme.key])
+		.map((theme) => ({ ...theme, findings: findings[theme.key] }));
 	const all = themes.flatMap((theme) => theme.findings);
 	const count = (kind) => all.filter((f) => f.kind === kind).length;
 	const visible = $derived(
@@ -59,6 +63,11 @@
 
 {#each visible as theme (theme.key)}
 	<h2 id={theme.key} class="scroll-mt-4">{t(theme.name)}</h2>
+	<p class="text-sm">
+		<a href={`${resolve('/explorations')}#${theme.key}`}>
+			{t({ en: 'The explorations behind this', sv: 'Utforskningarna bakom det här' })}
+		</a>
+	</p>
 	<div class="not-prose space-y-3">
 		{#each theme.findings as f (f.claim.en)}
 			<section class="rounded-lg border border-stone-200 p-4">
