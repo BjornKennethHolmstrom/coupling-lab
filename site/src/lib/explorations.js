@@ -3,6 +3,48 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.21',
+		question: {
+			en: 'Who carries a setback at home?',
+			sv: 'Vem bär en motgång hemma?'
+		},
+		finding: {
+			en: 'People in the model now live together. They share a home and its costs, pay for each other when one of them cannot, worry, and sometimes separate. When something goes wrong it is easier to be two. Someone who loses a job has a quarter less trouble with a partner than the same person would have had alone. The partner gets little trouble of their own, but pays: nearly as much as all support does with Swedish-style rules, and more than six times as much where there is hardly any safety net. Where the safety net is thin, the partner is the safety net, and those who live alone have none. We also found something about a basic income that we had not thought of. If it is the same for everyone it is worth less to those who live alone, because a home of one’s own costs more. It can be made higher for them, but then someone has to ask who lives with whom.',
+			sv: 'Människorna i modellen bor nu ihop. De delar hem och kostnader, betalar för varandra när den ena inte kan, oroar sig och går ibland isär. När något går fel är det lättare att vara två. Den som förlorar jobbet får en fjärdedel mindre svårigheter med en partner än samma person skulle ha fått ensam. Partnern får få egna svårigheter, men betalar: nästan lika mycket som allt stöd gör med regler i svensk stil, och mer än sex gånger så mycket där det knappt finns något skyddsnät. Där skyddsnätet är tunt är partnern skyddsnätet, och den som lever ensam har inget. Vi såg också något om basinkomst som vi inte hade tänkt på. Om den är lika för alla är den mindre värd för den som bor ensam, eftersom ett eget hem kostar mer. Den kan göras högre för dem, men då måste någon fråga vem som bor med vem.'
+		},
+		details: {
+			en: [
+				'In v0.20 we wrote that nobody in the model lives with anybody. That was wrong. Since v0.9 partners have shared the care for children and helped each other when ill. What they did not share was money, home and worry, and they never separated.',
+				'How many live together and separate is set by [Statistics Sweden](https://www.scb.se/contentassets/cfe7690018d741798939bd8a6d087219/be0701_2015i2018_br_be51br1901.pdf). Two who share a home need about [three quarters each](https://www.scb.se/hitta-statistik/artiklar/2016/Att-jamfora-inkomster-for-hushall/) of what one alone needs.',
+				'A lost job with Swedish-style rules: 12.5 months of trouble alone, 9.2 with a partner, and 0.6 for the partner. With hardly any safety net 26.9, 14.3 and 3.2.',
+				'Only a lost home costs a couple more than one person, since both lose it.',
+				'Who pays after a lost job, in months of basic need over five years: support 3.6 and the partner 3.2 with Swedish-style rules. With hardly any safety net 0.8 and 5.1.',
+				'In Sweden income support looks at what a couple has together. If it looked at each person, support would pay 4.4 and the partner 2.1. That costs about 6% more after each lost job. How much trouble there is hardly changes, but fewer depend on their partner.',
+				'With a basic income that is the same for all, people who live alone are short of money 2.8% of the time and couples 0.5%. If it is higher for those who live alone: 0.9 and 0.5%.',
+				'The two ways to protect from v0.20 are still there. With a job guarantee or a full basic income the partner carries nothing.',
+				'Studies we could compare with: in Sweden wives [did not earn more](https://doi.org/10.1080/00036840802584968) when their husband lost his job, and it is the same in the model. Divorces became [13% more common](https://doi.org/10.1007/s00148-011-0394-4) in twelve years. We get 8%. In Germany the partner’s satisfaction with life fell by [a quarter to a third](https://doi.org/10.1007/s00148-018-0693-0) as much as one’s own.',
+				'We wrote down fourteen predictions before trying any setback. Seven were right, three half right and four wrong. We had thought that the partner would carry more, and that worry would be most of it.',
+				'The weakest points: partners are matched by age only, but in reality those with low pay often live with each other. Everyone in the model helps when the other cannot pay, and everyone can leave. We cannot see dependence, or violence.'
+			],
+			sv: [
+				'I v0.20 skrev vi att ingen i modellen lever med någon. Det var fel. Sedan v0.9 har partner delat omsorgen om barn och hjälpt varandra vid sjukdom. Det de inte delade var pengar, hem och oro, och de gick aldrig isär.',
+				'Hur många som bor ihop och går isär är satt efter [SCB](https://www.scb.se/contentassets/cfe7690018d741798939bd8a6d087219/be0701_2015i2018_br_be51br1901.pdf). Två som delar hem behöver ungefär [tre fjärdedelar var](https://www.scb.se/hitta-statistik/artiklar/2016/Att-jamfora-inkomster-for-hushall/) av det som en ensam behöver.',
+				'Ett förlorat jobb med regler i svensk stil: 12,5 månader av svårigheter ensam, 9,2 med en partner och 0,6 för partnern. Med knappt något skyddsnät 26,9, 14,3 och 3,2.',
+				'Bara ett förlorat hem kostar ett par mer än en ensam, eftersom båda förlorar det.',
+				'Vem som betalar efter ett förlorat jobb, i månader av grundbehov på fem år: stöd 3,6 och partnern 3,2 med regler i svensk stil. Med knappt något skyddsnät 0,8 och 5,1.',
+				'I Sverige utgår försörjningsstödet från vad ett par har tillsammans. Om det såg till var och en skulle stödet betala 4,4 och partnern 2,1. Det kostar ungefär 6 % mer efter varje förlorat jobb. Svårigheterna ändras knappt, men färre är beroende av sin partner.',
+				'Med en basinkomst som är lika för alla har de som bor ensamma ont om pengar 2,8 % av tiden och par 0,5 %. Om den är högre för den som bor ensam: 0,9 och 0,5 %.',
+				'De två sätten att skydda från v0.20 finns kvar. Med en jobbgaranti eller en full basinkomst bär partnern ingenting.',
+				'Studier vi kunde jämföra med: i Sverige [tjänade fruar inte mer](https://doi.org/10.1080/00036840802584968) när mannen förlorade jobbet, och så är det också i modellen. Skilsmässor blev [13 % vanligare](https://doi.org/10.1007/s00148-011-0394-4) på tolv år. Vi får 8 %. I Tyskland sjönk partnerns tillfredsställelse med livet [en fjärdedel till en tredjedel](https://doi.org/10.1007/s00148-018-0693-0) så mycket som den egna.',
+				'Vi skrev ner fjorton förutsägelser innan vi prövat någon motgång. Sju var rätt, tre halvt rätt och fyra fel. Vi hade trott att partnern skulle bära mer, och att oron skulle vara det mesta av det.',
+				'De svagaste punkterna: partner paras ihop bara efter ålder, men i verkligheten lever de med låg lön ofta med varandra. Alla i modellen hjälper till när den andra inte kan betala, och alla kan gå. Vi kan inte se beroende, eller våld.'
+			]
+		},
+		figure: 'v0.21/v021_together.png',
+		code: 'model/living_together.py',
+		results: 'results/v0.21/v021_results.txt'
+	},
+	{
 		version: 'v0.20',
 		question: {
 			en: 'How far does a setback spread, and can it be measured?',
@@ -22,7 +64,7 @@ export const explorations = [
 				'To lose a job and fall ill at the same time is worse than the two added together: 12% worse with Swedish-style rules and 45% with hardly any safety net.',
 				'Can it be seen in real data, where nobody can live twice? We let the model answer yearly questions, as in surveys, and keep a monthly register. The register showed almost exactly how far a lost job spreads and put the ten societies in nearly the right order. The surveys were about right with Swedish-style rules but could not put societies in order. For lost homes there were too few cases.',
 				'Others have been here before us. The philosophers Wolff and de-Shalit have written about [disadvantages that breed new ones](https://ndpr.nd.edu/reviews/disadvantage/), and a new study shows [how deprivations go together over time](https://doi.org/10.1111/roiw.70031) in more than twenty European countries.',
-				'The weakest points: a month without a home counts as much as a month of too long days. To be without paid work counts as trouble also for those who want it. Nobody in the model lives with anybody, so we cannot see what a family carries. And the measure has not been tried on real people.'
+				'The weakest points: a month without a home counts as much as a month of too long days. To be without paid work counts as trouble also for those who want it. We had not yet looked at what the partner carries (see v0.21). And the measure has not been tried on real people.'
 			],
 			sv: [
 				'Måttet är en liten fil som inte behöver vår modell. Den som har uppgifter om människor över tid kan använda den. ChatGPT Sol föreslog att vi skulle göra ett, och Claude hade föreslagit något liknande före vår första modell.',
@@ -33,7 +75,7 @@ export const explorations = [
 				'Att förlora jobbet och bli sjuk samtidigt är värre än de två var för sig tillsammans: 12 % värre med regler i svensk stil och 45 % med knappt något skyddsnät.',
 				'Går det att se i verkliga data, där ingen kan leva två gånger? Vi lät modellen svara på frågor en gång om året, som i enkäter, och föra ett register varje månad. Registret visade nästan exakt hur långt ett förlorat jobb sprider sig och satte de tio samhällena i nästan rätt ordning. Enkäterna var ungefär rätt med regler i svensk stil men kunde inte sätta samhällena i ordning. För förlorade hem fanns för få fall.',
 				'Andra har varit här före oss. Filosoferna Wolff och de-Shalit har skrivit om [nackdelar som föder nya](https://ndpr.nd.edu/reviews/disadvantage/), och en ny studie visar [hur brister hänger ihop över tid](https://doi.org/10.1111/roiw.70031) i mer än tjugo europeiska länder.',
-				'De svagaste punkterna: en månad utan hem räknas lika mycket som en månad med för långa dagar. Att vara utan betalt arbete räknas som en svårighet också för den som vill det. Ingen i modellen lever med någon, så vi kan inte se vad en familj bär. Och måttet har inte prövats på verkliga människor.'
+				'De svagaste punkterna: en månad utan hem räknas lika mycket som en månad med för långa dagar. Att vara utan betalt arbete räknas som en svårighet också för den som vill det. Vi hade ännu inte tittat på vad partnern bär (se v0.21). Och måttet har inte prövats på verkliga människor.'
 			]
 		},
 		figure: 'v0.20/v020_fingerprints.png',

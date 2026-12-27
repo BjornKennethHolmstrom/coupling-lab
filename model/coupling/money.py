@@ -30,7 +30,7 @@ def start(w):
 def update_need(w):
     """What a month's needs cost now, after what the commons provide for free."""
     ownership.costs(w)
-    w.need_cost = (w.auto_prices * w.price * (NEED - w.land_need + w.child_need
+    w.need_cost = (w.auto_prices * w.price * (NEED * w.need_scale - w.land_need + w.child_need
                                               - w.commons_given) + w.home_cost)
     if w.month % w.s.index_every == 0:
         w.price_indexed = w.price
@@ -128,7 +128,7 @@ def pay_people(w):
     w.gifts_from_savings = 0.0
     for rule in w.rules["family"]:
         rule.apply(w)
-    if s.generations:
+    if s.generations or (s.live_together and s.share_money):
         childhood.couples_share(w)
     changeover.volunteers(w)                 # help from people who are not relatives
     w.income = (w.earnings + w.hearts_pay + w.support + w.from_kin - w.to_kin + w.profits

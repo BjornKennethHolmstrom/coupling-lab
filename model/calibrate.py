@@ -170,6 +170,7 @@ TRUST = ["trust_level", "trust_return", "trust_let_down", "trust_lost_job", "tru
          "trust_rules", "trust_betrayed", "found_out"]
 CHANGE = ["change_errors", "change_learning", "change_scale", "relief", "relief_reach",
           "relief_calms"]
+TOGETHER = ["shared_costs", "worry_shared", "trouble_parts"]                 # living_together.py
 GROWING = ["child_cost", "follows_parents", "childhood_pay", "childhood_health",
            "first_hurts_most", "hard_when_short", "hard_no_home", "hard_parents_ill",
            "hard_poor_home", "early_years", "preschool_helps"]                      # growing_up.py
@@ -181,7 +182,8 @@ COMPANIES = ["machines_add", "invest_share", "wear", "invest_swing", "invest_rat
              "jobs_follow", "jobs_return", "workers_keep"]   # slumps.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST + CHANGE + GROWING + OWNING + COMPANIES] \
+            + NATURE + LEAVES + SEEING + TRUST + CHANGE + TOGETHER + GROWING + OWNING
+            + COMPANIES] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}
 

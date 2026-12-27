@@ -1,7 +1,7 @@
 """Who the simulated people are, and how they choose what to do with their time."""
 import numpy as np
 
-from . import care, ownership
+from . import care, ownership, together
 from .changeover import by_rules
 from .settings import NEED, RENT
 
@@ -89,13 +89,13 @@ def income_at(w, hours):
     if s.care_bonus > 0:
         support += s.care_bonus * w.price_indexed * (w.care_load + w.given)
     if hours == 0 and s.last_resort > 0:
-        support += s.last_resort * w.need_indexed * (w.savings < 0.5 * w.price)
+        support += s.last_resort * w.need_indexed * (together.purse(w) < 0.5 * w.price)
     # a benefit that requires job search is lost by choosing not to work; one that doesn't, isn't
     if s.benefit > 0 and (s.benefit_in_work if hours > 0
                           else not s.must_search or s.other_ways_count):
         has = net + w.fund_part + support if s.guarantee_first else net
-        support += (np.maximum(0, s.benefit * w.need_indexed - has)
-                    * (w.savings < s.savings_limit * w.price)
+        support += (np.maximum(0, s.benefit * w.need_indexed - has - w.mate_over)
+                    * (together.purse(w) < s.savings_limit * w.price)
                     * (w.may_plan if hours == 0 and s.must_search else 1))
     trial = w.trial_pay * w.need_indexed
     support = trial + (support if w.trial_on_top else np.maximum(0, support - trial))
@@ -119,7 +119,7 @@ def weigh_hours(w):
     and w.hours_if_free (what they would choose if shortfall were no worry)."""
     s = w.s
     income = np.stack([income_at(w, h) for h in HOURS], axis=1)
-    enough = 0.95 * w.need_cost[:, None]
+    enough = (0.95 * w.need_cost + w.asked_of)[:, None]
     surplus = np.maximum(0, income - enough) / w.price
     shortfall = np.maximum(0, enough - income) / w.price
     meaning = np.minimum(HOURS[None, :], w.liked_hours[:, None])
@@ -183,7 +183,7 @@ def safe_without_job(w):
     promised = (s.income_floor + (RENT if s.housing_allowance else 0.0) + s.guarantee
                 + (RENT if s.housing_provided else 0.0))
     if s.benefit > 0 and (not s.must_search or s.other_ways_count):
-        promised = promised + (s.benefit * (w.savings < s.savings_limit * w.price)
+        promised = promised + (s.benefit * (together.purse(w) < s.savings_limit * w.price)
                                * (w.may_plan if s.must_search else 1))
     promised = promised + w.trial_pay
     return (promised >= 0.9 * NEED) | (w.savings >= 3 * w.price)

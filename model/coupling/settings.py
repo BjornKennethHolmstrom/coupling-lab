@@ -130,6 +130,11 @@ NUMBERS = {
     "preschool_cost":     (0.6, "cost of a place at preschool, in months of need"),
     "elder_care_cost":    (2.0, "cost of public care per full-time job of need covered"),
 
+    # --- living together (v0.21), only used if `live_together` is on -------------------------
+    "shared_costs":       (0.755, "what each needs when two share a home, compared with one alone"),
+    "worry_shared":       (0.3, "how much of what weighs on one weighs on the other"),
+    "trouble_parts":      (3.0, "how much more often couples separate when one is out of work"),
+
     # --- growing up (v0.12), only used if `generations` is on --------------------------------
     "child_cost":         (0.35, "what a child needs, compared with a grown-up"),
     "follows_parents":    (0.3, "how much people resemble their parents whatever happens to them"),
@@ -369,6 +374,11 @@ CHOICES = {
     "kin_growth": 1.0,            # their need compared with today (an ageing population: more)
     "kin_pay": 0.0,               # pay for time off to care for a relative, share of the pay
     "share_kin": False,           # couples share the care for each other's relatives
+    # --- living together ----------------------------------------------------------------------
+    "live_together": False,       # do people move in with each other, share a home, and separate?
+    "share_money": True,          # ... and pay for each other when one cannot
+    "tested_together": False,     # is support counted on what a couple has, or on each person?
+    "guarantee_by_need": False,   # is a basic income higher for those who live alone?
     "jg_care": 0.0,               # share of the guaranteed jobs' time spent on such care
     # --- a local currency for care (Hearts) ---------------------------------------------------
     "hearts": False,              # is there one?

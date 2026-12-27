@@ -56,7 +56,7 @@ def month(w):
     at_preschool = _children(w)
     covered = _relatives(w)
     # someone ill or exhausted in the couple needs help from the other
-    w.ill_load = s.ill_need * (w.unwell[w.partner] & ~w.apart)
+    w.ill_load = s.ill_need * (w.unwell[w.mate] & ~w.alone)
     w.care_load = w.child_load + w.kin_load + w.ill_load
     public = s.preschool_cost * at_preschool + s.elder_care_cost * covered
     w.services_wanted += public
@@ -104,7 +104,7 @@ def _relatives(w):
         hands = 0.8 * s.jg_hours * s.jg_care * w.in_jg.sum()
         load = load * (1 - min(0.9, hands / load.sum()))
     if s.share_kin:                          # couples share the care for each other's parents
-        load = np.where(w.apart, load, (load + load[w.partner]) / 2)
+        load = np.where(w.alone, load, (load + load[w.mate]) / 2)
     w.kin_load = load
     return float(w.kin_need.sum()) * covered
 

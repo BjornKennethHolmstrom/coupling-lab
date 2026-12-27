@@ -11,6 +11,7 @@ from typing import Callable, Optional
 
 import numpy as np
 
+from . import together
 from .care import kin_time_off
 from .people import SEEKING
 from .settings import RENT
@@ -67,14 +68,14 @@ def benefit(s):
         out_of_work = ~w.employed & ~w.in_jg
         waited = w.jobless_months > s.benefit_wait
         return (np.where(out_of_work, waited, s.benefit_in_work)
-                & (w.savings < s.savings_limit * w.price) & (w.sanctioned == 0))
+                & (together.purse(w) < s.savings_limit * w.price) & (w.sanctioned == 0))
 
     def meets_requirements(w):
         return w.complied | w.employed | w.in_jg       # only the jobless have to search
 
     def pay(w, who):
-        paid = np.maximum(0, s.benefit * w.need_indexed[who] - w.earnings[who] - w.support[who]
-                          - w.fund_part)
+        paid = np.maximum(0, together.lacks(w, s.benefit * w.need_indexed - w.earnings
+                                            - w.support - w.fund_part)[who])
         w.support[who] += paid
         w.on_benefit[who] = paid > 0
 
@@ -183,7 +184,7 @@ def last_resort(s):
         w.support[who] += s.last_resort * w.need_indexed[who]
     return Rule("Last-resort support", "people without work and nearly without savings", "may",
                 f"receive {s.last_resort:.0%} of need", "always", "-",
-                applies_to=lambda w: ~w.employed & ~w.in_jg & (w.savings < 0.5 * w.price),
+                applies_to=lambda w: ~w.employed & ~w.in_jg & (together.purse(w) < 0.5 * w.price),
                 condition=everyone, effect=pay, paperwork=0.4)
 
 
@@ -269,7 +270,7 @@ def rent(s):
                 "they can afford it", f"they are evicted after {s.evict_after:g} months"
                 if np.isfinite(s.evict_after) else "the debt grows, but nobody is evicted",
                 applies_to=lambda w: ~w.homeless,
-                condition=lambda w: w.money_gap <= s.rent_trouble * w.price,
+                condition=lambda w: together.of_both(w, w.money_gap) <= s.rent_trouble * w.price,
                 effect=paid, else_effect=unpaid)
 
 

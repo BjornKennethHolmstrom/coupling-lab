@@ -3,7 +3,7 @@ import numpy as np
 
 from . import companies
 from . import people as p
-from . import shocks, sickness
+from . import shocks, sickness, together
 from .changeover import by_rules
 
 
@@ -36,7 +36,8 @@ def pushed(w):
     s = w.s
     if s.benefit <= 0 or not s.must_search:
         return np.ones(w.n)
-    claiming = (w.savings < s.savings_limit * w.price) & (w.jobless_months >= s.benefit_wait)
+    claiming = ((together.purse(w) < s.savings_limit * w.price)
+                & (w.jobless_months >= s.benefit_wait))
     if s.insurance:
         claiming |= w.insured & (w.insurance_length > 0)
     return 1 + s.search_push * claiming

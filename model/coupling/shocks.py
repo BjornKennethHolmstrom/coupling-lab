@@ -1,6 +1,7 @@
 """Things that go wrong: for some people, or for the whole economy."""
 import numpy as np
 
+from . import together
 from .people import EXPLORING
 
 LATE = 85               # a "late supply" shock starts in this month (the start of year 8)
@@ -27,13 +28,21 @@ def hit(w, shock, who):
     elif shock == "care need":               # a relative comes to need 25 hours of help a week
         w.kin_need[who] = np.maximum(w.kin_need[who], 25 / 40)
     elif shock == "eviction":
+        who = together.of_both(w, who) > 0   # all who live there
         w.homeless[who], w.rent_debt[who], w.housing[who] = True, 0, 0.15
     elif shock == "bill":                    # four months of basic need, owed to the state
         owed = 4 * w.price * who
         paid = np.minimum(owed, w.savings)
         w.savings -= paid
         w.debt -= paid.sum()
+        if w.s.live_together and w.s.share_money:                # the other helps to pay
+            helps = np.where(w.alone, 0.0, np.minimum((owed - paid)[w.mate], w.savings))
+            w.savings -= helps
+            w.debt -= helps.sum()
+            paid = paid + helps[w.mate] * ~w.alone
         w.rent_debt[who] += np.minimum(2, np.ceil((owed - paid) / w.price)).astype(int)[who]
+        if w.s.live_together:
+            w.rent_debt = np.maximum(w.rent_debt, w.rent_debt[w.mate])
     elif shock == "lost entitlement":
         w.barred_months[who] = 12
     elif shock == "slump":                   # 12 months of worried saving

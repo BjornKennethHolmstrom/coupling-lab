@@ -68,7 +68,7 @@ def _hand_out(w, need):
     w.hearts += new
     w.hearts_issued = float(new.sum())
     if s.hearts_gifts > 0:                   # some of what nobody at home needs is passed on
-        idle = s.hearts_gifts * w.hearts * ((need + need[w.partner]) == 0)
+        idle = s.hearts_gifts * w.hearts * ((need + need[w.mate]) == 0)
         w.hearts += need * (idle.sum() / max(need.sum(), 1e-12)) - idle
 
 
@@ -77,13 +77,13 @@ def _wanted(w, need):
     Couples who live together share their Hearts."""
     s = w.s
     want = s.hand_over * need * (w.hearts_asks < s.asks_for_help)
-    purse = np.where(w.apart, w.hearts, w.hearts + w.hearts[w.partner])
-    both = np.where(w.apart, want, want + want[w.partner])
+    purse = np.where(w.alone, w.hearts, w.hearts + w.hearts[w.mate])
+    both = np.where(w.alone, want, want + want[w.mate])
     return want * np.minimum(1, purse / np.maximum(both, 1e-12)), purse
 
 
 def _spend(w, bought, purse):
-    both = np.where(w.apart, bought, bought + bought[w.partner])
+    both = np.where(w.alone, bought, bought + bought[w.mate])
     w.hearts *= np.clip(1 - both / np.maximum(purse, 1e-12), 0, 1)
 
 

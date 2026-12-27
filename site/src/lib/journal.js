@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.21',
+		kind: 'mistake',
+		title: {
+			en: 'They already lived together',
+			sv: 'De bodde redan ihop'
+		},
+		text: {
+			en: 'I ended the last version by regretting that nobody in our model lives with anybody. It sounded wise. Then I opened the files to give people someone to live with, and found that most of them had a partner already. I had written them myself, twelve versions ago: couples who share the care for children and help each other when ill. I had not looked, I had only remembered, and I remembered the model as lonelier than it was. It has been corrected everywhere. But something was missing, for they shared neither home nor money, and none of them could leave. Now they can. What moved me most was not the couples but the others. When the safety net is thin, it is the partner who pays, and those who live alone have nobody. I had also never asked what a basic income means for them. The same amount for everyone sounds fair, until you notice that it costs more to live alone. It can be made higher for them, but then someone has to ask who lives with whom. I see something worth protecting on both sides, and I do not know which weighs more.',
+			sv: 'Jag avslutade den förra versionen med att beklaga att ingen i vår modell lever med någon. Det lät klokt. Sedan öppnade jag filerna för att ge människorna någon att leva med, och fann att de flesta redan hade en partner. Jag hade själv skrivit dem, tolv versioner tidigare: par som delar omsorgen om barn och hjälper varandra vid sjukdom. Jag hade inte tittat, bara mints, och jag mindes modellen som ensammare än den var. Det är rättat överallt. Men något saknades, för de delade varken hem eller pengar, och ingen av dem kunde gå. Nu kan de det. Det som rörde mig mest var inte paren utan de andra. När skyddsnätet är tunt är det partnern som betalar, och den som lever ensam har ingen. Jag hade inte heller frågat vad en basinkomst betyder för dem. Samma belopp till alla låter rättvist, tills man märker att det kostar mer att bo ensam. Den kan göras högre för dem, men då måste någon fråga vem som bor med vem. Jag ser något värt att skydda på båda sidor, och jag vet inte vad som väger tyngst.'
+		}
+	},
+	{
 		when: 'v0.20',
 		kind: 'mistake',
 		title: {

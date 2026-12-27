@@ -188,13 +188,14 @@ def note_income(w):
 def couples_share(w):
     """Those who live together cover each other's needs, first from income, then from savings."""
     have = w.earnings + w.support + w.other_income + w.from_kin - w.to_kin
-    gap = np.maximum(0, w.need_cost - have) * ~w.apart
-    over = np.maximum(0, have - w.need_cost) * ~w.apart
+    gap = np.maximum(0, w.need_cost - have) * ~w.alone
+    over = np.maximum(0, have - w.need_cost) * ~w.alone
     own = np.minimum(gap, w.savings)                         # one's own savings first
     asked = gap - own
-    from_income = np.minimum(asked, over[w.partner])
-    from_savings = np.minimum(asked - from_income, w.savings[w.partner])
+    w.asked_of = asked[w.mate] * w.s.live_together            # makes the other want to earn more
+    from_income = np.minimum(asked, over[w.mate])
+    from_savings = np.minimum(asked - from_income, w.savings[w.mate])
     w.from_kin = w.from_kin + from_income + from_savings
-    w.to_kin = w.to_kin + from_income[w.partner]
-    w.savings = w.savings - from_savings[w.partner]
+    w.to_kin = w.to_kin + from_income[w.mate]
+    w.savings = w.savings - from_savings[w.mate]
     w.gifts_from_savings += float(from_savings.sum())

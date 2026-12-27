@@ -1,6 +1,8 @@
 """Homes: losing one, getting one again, and living in one that is noisy, damp or crowded."""
 import numpy as np
 
+from .together import of_both
+
 
 def start(w):
     n = w.n
@@ -29,14 +31,15 @@ def chance_of_home(w):
     """The staircase: those who are ill or exhausted have to get better before they get a home.
     Housing First: a home at once, and help with the rest afterwards."""
     s = w.s
-    chance = (s.rehouse + 0.12 * w.has_job) * (1 - s.staircase * w.unwell)
+    chance = (s.rehouse + 0.12 * of_both(w, w.has_job * 1.0)) \
+        * (1 - s.staircase * of_both(w, w.unwell * 1.0))
     return np.where(w.home_first, np.maximum(chance, s.home_first_speed), chance)
 
 
 def move(w, got_home):
     """Those with low incomes more often end up in noisy, damp or crowded homes."""
     s = w.s
-    chance = np.where(low_income(w), s.poor_home_low, s.poor_home_other)
+    chance = of_both(w, np.where(low_income(w), s.poor_home_low, s.poor_home_other))
     if s.homes_for_all:                      # what you earn no longer decides where you live
         chance = np.full(w.n, chance.mean())
     w.homes_mended += s.mend_homes * (1 - w.homes_mended)

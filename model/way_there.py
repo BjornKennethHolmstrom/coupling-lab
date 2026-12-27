@@ -184,7 +184,7 @@ def live(w, way, years):
 
 def at_home(w, x):
     """Couples share: the average of the two."""
-    return np.where(w.apart, x, (x + x[np.arange(w.n) ^ 1]) / 2)
+    return np.where(w.alone, x, (x + x[w.mate]) / 2)
 
 
 def groups(w, left, owns):

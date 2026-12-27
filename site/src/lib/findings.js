@@ -73,7 +73,7 @@ export const findings = {
 				en: 'A job guarantee does the first and a basic income the second. To find it we needed a measure of how far a setback spreads. We have tried it with other numbers, but not yet with other ideas or real data.',
 				sv: 'En jobbgaranti gör det första och en basinkomst det andra. För att se det behövde vi ett mått på hur långt en motgång sprider sig. Vi har prövat det med andra siffror, men ännu inte med andra idéer eller verkliga data.'
 			},
-			versions: ['v0.20']
+			versions: ['v0.20', 'v0.21']
 		},
 		{
 			kind: 'changed',
@@ -114,6 +114,18 @@ export const findings = {
 			versions: ['v0.8.1', 'v0.8.3']
 		},
 		{
+			kind: 'changed',
+			claim: {
+				en: 'A basic income that is the same for everyone is worth less for those who live alone.',
+				sv: 'En basinkomst som är lika för alla är mindre värd för den som bor ensam.'
+			},
+			why: {
+				en: 'We used to say that a full basic income stops nearly all trouble from spreading. That is so for couples, but less for those who live alone, since a home of one’s own costs more. If it is higher for them it holds for both.',
+				sv: 'Vi brukade säga att en full basinkomst hindrar nästan alla svårigheter från att sprida sig. Så är det för par, men mindre för den som bor ensam, eftersom ett eget hem kostar mer. Om den är högre för dem gäller det för båda.'
+			},
+			versions: ['v0.21']
+		},
+		{
 			kind: 'open',
 			claim: {
 				en: 'How many work less when they get money without conditions?',
@@ -139,6 +151,18 @@ export const findings = {
 		}
 	],
 	care: [
+		{
+			kind: 'holds',
+			claim: {
+				en: 'Where the safety net is thin, the partner is the safety net.',
+				sv: 'Där skyddsnätet är tunt är partnern skyddsnätet.'
+			},
+			why: {
+				en: 'With hardly any support the partner pays more than six times as much as support does when someone loses a job. Those who live alone have the most trouble. We have tried it with other numbers, but not yet with other ideas of how couples share.',
+				sv: 'Med knappt något stöd betalar partnern mer än sex gånger så mycket som stödet gör när någon förlorar jobbet. De som lever ensamma får mest svårigheter. Vi har prövat det med andra siffror, men ännu inte med andra idéer om hur par delar.'
+			},
+			versions: ['v0.21']
+		},
 		{
 			kind: 'holds',
 			claim: {

@@ -19,6 +19,7 @@ import numpy as np
 
 import check
 import growing_up
+import living_together
 import making_it_last
 import measure_coupling as measure
 import other_countries
@@ -63,6 +64,9 @@ SOCIETIES = {
                                                   **owning.SOCIETIES["full basic income"]),
     "v0.14 owned by workers": lambda: world(0, **slumps.SOCIETIES["owned by workers"]),
     "v0.15 together": lambda: sharing.build(slumps.fitting(6)[0][1], "by budget", "together"),
+    "v0.21 couples": lambda: living_together.build(living_together.fitting(3)[1]),
+    "v0.21 couples, basic income": lambda: living_together.build(
+        living_together.fitting(3)[0], **living_together.BASE, guarantee_by_need=True),
     "v0.17.1 owners can leave": lambda: world(2, **other_countries.MOVES),
     "v0.17.1 fixed krona": lambda: world(3, **{**other_countries.MOVES, "krona": "fixed"}),
 }
@@ -150,6 +154,19 @@ class Tests(unittest.TestCase):
                 w.one_month()
         np.testing.assert_array_equal(a.savings, b.savings)
         self.assertEqual(a.price, b.price)
+
+    def test_couples_are_two(self):
+        """Whoever lives with someone is lived with by the same person, and they share a home"""
+        w = World(living_together.build(living_together.fitting(3)[2], **living_together.WEAK),
+                  1001, 5)
+        for month in range(150):
+            w.one_month()
+            np.testing.assert_array_equal(w.mate[w.mate], np.arange(w.n))
+            for home in (w.homeless, w.rent_debt, w.poor_home):
+                np.testing.assert_array_equal(home, home[w.mate])
+        self.assertTrue(0.5 < (~w.alone).mean() < 0.7)
+        for error in (w.books_error, w.goods_error, w.money_error):
+            self.assertLess(error, 1e-9)
 
     def test_undone_is_undone(self):
         """A change that is voted away at once leaves no fund, no base and no new taxes behind"""

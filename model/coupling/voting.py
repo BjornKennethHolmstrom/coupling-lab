@@ -209,4 +209,4 @@ def yes(x):
 
 def at_home(w, x):
     """Couples share."""
-    return np.where(w.apart, x, (x + x[w.partner]) / 2)
+    return np.where(w.alone, x, (x + x[w.mate]) / 2)

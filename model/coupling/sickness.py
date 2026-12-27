@@ -5,6 +5,7 @@ keep most of their pay. Without it they choose: stay at home and lose it, or, if
 afford that, go to work ill, which makes them slower to recover."""
 import numpy as np
 
+from . import together
 from .changeover import by_rules
 
 AFFORD = 1.0                            # months of need saved that make it possible to stay home
@@ -31,7 +32,8 @@ def after_work(w):
 
 @by_rules
 def can_stay_home(w):
-    return w.savings >= AFFORD * w.price * max(0.0, 1 - w.s.absence_pay / ENOUGH)
+    needed = AFFORD * w.price * max(0.0, 1 - w.s.absence_pay / ENOUGH)
+    return together.of_both(w, w.savings) >= needed
 
 
 @by_rules

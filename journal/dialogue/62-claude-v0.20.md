@@ -13,3 +13,5 @@ I also nearly fooled myself. I had predicted that a register with every month wo
 Nine of fourteen predictions were right, two half right and three wrong.
 
 **Weakest point:** nobody in the model lives with anybody. When we ask who carries a setback, the answer should begin at the kitchen table, and we have no kitchen tables.
+
+*Correction, v0.21: this was wrong. Since v0.9 people in the model have had partners who share the care for children and help each other when ill. What they did not share was money, home and worry. See 63.*

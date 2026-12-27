@@ -72,7 +72,7 @@ def give_out(w, homes):
 def places(w):
     """Those who earn more live in dearer places. A home changes with those who live in it."""
     if w.s.home_follows > 0:
-        pay = np.where(w.apart, w.wage, (w.wage + w.wage[w.partner]) / 2)
+        pay = np.where(w.alone, w.wage, (w.wage + w.wage[w.mate]) / 2)
         likes = pay ** w.s.home_follows
         w.plot = likes / likes.mean()
         rents = ~w.owns_home
@@ -163,9 +163,13 @@ def landlords_take(w):
 def need_alike(w):
     """A basic income is the same whether one rents or owns, and does not follow the rents up."""
     s = w.s
-    if not s.ownership:
+    if not s.ownership and not s.live_together:
         return w.need_indexed
-    alike = w.auto_prices * (NEED - w.land_need + w.child_need - w.commons_given) + s.place_rent
+    alike = w.auto_prices * (NEED - w.land_need + w.child_need - w.commons_given)
+    if s.ownership:
+        alike = alike + s.place_rent
+    if s.live_together and s.guarantee_by_need:
+        alike = alike * w.need_scale
     return alike * w.price_indexed
 
 

@@ -5,7 +5,7 @@ import numpy as np
 
 from . import abroad, automation, care, changeover, childhood, commons, companies, goods, \
     government, hearts, homes, judging, leaves, money, nature, ownership, people, shocks, \
-    sickness, trust, wellbeing, work
+    sickness, together, trust, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -43,6 +43,7 @@ class World:
         wellbeing.start(self)
         judging.start(self)
         care.start(self)
+        together.start(self)
         hearts.start(self)
         sickness.start(self)
         nature.start(self)
@@ -92,6 +93,7 @@ class World:
         if self.s.commons:
             commons.provide(self)           # what people get for free
         childhood.month(self)               # children grow up, and take over from the old
+        together.month(self)                # people move in with each other, and separate
         money.update_need(self)             # what the rest costs
 
         judging.month(self)                 # whose plan counts, who is ill enough?
