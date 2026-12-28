@@ -196,10 +196,34 @@ export const findings = {
 				sv: 'Gränser från början skyddar naturen för ett litet pris. Sena kostar människor mer.'
 			},
 			why: {
-				en: 'Without limits nature is worn down in a third of the versions after fifty years. With limits from the start, in none. Neighbours who agree on them do almost as well as officials.',
-				sv: 'Utan gränser är naturen utsliten i en tredjedel av varianterna efter femtio år. Med gränser från början, i ingen. Grannar som kommer överens om dem klarar sig nästan lika bra som tjänstemän.'
+				en: 'Without limits nature is worn down in a third of the versions after fifty years. With limits from the start, in none. Neighbours who agree on them do almost as well as officials. It held again when nature had to share the world with companies, trade and a krona.',
+				sv: 'Utan gränser är naturen utsliten i en tredjedel av varianterna efter femtio år. Med gränser från början, i ingen. Grannar som kommer överens om dem klarar sig nästan lika bra som tjänstemän. Det höll igen när naturen fick dela värld med företag, handel och en krona.'
 			},
-			versions: ['v0.10']
+			versions: ['v0.10', 'v0.22']
+		},
+		{
+			kind: 'open',
+			claim: {
+				en: 'Do people vote to keep what protects nature?',
+				sv: 'Röstar människor för att behålla det som skyddar naturen?'
+			},
+			why: {
+				en: 'It depends on how many want it from the start. With 50 of 100 most protection is voted away, with 60 it nearly always lasts, whatever kind it is. In our model people get used to money but not to rules. Sweden’s carbon tax, kept since 1991, speaks against that.',
+				sv: 'Det beror på hur många som vill ha det från början. Med 50 av 100 röstas det mesta av skyddet bort, med 60 håller det nästan alltid, vilken sort det än är. I vår modell vänjer sig människor vid pengar men inte vid regler. Sveriges koldioxidskatt, som funnits kvar sedan 1991, talar emot det.'
+			},
+			versions: ['v0.22']
+		},
+		{
+			kind: 'open',
+			claim: {
+				en: 'How much of what we spare here is taken somewhere else?',
+				sv: 'Hur mycket av det vi sparar här tas någon annanstans?'
+			},
+			why: {
+				en: 'About a third in our model, but that is mostly what we put in, from studies that disagree. What the model adds is that trade hides the harm: where nature at home is worn down, people buy from others and hardly notice.',
+				sv: 'Ungefär en tredjedel i vår modell, men det är mest det vi har lagt in, från studier som är oense. Det modellen tillför är att handeln döljer skadan: där naturen hemma är utsliten köper människor av andra och märker det knappt.'
+			},
+			versions: ['v0.22']
 		},
 		{
 			kind: 'fell',
@@ -320,8 +344,8 @@ export const findings = {
 				sv: 'De fattigaste vinner mycket mer i trygghet än i pengar.'
 			},
 			why: {
-				en: 'Over the rest of their working lives they gain about 2 to 4% when a tax on work pays for a base that slowly grows. We had expected more, but the tax is taken from their pay, too. In a fifth of the combinations they gain nothing.',
-				sv: 'Under resten av arbetslivet vinner de ungefär 2 till 4 % när en skatt på arbete betalar för en bas som växer långsamt. Vi hade väntat oss mer, men skatten tas också från deras lön. I en femtedel av kombinationerna vinner de ingenting.'
+				en: 'Over the rest of their working lives they gain about 2 to 4% when a tax on work pays for a base that slowly grows. We had expected more, but the tax is taken from their pay, too. In seven of 24 combinations they gain nothing.',
+				sv: 'Under resten av arbetslivet vinner de ungefär 2 till 4 % när en skatt på arbete betalar för en bas som växer långsamt. Vi hade väntat oss mer, men skatten tas också från deras lön. I sju av 24 kombinationer vinner de ingenting.'
 			},
 			versions: ['v0.16', 'v0.17.1', 'v0.19']
 		},

@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.22',
+		kind: 'mistake',
+		title: {
+			en: 'It looked reasonable',
+			sv: 'Det såg rimligt ut'
+		},
+		text: {
+			en: 'I thought this would be easy: nature was done, the economy was done, and I would only join them. The first society fell apart from a small charge, and I looked for the fault in what I had just written. It was in what I had written long ago. For five versions, wherever a country traded, I had let companies hire after the wrong thing, and nobody had noticed, because the results looked reasonable. What looks reasonable is what we check the least. I ran three versions again before I went on. They stood, and I was relieved, and then a little ashamed of the relief, for it was luck. Then came the votes. Limits on what may be taken from nature lost in every single society. I had the sentence ready: people vote away what protects nature. But this project is at home in a country that has kept a rule of that kind for 35 years. So I asked what would have to be true for Sweden to be possible, and the answer was small. Ten more people of a hundred who want it, not for what it pays, but because they want it. I had built people who can get used to money but not to a rule. That says something about who built them.',
+			sv: 'Jag trodde att det här skulle bli lätt: naturen var klar, ekonomin var klar, och jag skulle bara foga ihop dem. Det första samhället föll sönder av en liten avgift, och jag letade efter felet i det jag just hade skrivit. Det låg i det jag hade skrivit för länge sedan. I fem versioner hade jag, överallt där ett land handlade, låtit företagen anställa efter fel sak, och ingen hade märkt det, eftersom resultaten såg rimliga ut. Det som ser rimligt ut är det vi granskar minst. Jag körde om tre versioner innan jag gick vidare. De stod sig, och jag blev lättad, och sedan lite skamsen över lättnaden, för det var tur. Sedan kom rösterna. Gränser för vad man får ta av naturen förlorade i vartenda samhälle. Jag hade meningen färdig: människor röstar bort det som skyddar naturen. Men det här projektet hör hemma i ett land som har behållit en regel av det slaget i 35 år. Så jag frågade vad som måste vara sant för att Sverige ska vara möjligt, och svaret var litet. Tio fler av hundra som vill ha det, inte för vad det ger utan för att de vill. Jag hade byggt människor som kan vänja sig vid pengar men inte vid en regel. Det säger något om den som byggde dem.'
+		}
+	},
+	{
 		when: 'v0.21.1',
 		kind: 'discovery',
 		title: {

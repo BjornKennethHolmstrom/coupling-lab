@@ -260,6 +260,8 @@ NUMBERS = {
     "leakage":            (0.0, "share of what some spare that others take instead"),
     "charge_response":    (0.35, "how much less nature is used when it costs more to use"),
     "restore_gain":       (0.1, "how much faster nature grows back with 1% of output spent on it"),
+    # --- nature and the whole economy (v0.22), only used with `nature_whole` ------------------
+    "nature_leaks":       (0.2, "part of what is spared here that is taken in other countries"),
 }
 
 CHOICES = {
@@ -443,7 +445,12 @@ CHOICES = {
     "leaves": "none",             # reward users for "deeds" (taking less) or for "results"
     "leaves_budget": 0.01,        # at most this share of all output
     "nature_charge": 0.0,         # charge on use, compared with what it costs to take (1 = doubled)
-    "charge_to": "everyone",      # shared out alike to "everyone", or first used for "leaves"
+    "charge_to": "everyone",      # shared out alike to "everyone", first used for "leaves", or
+                                  # instead of a part of the "tax" on work
+    "border": False,              # do goods from abroad pay the charge, too?
+    "limits_part": 1.0,           # how far do the limits go? (0.5: half-way from what is taken)
+    "nature_whole": False,        # do machines and what is sold abroad take from nature, too?
+    "buys_raw": True,             # ... then raw materials can be bought abroad, if they must
     "restore_budget": 0.0,        # share of output spent on paid work to restore nature
     # --- automation -----------------------------------------------------------------------------
     "automation": 0.0,            # productivity gain by the end of the run

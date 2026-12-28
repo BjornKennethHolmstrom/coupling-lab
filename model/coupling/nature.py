@@ -11,12 +11,17 @@ from . import leaves, trust
 KINDS = ["waters and pastures", "forests and soils"]
 USERS = 10                               # farmers, fishers, foresters: ten per region
 TODAY = 2.0                              # goods used per person and month, when this begins
+BORDER_STOPS = 0.43                      # with a charge at the border 6% moves abroad instead of
+#                                          14% (carbon; Branger and Quirion 2014)
+RAW_COSTS = 2.0                          # ... which costs at most twice what it costs here today
 MOST_PRODUCTIVE = 0.5                    # how alive nature is when it regrows fastest
 
 
 def start(w):
     s = w.s
     w.goods_cost, w.nature_gap = 1.0, 0.0
+    w.dearer_here, w.elsewhere, w.raw_abroad = 1.0, 0.0, 0.0       # see `made_abroad`
+    w.forgone = np.zeros(w.n)                # what the rules keep each user from taking
     w.nature_income = np.zeros(w.n)          # rewards for sparing nature, and shares of charges
     w.nature_cost = w.charge_paid = 0.0
     if not s.nature:
@@ -31,7 +36,8 @@ def start(w):
     w.alive_at_start = w.alive.mean(axis=1)
     w.speed = np.array([s.nature_quick, s.nature_slow])[:, None] / 12
     # at its best, nature gives `nature_room` times what is taken from it today
-    w.most_growth = s.nature_room * TODAY * w.region_size / len(KINDS)
+    today = w.made_lately / w.n if s.nature_whole and w.made_lately > 0 else TODAY
+    w.most_growth = s.nature_room * today * w.region_size / len(KINDS)
     w.nature_size = 4 * w.most_growth / w.speed
     w.weather = np.ones(shape)
     w.misjudged = np.exp(r.normal(0, s.misjudge, shape))     # nobody knows exactly
@@ -71,11 +77,30 @@ def month(w):
     w.alive = np.clip(w.alive + regrowth(w) - w.taken / w.nature_size, 0.01, 1.0)
     # the less that is left, the more work it takes to get the same amount
     where = np.average(w.alive, axis=1, weights=w.alive)
-    more_work = np.mean(w.alive_at_start / np.maximum(where, 0.05)) - 1
+    harder = w.alive_at_start / np.maximum(where, 0.05)
+    if s.nature_whole and s.buys_raw:        # nobody works harder for it than to buy it abroad
+        harder = np.minimum(harder, RAW_COSTS)
+    more_work = np.mean(harder) - 1
+    if w.raw_abroad > 0:                     # but not to get what comes from abroad
+        more_work *= w.taken.sum() / (w.taken.sum() + w.raw_abroad)
     w.goods_cost = max(0.5, 1 + s.nature_work * more_work + s.swap_work * (1 - w.got))
     w.auto_prices *= w.goods_cost
+    w.dearer_here = w.goods_cost
     if s.nature_charge > 0:                  # who uses nature pays, and passes the cost on
-        w.auto_prices *= 1 + s.nature_charge * s.nature_work * w.nature_per_good
+        passed_on = 1 + s.nature_charge * s.nature_work * w.nature_per_good
+        w.auto_prices *= passed_on
+        if not s.border:                     # ... which those who make goods abroad do not pay
+            w.dearer_here *= passed_on
+
+
+def made_abroad(w):
+    """What is bought abroad takes from nature there, as much as the same goods took here from the
+    start. If they pay the same charge at the border, they are made with less, too."""
+    years = (w.month - w.nature_began) / 12
+    each = (1 - w.s.thrift) ** years * (leaves.use_after_charge(w) if w.s.border else 1.0)
+    w.elsewhere = w.imports * each + w.raw_abroad
+    # if we sell less abroad, others make those goods themselves: what the whole world takes
+    w.taken_in_all = float(w.taken.sum()) + w.elsewhere - w.exports * (1 - w.s.thrift) ** years
 
 
 def regrowth(w):
@@ -106,6 +131,8 @@ def take(w, goods):
         if s.leaves == "deeds":              # agreements ask for more than a fair share does
             fair = fair * s.signers_take
         w.tempted = (each > fair).any(axis=0)
+        if s.limits_part < 1:                # new limits go only a part of the way at first
+            fair = np.where(each > fair, each - s.limits_part * (each - fair), fair)
         _keep_or_break(w)
         each = np.where(w.keeps_rules, np.minimum(each, fair), each)
         if s.quota_filled > 0:               # "use it or lose it"
@@ -115,9 +142,20 @@ def take(w, goods):
             each = leaves.others_take_it(w, before, each)
         leaves.settle(w, before, fair, each)
     w.taken = each.sum(axis=2)
-    leaves.charge(w)
-    w.nature_per_good = float(w.taken.sum()) / max(goods, 1e-12)
+    if s.nature_rule != "none":
+        less = np.maximum(0, before - each).sum(axis=0) * leaves.unit_worth(w)
+        w.forgone = np.bincount(w.users.ravel(), less.ravel(), minlength=w.n)
+    else:
+        w.forgone = np.zeros(w.n)
     got = min(1.0, float(w.taken.sum()) / max(usual, 1e-12))
+    if s.nature_whole and s.buys_raw:        # part of what is not taken here is bought abroad:
+        moves = s.nature_leaks * (BORDER_STOPS if s.border else 1.0) * (1 - got)
+        moves = max(moves, s.nature_need - got)      # at least what goods cannot be made without
+        w.raw_abroad = moves * usual
+        got += moves
+    pays = float(w.taken.sum()) + (w.raw_abroad if s.border else 0.0)
+    leaves.charge(w, pays)
+    w.nature_per_good = pays / max(goods, 1e-12)
     w.got += (got - w.got) / 6                           # changing how things are made takes time
     return goods * min(1.0, got / s.nature_need)
 

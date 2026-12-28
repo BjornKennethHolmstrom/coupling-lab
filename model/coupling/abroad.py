@@ -32,9 +32,15 @@ def trade(w, made, wanted):
         return 0.0
     # when people here want more than can be made, more comes from abroad and less is sold there
     tight = float(np.clip(wanted / max(made, 1e-9), 0.7, 1.4))
+    costs = 1.0
     w.exports = min(0.8 * made, s.trade * made * w.weak ** AMOUNTS / tight ** 0.25)
     w.imports = s.trade * wanted * w.weak ** -AMOUNTS * tight ** 0.5
-    left = w.price * (w.imports * w.weak ** COSTS_MORE - w.exports * w.weak ** PAID_MORE)
+    if s.nature_whole:                       # dearer to make here, because of nature? Buyers ...
+        w.exports *= w.dearer_here ** (-AMOUNTS / (1 - PAID_MORE))   # ... react as when the krona
+        w.imports *= w.dearer_here ** (AMOUNTS / COSTS_MORE)         # makes our goods dearer, and
+        costs = w.dearer_here                # those who sell abroad ask for what it costs
+    left = w.price * (w.imports * w.weak ** COSTS_MORE - w.exports * w.weak ** PAID_MORE * costs
+                      + w.raw_abroad * s.nature_work * w.weak ** COSTS_MORE)
     w.firm_cash -= left
     w.outside += left
     return w.imports - w.exports

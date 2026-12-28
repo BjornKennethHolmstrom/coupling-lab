@@ -21,6 +21,7 @@ def start(w):
     w.leaves_owed = np.zeros(w.n_regions)    # reward for last year's results, per month
     w.alive_a_year_ago = w.alive.copy()
     w.leaves_due = np.zeros(n)               # paid next month
+    w.shared_back = 0.0
     w.leaves_spared = w.leaves_claimed = 0.0      # nature truly spared, and paid for
     w.signed_up = 0.0
 
@@ -98,9 +99,15 @@ def settle(w, before, fair, each):
     w.leaves_due = np.bincount(w.users.ravel(), due.ravel(), minlength=w.n)
 
 
-def charge(w):
+def charge(w, taken):
     """The charge is paid by those who make goods, and they raise their prices by as much."""
-    w.charge_paid = w.s.nature_charge * unit_worth(w) * float(w.taken.sum())
+    w.charge_paid = w.s.nature_charge * unit_worth(w) * taken
+
+
+def at_the_border(w):
+    """Goods from abroad pay the charge, too, and those who sell abroad get it back."""
+    w.charge_paid += (w.s.nature_charge * unit_worth(w) * w.nature_per_good
+                      * (w.imports - w.exports))
 
 
 def pay(w):
@@ -108,9 +115,11 @@ def pay(w):
     if not w.s.nature:
         return
     w.nature_income = w.leaves_due.copy()
-    if w.s.nature_charge > 0:
+    w.shared_back = 0.0                      # what everyone gets of the charge
+    if w.s.nature_charge > 0 and w.s.charge_to != "tax":      # "tax": see `lower_tax`
         left = w.charge_paid - (w.leaves_due.sum() if w.s.charge_to == "leaves" else 0.0)
-        w.nature_income += max(0.0, left) / w.n
+        w.shared_back = max(0.0, left) / w.n
+        w.nature_income += w.shared_back
     w.nature_cost = float(w.nature_income.sum())
 
 

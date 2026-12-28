@@ -19,150 +19,150 @@ CHECKS
                                                                                          as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
   A base and a fund give the poorest tenth fewer months without security                           24                         24                         24                         24                         24                         24                         24
   That security comes from the base, more than from the fund                                       24                         24                         24                         24                         24                         24                         24
-  The poorest tenth also gain in money and wealth                                                  19                         23                         21                         19                         19                         19                         19
+  The poorest tenth also gain in money and wealth                                                  17                         22                         19                         16                         16                         17                         19
   A milder tax on low pay is better for the lowest paid than a flat one                            24                         24                         24                         24                         24                         24                         24
-  A tax on land is worse for the poorest tenth than a tax on work                                  23                         23                         23                         23                         23                         10                         24
+  A tax on land is worse for the poorest tenth than a tax on work                                  23                         24                         23                         23                         24                         10                         24
   The fund makes wealth more even                                                                  24                         24                         24                         24                         24                         24                         24
   People on average can buy a little less                                                          24                         20                         24                         24                         24                         24                         24
-  Companies keep at least three quarters of their machines                                         23                         24                         23                         24                         24                         23                         24
+  Companies keep at least three quarters of their machines                                         24                         24                         24                         24                         24                         24                         24
 
   Compared with the same person where nothing changes, % of that person's goods. Median (middle 90%)
 
   income 1                         as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                      +2.3 (-2.5 to +5.7)        +4.7 (+0.5 to +8.6)        +2.9 (-1.8 to +6.5)        +1.5 (-2.7 to +4.8)        +1.4 (-1.8 to +5.0)        +2.3 (-2.5 to +5.7)        +2.4 (-6.3 to +5.6)
-  mild on low pay           +3.3 (-1.3 to +8.1)       +7.0 (+1.5 to +11.8)        +4.3 (-0.6 to +8.8)        +2.9 (-1.8 to +7.5)        +2.9 (-1.1 to +7.8)        +3.3 (-1.3 to +8.1)        +3.9 (-6.5 to +6.6)
-  land                     -5.9 (-11.1 to +0.3)        -4.1 (-7.4 to -0.1)       -5.1 (-10.3 to +0.9)       -6.3 (-10.4 to -0.1)       -4.9 (-10.1 to +0.5)        +2.9 (-2.4 to +5.0)       -6.3 (-11.3 to -1.0)
-  only the base             +4.1 (-1.6 to +6.7)       +7.3 (+2.1 to +12.7)        +4.2 (-1.7 to +7.7)        +3.7 (-1.8 to +5.9)        +3.1 (-1.5 to +6.4)        +4.1 (-1.6 to +6.7)        +3.7 (-3.1 to +6.8)
-  only the fund             -0.4 (-2.8 to +2.3)        -0.4 (-3.3 to +2.0)        -0.4 (-2.8 to +2.3)        -0.4 (-2.8 to +2.3)        -1.0 (-3.8 to +1.4)        -0.4 (-2.8 to +2.3)        -1.2 (-4.7 to +3.5)
+  work                      +2.0 (-2.5 to +5.7)        +4.2 (-0.7 to +9.3)        +2.7 (-1.7 to +6.4)        +1.6 (-3.0 to +5.5)        +2.1 (-4.9 to +5.5)        +2.0 (-2.5 to +5.7)        +2.5 (-6.2 to +4.6)
+  mild on low pay           +3.1 (-0.7 to +8.4)       +6.4 (+1.6 to +12.9)        +3.2 (-0.1 to +8.6)        +2.6 (-1.6 to +8.2)        +2.5 (-4.1 to +8.2)        +3.1 (-0.7 to +8.4)        +3.8 (-6.5 to +6.6)
+  land                     -5.9 (-11.3 to -1.0)        -4.1 (-9.8 to +0.0)       -5.6 (-10.1 to -0.8)       -6.7 (-10.8 to -1.6)       -4.7 (-12.1 to +1.0)        +2.2 (-2.8 to +6.2)       -6.0 (-12.4 to -1.7)
+  only the base             +3.3 (-2.4 to +7.6)       +7.7 (+2.4 to +14.0)        +3.4 (-2.1 to +8.1)        +2.8 (-2.4 to +6.9)        +3.4 (-4.5 to +6.8)        +3.3 (-2.4 to +7.6)        +3.3 (-2.7 to +6.4)
+  only the fund             -1.3 (-3.6 to +0.7)        -1.1 (-3.7 to +1.5)        -1.3 (-3.6 to +0.7)        -1.3 (-3.6 to +0.7)        -1.5 (-4.3 to +1.9)        -1.3 (-3.6 to +0.7)        -0.7 (-5.0 to +1.6)
 
   pay 1                            as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                      +1.7 (-4.9 to +7.5)        +4.2 (-2.1 to +7.8)       +4.4 (-3.1 to +10.2)        -0.2 (-6.2 to +5.0)        +1.1 (-8.0 to +7.2)        +1.7 (-4.9 to +7.5)        +1.8 (-7.8 to +7.2)
-  mild on low pay          +6.6 (-1.8 to +13.8)       +9.0 (+1.7 to +14.9)       +8.5 (-0.0 to +16.5)       +4.7 (-3.1 to +12.3)       +5.6 (-4.6 to +13.5)       +6.6 (-1.8 to +13.8)       +7.2 (-5.9 to +13.6)
-  land                     -6.9 (-11.3 to +0.2)       -5.2 (-10.5 to +0.3)        -3.9 (-9.5 to +3.2)       -9.2 (-13.6 to -2.2)       -5.5 (-12.1 to +0.7)        +2.4 (-4.8 to +6.3)       -6.6 (-15.8 to +0.3)
-  only the base             +4.5 (-3.2 to +8.0)        +7.6 (+3.5 to +9.3)       +7.1 (-1.2 to +10.7)        +2.6 (-3.9 to +5.9)        +3.6 (-2.2 to +8.0)        +4.5 (-3.2 to +8.0)        +5.0 (-3.8 to +8.1)
-  only the fund             -1.8 (-5.7 to +0.8)        -1.8 (-5.6 to +0.9)        -1.8 (-5.7 to +0.8)        -1.8 (-5.7 to +0.8)        -2.0 (-6.0 to +1.0)        -1.8 (-5.7 to +0.8)        -1.3 (-6.0 to +0.6)
+  work                      +1.8 (-5.8 to +7.4)        +3.8 (-1.2 to +7.9)       +4.6 (-4.3 to +10.2)        -0.2 (-6.8 to +5.7)        +1.3 (-6.5 to +7.2)        +1.8 (-5.8 to +7.4)        +2.0 (-7.9 to +6.8)
+  mild on low pay          +6.5 (-2.2 to +14.0)       +8.6 (+1.9 to +14.6)       +8.9 (-0.5 to +16.8)       +4.7 (-3.7 to +12.6)       +5.8 (-4.2 to +14.1)       +6.5 (-2.2 to +14.0)       +7.2 (-6.0 to +13.1)
+  land                     -6.9 (-13.1 to -0.4)        -5.1 (-8.7 to -0.8)       -4.0 (-10.8 to +2.3)       -8.8 (-14.4 to -2.8)       -5.6 (-12.6 to -0.1)        +2.3 (-5.4 to +6.1)       -6.7 (-15.3 to -0.5)
+  only the base             +4.1 (-2.4 to +8.3)        +7.1 (+4.8 to +9.5)       +6.5 (-1.2 to +11.1)        +2.5 (-2.7 to +6.6)        +3.5 (-3.3 to +8.1)        +4.1 (-2.4 to +8.3)        +4.7 (-4.2 to +7.3)
+  only the fund             -1.4 (-4.1 to +0.8)        -1.5 (-3.2 to +0.8)        -1.4 (-4.1 to +0.8)        -1.4 (-4.1 to +0.8)        -1.6 (-5.8 to +1.1)        -1.4 (-4.1 to +0.8)        -1.7 (-6.2 to +0.4)
 
   income 5                         as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                      -2.2 (-5.1 to +1.0)        -0.2 (-2.0 to +1.8)        -1.6 (-4.7 to +1.3)        -2.7 (-5.3 to +0.7)        -2.6 (-7.1 to +1.1)        -2.2 (-5.1 to +1.0)        -2.1 (-9.7 to +1.3)
-  mild on low pay           -0.5 (-4.1 to +3.3)        +1.8 (-0.8 to +4.6)        -0.2 (-3.7 to +3.6)        -0.8 (-4.5 to +3.1)        -1.2 (-6.2 to +3.6)        -0.5 (-4.1 to +3.3)        -0.5 (-9.9 to +3.3)
-  land                     -8.8 (-13.3 to -5.0)       -7.5 (-11.1 to -4.0)       -8.3 (-12.7 to -4.0)       -9.0 (-13.8 to -5.3)       -8.8 (-11.9 to -4.0)        -2.1 (-4.2 to +0.4)       -9.5 (-13.6 to -5.3)
-  only the base             -0.6 (-5.3 to +1.4)        +2.0 (+0.7 to +3.9)        +0.0 (-4.5 to +1.9)        -1.0 (-5.0 to +1.6)        -0.7 (-5.0 to +1.6)        -0.6 (-5.3 to +1.4)        -0.4 (-6.7 to +2.3)
-  only the fund             -1.6 (-3.6 to -0.2)        -1.7 (-3.4 to -0.3)        -1.6 (-3.6 to -0.2)        -1.6 (-3.6 to -0.2)        -1.6 (-4.0 to +0.4)        -1.6 (-3.6 to -0.2)        -2.1 (-5.1 to -0.5)
+  work                      -2.2 (-6.0 to +0.7)        -0.4 (-2.2 to +2.0)        -1.8 (-5.2 to +1.0)        -2.5 (-6.2 to +0.3)        -2.6 (-9.5 to +0.5)        -2.2 (-6.0 to +0.7)        -2.4 (-9.1 to +1.2)
+  mild on low pay           -0.8 (-4.4 to +2.9)        +1.7 (-1.4 to +4.6)        -0.4 (-4.2 to +3.4)        -1.0 (-4.9 to +2.8)        -1.3 (-9.6 to +2.9)        -0.8 (-4.4 to +2.9)        -0.5 (-9.0 to +4.0)
+  land                     -9.7 (-13.8 to -5.1)       -8.2 (-11.6 to -4.1)       -9.1 (-13.4 to -4.2)       -9.8 (-14.3 to -5.6)       -8.7 (-12.9 to -4.6)        -2.1 (-4.9 to -0.0)       -9.6 (-13.1 to -5.1)
+  only the base             -0.9 (-5.3 to +1.9)        +2.2 (+0.4 to +3.6)        -0.3 (-5.3 to +2.2)        -1.0 (-4.9 to +1.7)        -0.9 (-7.5 to +1.2)        -0.9 (-5.3 to +1.9)        -0.6 (-6.5 to +2.0)
+  only the fund             -1.9 (-3.4 to -0.2)        -1.9 (-3.2 to +0.1)        -1.9 (-3.4 to -0.2)        -1.9 (-3.4 to -0.2)        -2.2 (-4.8 to -0.4)        -1.9 (-3.4 to -0.2)        -2.0 (-4.3 to -0.4)
 
   all                              as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                      -6.6 (-8.7 to -2.7)        -4.6 (-6.0 to -2.0)        -6.8 (-8.4 to -2.7)        -6.7 (-8.7 to -2.8)       -7.0 (-10.8 to -2.8)        -6.6 (-8.7 to -2.7)       -6.5 (-10.8 to -2.5)
-  mild on low pay           -7.1 (-9.2 to -2.9)        -4.6 (-6.0 to -1.9)        -6.9 (-9.3 to -3.1)        -7.2 (-9.1 to -3.0)       -7.6 (-11.5 to -3.1)        -7.1 (-9.2 to -2.9)       -7.1 (-12.2 to -3.0)
-  land                    -14.3 (-17.2 to -8.3)      -12.9 (-15.2 to -7.4)      -14.4 (-17.2 to -8.3)      -14.2 (-17.3 to -8.3)      -13.4 (-16.7 to -8.6)        -6.5 (-8.0 to -3.3)      -14.2 (-18.1 to -9.0)
-  only the base             -3.8 (-6.2 to -1.2)        -1.0 (-2.6 to +0.4)        -4.0 (-6.3 to -1.7)        -3.8 (-6.0 to -0.9)        -4.4 (-6.2 to -1.4)        -3.8 (-6.2 to -1.2)        -3.2 (-7.1 to -1.2)
-  only the fund             -4.3 (-5.8 to -1.5)        -4.3 (-5.8 to -1.5)        -4.3 (-5.8 to -1.5)        -4.3 (-5.8 to -1.5)        -4.5 (-6.1 to -1.2)        -4.3 (-5.8 to -1.5)        -4.2 (-6.5 to -1.3)
+  work                     -6.8 (-10.0 to -2.3)        -4.6 (-7.2 to -1.8)        -6.8 (-9.9 to -2.4)       -6.8 (-10.1 to -2.4)       -7.1 (-11.5 to -3.2)       -6.8 (-10.0 to -2.3)       -6.7 (-10.8 to -2.7)
+  mild on low pay          -6.9 (-10.3 to -2.8)        -4.5 (-7.0 to -1.7)       -7.0 (-10.3 to -2.8)       -7.2 (-10.3 to -2.7)       -7.8 (-11.7 to -3.3)       -6.9 (-10.3 to -2.8)       -7.2 (-12.0 to -2.9)
+  land                    -14.8 (-17.9 to -8.1)      -13.1 (-15.8 to -7.5)      -15.0 (-17.9 to -8.2)      -14.9 (-18.0 to -8.1)      -13.4 (-17.4 to -8.3)        -6.7 (-9.4 to -3.0)      -14.1 (-18.1 to -9.1)
+  only the base             -3.8 (-6.0 to -1.2)        -1.1 (-2.4 to +0.4)        -4.1 (-6.3 to -1.7)        -3.8 (-6.1 to -0.9)        -4.2 (-6.9 to -1.4)        -3.8 (-6.0 to -1.2)        -3.2 (-7.0 to -1.3)
+  only the fund             -4.5 (-6.7 to -1.4)        -4.4 (-6.8 to -1.4)        -4.5 (-6.7 to -1.4)        -4.5 (-6.7 to -1.4)        -4.6 (-7.5 to -1.1)        -4.5 (-6.7 to -1.4)        -4.1 (-6.5 to -1.4)
 
   income 10                        as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                   -17.3 (-22.8 to -11.0)     -15.4 (-20.7 to -10.5)     -18.1 (-23.6 to -11.8)     -16.7 (-22.3 to -10.3)     -18.5 (-23.6 to -11.1)     -17.3 (-22.8 to -11.0)      -17.6 (-24.2 to -9.9)
-  mild on low pay        -21.4 (-27.8 to -15.5)     -19.8 (-24.9 to -14.5)     -22.4 (-28.6 to -16.2)     -20.9 (-27.3 to -15.1)     -22.1 (-28.9 to -15.5)     -21.4 (-27.8 to -15.5)     -22.6 (-28.5 to -15.8)
-  land                   -27.2 (-31.2 to -17.0)     -25.9 (-29.6 to -16.5)     -27.8 (-32.2 to -18.0)     -26.5 (-30.6 to -16.1)     -25.7 (-30.9 to -16.8)     -17.7 (-22.3 to -11.2)     -25.2 (-35.6 to -16.6)
-  only the base           -10.8 (-15.3 to -7.2)       -8.1 (-11.7 to -5.1)      -12.0 (-16.3 to -9.2)       -9.7 (-14.5 to -6.1)      -10.6 (-15.1 to -7.0)      -10.8 (-15.3 to -7.2)       -9.5 (-13.4 to -7.6)
-  only the fund           -10.4 (-14.9 to -3.7)      -10.4 (-14.9 to -3.7)      -10.4 (-14.9 to -3.7)      -10.4 (-14.9 to -3.7)      -10.6 (-15.1 to -3.3)      -10.4 (-14.9 to -3.7)       -9.3 (-17.4 to -2.5)
+  work                   -17.9 (-25.1 to -10.4)     -16.2 (-22.4 to -10.0)     -18.7 (-25.6 to -11.3)      -17.4 (-24.6 to -9.7)     -18.8 (-26.3 to -11.0)     -17.9 (-25.1 to -10.4)      -17.5 (-24.4 to -9.9)
+  mild on low pay        -22.4 (-28.7 to -16.0)     -20.4 (-25.8 to -15.3)     -23.4 (-29.4 to -16.5)     -21.7 (-28.3 to -15.4)     -22.6 (-30.1 to -15.3)     -22.4 (-28.7 to -16.0)     -22.4 (-28.7 to -15.5)
+  land                   -27.4 (-33.8 to -16.4)     -26.3 (-31.9 to -16.1)     -28.5 (-34.8 to -17.6)     -26.6 (-33.1 to -15.7)     -26.3 (-33.3 to -17.1)     -18.2 (-24.3 to -11.4)     -25.0 (-36.3 to -16.2)
+  only the base           -10.7 (-15.4 to -7.6)       -8.5 (-11.7 to -4.9)      -12.0 (-16.6 to -9.4)       -9.8 (-14.5 to -6.4)      -11.0 (-15.3 to -8.0)      -10.7 (-15.4 to -7.6)       -9.4 (-13.2 to -7.6)
+  only the fund           -10.7 (-17.1 to -3.3)      -10.6 (-17.1 to -3.7)      -10.7 (-17.1 to -3.3)      -10.7 (-17.1 to -3.3)      -11.6 (-17.7 to -3.2)      -10.7 (-17.1 to -3.3)       -9.2 (-17.2 to -2.3)
 
   months without secure basics, poorest tenth, of 100: before, and after
                                    as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  work                              7.2 ->  3.7                7.1 ->  3.8                7.2 ->  3.6                7.2 ->  3.7                6.9 ->  3.6                7.2 ->  3.7                7.1 ->  3.4
-  mild on low pay                   7.2 ->  3.6                7.1 ->  3.7                7.2 ->  3.4                7.2 ->  3.6                6.9 ->  3.4                7.2 ->  3.6                7.1 ->  3.5
-  land                              7.2 ->  3.8                7.1 ->  4.2                7.2 ->  3.8                7.2 ->  3.9                6.9 ->  3.7                7.2 ->  3.8                7.1 ->  3.9
-  only the base                     7.2 ->  3.5                7.1 ->  3.7                7.2 ->  3.6                7.2 ->  3.6                6.9 ->  3.5                7.2 ->  3.5                7.1 ->  3.6
-  only the fund                     7.2 ->  6.2                7.1 ->  6.5                7.2 ->  6.2                7.2 ->  6.2                6.9 ->  6.3                7.2 ->  6.2                7.1 ->  6.2
+  work                              7.3 ->  3.6                7.3 ->  3.7                7.3 ->  3.6                7.3 ->  3.7                7.5 ->  3.5                7.3 ->  3.6                6.7 ->  3.7
+  mild on low pay                   7.3 ->  3.5                7.3 ->  3.6                7.3 ->  3.4                7.3 ->  3.4                7.5 ->  3.4                7.3 ->  3.5                6.7 ->  3.5
+  land                              7.3 ->  3.7                7.3 ->  4.1                7.3 ->  3.7                7.3 ->  3.8                7.5 ->  3.6                7.3 ->  3.9                6.7 ->  3.8
+  only the base                     7.3 ->  3.6                7.3 ->  3.8                7.3 ->  3.5                7.3 ->  3.8                7.5 ->  3.5                7.3 ->  3.6                6.7 ->  3.6
+  only the fund                     7.3 ->  6.2                7.3 ->  6.1                7.3 ->  6.2                7.3 ->  6.2                7.5 ->  6.0                7.3 ->  6.2                6.7 ->  6.3
 
   tax                              as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                              3 (1 to 7)                 3 (1 to 7)                 3 (1 to 7)                 3 (1 to 7)                 4 (2 to 9)                 3 (1 to 7)                 4 (1 to 8)
-  work                            29 (25 to 32)              28 (24 to 31)              29 (25 to 32)              29 (25 to 32)              30 (25 to 33)              29 (25 to 32)              30 (25 to 34)
-  mild on low pay                  13 (8 to 16)               12 (7 to 14)               13 (9 to 16)               13 (8 to 17)               15 (8 to 19)               13 (8 to 16)               15 (9 to 20)
-  land                            22 (16 to 25)              21 (16 to 25)              22 (17 to 25)              21 (16 to 25)              24 (16 to 27)              18 (14 to 23)              21 (15 to 24)
-  only the base                   33 (30 to 36)              32 (29 to 34)              33 (30 to 36)              33 (30 to 36)              34 (30 to 38)              33 (30 to 36)              33 (31 to 36)
-  only the fund                      4 (2 to 7)                 4 (2 to 7)                 4 (2 to 7)                 4 (2 to 7)                 5 (2 to 8)                 4 (2 to 7)                 6 (3 to 8)
+  today                              3 (1 to 7)                 3 (1 to 7)                 3 (1 to 7)                 3 (1 to 7)                 4 (1 to 8)                 3 (1 to 7)                 4 (1 to 8)
+  work                            29 (25 to 32)              28 (24 to 31)              29 (25 to 31)              29 (25 to 32)              30 (25 to 33)              29 (25 to 32)              30 (25 to 34)
+  mild on low pay                  13 (8 to 16)               11 (7 to 14)               14 (9 to 17)               13 (8 to 15)               15 (8 to 19)               13 (8 to 16)               15 (9 to 19)
+  land                            22 (16 to 25)              21 (16 to 25)              22 (17 to 26)              21 (16 to 25)              24 (17 to 27)              18 (14 to 23)              21 (15 to 24)
+  only the base                   33 (30 to 37)              32 (29 to 34)              33 (30 to 37)              33 (30 to 37)              34 (30 to 39)              33 (30 to 37)              33 (31 to 36)
+  only the fund                      4 (2 to 7)                 4 (2 to 7)                 4 (2 to 7)                 4 (2 to 7)                 5 (3 to 8)                 4 (2 to 7)                 6 (3 to 8)
 
   hours                            as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                     0.72 (0.70 to 0.80)        0.72 (0.70 to 0.80)        0.72 (0.70 to 0.80)        0.72 (0.70 to 0.80)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.80)        0.72 (0.70 to 0.81)
-  work                      0.70 (0.67 to 0.75)        0.72 (0.70 to 0.81)        0.70 (0.67 to 0.75)        0.70 (0.66 to 0.75)        0.70 (0.67 to 0.74)        0.70 (0.67 to 0.75)        0.70 (0.67 to 0.74)
-  mild on low pay           0.70 (0.66 to 0.74)        0.72 (0.70 to 0.81)        0.70 (0.66 to 0.74)        0.70 (0.66 to 0.74)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.74)        0.70 (0.66 to 0.73)
-  land                      0.71 (0.69 to 0.78)        0.73 (0.72 to 0.82)        0.71 (0.70 to 0.77)        0.71 (0.69 to 0.78)        0.71 (0.69 to 0.77)        0.71 (0.69 to 0.78)        0.71 (0.69 to 0.78)
-  only the base             0.70 (0.66 to 0.75)        0.72 (0.71 to 0.81)        0.70 (0.67 to 0.75)        0.70 (0.66 to 0.75)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.75)        0.70 (0.66 to 0.74)
-  only the fund             0.72 (0.71 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.71 to 0.81)        0.72 (0.71 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.71 to 0.81)        0.72 (0.70 to 0.81)
+  today                     0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)        0.72 (0.70 to 0.81)
+  work                      0.70 (0.67 to 0.74)        0.72 (0.70 to 0.81)        0.70 (0.67 to 0.74)        0.70 (0.66 to 0.74)        0.70 (0.66 to 0.74)        0.70 (0.67 to 0.74)        0.70 (0.67 to 0.74)
+  mild on low pay           0.70 (0.66 to 0.73)        0.72 (0.70 to 0.81)        0.70 (0.66 to 0.72)        0.70 (0.66 to 0.73)        0.70 (0.65 to 0.72)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.73)
+  land                      0.71 (0.69 to 0.77)        0.73 (0.72 to 0.82)        0.71 (0.69 to 0.77)        0.71 (0.69 to 0.78)        0.71 (0.69 to 0.76)        0.71 (0.69 to 0.78)        0.71 (0.69 to 0.78)
+  only the base             0.70 (0.66 to 0.73)        0.72 (0.71 to 0.81)        0.70 (0.67 to 0.73)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.73)        0.70 (0.66 to 0.74)
+  only the fund             0.72 (0.70 to 0.79)        0.72 (0.70 to 0.79)        0.72 (0.70 to 0.79)        0.72 (0.70 to 0.79)        0.72 (0.70 to 0.80)        0.72 (0.70 to 0.79)        0.72 (0.71 to 0.81)
 
   in work                          as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                           84 (79 to 89)              84 (79 to 88)              84 (79 to 89)              84 (79 to 89)              84 (79 to 89)              84 (79 to 89)              84 (79 to 88)
-  work                            80 (78 to 86)              84 (79 to 89)              80 (78 to 86)              80 (78 to 86)              80 (78 to 86)              80 (78 to 86)              80 (78 to 86)
-  mild on low pay                 81 (78 to 87)              84 (79 to 89)              81 (78 to 87)              81 (78 to 87)              81 (78 to 87)              81 (78 to 87)              80 (78 to 87)
-  land                            85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              84 (79 to 88)              84 (79 to 89)              85 (79 to 89)
-  only the base                   80 (78 to 86)              84 (79 to 89)              80 (78 to 85)              79 (78 to 86)              79 (78 to 84)              80 (78 to 86)              79 (78 to 84)
-  only the fund                   85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)
+  today                           84 (79 to 89)              84 (79 to 89)              84 (79 to 89)              84 (79 to 89)              84 (79 to 88)              84 (79 to 89)              84 (79 to 89)
+  work                            80 (78 to 86)              84 (79 to 89)              80 (78 to 85)              80 (78 to 86)              80 (78 to 86)              80 (78 to 86)              80 (78 to 85)
+  mild on low pay                 80 (78 to 86)              84 (79 to 89)              81 (78 to 86)              80 (78 to 86)              81 (78 to 86)              80 (78 to 86)              80 (78 to 87)
+  land                            85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 89)              85 (79 to 88)              84 (79 to 88)              85 (79 to 89)
+  only the base                   80 (78 to 84)              84 (79 to 89)              80 (78 to 84)              79 (78 to 84)              79 (78 to 84)              80 (78 to 84)              79 (78 to 84)
+  only the fund                   85 (79 to 87)              85 (79 to 87)              85 (79 to 87)              85 (79 to 87)              85 (79 to 88)              85 (79 to 87)              85 (79 to 89)
 
   goods                            as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                     2.56 (2.36 to 3.13)        2.55 (2.36 to 3.14)        2.56 (2.36 to 3.13)        2.56 (2.36 to 3.13)        2.60 (2.33 to 3.14)        2.56 (2.36 to 3.13)        2.55 (2.37 to 3.12)
-  work                      2.39 (2.23 to 3.06)        2.53 (2.37 to 3.12)        2.38 (2.23 to 3.04)        2.39 (2.23 to 3.06)        2.35 (2.20 to 3.06)        2.39 (2.23 to 3.06)        2.41 (2.24 to 3.05)
-  mild on low pay           2.42 (2.18 to 3.03)        2.53 (2.36 to 3.11)        2.33 (2.17 to 3.02)        2.35 (2.18 to 3.04)        2.30 (2.15 to 3.03)        2.42 (2.18 to 3.03)        2.38 (2.17 to 3.03)
-  land                      2.43 (2.28 to 3.08)        2.54 (2.39 to 3.13)        2.43 (2.28 to 3.08)        2.43 (2.28 to 3.08)        2.39 (2.26 to 3.06)        2.49 (2.31 to 3.08)        2.48 (2.30 to 3.10)
-  only the base             2.34 (2.21 to 3.05)        2.52 (2.38 to 3.12)        2.44 (2.23 to 3.05)        2.31 (2.19 to 3.04)        2.36 (2.18 to 3.04)        2.34 (2.21 to 3.05)        2.39 (2.21 to 3.04)
-  only the fund             2.62 (2.37 to 3.12)        2.61 (2.37 to 3.12)        2.62 (2.37 to 3.12)        2.62 (2.37 to 3.12)        2.52 (2.33 to 3.13)        2.62 (2.37 to 3.12)        2.54 (2.37 to 3.13)
+  today                     2.57 (2.36 to 3.13)        2.57 (2.35 to 3.13)        2.57 (2.36 to 3.13)        2.57 (2.36 to 3.13)        2.59 (2.33 to 3.12)        2.57 (2.36 to 3.13)        2.55 (2.37 to 3.10)
+  work                      2.36 (2.23 to 3.06)        2.53 (2.37 to 3.12)        2.41 (2.23 to 3.04)        2.36 (2.23 to 3.07)        2.34 (2.20 to 3.06)        2.36 (2.23 to 3.06)        2.41 (2.23 to 3.06)
+  mild on low pay           2.33 (2.17 to 3.03)        2.53 (2.36 to 3.11)        2.33 (2.17 to 3.01)        2.40 (2.17 to 3.04)        2.29 (2.14 to 3.03)        2.33 (2.17 to 3.03)        2.38 (2.16 to 3.03)
+  land                      2.43 (2.29 to 3.08)        2.54 (2.39 to 3.13)        2.43 (2.28 to 3.08)        2.43 (2.29 to 3.08)        2.39 (2.26 to 3.06)        2.46 (2.31 to 3.09)        2.48 (2.30 to 3.10)
+  only the base             2.34 (2.21 to 3.05)        2.52 (2.38 to 3.12)        2.39 (2.23 to 3.05)        2.31 (2.19 to 3.04)        2.37 (2.18 to 3.03)        2.34 (2.21 to 3.05)        2.39 (2.21 to 3.05)
+  only the fund             2.53 (2.36 to 3.11)        2.53 (2.36 to 3.11)        2.53 (2.36 to 3.11)        2.53 (2.36 to 3.11)        2.49 (2.32 to 3.11)        2.53 (2.36 to 3.11)        2.54 (2.37 to 3.13)
 
   machines                         as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                     0.94 (0.84 to 1.10)        0.94 (0.84 to 1.10)        0.94 (0.84 to 1.10)        0.94 (0.84 to 1.10)        0.93 (0.85 to 1.09)        0.94 (0.84 to 1.10)        1.00 (1.00 to 1.00)
-  work                      0.90 (0.76 to 1.09)        0.93 (0.78 to 1.10)        0.88 (0.74 to 1.08)        0.91 (0.77 to 1.10)        0.88 (0.76 to 1.08)        0.90 (0.76 to 1.09)        0.99 (0.99 to 1.00)
-  mild on low pay           0.87 (0.71 to 1.08)        0.92 (0.77 to 1.10)        0.82 (0.69 to 1.07)        0.88 (0.73 to 1.09)        0.85 (0.72 to 1.07)        0.87 (0.71 to 1.08)        0.99 (0.99 to 1.00)
-  land                      1.02 (0.96 to 1.06)        1.03 (0.98 to 1.06)        1.02 (0.95 to 1.05)        1.03 (0.97 to 1.07)        1.01 (0.92 to 1.07)        0.91 (0.79 to 1.08)        0.99 (0.99 to 1.00)
-  only the base             1.01 (0.93 to 1.12)        1.08 (0.97 to 1.15)        0.98 (0.89 to 1.12)        1.03 (0.94 to 1.14)        0.95 (0.85 to 1.11)        1.01 (0.93 to 1.12)        1.00 (1.00 to 1.00)
-  only the fund             0.88 (0.78 to 1.06)        0.89 (0.78 to 1.06)        0.88 (0.78 to 1.06)        0.88 (0.78 to 1.06)        0.89 (0.77 to 1.06)        0.88 (0.78 to 1.06)        0.99 (0.99 to 1.00)
+  today                     0.94 (0.84 to 1.09)        0.94 (0.84 to 1.09)        0.94 (0.84 to 1.09)        0.94 (0.84 to 1.09)        0.93 (0.85 to 1.08)        0.94 (0.84 to 1.09)        1.00 (1.00 to 1.00)
+  work                      0.90 (0.75 to 1.09)        0.92 (0.78 to 1.09)        0.88 (0.74 to 1.08)        0.91 (0.76 to 1.10)        0.88 (0.75 to 1.08)        0.90 (0.75 to 1.09)        0.99 (0.99 to 1.00)
+  mild on low pay           0.83 (0.71 to 1.08)        0.91 (0.76 to 1.09)        0.82 (0.69 to 1.07)        0.87 (0.72 to 1.09)        0.84 (0.71 to 1.07)        0.83 (0.71 to 1.08)        0.99 (0.99 to 1.00)
+  land                      1.03 (0.96 to 1.06)        1.03 (0.98 to 1.06)        1.02 (0.95 to 1.05)        1.03 (0.97 to 1.07)        1.02 (0.92 to 1.07)        0.91 (0.78 to 1.08)        0.99 (0.99 to 1.00)
+  only the base             1.01 (0.86 to 1.12)        1.09 (0.95 to 1.14)        0.98 (0.84 to 1.11)        1.03 (0.86 to 1.13)        0.95 (0.85 to 1.11)        1.01 (0.86 to 1.12)        1.00 (1.00 to 1.00)
+  only the fund             0.87 (0.76 to 1.06)        0.87 (0.77 to 1.06)        0.87 (0.76 to 1.06)        0.87 (0.76 to 1.06)        0.88 (0.79 to 1.06)        0.87 (0.76 to 1.06)        0.99 (0.99 to 1.00)
 
   pay                              as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
   today                     0.98 (0.95 to 1.03)        0.98 (0.95 to 1.03)        0.98 (0.95 to 1.03)        0.98 (0.95 to 1.03)        0.98 (0.95 to 1.03)        0.98 (0.95 to 1.03)        1.00 (1.00 to 1.00)
-  work                      0.97 (0.92 to 1.03)        0.98 (0.93 to 1.03)        0.96 (0.92 to 1.03)        0.97 (0.93 to 1.03)        0.96 (0.92 to 1.03)        0.97 (0.92 to 1.03)        1.00 (1.00 to 1.00)
-  mild on low pay           0.96 (0.91 to 1.03)        0.97 (0.93 to 1.03)        0.95 (0.91 to 1.02)        0.96 (0.92 to 1.03)        0.95 (0.91 to 1.02)        0.96 (0.91 to 1.03)        1.00 (1.00 to 1.00)
-  land                      1.00 (0.98 to 1.01)        1.01 (0.99 to 1.02)        1.00 (0.98 to 1.01)        1.01 (0.99 to 1.02)        1.00 (0.97 to 1.01)        0.97 (0.93 to 1.03)        1.00 (1.00 to 1.00)
-  only the base             1.00 (0.98 to 1.04)        1.02 (0.99 to 1.05)        0.99 (0.97 to 1.03)        1.00 (0.98 to 1.04)        0.98 (0.95 to 1.03)        1.00 (0.98 to 1.04)        1.00 (1.00 to 1.00)
-  only the fund             0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.92 to 1.02)        0.96 (0.93 to 1.02)        1.00 (1.00 to 1.00)
+  work                      0.97 (0.92 to 1.03)        0.97 (0.93 to 1.03)        0.96 (0.92 to 1.02)        0.97 (0.93 to 1.03)        0.96 (0.92 to 1.03)        0.97 (0.92 to 1.03)        1.00 (1.00 to 1.00)
+  mild on low pay           0.95 (0.91 to 1.03)        0.97 (0.93 to 1.03)        0.94 (0.90 to 1.02)        0.96 (0.92 to 1.03)        0.95 (0.91 to 1.02)        0.95 (0.91 to 1.03)        1.00 (1.00 to 1.00)
+  land                      1.01 (0.98 to 1.01)        1.01 (0.99 to 1.02)        1.00 (0.98 to 1.01)        1.01 (0.99 to 1.02)        1.00 (0.97 to 1.02)        0.97 (0.93 to 1.03)        1.00 (1.00 to 1.00)
+  only the base             1.00 (0.96 to 1.04)        1.03 (0.98 to 1.04)        0.99 (0.95 to 1.03)        1.01 (0.96 to 1.04)        0.98 (0.95 to 1.03)        1.00 (0.96 to 1.04)        1.00 (1.00 to 1.00)
+  only the fund             0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        0.96 (0.93 to 1.02)        1.00 (1.00 to 1.00)
 
   richest tenth                    as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                           42 (38 to 45)              42 (38 to 45)              42 (38 to 45)              42 (38 to 45)              44 (39 to 49)              42 (38 to 45)              39 (37 to 41)
-  work                            34 (32 to 41)              34 (32 to 41)              33 (31 to 41)              34 (32 to 41)              36 (33 to 41)              34 (32 to 41)              32 (29 to 34)
-  mild on low pay                 33 (31 to 38)              33 (32 to 41)              33 (31 to 37)              34 (32 to 41)              36 (32 to 41)              33 (31 to 38)              31 (29 to 34)
-  land                            41 (37 to 45)              41 (37 to 45)              39 (35 to 44)              42 (39 to 46)              41 (37 to 46)              33 (32 to 41)              40 (37 to 44)
-  only the base                   38 (34 to 43)              37 (33 to 43)              37 (34 to 42)              38 (34 to 44)              41 (37 to 47)              38 (34 to 43)              36 (34 to 40)
-  only the fund                   36 (34 to 40)              36 (34 to 40)              36 (34 to 40)              36 (34 to 40)              38 (34 to 42)              36 (34 to 40)              33 (31 to 37)
+  today                           41 (38 to 45)              42 (38 to 45)              41 (38 to 45)              41 (38 to 45)              44 (40 to 48)              41 (38 to 45)              39 (37 to 42)
+  work                            34 (32 to 41)              34 (32 to 41)              33 (31 to 37)              35 (32 to 41)              36 (33 to 40)              34 (32 to 41)              32 (29 to 34)
+  mild on low pay                 33 (31 to 37)              33 (31 to 41)              33 (31 to 37)              34 (32 to 38)              35 (32 to 41)              33 (31 to 37)              31 (29 to 34)
+  land                            41 (37 to 45)              41 (37 to 45)              39 (34 to 44)              42 (39 to 46)              42 (37 to 45)              34 (32 to 41)              40 (37 to 44)
+  only the base                   37 (35 to 43)              37 (33 to 43)              37 (34 to 42)              38 (34 to 44)              41 (37 to 46)              37 (35 to 43)              36 (34 to 40)
+  only the fund                   36 (33 to 40)              36 (33 to 40)              36 (33 to 40)              36 (33 to 40)              39 (34 to 42)              36 (33 to 40)              33 (31 to 37)
 
   inflation                        as we assume             work as before              low pay rises      employers take a part     landlords take a third    land tax goes unnoticed  limits are real resources
-  today                        2.1 (2.0 to 2.7)           2.1 (2.0 to 2.6)           2.1 (2.0 to 2.7)           2.1 (2.0 to 2.7)           2.1 (1.9 to 2.5)           2.1 (2.0 to 2.7)           2.2 (2.0 to 2.5)
-  work                         2.1 (1.7 to 2.4)           2.1 (1.7 to 2.5)           2.1 (1.9 to 2.6)           2.1 (1.6 to 2.4)           2.1 (1.7 to 2.4)           2.1 (1.7 to 2.4)           2.2 (2.0 to 2.7)
-  mild on low pay              2.1 (1.9 to 2.5)           2.1 (1.8 to 2.5)           2.1 (1.9 to 2.4)           2.1 (1.8 to 2.5)           2.0 (1.8 to 2.4)           2.1 (1.9 to 2.5)           2.3 (1.9 to 2.9)
-  land                         2.1 (2.0 to 2.4)           2.1 (2.0 to 2.4)           2.1 (2.0 to 2.4)           2.1 (2.0 to 2.4)           2.1 (1.8 to 2.5)           2.1 (1.9 to 2.5)           2.3 (2.0 to 2.8)
-  only the base                2.0 (1.5 to 2.4)           2.0 (1.5 to 2.6)           2.1 (1.6 to 2.6)           2.0 (1.5 to 2.4)           2.0 (1.6 to 2.4)           2.0 (1.5 to 2.4)           2.3 (2.0 to 2.7)
-  only the fund                2.1 (2.0 to 2.4)           2.1 (2.0 to 2.5)           2.1 (2.0 to 2.4)           2.1 (2.0 to 2.4)           2.1 (1.9 to 2.4)           2.1 (2.0 to 2.4)           2.3 (2.0 to 2.6)
+  today                        2.1 (1.9 to 2.6)           2.1 (1.9 to 2.6)           2.1 (1.9 to 2.6)           2.1 (1.9 to 2.6)           2.1 (2.0 to 2.6)           2.1 (1.9 to 2.6)           2.2 (2.0 to 2.5)
+  work                         2.1 (1.8 to 2.4)           2.1 (1.7 to 2.5)           2.1 (1.9 to 2.6)           2.1 (1.7 to 2.4)           2.0 (1.7 to 2.3)           2.1 (1.8 to 2.4)           2.2 (2.0 to 2.7)
+  mild on low pay              2.1 (1.9 to 2.4)           2.1 (1.8 to 2.5)           2.1 (1.9 to 2.4)           2.1 (1.8 to 2.5)           2.0 (1.8 to 2.3)           2.1 (1.9 to 2.4)           2.2 (1.9 to 2.9)
+  land                         2.1 (2.0 to 2.4)           2.1 (2.0 to 2.5)           2.1 (2.0 to 2.4)           2.1 (2.0 to 2.4)           2.1 (1.8 to 2.4)           2.1 (1.9 to 2.5)           2.3 (2.0 to 3.0)
+  only the base                2.0 (1.6 to 2.4)           2.0 (1.5 to 2.6)           2.1 (1.6 to 2.5)           2.0 (1.5 to 2.3)           2.0 (1.6 to 2.3)           2.0 (1.6 to 2.4)           2.3 (2.0 to 2.7)
+  only the fund                2.1 (1.9 to 2.4)           2.1 (2.0 to 2.4)           2.1 (1.9 to 2.4)           2.1 (1.9 to 2.4)           2.0 (1.9 to 2.4)           2.1 (1.9 to 2.4)           2.3 (2.0 to 2.5)
 
 2. HOW PEOPLE VOTE. Does it hold, all runs with one idea taken together?
                                                                                                        habit     not their own purse                  enough                    talk                   camps
-  What comes every month lasts more often than a tax on land                                     yes 99 / 10             yes 81 / 50            no 100 / 100              yes 68 / 0            yes 100 / 89
-  ... and than a fund that nobody notices                                                         yes 99 / 0              yes 81 / 0            no 100 / 100              yes 68 / 0            yes 100 / 92
-  Most changes that are undone are voted away in the first two elections                         yes 98 / 50             yes 95 / 50              ? nan / 50             yes 91 / 50             yes 65 / 50
-  It often gets stuck: after 25 years less than 80% is in place, where it is left                yes 80 / 61             yes 80 / 42             yes 80 / 49             no 80 / 100             yes 80 / 53
-  In ten years it gets further than in forty                                                    yes 100 / 57             yes 65 / 39             yes 55 / 53             yes 81 / 61            yes 100 / 66
-  ... and lasts at least as often                                                               yes 102 / 92              no 73 / 79           yes 102 / 100             yes 83 / 61           yes 102 / 100
-  A strong campaign stops a change more often than it undoes it                                  yes 44 / 14             yes 28 / 24               yes 5 / 0               no 0 / 29              yes 37 / 0
-  When people know how they would have fared otherwise, less of it comes about                   yes 88 / 70             yes 52 / 48             yes 53 / 50             yes 68 / 21             yes 94 / 60
+  What comes every month lasts more often than a tax on land                                     yes 99 / 10             yes 85 / 47            no 100 / 100              yes 68 / 0            yes 100 / 89
+  ... and than a fund that nobody notices                                                         yes 99 / 0              yes 85 / 0            no 100 / 100              yes 68 / 0            yes 100 / 92
+  Most changes that are undone are voted away in the first two elections                         yes 98 / 50             yes 95 / 50              ? nan / 50             yes 93 / 50             yes 65 / 50
+  It often gets stuck: after 25 years less than 80% is in place, where it is left                yes 80 / 59             yes 80 / 41             yes 80 / 50             no 80 / 100             yes 80 / 52
+  In ten years it gets further than in forty                                                    yes 100 / 55             yes 60 / 37             yes 55 / 53             yes 78 / 60             yes 98 / 67
+  ... and lasts at least as often                                                               yes 102 / 92              no 67 / 78           yes 102 / 100             yes 80 / 60           yes 101 / 100
+  A strong campaign stops a change more often than it undoes it                                  yes 43 / 18              no 26 / 32               yes 6 / 0               no 0 / 26              yes 36 / 0
+  When people know how they would have fared otherwise, less of it comes about                   yes 86 / 68             yes 53 / 49             yes 54 / 50             yes 68 / 21             yes 93 / 59
 
   Of 100 societies: something is left after 50 years; and how much is in place then, on average (100 = all)
                                                habit     not their own purse                  enough                    talk                   camps
-  mild on low pay                         99 /    88              81 /    52             100 /    53              68 /    68             100 /    94
-  land                                    10 /     6              50 /    27             100 /    48               0 /     0              89 /     7
-  only a fund, paid out                   46 /    34              33 /    22             100 /    50              25 /    25             100 /    91
+  mild on low pay                         99 /    86              85 /    53             100 /    54              68 /    68             100 /    93
+  land                                    10 /     6              47 /    25             100 /    48               0 /     0              89 /     7
+  only a fund, paid out                   46 /    33              35 /    23             100 /    50              31 /    31             100 /    90
   only a fund, unseen                      0 /     0               0 /     0             100 /    48               0 /     0              92 /    12
-  mild: in ten years                     100 /   100              71 /    65             100 /    55              81 /    81             100 /   100
-  mild: in forty years                    92 /    57              79 /    39             100 /    53              61 /    61             100 /    66
-  mild: strong campaign                   85 /    38              57 /    21             100 /    48              39 /    39             100 /    57
-  mild: people know                       93 /    70              79 /    48             100 /    50              22 /    21             100 /    60
+  mild: in ten years                     100 /   100              65 /    60             100 /    55              78 /    78              99 /    98
+  mild: in forty years                    92 /    55              78 /    37             100 /    53              60 /    60             100 /    67
+  mild: strong campaign                   81 /    36              53 /    19             100 /    48              42 /    42             100 /    57
+  mild: people know                       92 /    68              83 /    49             100 /    50              21 /    21              97 /    59
 
   In the first election, of 100 votes: to keep it; and to take more steps
   mild on low pay                         55 /    52              53 /    49              81 /    71              52 /    52              48 /    48
   land                                    46 /    42              50 /    46              73 /    62              38 /    38              44 /    44
   only a fund, paid out                   51 /    50              50 /    49              80 /    70              50 /    50              47 /    47
   only a fund, unseen                     48 /    48              49 /    49              79 /    68              48 /    48              47 /    47
-  mild: in ten years                      57 /    53              52 /    47              74 /    45              53 /    53              47 /    47
+  mild: in ten years                      57 /    52              52 /    47              74 /    45              53 /    53              47 /    47
   mild: in forty years                    54 /    51              53 /    49              82 /    77              51 /    51              48 /    48
   mild: strong campaign                   53 /    50              51 /    47              79 /    69              50 /    50              46 /    46
-  mild: people know                       55 /    51              53 /    49              80 /    71              51 /    51              48 /    48
+  mild: people know                       55 /    51              53 /    49              80 /    70              51 /    51              48 /    48

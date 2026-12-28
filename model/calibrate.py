@@ -161,6 +161,7 @@ SICKNESS = ["absent_share", "ill_at_work", "leave_absent"]                     #
 NATURE = ["nature_now", "nature_room", "nature_quick", "nature_slow", "nature_tips",
           "nature_reach", "nature_work", "nature_need", "swap_work", "thrift", "weather",
           "misjudge", "official_watch", "neighbour_watch", "need_breaks"]         # living_nature.py
+WHOLE = ["nature_leaks"]
 LEAVES = ["appetite_spread", "pay_pull", "signers_take", "results_pull", "overclaim",
           "measure_error", "leakage", "charge_response", "restore_gain"]     # paying_for_nature.py
 SEEING = ["nature_shrinks", "rosy", "above_advice", "quota_filled", "gov_error", "recession_depth",
@@ -183,7 +184,7 @@ COMPANIES = ["machines_add", "invest_share", "wear", "invest_swing", "invest_rat
              "jobs_follow", "jobs_return", "workers_keep"]   # slumps.py
 SEARCHED = [k for k in NUMBERS
             if k not in ["productivity"] + HOMES + JUDGING + CARE + HEARTS + SICKNESS
-            + NATURE + LEAVES + SEEING + TRUST + CHANGE + TOGETHER + ALIKE + GROWING
+            + NATURE + LEAVES + WHOLE + SEEING + TRUST + CHANGE + TOGETHER + ALIKE + GROWING
             + OWNING + COMPANIES] \
     + ["rehouse", "search_push"]
 REPAIRED = {"health_wears_slower": True}

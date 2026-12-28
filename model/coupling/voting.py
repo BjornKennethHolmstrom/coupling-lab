@@ -69,11 +69,35 @@ class Voters:
             w.owns_home * w.plot + w.lets * w.plot_let)
         few = max(1 - w.all_own - w.workers_own, 0.05)
         profits = w.profits * ((1 - self.profit_tax) / (1 - s.profit_tax) / few - 1)
+        if s.nature:
+            nature = self.nature(w)
+            gets += self.back * w.shared_back
         self.net += gets - (w.tax - self.tax) * pay - s.top_tax * high - land - profits
+        if s.nature:
+            self.net += nature
         self.gets += gets
         self.income += np.maximum(w.earnings + w.support + w.other_income, w.price)
         self.goods += w.goods_each
         self.safe += w.secure().mean() / 12
+
+    back = 0.5                               # how much people notice of a charge that they get back
+    users = 1.0                              # how much users of nature mind what they may not take
+    sees, looks_back = 0.0, None             # do people notice how nature is? (see `looks`)
+
+    def nature(self, w):
+        """The charge makes everything dearer. Users of nature mind what they are not allowed to
+        take, and know what they are paid to spare. (v0.22)"""
+        s = w.s
+        charge = w.goods_each * w.price * s.nature_charge * s.nature_work * w.nature_per_good
+        return w.leaves_due - charge - self.users * w.forgone
+
+    def looks(self, w):
+        """Once a year. The more worn nature is compared with some years ago (or with how it was
+        from the start), the more people want to protect it."""
+        self.alive = getattr(self, "alive", []) + [float(w.alive.mean())]
+        self.liked = getattr(self, "liked", self.idea)
+        then = 0 if self.looks_back is None else max(0, len(self.alive) - 1 - self.looks_back)
+        self.idea = self.liked + VOTE * self.sees * (self.alive[then] - self.alive[-1])
 
     def year_ends(self, w):
         """Call it after twelve months. Keeps the year, and starts a new one."""

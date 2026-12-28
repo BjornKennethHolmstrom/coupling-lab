@@ -23,6 +23,7 @@ import like_finds_like
 import living_together
 import making_it_last
 import measure_coupling as measure
+import nature_and_economy
 import other_countries
 import owning
 import rival_ideas
@@ -69,6 +70,9 @@ SOCIETIES = {
     "v0.21 couples, basic income": lambda: living_together.build(
         living_together.fitting(3)[0], **living_together.BASE, guarantee_by_need=True),
     "v0.21.1 partners alike": lambda: living_together.build(like_finds_like.fitting(3)[1]),
+    "v0.22 nature, limits and a charge": lambda: slumps.build(
+        nature_and_economy.fitting(3)[1], **{**nature_and_economy.WHOLE, "nature": True,
+                                             **nature_and_economy.BOTH_KINDS}),
     "v0.17.1 owners can leave": lambda: world(2, **other_countries.MOVES),
     "v0.17.1 fixed krona": lambda: world(3, **{**other_countries.MOVES, "krona": "fixed"}),
 }
@@ -202,6 +206,35 @@ class Tests(unittest.TestCase):
         self.assertGreater(shares[0.05, 0.0], shares[-0.05, 0.0])
         self.assertGreater(shares[-0.05, 0.0], shares[-0.05, 0.15])
         self.assertTrue(all(0 < x < 1 for x in shares.values()))
+
+    def test_trade_does_not_look_like_lack_of_nature(self):
+        """Employers hire after how well things sell, also when a country trades. From v0.17.1 to
+        v0.21.1 they looked at how much was bought abroad."""
+        w = World(world(1, **other_countries.MOVES), 400, 4)
+        for _ in range(24):
+            w.one_month()
+            self.assertEqual(w.nature_gap, 0)
+        self.assertNotEqual(w.imports, w.exports)
+
+    def test_nature_abroad(self):
+        """What is spared here is partly taken abroad instead, and less with a charge at the
+        border. Money and goods still add up"""
+        numbers, used = nature_and_economy.fitting(3)[2], {}
+        for name, more in (("nobody abroad", {"nature_leaks": 0.0}), ("some", {}),
+                           ("border", {"border": True})):
+            w = World(slumps.build({**numbers, "nature_need": 0.3}, slumps.SWEDISH,
+                                   **{**nature_and_economy.WHOLE, **more}), 600, 7)
+            for _ in range(24):
+                w.one_month()
+            w.s = w.s.with_changes(nature=True, **nature_and_economy.BOTH_KINDS)
+            nature_and_economy.nature.start(w)
+            for _ in range(24):
+                w.one_month()
+            used[name] = w.raw_abroad
+            for error in (w.books_error, w.goods_error, w.money_error):
+                self.assertLess(error, 1e-9)
+        self.assertEqual(used["nobody abroad"], 0)
+        self.assertTrue(0 < used["border"] < used["some"])
 
     def test_measure_finds_what_we_put_in(self):
         """The measure of coupling gives back couplings that we have made up"""

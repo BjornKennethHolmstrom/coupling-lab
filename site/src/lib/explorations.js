@@ -3,6 +3,50 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.22',
+		question: {
+			en: 'Do people keep what protects nature?',
+			sv: 'Behåller människor det som skyddar naturen?'
+		},
+		finding: {
+			en: 'In our first versions with nature, it lived in a small society of its own. Now it shares the world with companies, homes, trade and elections. What we said then still holds: without protection nature is worn down in a third of the societies after fifty years, and with limits in none, for less than one percent fewer goods at first. But trade hides what is happening. Where nature at home is worn down people hardly suffer, because they buy from others and take half as much again from nature abroad. And when we protect our own, about a third of what we spare is taken somewhere else instead, unless what we buy from abroad pays as well. Then we let people vote. If only half of them like the idea from the start, most protection is voted away, limits in every society. If 60 of 100 do, all kinds of protection nearly always last. So how many people want it matters more than how it is made. And what lasts best is not what protects best: a charge that is paid back to everyone is hard to vote away, but it is limits that keep nature alive.',
+			sv: 'I våra första versioner med natur levde den i ett eget litet samhälle. Nu delar den värld med företag, hem, handel och val. Det vi sa då håller fortfarande: utan skydd är naturen utsliten i en tredjedel av samhällena efter femtio år, och med gränser i inget, för mindre än en procent färre varor i början. Men handeln döljer vad som händer. Där naturen hemma är utsliten märker människor det knappt, för de köper av andra och tar hälften så mycket till från naturen utomlands. Och när vi skyddar vår egen tas ungefär en tredjedel av det vi sparar någon annanstans i stället, om inte det vi köper utifrån också får betala. Sedan lät vi människor rösta. Om bara hälften gillar tanken från början röstas det mesta av skyddet bort, gränser i vartenda samhälle. Om 60 av 100 gör det håller nästan alltid alla sorters skydd. Hur många som vill ha det betyder alltså mer än hur det är gjort. Och det som håller bäst är inte det som skyddar bäst: en avgift som betalas tillbaka till alla är svår att rösta bort, men det är gränser som håller naturen vid liv.'
+		},
+		details: {
+			en: [
+				'Four ways to protect, and in how many of 100 societies nature is worn down after fifty years: nothing 33, a charge that is shared out 17, Leaves 8, limits none. Limits and a charge together: none. All societies are places where we take more than nature can give.',
+				'Where nature is worn down people have 9% fewer goods than if it had stayed as it was. If there were nothing to buy abroad it would be 26%.',
+				'How much moves abroad is something we put in, not something we found. For carbon, studies say [5 to 25%](https://hal.science/hal-01137932v1). When Vietnam let its forests grow back, [about 39%](https://pmc.ncbi.nlm.nih.gov/articles/PMC2752536) was taken from other countries instead. For soy in Brazil the use moved [within the country, but hardly to others](https://www.nature.com/articles/s41467-022-33213-z).',
+				'If goods from abroad pay the same charge at the border, our use there falls instead of rising.',
+				'A charge that is paid back in equal parts gives the poorest fifth 1.3% more goods in the first ten years, and the best-off tenth 1.4% fewer. If it is used to lower the tax on work instead, the poorest have a little less than before.',
+				'With 50 of 100 for the idea, a shared charge is still there after fifty years in 29 societies of 100. With 55 it is 91, and with 60 it is 99. For limits it is 0, 15 and 83.',
+				'What people see matters. If everyone sees what they get back, limits and a charge last in 55 of 100. If nobody does, in none. In Canada and Switzerland many people [did not know that they got money back, or thought that it was less](https://www.nature.com/articles/s41558-021-01270-9).',
+				'If protection that has been voted away can come back, and people remember how nature was from the start, it is worn down in 6 of 100 and not in 25. Memory brings it back when the harm shows.',
+				'Reality does not follow our order. Sweden has had [a carbon tax since 1991](https://www.government.se/government-policy/swedens-carbon-tax), while Canada, which paid most of it back to people, [ended its charge in 2025](https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html). In British Columbia most people were against a carbon tax at first, and [most were for it three years later](https://econpapers.repec.org/RePEc:eee:enepol:v:86:y:2015:i:c:p:674-683). So people can get used to a rule and not only to money. Our model does not know that yet, and it is probably too gloomy about limits.',
+				'On the way we found an error of our own from v0.17.1. In every society with trade, companies hired after how much was bought abroad, not after how well their goods sold. We ran v0.17.1, v0.18 and v0.19 again. Their conclusions stood, two of them less firmly, and their figures here are the new ones.',
+				'We wrote down fifteen predictions. Twelve were right, one half right and two wrong. But we had seen more beforehand than usual. Nine of the cases with votes were added afterwards.',
+				'The weakest point: nature is still only something that we take from. What a living forest means for health, climate and joy gives no votes here. And home prices and profits react too strongly in this economy to be trusted.'
+			],
+			sv: [
+				'Fyra sätt att skydda, och i hur många av 100 samhällen naturen är utsliten efter femtio år: inget 33, en avgift som delas ut 17, Leaves 8, gränser inget. Gränser och en avgift tillsammans: inget. Alla samhällen är platser där vi tar mer än naturen kan ge.',
+				'Där naturen är utsliten har människor 9 % färre varor än om den hade förblivit som den var. Om det inte fanns något att köpa utomlands skulle det vara 26 %.',
+				'Hur mycket som flyttar utomlands är något vi har lagt in, inte något vi har funnit. För koldioxid säger studier [5 till 25 %](https://hal.science/hal-01137932v1). När Vietnam lät sina skogar växa tillbaka togs [ungefär 39 %](https://pmc.ncbi.nlm.nih.gov/articles/PMC2752536) från andra länder i stället. För soja i Brasilien flyttade uttaget [inom landet, men knappt till andra](https://www.nature.com/articles/s41467-022-33213-z).',
+				'Om varor utifrån betalar samma avgift vid gränsen minskar vårt uttag där i stället för att öka.',
+				'En avgift som betalas tillbaka i lika delar ger den fattigaste femtedelen 1,3 % fler varor de första tio åren, och den bäst ställda tiondelen 1,4 % färre. Om den i stället används till att sänka skatten på arbete får de fattigaste lite mindre än förut.',
+				'Med 50 av 100 för tanken finns en avgift som delas ut kvar efter femtio år i 29 samhällen av 100. Med 55 är det 91, och med 60 är det 99. För gränser är det 0, 15 och 83.',
+				'Vad människor ser spelar roll. Om alla ser vad de får tillbaka håller gränser och en avgift i 55 av 100. Om ingen gör det, i inget. I Kanada och Schweiz [visste många inte att de fick pengar tillbaka, eller trodde att det var mindre](https://www.nature.com/articles/s41558-021-01270-9).',
+				'Om skydd som har röstats bort kan komma tillbaka, och människor minns hur naturen var från början, är den utsliten i 6 av 100 och inte i 25. Minnet hämtar tillbaka skyddet när skadan syns.',
+				'Verkligheten följer inte vår ordning. Sverige har haft [en koldioxidskatt sedan 1991](https://www.government.se/government-policy/swedens-carbon-tax), medan Kanada, som betalade tillbaka det mesta till människor, [avskaffade sin avgift 2025](https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html). I British Columbia var de flesta först emot en koldioxidskatt, och [tre år senare var de flesta för den](https://econpapers.repec.org/RePEc:eee:enepol:v:86:y:2015:i:c:p:674-683). Människor kan alltså vänja sig vid en regel och inte bara vid pengar. Det vet vår modell inte än, och den är nog för dyster om gränser.',
+				'På vägen hittade vi ett eget fel från v0.17.1. I varje samhälle med handel anställde företagen efter hur mycket som köptes utomlands, inte efter hur bra deras varor såldes. Vi körde v0.17.1, v0.18 och v0.19 igen. Slutsatserna stod sig, två av dem svagare, och siffrorna här på sidan är de nya.',
+				'Vi skrev ner femton förutsägelser. Tolv var rätt, en halvt rätt och två fel. Men vi hade sett mer i förväg än vanligt. Nio av fallen med val lades till efteråt.',
+				'Den svagaste punkten: naturen är fortfarande bara något som vi tar av. Vad en levande skog betyder för hälsa, klimat och glädje ger inga röster här. Och bostadspriser och vinster reagerar för starkt i den här ekonomin för att gå att lita på.'
+			]
+		},
+		figure: 'v0.22/v022_nature.png',
+		code: 'model/nature_and_economy.py',
+		results: 'results/v0.22/v022_results.txt'
+	},
+	{
 		version: 'v0.21.1',
 		question: {
 			en: 'Who has a partner that can help?',
@@ -132,30 +176,32 @@ export const explorations = [
 			en: [
 				'The idea came from a review of the project by the AI model ChatGPT Sol. Its strongest criticism was that a model can become so elaborate that one no longer sees what all of it rests on.',
 				'We wrote down eighteen predictions. Twelve were right, two half right and four wrong. We had tried the program on one or two of the 24 variants first.',
-				'If people work as much as before, the poorest tenth gain 4.7% in money and not 2.3. In Alaska a yearly dividend to everyone [did not lower employment](https://doi.org/10.1257/pol.20190299).',
-				'If a third of what tenants gain ends up as rent, the poorest tenth gain 1.4%. Studies disagree: one from Finland finds that [about a third](https://swopec.hhs.se/bofrdp/abs/bofrdp2011_011.htm) of a housing allowance goes to higher rent, and a newer one [little or nothing](https://econpapers.repec.org/RePEc:ces:ceswps:_11478).',
-				'If employers take a part of the base, the poorest tenth gain 1.5%. If instead those who can say no to a bad job get better pay, they gain 2.9%. Both have been claimed. We took the sizes from [an American study](https://nber.org/system/files/working_papers/w14966/w14966.pdf) of two kinds of support.',
+				'If people work as much as before, the poorest tenth gain 4.2% in money and not 2.0. In Alaska a yearly dividend to everyone [did not lower employment](https://doi.org/10.1257/pol.20190299).',
+				'If a third of what tenants gain ends up as rent, the poorest tenth gain about as much, 2.1%. Studies disagree: one from Finland finds that [about a third](https://swopec.hhs.se/bofrdp/abs/bofrdp2011_011.htm) of a housing allowance goes to higher rent, and a newer one [little or nothing](https://econpapers.repec.org/RePEc:ces:ceswps:_11478).',
+				'If employers take a part of the base, the poorest tenth gain 1.6%. If instead those who can say no to a bad job get better pay, they gain 2.7%. Both have been claimed. We took the sizes from [an American study](https://nber.org/system/files/working_papers/w14966/w14966.pdf) of two kinds of support.',
 				'A tax on land is worse for the poorest tenth than a tax on work in 23 of 24 variants if home buyers think of the tax at once, and in 10 of 24 if they do not.',
 				'If everyone has an idea of what is enough, about half of any change survives, whatever it is. Researchers have found both that people [defend what exists and that they want less of what there is much of](https://doi.org/10.1017/S0007123418000534).',
 				'If people change their minds by talking with family and friends, it is all or nothing: the change was carried through in 68 societies of 100 and disappeared in the rest.',
 				'If most people always follow their side, and the sides take turns to govern, the tax on land is brought in and abolished again five or six times in fifty years. That it [costs votes to govern](https://ircommons.uwf.edu/esploro/outputs/journalArticle/The-first-two-laws-of-politics/99380171950706600) is one of the surest things known about elections.',
 				'When people know how they would have fared if nothing had changed, less of the change comes about, under all five ideas of how people vote. They then see that they can buy a little less, but we have still not let them count that they have more free time.',
 				'When we ran the three older versions again, 16 of 17 conclusions stood. The best-off tenth lose more than we had said, 18% and not 14.',
-				'The weakest points: we tried one rival idea at a time, and we came up with the rivals ourselves. All of them share the rest of the model.'
+				'The weakest points: we tried one rival idea at a time, and we came up with the rivals ourselves. All of them share the rest of the model.',
+				'Run again in v0.22, after an error: in societies with trade, companies had hired after how much was bought abroad instead of how well their goods sold. The conclusions stood, but two of them less firmly. The poorest gain in money in 17 of 24 variants and not 19. And if nobody votes with their own purse, a strong campaign more often has a change undone than stopped. The figures above are the new ones.'
 			],
 			sv: [
 				'Idén kom från en granskning av projektet av AI-modellen ChatGPT Sol. Den starkaste kritiken var att en modell kan bli så utbyggd att man inte längre ser vad allt vilar på.',
 				'Vi skrev ner arton förutsägelser. Tolv var rätt, två halvt rätt och fyra fel. Vi hade först provat programmet på en eller två av de 24 varianterna.',
-				'Om människor arbetar lika mycket som förut vinner den fattigaste tiondelen 4,7 % i pengar och inte 2,3. I Alaska [minskade inte sysselsättningen](https://doi.org/10.1257/pol.20190299) av en årlig utdelning till alla.',
-				'Om en tredjedel av det som hyresgäster vinner blir högre hyra vinner den fattigaste tiondelen 1,4 %. Studier är oense: en från Finland finner att [ungefär en tredjedel](https://swopec.hhs.se/bofrdp/abs/bofrdp2011_011.htm) av ett bostadsbidrag blir högre hyra, och en nyare [lite eller ingenting](https://econpapers.repec.org/RePEc:ces:ceswps:_11478).',
-				'Om arbetsgivare tar en del av basen vinner den fattigaste tiondelen 1,5 %. Om i stället de som kan säga nej till ett dåligt jobb får bättre lön vinner de 2,9 %. Båda har hävdats. Storlekarna tog vi från [en amerikansk studie](https://nber.org/system/files/working_papers/w14966/w14966.pdf) av två sorters stöd.',
+				'Om människor arbetar lika mycket som förut vinner den fattigaste tiondelen 4,2 % i pengar och inte 2,0. I Alaska [minskade inte sysselsättningen](https://doi.org/10.1257/pol.20190299) av en årlig utdelning till alla.',
+				'Om en tredjedel av det som hyresgäster vinner blir högre hyra vinner den fattigaste tiondelen ungefär lika mycket, 2,1 %. Studier är oense: en från Finland finner att [ungefär en tredjedel](https://swopec.hhs.se/bofrdp/abs/bofrdp2011_011.htm) av ett bostadsbidrag blir högre hyra, och en nyare [lite eller ingenting](https://econpapers.repec.org/RePEc:ces:ceswps:_11478).',
+				'Om arbetsgivare tar en del av basen vinner den fattigaste tiondelen 1,6 %. Om i stället de som kan säga nej till ett dåligt jobb får bättre lön vinner de 2,7 %. Båda har hävdats. Storlekarna tog vi från [en amerikansk studie](https://nber.org/system/files/working_papers/w14966/w14966.pdf) av två sorters stöd.',
 				'En skatt på mark är sämre för den fattigaste tiondelen än en skatt på arbete i 23 av 24 varianter om de som köper hem tänker på skatten direkt, och i 10 av 24 om de inte gör det.',
 				'Om var och en har en idé om vad som är lagom överlever ungefär hälften av varje förändring, vilken den än är. Forskare har funnit både att människor [försvarar det som finns och att de vill ha mindre av det som det finns mycket av](https://doi.org/10.1017/S0007123418000534).',
 				'Om människor ändrar sig genom att prata med familj och vänner blir det allt eller inget: förändringen genomfördes i 68 samhällen av 100 och försvann i resten.',
 				'Om de flesta alltid följer sin sida, och sidorna turas om att styra, införs och avskaffas skatten på mark fem eller sex gånger på femtio år. Att det [kostar röster att styra](https://ircommons.uwf.edu/esploro/outputs/journalArticle/The-first-two-laws-of-politics/99380171950706600) är något av det säkraste man vet om val.',
 				'När människor vet hur de skulle ha haft det om inget hade ändrats blir mindre av förändringen av, med alla fem idéer om hur människor röstar. De ser då att de kan köpa lite mindre, men vi har fortfarande inte låtit dem räkna med att de har mer fri tid.',
 				'När vi körde om de tre äldre versionerna stod sig 16 av 17 slutsatser. Den bäst ställda tiondelen förlorar mer än vi hade sagt, 18 % och inte 14.',
-				'De svagaste punkterna: vi prövade en rivaliserande idé i taget, och vi hittade på rivalerna själva. Alla delar resten av modellen.'
+				'De svagaste punkterna: vi prövade en rivaliserande idé i taget, och vi hittade på rivalerna själva. Alla delar resten av modellen.',
+				'Kört igen i v0.22, efter ett fel: i samhällen med handel hade företagen anställt efter hur mycket som köptes utomlands, i stället för efter hur bra deras varor såldes. Slutsatserna stod sig, men två av dem svagare. De fattigaste vinner i pengar i 17 av 24 varianter och inte 19. Och om ingen röstar med sin egen plånbok får en stark kampanj oftare en förändring att rivas upp än att stanna. Siffrorna ovan är de nya.'
 			]
 		},
 		figure: 'v0.19/v019_rivals.png',
@@ -177,29 +223,31 @@ export const explorations = [
 				'We wrote down fourteen predictions. Eleven were right, one half right and two wrong. That is better than usual, partly because we had tried the program on two of the 24 variants first.',
 				'How do people vote in the model? They look at what the change gives them and takes from them, how the last year has been, and whether others have become more secure. In Sweden [parents of small children](https://doi.org/10.1016/j.euroecorev.2015.01.010) moved about 14 votes of 100 when they were promised cheaper childcare. We used that to decide how much one’s own purse counts.',
 				'We also let people get used to what comes every month. That comes from Alaska, where everyone has received a part of the oil money since 1982. In 1984, 29 of 100 would rather pay more tax than lose it. In 2017, 64 of 100 would.',
-				'The change with a milder tax on low pay was still there after 50 years in 98 of 100 societies. After 25 years 61% of it was in place, and after 50 years 86%.',
-				'Faster was safer. When it was done in ten years instead of 25 it lasted in all societies and was carried through. People had received more before the first election. But the best-off tenth then lost 29% instead of 14, and people on average 8% instead of 5. In forty years it lasted in 93 of 100, but only 59% of it came about.',
-				'A strong campaign seldom had the change undone, but it stopped it: 39% of it was in place after 50 years. Without any campaign it was 99%.',
+				'The change with a milder tax on low pay was still there after 50 years in 98 of 100 societies. After 25 years 59% of it was in place, and after 50 years 85%.',
+				'Faster was safer. When it was done in ten years instead of 25 it lasted in all societies and was carried through. People had received more before the first election. But the best-off tenth then lost 30% instead of 14, and people on average 9% instead of 5. In forty years it lasted in 93 of 100, but only 57% of it came about.',
+				'A strong campaign seldom had the change undone, but it stopped it: 37% of it was in place after 50 years. Without any campaign it was 99%.',
 				'The tax on land hangs on what people notice. If home owners only react to the yearly bill, and not to cheaper homes, it lasts in 95 of 100 instead of 9. When Sweden cut its property tax in 2008, the prices of [most houses did not move](https://ifn.se/media/1ypfa304/wp1029.pdf). So the truth is probably somewhere between. But that tax was also a main question in the election of 2006.',
-				'When people knew how they would have fared if nothing had changed, support was a little lower: it lasted in 93 of 100, and 70% of it came about. They see the base each month, but not that people on average buy a little less. We have not counted that they also have more free time.',
-				'If people never get used to it, it lasts in 14 of 100. If 45 of 100 like the idea to begin with, instead of 50, it lasts in 53. If 55 do, it always lasts.',
+				'When people knew how they would have fared if nothing had changed, support was a little lower: it lasted in 93 of 100, and 68% of it came about. They see the base each month, but not that people on average buy a little less. We have not counted that they also have more free time.',
+				'If people never get used to it, it lasts in 14 of 100. If 45 of 100 like the idea to begin with, instead of 50, it lasts in 51. If 55 do, it always lasts.',
 				'It resembles what has happened, but that proves little. The dividend in Alaska is paid out to each person and is still there. The [Swedish wage-earner funds](https://researchonline.lse.ac.uk/id/eprint/87963) began in 1983, met strong resistance from companies, and were dismantled in 1991.',
 				'On the way we found a mistake. When the change was undone, the fund’s shares were to be sold, but nobody had money left to buy them. Now they go back to the other owners.',
-				'The weakest points: nobody changes their mind about the idea itself, through experience, conversations or new generations. There are no parties, those who gain do not organise, and what has been undone never comes back in a new shape.'
+				'The weakest points: nobody changes their mind about the idea itself, through experience, conversations or new generations. There are no parties, those who gain do not organise, and what has been undone never comes back in a new shape.',
+				'Run again in v0.22, after an error: in societies with trade, companies had hired after how much was bought abroad instead of how well their goods sold. All conclusions here stood, and most figures moved by a point or less. Those above are the new ones.'
 			],
 			sv: [
 				'Vi skrev ner fjorton förutsägelser. Elva var rätt, en halvt rätt och två fel. Det är bättre än vanligt, delvis för att vi först hade provat programmet på två av de 24 varianterna.',
 				'Hur röstar människor i modellen? De ser på vad förändringen ger dem och tar från dem, hur det senaste året har varit och om andra har fått det tryggare. I Sverige flyttade [småbarnsföräldrar](https://doi.org/10.1016/j.euroecorev.2015.01.010) ungefär 14 röster av 100 när de lovades billigare barnomsorg. Det använde vi för att bestämma hur mycket den egna plånboken betyder.',
 				'Vi lät också människor vänja sig vid det som kommer varje månad. Det kommer från Alaska, där alla har fått en del av oljepengarna sedan 1982. År 1984 ville 29 av 100 hellre betala mer skatt än förlora den. År 2017 ville 64 av 100 det.',
-				'Förändringen med en mildare skatt på låg lön fanns kvar efter 50 år i 98 av 100 samhällen. Efter 25 år var 61 % av den på plats, och efter 50 år 86 %.',
-				'Snabbare var säkrare. När den gjordes på tio år i stället för 25 höll den i alla samhällen och genomfördes helt. Människor hade hunnit få mer före det första valet. Men den bäst ställda tiondelen förlorade då 29 % i stället för 14, och människor i genomsnitt 8 % i stället för 5. På fyrtio år höll den i 93 av 100, men bara 59 % av den blev av.',
-				'En stark kampanj fick sällan förändringen att rivas upp, men den stoppade den: 39 % var på plats efter 50 år. Helt utan kampanj var det 99 %.',
+				'Förändringen med en mildare skatt på låg lön fanns kvar efter 50 år i 98 av 100 samhällen. Efter 25 år var 59 % av den på plats, och efter 50 år 85 %.',
+				'Snabbare var säkrare. När den gjordes på tio år i stället för 25 höll den i alla samhällen och genomfördes helt. Människor hade hunnit få mer före det första valet. Men den bäst ställda tiondelen förlorade då 30 % i stället för 14, och människor i genomsnitt 9 % i stället för 5. På fyrtio år höll den i 93 av 100, men bara 57 % av den blev av.',
+				'En stark kampanj fick sällan förändringen att rivas upp, men den stoppade den: 37 % var på plats efter 50 år. Helt utan kampanj var det 99 %.',
 				'Skatten på mark hänger på vad människor märker. Om de som äger sitt hem bara reagerar på den årliga räkningen, och inte på att hemmen blir billigare, håller den i 95 av 100 i stället för 9. När Sverige sänkte fastighetsskatten 2008 rörde sig priserna på [de flesta hus inte](https://ifn.se/media/1ypfa304/wp1029.pdf). Så sanningen ligger nog någonstans mitt emellan. Men den skatten var också en huvudfråga i valet 2006.',
-				'När människor visste hur de skulle ha haft det om inget hade ändrats blev stödet lite svagare: förändringen höll i 93 av 100, och 70 % av den blev av. De ser basinkomsten varje månad, men inte att människor i genomsnitt köper lite mindre. Att de också har mer fri tid har vi inte räknat med.',
-				'Om människor aldrig vänjer sig håller den i 14 av 100. Om 45 av 100 gillar tanken från början, i stället för 50, håller den i 53. Om 55 gör det håller den alltid.',
+				'När människor visste hur de skulle ha haft det om inget hade ändrats blev stödet lite svagare: förändringen höll i 93 av 100, och 68 % av den blev av. De ser basinkomsten varje månad, men inte att människor i genomsnitt köper lite mindre. Att de också har mer fri tid har vi inte räknat med.',
+				'Om människor aldrig vänjer sig håller den i 14 av 100. Om 45 av 100 gillar tanken från början, i stället för 50, håller den i 51. Om 55 gör det håller den alltid.',
 				'Det liknar det som har hänt, men det bevisar inte mycket. Utdelningen i Alaska betalas ut till var och en och finns kvar. De [svenska löntagarfonderna](https://researchonline.lse.ac.uk/id/eprint/87963) började 1983, mötte starkt motstånd från företagen och avvecklades 1991.',
 				'På vägen hittade vi ett misstag. När förändringen revs upp skulle fondens aktier säljas, men ingen hade pengar kvar att köpa dem för. Nu går de tillbaka till de andra ägarna.',
-				'De svagaste punkterna: ingen ändrar sig om själva tanken, genom erfarenhet, samtal eller nya generationer. Det finns inga partier, de som vinner organiserar sig inte, och det som har rivits upp kommer aldrig tillbaka i ny form.'
+				'De svagaste punkterna: ingen ändrar sig om själva tanken, genom erfarenhet, samtal eller nya generationer. Det finns inga partier, de som vinner organiserar sig inte, och det som har rivits upp kommer aldrig tillbaka i ny form.',
+				'Kört igen i v0.22, efter ett fel: i samhällen med handel hade företagen anställt efter hur mycket som köptes utomlands, i stället för efter hur bra deras varor såldes. Alla slutsatser här stod sig, och de flesta siffror flyttade sig en enhet eller mindre. De ovan är de nya.'
 			]
 		},
 		figure: 'v0.18/v018_votes.png',
@@ -220,30 +268,32 @@ export const explorations = [
 			en: [
 				'We wrote down fifteen predictions. Four were right, six half right and five wrong. Most of the mistakes went the same way: we had expected owners who can leave to matter more.',
 				'About a third of what is made is sold abroad, and as much is bought there. That is roughly how it is in Sweden, if one counts only what is made here.',
-				'When work paid, the poorest tenth gained 2 to 3% in all ten worlds that we tried, and people on average lost 6 to 7%.',
-				'With profits taxed by 60% instead of 30%, companies had 6% fewer machines after 50 years when the country was alone, 18% fewer when owners could leave, 25% fewer when it was easy, and 8% fewer when all countries did the same.',
+				'When work paid, the poorest tenth gained 1 to 3% in all ten worlds that we tried, and people on average lost 6 to 7%.',
+				'With profits taxed by 60% instead of 30%, companies had 6% fewer machines after 50 years when the country was alone, 17% fewer when owners could leave, 24% fewer when it was easy, and 8% fewer when all countries did the same.',
 				'What people could buy fell much less than what was made: 6%, about as when only work pays. With fewer machines, fewer goods go to making new ones. We followed it for a hundred years, and the loss did not go on growing.',
 				'The fund for everyone also has a price while it grows, since each share will soon give less. Companies had 7% fewer machines after 25 years when it was easy to leave. Afterwards most of them came back.',
-				'With a high tax on profits the wealthiest tenth lost 21% when it was easy to leave, and 26% when the country was alone.',
+				'With a high tax on profits the wealthiest tenth lost 22% when it was easy to leave, and 26% when the country was alone.',
 				'If owners were afraid at first, the krona got less than 2% weaker. If it was fixed, as with the euro, interest had to rise instead, and a little less was made. Some economists say that a country with its own money need not fear this at all, others that small countries are very exposed. Our model cannot settle that: nobody from abroad owns companies in it, and nobody bets against the krona.',
 				'In reality the wealthy do move, but not many. A new study of [Sweden and Denmark](https://doi.org/10.1257/aer.20241596) finds that a wealth tax that is one percentage point higher makes the wealthy about 2% fewer, with small effects on the whole economy.',
 				'The fault we found: with fewer machines each person makes less, but pay in our model stayed the same, so the owners carried the whole loss. In Germany workers have been found to [bear about half of a tax on companies](https://www.zew.de/PU80495-1). Now pay follows.',
 				'With that corrected we ran the taxes of the last version again. A milder tax on low pay was still best for those with the lowest pay, in all 24 versions of the model. The land tax was still hard on the poorest, but those who come later gained a little more from it than we said.',
-				'The weakest points are the ones named above, and that companies as a whole, and people, never move. Owners do not vote or try to stop the change either.'
+				'The weakest points are the ones named above, and that companies as a whole, and people, never move. Owners do not vote or try to stop the change either.',
+				'Run again in v0.22, after an error: in societies with trade, companies had hired after how much was bought abroad instead of how well their goods sold. All conclusions here stood, and most figures moved by a point or less. Those above are the new ones.'
 			],
 			sv: [
 				'Vi skrev ner femton förutsägelser. Fyra var rätt, sex halvt rätt och fem fel. De flesta misstagen gick åt samma håll: vi hade väntat oss att ägare som kan lämna landet skulle betyda mer.',
 				'Ungefär en tredjedel av det som tillverkas säljs utomlands, och lika mycket köps därifrån. Så är det på ett ungefär i Sverige, om man bara räknar det som skapas här.',
-				'När arbete betalade vann den fattigaste tiondelen 2 till 3 % i alla tio världar som vi prövade, och människor förlorade i genomsnitt 6 till 7 %.',
-				'När vinster beskattades med 60 % i stället för 30 % hade företagen 6 % färre maskiner efter 50 år om landet var ensamt, 18 % färre om ägarna kunde lämna landet, 25 % färre om det var lätt och 8 % färre om alla länder gjorde likadant.',
+				'När arbete betalade vann den fattigaste tiondelen 1 till 3 % i alla tio världar som vi prövade, och människor förlorade i genomsnitt 6 till 7 %.',
+				'När vinster beskattades med 60 % i stället för 30 % hade företagen 6 % färre maskiner efter 50 år om landet var ensamt, 17 % färre om ägarna kunde lämna landet, 24 % färre om det var lätt och 8 % färre om alla länder gjorde likadant.',
 				'Det människor kunde köpa minskade mycket mindre än det som tillverkades: 6 %, ungefär som när bara arbete betalar. Med färre maskiner går färre varor åt till att göra nya. Vi följde det i hundra år, och förlusten fortsatte inte att växa.',
 				'Fonden för alla har också ett pris medan den växer, eftersom varje aktie snart ger mindre. Företagen hade 7 % färre maskiner efter 25 år när det var lätt att lämna landet. Sedan kom de flesta tillbaka.',
-				'Med hög skatt på vinster förlorade den mest förmögna tiondelen 21 % när det var lätt att lämna landet, och 26 % när landet var ensamt.',
+				'Med hög skatt på vinster förlorade den mest förmögna tiondelen 22 % när det var lätt att lämna landet, och 26 % när landet var ensamt.',
 				'Om ägarna var rädda i början blev kronan mindre än 2 % svagare. Om den var fast, som med euron, måste räntan stiga i stället, och lite mindre tillverkades. Vissa ekonomer säger att ett land med egna pengar inte alls behöver frukta detta, andra att små länder är mycket utsatta. Vår modell kan inte avgöra det: ingen från utlandet äger företag i den, och ingen spekulerar mot kronan.',
 				'I verkligheten flyttar förmögna människor, men inte många. En ny studie av [Sverige och Danmark](https://doi.org/10.1257/aer.20241596) finner att en förmögenhetsskatt som är en procentenhet högre gör de förmögna ungefär 2 % färre, med små effekter på hela ekonomin.',
 				'Felet vi hittade: med färre maskiner tillverkar varje person mindre, men lönen i vår modell var oförändrad, så ägarna bar hela förlusten. I Tyskland har man sett att anställda [bär ungefär hälften av en skatt på företag](https://www.zew.de/PU80495-1). Nu följer lönen med.',
 				'När det var rättat körde vi den förra versionens skatter igen. En mildare skatt på låg lön var fortfarande bäst för dem med lägst lön, i alla 24 varianter av modellen. Markskatten var fortfarande svår för de fattigaste, men de som kommer senare vann lite mer på den än vi sa.',
-				'De svagaste punkterna är de som nämns ovan, och att hela företag och människor aldrig flyttar. Ägarna röstar inte heller och försöker inte stoppa förändringen.'
+				'De svagaste punkterna är de som nämns ovan, och att hela företag och människor aldrig flyttar. Ägarna röstar inte heller och försöker inte stoppa förändringen.',
+				'Kört igen i v0.22, efter ett fel: i samhällen med handel hade företagen anställt efter hur mycket som köptes utomlands, i stället för efter hur bra deras varor såldes. Alla slutsatser här stod sig, och de flesta siffror flyttade sig en enhet eller mindre. De ovan är de nya.'
 			]
 		},
 		figure: 'v0.17.1/v0171_other_countries.png',

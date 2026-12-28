@@ -1,7 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
-from . import abroad, companies, nature, ownership, shocks
+from . import abroad, companies, leaves, nature, ownership, shocks
 from .settings import NEED
 
 
@@ -11,6 +11,7 @@ def start(w):
     w.shortfall = np.zeros(w.n)              # share of needs not met, per person
     w.output = w.demand = 0.0
     w.essentials_met = w.essentials_met_before = 1.0      # this month and last month
+    w.made_lately = 0.0                      # goods made here that take from nature, per month
     w.goods_error = 0.0                      # goods used minus goods made: never above zero
 
 
@@ -43,15 +44,25 @@ def share_out(w):
     wanted = float(want_essentials.sum())
     extras_wanted = float(want_extras.sum())
     could_make = output
+    goods = min(wanted + extras_wanted, output)
+    if s.nature_whole:                       # machines, materials and what is sold abroad as well
+        all_wanted = wanted + extras_wanted + want_investment - w.services_wanted
+        goods = min(all_wanted + w.exports - w.imports, output)
+        w.made_lately += (goods - w.made_lately) / min(12, w.month)
     if s.nature:                             # is there enough nature for it?
-        goods = min(wanted + extras_wanted, output)
         enough = nature.take(w, goods)
         most_essentials = min(most_essentials, enough)
         output -= goods - enough
 
+    # employers do not hire for goods that nature cannot give
+    w.nature_gap = (could_make - output) / max(could_make, 1e-9)
     made = output                            # goods from abroad come in, and others are sold there
     net = abroad.trade(w, made, wanted + want_investment + extras_wanted)
     output, most_essentials = output + net, most_essentials + net
+    if s.nature and s.nature_whole:
+        nature.made_abroad(w)
+        if s.border:
+            leaves.at_the_border(w)
 
     # who gets it, in order of priority
     essentials = min(wanted, most_essentials)
@@ -79,8 +90,6 @@ def share_out(w):
     w.output, w.demand = made, wanted + want_investment + extras_wanted - net
     companies.after_sales(w, investment * want_machines / max(want_investment, 1e-9),
                           essentials + investment + extras - net)
-    # employers do not hire for goods that nature cannot give
-    w.nature_gap = (could_make - output) / max(could_make, 1e-9)
     w.goods_error = max(w.goods_error, essentials + investment + extras - output,
                         float(received.sum()) - essentials)
     w.productive_work = (essentials + investment) / (float(w.wage.mean()) * (1 + w.auto_level))

@@ -76,6 +76,7 @@ python3 earlier_again.py   # v0.14 to v0.16 again, when pay follows what people 
 python3 fingerprints.py    # how strongly are the areas of life coupled? (v0.20)
 python3 living_together.py  # who carries a setback at home? (v0.21)
 python3 like_finds_like.py  # who has a partner that can help? (v0.21.1)
+python3 nature_and_economy.py  # nature with companies, trade and votes (v0.22)
 python3 measure_coupling.py mydata.csv  # the same measure on data of your own (v0.20)
 python3 tests.py           # does everything still do what it did?
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
@@ -86,6 +87,8 @@ You need Python 3.10 or later with numpy, and matplotlib for the figure.
 **Change a society.** In `try_it.py`: `build(NUMBERS, elder_care=0.75)`, or `build(NUMBERS, preschool=False, job_guarantee=True)`. With `nature=True, nature_rule="neighbours"` nature can be used up, and neighbours set limits. `public_jobs="automatic"` opens public jobs in bad times, `"government"` lets a government do it, `gov_delay` months late. `trust=True` lets it matter whether people trust those who decide. `relief=0.5` lets volunteers cover half of what people lack. `generations=True` lets children grow up in the model and take over (follow it for at least a hundred years); use `growing_up.build` and `childhood_numbers.csv` for that. `owning.build` and `owning_numbers.csv` add homes that are owned or rented, and debts: try `rents="market"`, `land_tax=0.8` or `relief_chance=0.1`, and `purse="by resources"` or `"by budget"`. `slumps.build` and `slumps_numbers.csv` add companies and slumps that cost jobs: try `company_owners="all"` or `"workers"`, or `short_work=0.5`. In `sharing.py`, `FILLED` and `MIXED` are ready-made: `slumps.build(numbers, **sharing.FILLED)`. In `who_pays.py`, `LAND`, `ESTATES`, `MILD` and `HOMES` are ready-made in the same way. Any name from `settings.py` works, and a misspelled one gives an error.
 
 With `live_together=True` people move in with each other, share a home and separate: use `living_together.build` and `together_numbers.csv`, and try `tested_together=False` (support looks at each person) or `share_money=False`.
+
+With `nature_whole=True` machines and what is sold abroad take from nature, too, and what is bought abroad takes from nature there. Start from `nature_and_economy.fitting` and `nature_and_economy.WHOLE`, let the society live for a while, then switch on `nature=True` and call `nature.start(w)`. Try `nature_charge=0.5` with `charge_to="tax"` or `border=True`.
 
 **Change the page "Try it yourself".** The choices are in `browser.py` and their names in `site/src/lib/try.js`. After a change to the model, run `python3 browser.py` and copy `try-results.json` to `site/src/lib/`. The page also runs the files in this folder as they are, in the visitor's browser.
 
