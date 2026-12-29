@@ -38,11 +38,21 @@ def budget(w):
     return w.s.leaves_budget * w.output * w.price
 
 
+def rate(w):
+    """What it costs to use nature, on top of the work it takes. (1 = doubled)"""
+    return w.s.nature_charge + w.permit_price
+
+
+def paid(w):
+    """Rations are not paid for in money, but goods that take little of nature still go further."""
+    return w.s.nature_charge + (0.0 if w.s.use_rations else w.permit_price)
+
+
 # ---- what makes people take less ----------------------------------------------------------------
 def use_after_charge(w):
     """When nature costs more to use, goods are made with less of it, but not with less than
     they can be made with. (1 = as before)"""
-    return max((1 + w.s.nature_charge) ** -w.s.charge_response, min(1.0, w.s.nature_need))
+    return max((1 + rate(w)) ** -w.s.charge_response, min(1.0, w.s.nature_need))
 
 
 def pull(w):
@@ -101,12 +111,16 @@ def settle(w, before, fair, each):
 
 def charge(w, taken):
     """The charge is paid by those who make goods, and they raise their prices by as much."""
-    w.charge_paid = w.s.nature_charge * unit_worth(w) * taken
+    w.charge_paid = paid(w) * unit_worth(w) * taken
 
 
 def at_the_border(w):
     """Goods from abroad pay the charge, too, and those who sell abroad get it back."""
-    w.charge_paid += (w.s.nature_charge * unit_worth(w) * w.nature_per_good
+    if w.s.use_limit > 0:                    # permits are needed for what is used here
+        w.charge_paid = paid(w) * unit_worth(w) * max(0.0, w.used)
+        w.nature_per_good = max(0.0, w.used) / w.goods_used
+        return
+    w.charge_paid += (paid(w) * unit_worth(w) * w.nature_per_good
                       * (w.imports - w.exports))
 
 
@@ -116,7 +130,8 @@ def pay(w):
         return
     w.nature_income = w.leaves_due.copy()
     w.shared_back = 0.0                      # what everyone gets of the charge
-    if w.s.nature_charge > 0 and w.s.charge_to != "tax":      # "tax": see `lower_tax`
+    charged = w.s.nature_charge > 0 or w.s.use_limit > 0
+    if charged and w.s.charge_to != "tax":   # "tax": see `lower_tax`
         left = w.charge_paid - (w.leaves_due.sum() if w.s.charge_to == "leaves" else 0.0)
         w.shared_back = max(0.0, left) / w.n
         w.nature_income += w.shared_back

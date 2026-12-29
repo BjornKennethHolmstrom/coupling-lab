@@ -14,6 +14,7 @@ TODAY = 2.0                              # goods used per person and month, when
 BORDER_STOPS = 0.43                      # with a charge at the border 6% moves abroad instead of
 #                                          14% (carbon; Branger and Quirion 2014)
 RAW_COSTS = 2.0                          # ... which costs at most twice what it costs here today
+PERMITS_AT_MOST = 4.0                    # nature never costs more than five times the work it takes
 MOST_PRODUCTIVE = 0.5                    # how alive nature is when it regrows fastest
 
 
@@ -22,6 +23,10 @@ def start(w):
     w.goods_cost, w.nature_gap = 1.0, 0.0
     w.dearer_here, w.elsewhere, w.raw_abroad = 1.0, 0.0, 0.0       # see `made_abroad`
     w.forgone = np.zeros(w.n)                # what the rules keep each user from taking
+    w.permit_price = 0.0                     # see `permits`
+    w.used = w.use_wanted = w.used_usual = w.may_use = 0.0
+    w.goods_here = w.goods_used = 0.0
+    w.cut = np.zeros(w.n)                    # what people could pay for, but there was no room for
     w.nature_income = np.zeros(w.n)          # rewards for sparing nature, and shares of charges
     w.nature_cost = w.charge_paid = 0.0
     if not s.nature:
@@ -38,6 +43,8 @@ def start(w):
     w.speed = np.array([s.nature_quick, s.nature_slow])[:, None] / 12
     # at its best, nature gives `nature_room` times what is taken from it today
     today = w.made_lately / w.n if s.nature_whole and w.made_lately > 0 else TODAY
+    if s.nature_whole and w.made_lately > 0:
+        w.used_usual = w.used = w.goods_used = w.made_lately - w.exports + w.imports
     w.most_growth = s.nature_room * today * w.region_size / len(KINDS)
     w.nature_size = 4 * w.most_growth / w.speed
     w.weather = np.ones(shape)
@@ -87,11 +94,70 @@ def month(w):
     w.goods_cost = max(0.5, 1 + s.nature_work * more_work + s.swap_work * (1 - w.got))
     w.auto_prices *= w.goods_cost
     w.dearer_here = w.goods_cost
-    if s.nature_charge > 0:                  # who uses nature pays, and passes the cost on
-        passed_on = 1 + s.nature_charge * s.nature_work * w.nature_per_good
+    permits(w)
+    if leaves.paid(w) > 0:                   # who uses nature pays, and passes the cost on
+        passed_on = 1 + leaves.paid(w) * s.nature_work * w.nature_per_good
         w.auto_prices *= passed_on
-        if not s.border:                     # ... which those who make goods abroad do not pay
+        if not abroad_too(w):                     # ... which those who make goods abroad do not pay
             w.dearer_here *= passed_on
+
+
+def abroad_too(w):
+    """Does what is bought abroad count, too?"""
+    return w.s.border or w.s.use_limit > 0
+
+
+def permits(w):
+    """A limit on what people here use of nature, wherever it was taken. Whoever sells goods needs
+    permits for what they took. When too few are left they get dearer, and goods are made with
+    less. (v0.25)"""
+    s = w.s
+    if s.use_limit <= 0:
+        w.permit_price = w.may_use = 0.0
+        return
+    years = (w.month - w.nature_began) / 12
+    w.may_use = w.used_usual * (1 - (1 - s.use_limit) * min(s.use_part, years / s.use_years))
+    if w.use_wanted > 0:
+        dearer = (w.use_wanted / w.may_use) ** (1 / (6 * s.charge_response))
+        at_most = min(s.nature_need ** (-1 / s.charge_response), 1 + PERMITS_AT_MOST)
+        price = float(np.clip((1 + leaves.rate(w)) * dearer, 1.0, at_most)) - 1
+        w.permit_price = max(0.0, price - s.nature_charge)
+
+
+def room(w, essentials, extras, others):
+    """If goods cannot be made with less, there have to be fewer goods. Basic needs come first.
+    What part of the other goods that they can pay for does each person get, and what part of the
+    machines and materials?"""
+    w.cut = np.zeros(w.n)
+    all_wanted = float(essentials.sum() + extras.sum()) + others
+    if w.s.use_limit <= 0 or w.may_use <= 0:
+        return np.ones(w.n), 1.0
+    each = w.used / max(w.goods_used, 1e-9)              # nature for each good, last month
+    w.use_wanted = each * all_wanted
+    enough = w.may_use / each - float(essentials.sum())
+    rest = all_wanted - float(essentials.sum())
+    part = float(np.clip(enough / max(rest, 1e-9), 0, 1))
+    if part == 1.0:
+        return np.ones(w.n), 1.0
+    if not w.s.use_rations:                  # all give up as large a part of the rest
+        return np.full(w.n, part), part
+    # rations: nobody gets more than a certain amount, the same for all
+    low, high = 0.0, float((essentials + extras).max())
+    for _ in range(40):
+        ration = (low + high) / 2
+        gets = np.minimum(extras, np.maximum(0, ration - essentials))
+        low, high = (ration, high) if gets.sum() < part * extras.sum() else (low, ration)
+    return np.divide(gets, extras, out=np.ones(w.n), where=extras > 0), part
+
+
+def thriftier(w, goods):
+    """How much less nature do goods take because it costs more to use? With a limit on use, those
+    who sell abroad get their permits back, so for them nothing changes."""
+    less = leaves.use_after_charge(w)
+    if w.s.use_limit <= 0:
+        return less
+    sold = min(1.0, w.exports / max(goods, 1e-9))
+    return sold * (1 + w.s.nature_charge) ** -w.s.charge_response + (1 - sold) * less
 
 
 def near_home(w):
@@ -110,8 +176,14 @@ def made_abroad(w):
     """What is bought abroad takes from nature there, as much as the same goods took here from the
     start. If they pay the same charge at the border, they are made with less, too."""
     years = (w.month - w.nature_began) / 12
-    each = (1 - w.s.thrift) ** years * (leaves.use_after_charge(w) if w.s.border else 1.0)
+    each = (1 - w.s.thrift) ** years * (leaves.use_after_charge(w) if abroad_too(w) else 1.0)
     w.elsewhere = w.imports * each + w.raw_abroad
+    # what people here use, wherever it was taken: not what is sold to others
+    here = (float(w.taken.sum()) + w.raw_abroad) / max(w.goods_here, 1e-9)
+    sold = here * (1 + w.s.nature_charge) ** -w.s.charge_response / w.less_each \
+        if w.s.use_limit > 0 else here
+    w.used = float(w.taken.sum()) + w.elsewhere - w.exports * sold
+    w.goods_used = max(w.goods_here + w.imports - w.exports, 1e-9)
     # if we sell less abroad, others make those goods themselves: what the whole world takes
     w.taken_in_all = float(w.taken.sum()) + w.elsewhere - w.exports * (1 - w.s.thrift) ** years
 
@@ -132,9 +204,11 @@ def take(w, goods):
     """People want this many goods. Returns how many there is enough nature for: if there is
     less, they make do with other materials, but only up to a point."""
     s = w.s
+    w.goods_here = goods
     years = (w.month - w.nature_began) / 12
     usual = goods * (1 - s.thrift) ** years
-    wanted = usual * leaves.use_after_charge(w)
+    w.less_each = thriftier(w, goods)
+    wanted = usual * w.less_each
     asked = wanted * w.alive / w.alive.sum()              # more is taken where more is left
     within_reach = s.nature_reach * MOST_PRODUCTIVE * w.speed * w.alive * w.nature_size
     each = np.repeat(np.minimum(asked, within_reach)[:, :, None] / USERS, USERS, axis=2)
@@ -162,11 +236,11 @@ def take(w, goods):
         w.forgone = np.zeros(w.n)
     got = min(1.0, float(w.taken.sum()) / max(usual, 1e-12))
     if s.nature_whole and s.buys_raw:        # part of what is not taken here is bought abroad:
-        moves = s.nature_leaks * (BORDER_STOPS if s.border else 1.0) * (1 - got)
+        moves = s.nature_leaks * (BORDER_STOPS if abroad_too(w) else 1.0) * (1 - got)
         moves = max(moves, s.nature_need - got)      # at least what goods cannot be made without
         w.raw_abroad = moves * usual
         got += moves
-    pays = float(w.taken.sum()) + (w.raw_abroad if s.border else 0.0)
+    pays = float(w.taken.sum()) + (w.raw_abroad if abroad_too(w) else 0.0)
     leaves.charge(w, pays)
     w.nature_per_good = pays / max(goods, 1e-12)
     w.got += (got - w.got) / 6                           # changing how things are made takes time

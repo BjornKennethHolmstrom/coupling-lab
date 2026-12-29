@@ -238,6 +238,35 @@ class Tests(unittest.TestCase):
         self.assertEqual(used["nobody abroad"], 0)
         self.assertTrue(0 < used["border"] < used["some"])
 
+    def test_a_limit_on_what_we_use(self):
+        """What was taken abroad counts, too. Basic needs come first, and rations are for all."""
+        import a_fair_share
+        import more_than_goods
+        import nature_and_economy as economy
+        numbers = more_than_goods.fitting(5)[4]
+        w = World(slumps.build(numbers, slumps.SWEDISH, **economy.WHOLE), PEOPLE, 4)
+        for _ in range(60):
+            w.one_month()
+
+        def lived(way, years=30):
+            x = copy.deepcopy(w)
+            rows, _, errors = economy.live(x, way, {}, look=a_fair_share.look)
+            self.assertLess(max(errors), 1e-9)
+            return x, rows[years - 1]
+        we_use, may, alone = (a_fair_share.SEEN.index(k) for k in ("we use", "may use", "secure"))
+        plain, nothing = lived({})
+        free, third = lived(a_fair_share.THIRD)
+        self.assertLess(third[we_use], 1.05 * third[may])
+        self.assertLess(third[we_use], 0.6 * nothing[we_use])
+        self.assertGreater(third[alone], nothing[alone] - 0.03)
+        self.assertGreater(free.charge_paid, 0)
+        rations, _ = lived({**a_fair_share.THIRD, **a_fair_share.RATIONS})
+        self.assertEqual(rations.charge_paid, 0)
+        held = rations.cut > 1e-9
+        self.assertTrue(0 < held.sum() < w.n)
+        most = rations.goods_each[held]                       # nobody who is held back gets more
+        self.assertLess(most.max() - most.min(), 0.2 * most.mean())
+
     def test_a_land_tax_for_the_next_owner(self):
         """Those who own a home when it starts pay nothing, but it is worth less. The others pay."""
         def lived(years=6, **more):

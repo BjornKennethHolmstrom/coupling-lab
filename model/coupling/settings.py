@@ -461,6 +461,11 @@ CHOICES = {
     "charge_to": "everyone",      # shared out alike to "everyone", first used for "leaves", or
                                   # instead of a part of the "tax" on work
     "border": False,              # do goods from abroad pay the charge, too?
+    "use_limit": 0.0,             # how much of nature people here may use, wherever it is taken,
+                                  # compared with when it began. 0.5 = half as much (0 = no limit)
+    "use_years": 25,              # ... reached little by little in so many years
+    "use_part": 1.0,              # ... or only a part of the way (see `limits_part`)
+    "use_rations": False,         # the same amount for everyone instead of permits with a price
     "limits_part": 1.0,           # how far do the limits go? (0.5: half-way from what is taken)
     "nature_whole": False,        # do machines and what is sold abroad take from nature, too?
     "buys_raw": True,             # ... then raw materials can be bought abroad, if they must

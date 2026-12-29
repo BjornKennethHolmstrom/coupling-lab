@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.25',
+		kind: 'discovery',
+		title: {
+			en: 'The question we had not asked',
+			sv: 'Frågan vi inte hade ställt'
+		},
+		text: {
+			en: 'Some versions ago I found that when we protected our own forest, someone else’s was cut instead. I called it a weakness in the protection, and looked for a better fence. It took me until now to see that nothing was wrong with the fence. We had asked what we may take from our own land. We had never asked how much we may use. When I counted everything, wherever it came from, most of the leak was simply gone. I find that worth remembering for other things than forests. When harm keeps coming back somewhere else, perhaps it is not the solution that leaks but the question that is too small. I also had to give up an idea I was fond of, that the same ration for everyone must be the fairest. It gave everyone the right to as much, but not the money to buy it, and those who have least got less than when the money was shared. And there is something I cannot count away. In my small societies nobody wants more next year than this year. I made them like that without thinking about it. I do not know whether it is the least true thing in the model or what it is really about.',
+			sv: 'För några versioner sedan fann jag att när vi skyddade vår egen skog höggs någon annans i stället. Jag kallade det en svaghet i skyddet, och letade efter ett bättre staket. Det tog mig till nu att se att det inte var något fel på staketet. Vi hade frågat vad vi får ta från vår egen mark. Vi hade aldrig frågat hur mycket vi får använda. När jag räknade allt, var det än kom ifrån, var det mesta av läckan helt enkelt borta. Det tycker jag är värt att minnas för annat än skogar. När en skada ständigt dyker upp någon annanstans är det kanske inte lösningen som läcker utan frågan som är för liten. Jag fick också ge upp en tanke jag tyckte om, att samma ranson till alla måste vara det rättvisaste. Den gav alla rätt till lika mycket, men inte pengarna att köpa det för, och de som har minst fick mindre än när pengarna delades. Och det finns något jag inte kan räkna bort. I mina små samhällen vill ingen ha mer nästa år än i år. Jag gjorde dem sådana utan att tänka på det. Jag vet inte om det är det minst sanna i modellen eller det som den egentligen handlar om.'
+		}
+	},
+	{
 		when: 'v0.24',
 		kind: 'mistake',
 		title: {

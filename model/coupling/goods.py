@@ -32,6 +32,12 @@ def share_out(w):
                * companies.make_more(w))
     output = (private + w.jg_essentials) / w.goods_cost
     want_machines = companies.plan(w, output)
+    if s.nature:                             # is there a limit on what we use?
+        may, part = nature.room(w, want_essentials, want_extras,
+                                want_upkeep + want_materials + want_machines)
+        want_machines, want_upkeep = want_machines * part, want_upkeep * part
+        w.cut = want_extras * (1 - may) * w.auto_prices * w.price
+        want_extras = want_extras * may
     want_investment = want_upkeep + want_materials + w.services_wanted + want_machines
     most_essentials = (1.0 * private + w.jg_essentials) / w.goods_cost
     if w.supply_months > 0:
@@ -61,7 +67,7 @@ def share_out(w):
     output, most_essentials = output + net, most_essentials + net
     if s.nature and s.nature_whole:
         nature.made_abroad(w)
-        if s.border:
+        if nature.abroad_too(w):
             leaves.at_the_border(w)
 
     # who gets it, in order of priority
@@ -79,6 +85,8 @@ def share_out(w):
     # money for goods that were not there goes back into savings
     w.savings += ((want_essentials - received) * w.auto_prices
                   + want_extras * (1 - extras_met) * w.auto_prices) * w.price
+    if s.nature:
+        w.savings += w.cut                   # ... and for goods that nobody may buy
     _deliver_materials(w, order, want_materials, investment, want_investment)
     if w.services_wanted > 0:                # staff, premises and materials, paid by the state
         w.services_cost = investment * w.services_wanted / want_investment * w.price

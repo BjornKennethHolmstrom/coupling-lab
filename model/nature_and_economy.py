@@ -121,11 +121,17 @@ def step(w, way, level):
     if "nature_rule" in way:
         way["limits_part"] = level
         way["nature_rule"] = way["nature_rule"] if level > 0 else "none"
+    if "use_limit" in way:                   # the way to a limit on use takes longer (v0.25)
+        way["use_part"] = level
+        way["use_limit"] = way["use_limit"] if level > 0 else 0.0
     if "leaves" in way and level == 0:
         way["leaves"] = "none"
     w.s = w.s.with_changes(**way)
     if way.get("charge_to") == "tax":        # what it will bring in: work can be taxed less
         brings = (w.s.nature_charge - before) * w.s.nature_work * w.price * float(w.taken.sum())
+        if "use_limit" in way:               # what permits bring in is known when they are sold
+            brings = w.charge_paid - getattr(w, "lowered_for", 0.0)
+            w.lowered_for = w.charge_paid
         w.tax = max(0.0, w.tax - brings / way_there.pay_sum(w))
 
 
@@ -153,7 +159,8 @@ def live(w, way, how, luck=0, seed=0, plain=None, look=look, by_group=goods_of):
     if votes:
         voters = KINDS[how.get("kind", "habit")](w, seed=1000 * seed + luck, **{
             k: how[k] for k in ("begins",) if k in how})
-        for k in ("back", "users", "sees", "looks_back", "rule_habit", "loves", "only_nature"):
+        for k in ("back", "users", "sees", "looks_back", "rule_habit", "loves", "only_nature",
+                  "minds_less"):
             if k in how:
                 setattr(voters, k, how[k])
     level, going, falls = 0.0, 1 if way else 0, 0.0

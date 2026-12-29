@@ -1,0 +1,184 @@
+Coupling model v0.25: a limit on what we use of nature, wherever it is taken
+60 combinations of numbers; 2 draws of luck in the elections; 1000 people;
+50 years as today, then 50 years. Simulated. Medians, with the middle 90% in brackets.
+Permits are shared out alike unless something else is said. Half = half of what was used at the start,
+reached little by little in 25 years.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 2e-15, goods used beyond goods made 9e-13,
+  money that came from nowhere 1e-12
+
+WHAT WE USE AND WHAT IS TAKEN (nobody votes)
+  We use: % of what was used at the start. Taken: more or less than if nothing is done, in % of the same, years 1-50
+                                               we use 21-30           we use 41-50           we use, 1-50             taken here        taken elsewhere           taken in all worn down here, of 100
+  nature stays as it is                       80 (63 to 99)          66 (45 to 96)   +0.3 (-0.2 to +10.0)   +0.5 (-0.4 to +24.6)   -0.1 (-11.7 to +0.1)   +0.4 (-0.3 to +14.1)                      0
+  nothing                                     75 (63 to 95)          63 (44 to 91)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)                     33
+  limits here                                 77 (61 to 89)          65 (44 to 90)    -2.3 (-5.8 to +0.3)   -5.4 (-12.3 to +5.3)    +1.8 (-2.8 to +4.7)    -3.6 (-8.2 to +1.9)                      0
+  limits and charge here                      75 (61 to 89)          65 (43 to 92)    -3.7 (-7.0 to +1.0)  -11.2 (-17.2 to +2.8)    +4.3 (-1.4 to +7.9)   -5.9 (-10.1 to +1.6)                      0
+  three quarters                              75 (60 to 77)          63 (43 to 75)   -1.0 (-14.4 to +0.1)   -0.1 (-10.3 to +2.4)    -0.3 (-6.4 to +0.0)   -0.4 (-12.5 to +0.1)                     30
+  half                                        53 (52 to 53)          50 (43 to 51)  -15.3 (-32.7 to -4.6)   -8.1 (-26.3 to +0.6)    -3.2 (-9.5 to -0.8)  -12.3 (-29.9 to -1.8)                     10
+  a third                                     37 (36 to 38)          34 (33 to 34) -27.9 (-45.0 to -15.1)  -18.9 (-37.1 to -4.6)   -4.2 (-13.4 to -1.7) -24.1 (-41.4 to -11.8)                      5
+  half, lower tax                             53 (52 to 53)          50 (43 to 51)  -15.3 (-32.8 to -4.6)   -7.8 (-26.8 to +0.6)    -3.0 (-9.4 to -0.8)  -12.3 (-30.4 to -2.2)                     10
+  a third, lower tax                          37 (36 to 38)          34 (33 to 34) -27.9 (-45.1 to -15.1)  -19.5 (-37.4 to -4.6)   -3.9 (-13.5 to -1.5) -24.2 (-41.8 to -11.7)                      5
+  half, rations                               53 (52 to 53)          50 (42 to 51)  -15.3 (-32.7 to -4.6)   -8.1 (-26.4 to +0.6)    -3.1 (-9.4 to -0.7)  -12.3 (-30.1 to -2.0)                     10
+  a third, rations                            37 (36 to 38)          34 (33 to 34) -27.9 (-45.0 to -15.1)  -19.0 (-37.5 to -4.7)   -4.1 (-13.4 to -1.6) -24.1 (-41.6 to -11.8)                      5
+  half, and limits here                       53 (52 to 53)          50 (43 to 51)  -15.5 (-32.7 to -4.7)  -11.0 (-27.2 to +0.2)    -1.7 (-7.5 to +1.4)  -13.1 (-30.5 to -4.0)                      0
+  a third, and limits here                    37 (36 to 38)          34 (33 to 34) -28.0 (-45.0 to -15.4)  -20.7 (-38.2 to -9.9)   -3.2 (-12.2 to -0.4) -24.5 (-41.9 to -13.1)                      0
+  half, share the work                        53 (52 to 54)          50 (43 to 51)  -15.3 (-32.7 to -4.5)   -8.0 (-26.3 to +0.6)    -3.3 (-9.5 to -0.8)  -12.3 (-29.8 to -1.8)                     10
+  a third, share the work                     37 (36 to 38)          34 (33 to 34) -27.9 (-45.0 to -15.1)  -18.9 (-37.1 to -4.2)   -4.2 (-13.3 to -1.7) -24.1 (-41.2 to -11.8)                      5
+  nothing, no thrift                         97 (76 to 103)         94 (70 to 104)  +15.8 (+1.9 to +31.5)  +10.2 (-3.5 to +30.9)   +0.5 (+0.1 to +13.2)  +12.5 (+0.8 to +31.2)                     53
+  half, no thrift                             53 (52 to 54)          50 (49 to 51)  -15.1 (-32.6 to -2.3)   -4.0 (-26.2 to +5.5)    -5.3 (-9.8 to -2.1)  -11.4 (-29.7 to +1.2)                     15
+  a base for all                              72 (59 to 93)          57 (41 to 90)    -2.3 (-5.6 to -0.9)    -1.7 (-5.3 to +2.3)    -0.0 (-2.9 to +0.1)    -2.0 (-5.5 to -0.0)                     30
+  half, and a base                            53 (52 to 53)          50 (39 to 51)  -15.3 (-32.7 to -5.0)   -9.3 (-26.3 to +0.6)    -2.5 (-9.5 to -0.3)  -13.0 (-29.9 to -3.5)                     10
+  a third, and a base                         37 (36 to 38)          33 (33 to 34) -27.9 (-44.9 to -15.1)  -19.2 (-38.5 to -4.5)   -3.8 (-13.8 to -1.5) -24.1 (-42.0 to -11.8)                      5
+  a third, base, share, limits                37 (36 to 38)          34 (33 to 34) -28.0 (-44.9 to -15.6)  -21.0 (-38.7 to -9.7)   -2.9 (-12.1 to -0.3) -24.5 (-42.0 to -13.2)                      0
+
+OF EACH 100 THAT WE NO LONGER USE, so many are spared in the world (all societies together, years 1-50)
+  three quarters                       77
+  half                                 85
+  a third                              90
+  half, lower tax                      86
+  a third, lower tax                   90
+  half, rations                        86
+  a third, rations                     90
+  half, and limits here                92
+  a third, and limits here             93
+  half, share the work                 85
+  a third, share the work              90
+  limits here: of each 100 spared here 67
+
+GOODS FOR EACH PERSON, years 21-30, compared with if nothing is done, %
+                                                        all          poorest fifth             the middle         best-off tenth
+  nature stays as it is                 +1.1 (-0.6 to +9.6)    +1.2 (-0.7 to +6.8)    +1.2 (-0.8 to +9.5)   +1.1 (-0.9 to +12.0)
+  nothing                               +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)
+  limits here                           +0.2 (-2.2 to +6.2)    +0.3 (-2.1 to +5.1)    +0.2 (-1.5 to +5.3)    +0.2 (-3.0 to +7.0)
+  limits and charge here                +0.4 (-3.2 to +6.1)   +3.3 (-0.9 to +10.1)    +1.3 (-2.3 to +7.2)    -1.7 (-7.5 to +5.5)
+  three quarters                        -0.0 (-1.9 to +1.5)    +0.9 (-0.9 to +9.0)    +0.0 (-1.5 to +3.1)    -0.3 (-8.0 to +0.3)
+  half                                 -2.2 (-17.0 to +2.2)   +4.5 (-3.8 to +13.5)   -1.1 (-14.8 to +3.2)   -7.7 (-28.0 to -0.4)
+  a third                             -22.3 (-38.3 to -4.8)   -8.2 (-19.2 to +4.6)  -19.9 (-34.6 to -3.3)  -30.8 (-50.1 to -9.4)
+  half, lower tax                      -9.3 (-25.1 to +0.3)   -5.7 (-22.6 to +0.8)   -9.0 (-23.9 to +0.4)  -11.3 (-27.4 to +0.2)
+  a third, lower tax                  -24.9 (-41.3 to -7.2)  -16.3 (-26.9 to -4.2)  -24.5 (-39.1 to -7.3)  -29.4 (-46.9 to -7.5)
+  half, rations                        -3.4 (-17.7 to +0.8)    -1.1 (-7.9 to +1.5)    -0.7 (-4.5 to +3.0)  -15.7 (-47.8 to +1.6)
+  a third, rations                    -22.7 (-38.6 to -5.6)   -8.3 (-18.2 to +0.7)   -9.9 (-26.8 to +2.6) -51.2 (-66.2 to -22.0)
+  half, and limits here                -2.1 (-15.8 to +4.7)   +4.0 (-3.2 to +13.3)   -1.1 (-13.5 to +4.5)   -7.1 (-27.3 to +3.7)
+  a third, and limits here            -21.3 (-37.3 to -3.2)   -8.0 (-18.4 to +6.9)  -19.5 (-33.7 to -0.9)  -30.6 (-50.0 to -6.6)
+  half, share the work                 -2.1 (-16.4 to +2.6)   +5.9 (-1.6 to +15.4)   -1.0 (-14.2 to +3.4)   -7.7 (-28.5 to -0.4)
+  a third, share the work             -22.3 (-38.2 to -4.3)   -4.1 (-17.8 to +6.2)  -20.4 (-36.3 to -3.3)  -31.6 (-52.2 to -9.0)
+  nothing, no thrift                    -1.1 (-5.1 to +0.2)    -1.0 (-5.5 to +0.5)    -1.1 (-4.9 to +0.0)    -1.2 (-5.3 to +0.1)
+  half, no thrift                     -16.2 (-26.4 to -1.0)   -3.2 (-11.1 to +9.9)  -13.5 (-25.2 to -0.3)  -24.1 (-36.3 to -6.1)
+  a base for all                        -3.2 (-6.0 to -1.5)  +12.9 (+6.5 to +15.5)    +3.6 (-1.1 to +7.0) -21.7 (-24.6 to -17.3)
+  half, and a base                     -5.7 (-17.4 to -0.2)  +14.0 (+4.3 to +25.3)   +0.3 (-10.3 to +7.1) -26.0 (-39.6 to -21.2)
+  a third, and a base                 -22.2 (-38.3 to -4.9)  +0.5 (-19.5 to +17.5)  -16.3 (-32.6 to +2.4) -41.7 (-58.1 to -26.4)
+  a third, base, share, limits        -20.9 (-37.0 to -1.5)  +3.6 (-16.2 to +19.5)  -16.0 (-32.7 to +4.7) -41.2 (-58.0 to -23.2)
+
+GOODS FOR EACH PERSON, years 41-50, compared with if nothing is done, %
+                                                        all          poorest fifth             the middle         best-off tenth
+  nature stays as it is                +0.3 (-1.8 to +14.3)   +0.5 (-2.4 to +12.0)   +0.4 (-1.6 to +14.8)   +0.6 (-2.5 to +14.3)
+  nothing                               +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)
+  limits here                          +0.5 (-0.6 to +11.0)    +1.0 (-1.7 to +9.1)   +0.6 (-0.5 to +12.0)   +0.6 (-0.7 to +14.1)
+  limits and charge here               +2.4 (-1.2 to +11.9)   +5.7 (+1.0 to +14.9)   +3.4 (-0.9 to +12.1)   +0.9 (-4.1 to +10.5)
+  three quarters                        +0.2 (-1.0 to +6.1)   +1.0 (-1.4 to +12.0)    +0.3 (-0.6 to +5.7)    +0.0 (-6.5 to +4.1)
+  half                                 +0.5 (-13.3 to +6.4)   +4.5 (-1.3 to +21.1)   +1.2 (-11.9 to +8.0)   -2.2 (-25.3 to +5.7)
+  a third                              -7.2 (-39.7 to +5.0)  +3.8 (-20.3 to +17.1)   -5.9 (-36.3 to +4.1)  -18.8 (-52.8 to +5.0)
+  half, lower tax                      -2.5 (-22.5 to +2.8)   -2.1 (-24.7 to +9.1)   -2.5 (-23.5 to +5.1)   -3.5 (-25.1 to +2.6)
+  a third, lower tax                  -14.8 (-41.7 to +4.2)   -8.4 (-27.2 to +7.0)  -15.0 (-39.1 to +1.7)  -15.5 (-51.8 to +4.3)
+  half, rations                        +0.4 (-13.7 to +5.0)   -0.1 (-10.0 to +4.9)    +0.0 (-9.5 to +7.3)  +0.5 (-30.9 to +21.3)
+  a third, rations                     -8.1 (-39.7 to +5.0)   -6.8 (-19.6 to +7.3)  -10.7 (-33.5 to +0.8) -21.8 (-64.8 to +29.9)
+  half, and limits here                +0.9 (-11.7 to +8.3)   +5.4 (-1.3 to +21.8)   +1.5 (-11.6 to +8.9)   -1.0 (-24.5 to +7.2)
+  a third, and limits here             -7.3 (-38.8 to +7.5)  +4.0 (-19.0 to +17.1)   -5.7 (-35.5 to +5.8)  -19.1 (-50.7 to +5.9)
+  half, share the work                 +1.0 (-12.5 to +6.6)   +7.1 (-0.7 to +27.2)   +1.4 (-12.5 to +8.1)   -2.0 (-25.7 to +5.6)
+  a third, share the work              -6.4 (-39.5 to +6.3)  +8.2 (-13.9 to +25.5)   -5.3 (-37.6 to +6.4)  -20.3 (-53.8 to +5.0)
+  nothing, no thrift                   -1.9 (-10.3 to +0.1)    -1.8 (-8.5 to +0.6)    -2.0 (-9.2 to +0.1)   -2.1 (-10.7 to +0.2)
+  half, no thrift                     -12.5 (-25.3 to -0.4)   +2.6 (-9.8 to +16.8)  -10.6 (-23.6 to +3.4)  -26.3 (-39.5 to -5.9)
+  a base for all                        -4.0 (-9.8 to -0.3)  +11.8 (+4.4 to +17.6)    +4.2 (-4.7 to +8.0) -24.8 (-28.8 to -19.9)
+  half, and a base                     -5.6 (-17.7 to +2.9)  +13.1 (+1.3 to +29.1)   +2.2 (-9.6 to +10.9) -28.2 (-42.0 to -19.1)
+  a third, and a base                 -12.8 (-40.0 to +1.8)  +6.8 (-24.9 to +24.1)   -7.4 (-33.3 to +9.6) -36.1 (-58.7 to -21.8)
+  a third, base, share, limits        -12.3 (-39.0 to +5.6) +10.5 (-23.0 to +31.4)  -6.8 (-31.7 to +11.1) -35.6 (-58.7 to -20.2)
+
+PEOPLE, years 41-50: more or fewer of 100 than if nothing is done
+                                                    in work                 secure            poor health      ... poorest fifth       joy in nature, %
+  nature stays as it is                 -0.0 (-0.4 to +1.0)    +0.1 (-0.2 to +1.3) -0.06 (-1.10 to +0.34) -0.33 (-3.43 to +1.26)       +4 (-27 to +684)
+  nothing                               +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0) +0.00 (+0.00 to +0.00) +0.00 (+0.00 to +0.00)          +0 (+0 to +0)
+  limits here                           +0.1 (-0.3 to +1.0)    +0.1 (-0.2 to +0.6) -0.13 (-0.96 to +0.09) -0.50 (-3.21 to +0.43)       +13 (+0 to +820)
+  limits and charge here                +0.4 (-0.1 to +1.1)    +0.3 (-0.2 to +1.0) -0.37 (-1.49 to -0.12) -1.47 (-5.61 to -0.19)       +21 (+2 to +938)
+  three quarters                        +0.0 (-0.5 to +0.6)    +0.1 (-0.1 to +1.6) -0.05 (-0.96 to +0.14) -0.19 (-4.07 to +0.58)         +1 (-0 to +90)
+  half                                  -0.3 (-9.6 to +0.6)    +0.4 (-0.1 to +1.8) -0.45 (-1.56 to +0.01) -2.06 (-6.48 to +0.10)       +23 (+3 to +347)
+  a third                              -6.5 (-25.6 to -0.2)    +0.5 (-0.8 to +1.7) -0.53 (-1.07 to +0.17) -2.71 (-7.13 to -0.60)      +46 (+12 to +592)
+  half, lower tax                      -1.8 (-15.2 to +0.6)    -0.2 (-4.1 to +0.5) +0.01 (-0.93 to +1.59) -0.09 (-3.87 to +4.28)       +24 (+3 to +348)
+  a third, lower tax                  -11.2 (-26.8 to -0.7)    -1.3 (-5.2 to +0.9) +0.27 (-0.55 to +2.42) -0.68 (-4.78 to +5.84)      +47 (+13 to +590)
+  half, rations                         -0.2 (-9.7 to +0.4)    -0.1 (-1.5 to +0.6) -0.06 (-0.60 to +0.37) -0.33 (-2.67 to +0.61)       +22 (+3 to +347)
+  a third, rations                     -6.5 (-24.9 to +0.0)    -1.2 (-4.8 to +0.3) +0.10 (-0.49 to +1.67) -0.72 (-4.54 to +2.54)      +46 (+11 to +592)
+  half, and limits here                 -0.3 (-9.8 to +0.6)    +0.6 (-0.1 to +1.9) -0.50 (-1.50 to +0.02) -2.12 (-6.92 to +0.12)       +38 (+4 to +870)
+  a third, and limits here             -6.4 (-25.0 to -0.2)    +0.5 (-0.9 to +1.7) -0.57 (-1.14 to -0.01) -2.80 (-6.95 to -0.90)     +58 (+14 to +1278)
+  half, share the work                  +0.2 (-0.5 to +1.1)    +0.5 (-0.0 to +2.3) -0.49 (-1.92 to -0.06) -1.93 (-7.20 to +0.05)       +22 (+3 to +340)
+  a third, share the work               -0.2 (-0.9 to +1.2)    +1.1 (+0.4 to +2.5) -0.73 (-1.81 to -0.24) -3.25 (-7.84 to -1.38)      +43 (+11 to +573)
+  nothing, no thrift                    -0.1 (-0.8 to +0.3)    -0.1 (-0.7 to +0.1) +0.13 (-0.10 to +0.74) +0.60 (-0.42 to +2.49)        -25 (-67 to -1)
+  half, no thrift                      -8.3 (-16.7 to -0.2)    +0.6 (-0.2 to +2.0) -0.52 (-1.47 to -0.08) -2.74 (-6.80 to -0.75)       +16 (-4 to +347)
+  a base for all                        -1.5 (-3.7 to -0.5)    +1.2 (+0.7 to +2.2) -0.85 (-2.11 to -0.39) -3.99 (-8.79 to -1.42)         +7 (+2 to +66)
+  half, and a base                      -2.3 (-8.9 to -0.9)    +1.2 (+0.7 to +2.6) -0.87 (-2.24 to -0.41) -4.08 (-9.20 to -1.65)       +25 (+6 to +364)
+  a third, and a base                  -6.5 (-20.2 to -1.3)    +1.2 (+0.7 to +2.8) -0.92 (-2.30 to -0.37) -4.34 (-9.93 to -2.19)      +48 (+14 to +612)
+  a third, base, share, limits          -2.2 (-8.2 to -0.7)    +1.2 (+0.7 to +2.9) -0.93 (-2.30 to -0.45) -4.48 (-9.54 to -2.17)     +62 (+14 to +1258)
+
+THE ECONOMY, years 41-50
+                                      permits (1 = doubled)    paid, % of all made      held back, of 100        hours worked, %          goods made, %    inflation, % a year     public debt, years
+  nature stays as it is                    0.0 (0.0 to 0.0)       0.0 (0.0 to 0.0)             0 (0 to 0)    +0.1 (-0.4 to +1.4)   -0.1 (-1.7 to +10.0)    +2.2 (+2.0 to +2.5) -0.04 (-0.08 to -0.01)
+  nothing                                  0.0 (0.0 to 0.0)       0.0 (0.0 to 0.0)             0 (0 to 0)    +0.0 (+0.0 to +0.0)    +0.0 (+0.0 to +0.0)    +2.1 (+0.8 to +2.5) -0.04 (-0.08 to +0.02)
+  limits here                              0.0 (0.0 to 0.0)       0.0 (0.0 to 0.0)             0 (0 to 0)    +0.2 (-0.4 to +1.7)   +0.6 (-0.6 to +10.1)    +2.1 (+1.4 to +2.6) -0.04 (-0.08 to -0.01)
+  limits and charge here                   0.0 (0.0 to 0.0)       2.0 (0.7 to 3.3)             0 (0 to 0)    +1.0 (+0.1 to +2.7)   +4.3 (-0.2 to +11.0)    +1.9 (+1.0 to +2.6) -0.05 (-0.10 to -0.01)
+  three quarters                           0.0 (0.0 to 1.3)       0.0 (0.0 to 7.0)            0 (0 to 60)    +0.1 (-0.4 to +1.4)    +0.1 (-4.1 to +4.0)    +2.1 (+0.8 to +2.6) -0.04 (-0.10 to -0.00)
+  half                                     0.7 (0.0 to 4.0)      2.8 (0.0 to 20.2)           31 (0 to 99)   +0.2 (-11.0 to +1.4)   -2.6 (-27.7 to +3.4)    +2.1 (-4.2 to +3.6) -0.06 (-0.43 to +0.00)
+  a third                                  2.5 (0.4 to 4.0)      6.9 (0.8 to 19.3)          95 (19 to 99)   -7.4 (-28.8 to +0.8)  -24.9 (-43.6 to -4.3)    -2.2 (-9.1 to +5.2) -0.07 (-0.48 to +0.87)
+  half, lower tax                          0.8 (0.0 to 4.0)      3.2 (0.0 to 19.8)           27 (0 to 95)   -2.7 (-18.9 to +0.6)   -0.7 (-28.2 to +6.6)    +0.2 (-5.1 to +2.9) -0.46 (-5.42 to -0.01)
+  a third, lower tax                       2.3 (0.4 to 4.0)      6.8 (1.0 to 19.6)          85 (13 to 95)  -13.3 (-32.6 to -0.6)  -25.2 (-44.3 to -0.8)    -3.0 (-9.3 to +1.9)-1.15 (-16.13 to +0.09)
+  half, rations                            0.7 (0.0 to 4.0)       0.0 (0.0 to 0.0)            0 (0 to 27)   -0.2 (-12.4 to +0.5)   -1.7 (-28.7 to +2.5)    +2.1 (-3.8 to +3.1) -0.06 (-0.28 to +0.02)
+  a third, rations                         2.5 (0.4 to 4.0)       0.0 (0.0 to 0.0)           14 (0 to 52)   -8.7 (-30.8 to +0.4)  -25.3 (-44.8 to -2.5)    -1.9 (-8.9 to +4.1) -0.08 (-0.28 to +1.13)
+  half, and limits here                    0.8 (0.0 to 4.0)      3.0 (0.0 to 20.2)           32 (0 to 99)   +0.3 (-10.8 to +1.6)   -2.2 (-26.6 to +6.9)    +2.1 (-4.3 to +3.7) -0.05 (-0.42 to +0.00)
+  a third, and limits here                 2.5 (0.4 to 4.0)      6.9 (1.0 to 19.3)          95 (22 to 99)   -7.1 (-29.1 to +1.0)  -24.8 (-42.9 to -1.4)    -2.1 (-9.1 to +4.6) -0.07 (-0.44 to +0.89)
+  half, share the work                     0.7 (0.0 to 4.0)      2.8 (0.0 to 20.4)           30 (0 to 99)    +0.6 (-4.3 to +1.7)   -2.4 (-27.9 to +3.4)    +2.1 (-5.1 to +3.8) -0.06 (-0.64 to +0.00)
+  a third, share the work                  2.5 (0.4 to 4.0)      7.0 (0.8 to 19.1)          98 (19 to 99)   -1.4 (-16.2 to +1.8)  -24.3 (-42.1 to -5.0)    -3.1 (-9.3 to +4.7) -0.22 (-1.30 to +0.35)
+  nothing, no thrift                       0.0 (0.0 to 0.0)       0.0 (0.0 to 0.0)             0 (0 to 0)    -0.2 (-1.7 to +0.5)    -1.6 (-7.1 to +1.0)    +1.9 (+0.5 to +2.4) -0.03 (-0.08 to +0.04)
+  half, no thrift                          2.5 (0.4 to 4.0)     12.0 (2.2 to 26.8)          97 (64 to 99)   -9.2 (-19.3 to +1.0)  -23.9 (-35.8 to -0.8)    -2.2 (-8.4 to +1.9) -0.11 (-0.36 to +0.15)
+  a base for all                           0.0 (0.0 to 0.0)       0.0 (0.0 to 0.0)             0 (0 to 0)    -4.3 (-7.8 to -1.3)   -6.4 (-13.0 to -1.3)    +2.1 (+1.1 to +2.6) -0.00 (-0.12 to +0.08)
+  half, and a base                         0.5 (0.0 to 4.0)      2.1 (0.0 to 19.7)          20 (0 to 100)   -6.2 (-13.0 to -1.5)  -11.1 (-28.4 to -0.4)    +2.1 (-2.5 to +3.0) -0.02 (-0.17 to +0.12)
+  a third, and a base                      1.8 (0.2 to 4.0)      5.3 (0.6 to 19.1)          98 (2 to 100)  -11.1 (-31.7 to -2.5) -25.7 (-45.4 to -11.2)    -0.4 (-7.8 to +7.0) +0.09 (-0.24 to +1.15)
+  a third, base, share, limits             1.9 (0.3 to 4.0)      5.6 (0.7 to 19.0)          99 (3 to 100)   -9.0 (-29.3 to -1.7) -25.3 (-45.5 to -10.5)    -0.6 (-8.6 to +8.2) +0.12 (-0.25 to +1.26)
+  held back: people who could pay for more than there was room for
+
+DOES IT LAST? Of 100 societies with elections, and why.
+Reasons: votes of 100, in the first election and after 24 years
+                                   after 8  after 24  after 50 worn down |  last year     others   campaign     chance      habit  own purse |  last year     others   campaign     chance      habit  own purse
+  limits here                           98        92        86         9 |       -0.3        0.1       -0.3       -0.3        8.7       -1.4 |        0.1        0.0       -0.3       -0.1        9.3       -1.3
+  three quarters                        99        98        94        32 |       -0.1        0.2       -0.1       -0.3        8.7       -0.2 |       -0.1        0.2       -0.5       -0.1       11.6       -1.0
+  half                                  98        79        57        23 |       -0.2        0.2       -0.4       -0.3        8.7       -0.7 |       -0.4        0.6       -1.6       -0.1       12.8       -4.2
+  a third                               98        48        25        18 |       -0.2        0.3       -0.6       -0.3        8.7       -1.1 |       -0.8        0.6       -1.1       -0.1        9.6       -2.9
+  half, lower tax                       98        59        38        26 |       -0.2        0.1       -0.2       -0.3        8.7       -0.2 |       -0.4       -0.3       -1.2       -0.1        7.1       -3.7
+  half, rations                         99        82        57        18 |       -0.2        0.1       -0.2       -0.3        8.7       -0.1 |       -0.7        0.1       -1.5       -0.1        9.1       -1.0
+  half, and limits here                 98        80        55        10 |       -0.4        0.1       -0.4       -0.3        8.7       -1.5 |       -0.1        0.4       -1.3       -0.1       11.3       -3.3
+  half, not used to it                  42        16         8        32 |       -0.2        0.2       -0.4       -0.3        0.7       -0.7 |       -0.1        0.2       -0.6       -0.1        3.2       -1.5
+  both, not used to it                  28         6         2        31 |       -0.4        0.1       -0.4       -0.3        0.2       -1.5 |       -0.1        0.1       -0.2       -0.1        1.0       -0.4
+  half, 40 like it                      17         2         0        33 |       -0.2        0.2       -0.4       -0.3        8.7       -0.7 |       -0.1        0.1       -0.0       -0.1        0.2        0.1
+  rations, 40 like it                   28         2         0        33 |       -0.2        0.1       -0.2       -0.3        8.7       -0.1 |       -0.0        0.0       -0.0       -0.1        0.4        0.0
+
+PREDICTIONS (see PREDICTIONS_v025.md)
+  1 limits here: people here use +0.0% (less than 5% less)
+  2 half: 50% of what it was (48 to 52)
+  3 of 100 that we use less 85 are spared in the world, a third 90 (60 to 85)
+  4 with limits here, too: 92, 93 (at least 90)
+  5 worn down: nothing 33, half 10, both 0 (10 to 25; at most 3)
+  6 goods: three quarters +0.2, half +0.5, a third -7.2 (within 2; -2 to -8; -15 to -35)
+  7 poorest fifth: half +4.5, best-off tenth -2.2, a third +3.8, best-off tenth -18.8
+  8 rations, poorest fifth: half -0.1, a third -6.8 (better than in 7 at a third, not at half)
+  9 lower tax, poorest fifth: half -2.1, a third -8.4 (worse)
+ 10 in work at a third: -6.5, if it is shared -0.2 (at least 3 fewer; half of that)
+ 11 poor health, poorest fifth, half: -2.06 (at most 0.5 more)
+ 12 half without thrift: -12.5% goods, -11.5 compared with nothing without thrift (at least 10 fewer)
+ 13 half lasts: 57, not used to it 8 (60 to 90, under 30)
+ 14 both: 55 (less often than 13)
+ 15 40 like it: 0, rations 0 (under 30)

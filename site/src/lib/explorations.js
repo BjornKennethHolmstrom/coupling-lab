@@ -3,6 +3,52 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.25',
+		question: {
+			en: 'What if we limit what we use, and not only what we take here?',
+			sv: 'Vad händer om vi begränsar det vi använder, och inte bara det vi tar här?'
+		},
+		finding: {
+			en: 'When we protected nature at home, a third of what we spared was taken from other countries instead. Now everything counts that people here use, wherever it was taken, and it shrinks a little every year for 25 years. Then it hardly moves. If we use half as much as today, 85 of each 100 that we no longer use are spared in the world. The rest is used by others, since it gets cheaper when we buy less. With limits on what we take here as well it is 92, and no nature here is worn down. Half cost less than we had thought: a few percent fewer goods on the way, and hardly any in the end. A third was hard. For some years people had a quarter fewer goods, and many lost their work unless it was shared. Who gives up what depends on how we share. If what companies pay to use nature goes back to everyone alike, those who have least get more than before. The same ration for all was not as good for them, since a right to buy is not worth much without money. But all this rests on something that has not been true so far: that nobody wants more and more.',
+			sv: 'När vi skyddade naturen hemma togs en tredjedel av det vi sparade från andra länder i stället. Nu räknas allt som människor här använder, var det än har tagits, och det krymper lite varje år i 25 år. Då flyttar det knappt alls. Om vi använder hälften så mycket som i dag sparas 85 av varje 100 som vi inte längre använder i världen. Resten används av andra, eftersom det blir billigare när vi köper mindre. Med gränser också för vad vi tar här blir det 92, och ingen natur här slits ut. Hälften kostade mindre än vi hade trott: några procent färre varor på vägen, och knappt några alls till slut. En tredjedel var svårt. Under några år hade människor en fjärdedel färre varor, och många förlorade arbetet om det inte delades. Vem som avstår vad beror på hur vi delar. Om det som företag betalar för att använda natur går tillbaka till alla lika får de som har minst mer än förut. Samma ranson till alla var inte lika bra för dem, eftersom en rätt att köpa inte är värd så mycket utan pengar. Men allt det här vilar på något som hittills inte har varit sant: att ingen vill ha mer och mer.'
+		},
+		details: {
+			en: [
+				'Companies need permits for the nature that their goods took, also goods from abroad. There are fewer permits every year, so they get dearer, and goods are made with less. If that is not enough there are fewer goods, and basic needs come first.',
+				'With limits only on what we take here people use 65% of what they used from the start after 45 years. If nothing is done it is 63%. So what we used hardly changed. More of it was taken somewhere else.',
+				'It has happened in the world, too. Rich countries got more forest, but [about a third of that was offset](https://www.sei.org/?p=44719) by forest cut in the tropics for what they buy.',
+				'Others use part of what we leave. We let them use 10 to 60 of each 100. For grain and soy it is about 30, by [how farmers and buyers react to prices](https://www.nber.org/papers/w15921). Economists who study carbon also find that [rules for both sellers and buyers](https://cowles.yale.edu/sites/default/files/2024-12/d2311R1.pdf) do much better than one of them alone.',
+				'Half: 2% fewer goods in years 21 to 30, and in the worst combinations of numbers 17% fewer. In years 41 to 50 it makes no difference. A third: 22% fewer, and then 7% fewer.',
+				'The poorest fifth get 4.5% more goods at half if the money is shared alike. With rations it is the same as before, and if the money lowers the tax on work they get 2% less. At a third it is 4% more, 7% less and 8% less, but on the way there they lose 8% even if the money is shared.',
+				'At a third, 6.5 of 100 fewer are in work. If everyone works shorter hours instead, almost nobody loses their job.',
+				'If goods did not take less of nature by themselves every year, half would cost an eighth of the goods. The Netherlands wanted to halve its use of new materials such as metals and fossil fuels by 2030. In 2025 [the goal became 15% less by 2035](https://nltimes.nl/node/83838).',
+				'With 50 of 100 for the idea, and people who get used to a rule, half lasts in 57 societies of 100 and a third in 25. If they do not get used to it, half lasts in 8.',
+				'In a survey in five countries [almost 40% accepted rations](https://www.uu.se/en/press/press-releases/2024/2024-09-30-support-for-meat-rationing-to-protect-climate) of fuel and of food such as meat. With 40 of 100 for it from the start it did not last in any of our societies. Among 3,000 Swedes [the design mattered](https://core.ac.uk/outputs/690980293): fewer were against rations that looked to what people need.',
+				'From 30 December 2026 the EU asks companies to show that [beef, soy, wood, coffee and some other goods](https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026) do not come from newly cleared forest. That is a rule for what we buy, but not a limit on how much. Some researchers [fear that the rest will be sold to others](https://news.mongabay.com/2026/12/europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclear).',
+				'We wrote down fifteen predictions. Eleven were right, three half right and one wrong: we thought that half and a third would cost more in the end.',
+				'The weakest points: nobody here wants more than before. How little of nature goods can be made with is a guess. Nobody cheats. And people cannot spend their money on care, music or repairs instead, which would make it easier than we show.'
+			],
+			sv: [
+				'Företag behöver tillstånd för den natur som deras varor har tagit, också varor från andra länder. Det blir färre tillstånd varje år, så de blir dyrare, och varorna görs med mindre. Om det inte räcker blir det färre varor, och grundläggande behov går först.',
+				'Med gränser bara för vad vi tar här använder människor 65 % av det de använde från början efter 45 år. Om inget görs är det 63 %. Det vi använde ändrades alltså knappt. Mer av det togs någon annanstans.',
+				'Det har hänt i världen också. Rika länder fick mer skog, men [ungefär en tredjedel av det åts upp](https://www.sei.org/?p=44719) av skog som höggs i tropikerna för det de köper.',
+				'Andra använder en del av det vi lämnar. Vi låter dem använda 10 till 60 av varje 100. För spannmål och soja är det ungefär 30, efter [hur bönder och köpare reagerar på priser](https://www.nber.org/papers/w15921). Ekonomer som studerar koldioxid finner också att [regler för både säljare och köpare](https://cowles.yale.edu/sites/default/files/2024-12/d2311R1.pdf) är mycket bättre än bara det ena.',
+				'Hälften: 2 % färre varor år 21 till 30, och 17 % färre med de sämsta kombinationerna av siffror. År 41 till 50 är det ingen skillnad. En tredjedel: 22 % färre, och sedan 7 % färre.',
+				'Den fattigaste femtedelen får 4,5 % fler varor vid hälften om pengarna delas lika. Med ransoner är det som förut, och om pengarna sänker skatten på arbete får de 2 % mindre. Vid en tredjedel är det 4 % mer, 7 % mindre och 8 % mindre, men på vägen dit förlorar de 8 % även om pengarna delas.',
+				'Vid en tredjedel har 6,5 av 100 färre ett arbete. Om alla i stället arbetar kortare dagar blir nästan ingen utan arbete.',
+				'Om varorna inte tog mindre av naturen av sig själva varje år skulle hälften kosta en åttondel av varorna. Nederländerna ville halvera sin användning av nya material som metaller och fossila bränslen till 2030. År 2025 [blev målet 15 % mindre till 2035](https://nltimes.nl/node/83838).',
+				'Med 50 av 100 för tanken, och människor som vänjer sig vid en regel, håller hälften i 57 samhällen av 100 och en tredjedel i 25. Om de inte vänjer sig håller hälften i 8.',
+				'I en undersökning i fem länder [accepterade nästan 40 % ransoner](https://www.uu.se/en/press/press-releases/2024/2024-09-30-support-for-meat-rationing-to-protect-climate) av drivmedel och av mat som kött. Med 40 av 100 för det från början höll det inte i något av våra samhällen. Bland 3 000 svenskar [spelade utformningen roll](https://core.ac.uk/outputs/690980293): färre var emot ransoner som såg till vad människor behöver.',
+				'Från den 30 december 2026 kräver EU att företag visar att [nötkött, soja, trä, kaffe och några andra varor](https://trade.ec.europa.eu/access-to-markets/en/news/eudr-regulation-takes-effect-30-december-2026) inte kommer från nyligen avverkad skog. Det är en regel för vad vi köper, men ingen gräns för hur mycket. En del forskare [befarar att resten säljs till andra](https://news.mongabay.com/2026/12/europe-is-closing-its-doors-to-deforestation-whether-the-world-can-catch-up-remains-unclear).',
+				'Vi skrev ner femton förutsägelser. Elva var rätt, tre halvt rätt och en fel: vi trodde att hälften och en tredjedel skulle kosta mer till slut.',
+				'De svagaste punkterna: ingen här vill ha mer än förut. Hur lite natur varor kan göras med är en gissning. Ingen fuskar. Och människor kan inte lägga sina pengar på vård, musik eller lagning i stället, vilket skulle göra det lättare än vi visar.'
+			]
+		},
+		figure: 'v0.25/v025_share.png',
+		code: 'model/a_fair_share.py',
+		results: 'results/v0.25/v025_results.txt'
+	},
+	{
 		version: 'v0.24',
 		question: {
 			en: 'Is a land tax kinder if it waits for the next owner?',

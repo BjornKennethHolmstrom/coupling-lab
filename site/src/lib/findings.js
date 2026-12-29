@@ -244,10 +244,22 @@ export const findings = {
 				sv: 'Hur mycket av det vi sparar här tas någon annanstans?'
 			},
 			why: {
-				en: 'About a third in our model, but that is mostly what we put in, from studies that disagree. What the model adds is that trade hides the harm: where nature at home is worn down, people buy from others and hardly notice.',
-				sv: 'Ungefär en tredjedel i vår modell, men det är mest det vi har lagt in, från studier som är oense. Det modellen tillför är att handeln döljer skadan: där naturen hemma är utsliten köper människor av andra och märker det knappt.'
+				en: 'About a third in our model, but that is mostly what we put in, from studies that disagree. What the model adds is that trade hides the harm: where nature at home is worn down, people buy from others and hardly notice. If we limit what we use, and not only what we take here, 85 to 90 of each 100 are spared in the world, and a little more with both.',
+				sv: 'Ungefär en tredjedel i vår modell, men det är mest det vi har lagt in, från studier som är oense. Det modellen tillför är att handeln döljer skadan: där naturen hemma är utsliten köper människor av andra och märker det knappt. Om vi begränsar det vi använder, och inte bara det vi tar här, sparas 85 till 90 av varje 100 i världen, och lite mer med båda.'
 			},
-			versions: ['v0.22']
+			versions: ['v0.22', 'v0.25']
+		},
+		{
+			kind: 'open',
+			claim: {
+				en: 'Can we use half as much of nature and still live well?',
+				sv: 'Kan vi använda hälften så mycket av naturen och ändå leva gott?'
+			},
+			why: {
+				en: 'In our model yes, and those who have least even gain if what it costs to use nature is shared alike. A third is much harder. But nobody in the model wants more than before, and goods take a little less of nature every year by themselves. In the world as a whole wants have grown faster than that.',
+				sv: 'I vår modell ja, och de som har minst vinner till och med om det som det kostar att använda natur delas lika. En tredjedel är mycket svårare. Men ingen i modellen vill ha mer än förut, och varor tar lite mindre av naturen för varje år av sig själva. I världen som helhet har det vi vill ha vuxit snabbare än så.'
+			},
+			versions: ['v0.25']
 		},
 		{
 			kind: 'fell',

@@ -13,7 +13,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from . import nature, ownership
+from . import leaves, nature, ownership
 
 PURSE = 4.5         # a promise worth 8% of the income moved 14 of 100 votes (Elinder et al. 2015)
 MOST = 0.8          # but few votes are only for sale: at most about 29 of 100
@@ -94,6 +94,7 @@ class Voters:
     rule_used = 0.0                          # ... and how far they have come (0 to 1)
     loves = 0.0                              # 10% less joy in nature: 4 x `loves` fewer votes
 
+    minds_less = 0.5                         # goods that nobody may buy, though the money is kept
     minds_price = 0.5                        # what a cheaper home means to those who are spared
     minds_bill = 1.0                         # ... and the tax to those who bought knowing of it
 
@@ -118,8 +119,8 @@ class Voters:
         """The charge makes everything dearer. Users of nature mind what they are not allowed to
         take, and know what they are paid to spare. (v0.22)"""
         s = w.s
-        charge = w.goods_each * w.price * s.nature_charge * s.nature_work * w.nature_per_good
-        return w.leaves_due - charge - self.users * w.forgone
+        charge = w.goods_each * w.price * leaves.paid(w) * s.nature_work * w.nature_per_good
+        return w.leaves_due - charge - self.users * w.forgone - self.minds_less * w.cut
 
     def looks(self, w):
         """Once a year. The more worn nature is compared with some years ago (or with how it was
