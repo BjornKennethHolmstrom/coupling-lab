@@ -77,6 +77,7 @@ python3 fingerprints.py    # how strongly are the areas of life coupled? (v0.20)
 python3 living_together.py  # who carries a setback at home? (v0.21)
 python3 like_finds_like.py  # who has a partner that can help? (v0.21.1)
 python3 nature_and_economy.py  # nature with companies, trade and votes (v0.22)
+python3 more_than_goods.py  # what nature gives beside goods, and votes (v0.23)
 python3 measure_coupling.py mydata.csv  # the same measure on data of your own (v0.20)
 python3 tests.py           # does everything still do what it did?
 python3 browser.py  # the societies on the page "Try it yourself" (v0.14.1)
@@ -88,7 +89,7 @@ You need Python 3.10 or later with numpy, and matplotlib for the figure.
 
 With `live_together=True` people move in with each other, share a home and separate: use `living_together.build` and `together_numbers.csv`, and try `tested_together=False` (support looks at each person) or `share_money=False`.
 
-With `nature_whole=True` machines and what is sold abroad take from nature, too, and what is bought abroad takes from nature there. Start from `nature_and_economy.fitting` and `nature_and_economy.WHOLE`, let the society live for a while, then switch on `nature=True` and call `nature.start(w)`. Try `nature_charge=0.5` with `charge_to="tax"` or `border=True`.
+With `nature_whole=True` machines and what is sold abroad take from nature, too, and what is bought abroad takes from nature there. Start from `nature_and_economy.fitting` and `nature_and_economy.WHOLE`, let the society live for a while, then switch on `nature=True` and call `nature.start(w)`. Try `nature_charge=0.5` with `charge_to="tax"` or `border=True`. `more_than_goods.fitting` adds `nature_heals`, what a living nature does for health.
 
 **Change the page "Try it yourself".** The choices are in `browser.py` and their names in `site/src/lib/try.js`. After a change to the model, run `python3 browser.py` and copy `try-results.json` to `site/src/lib/`. The page also runs the files in this folder as they are, in the visitor's browser.
 

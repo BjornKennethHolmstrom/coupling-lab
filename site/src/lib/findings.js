@@ -208,10 +208,34 @@ export const findings = {
 				sv: 'Röstar människor för att behålla det som skyddar naturen?'
 			},
 			why: {
-				en: 'It depends on how many want it from the start. With 50 of 100 most protection is voted away, with 60 it nearly always lasts, whatever kind it is. In our model people get used to money but not to rules. Sweden’s carbon tax, kept since 1991, speaks against that.',
-				sv: 'Det beror på hur många som vill ha det från början. Med 50 av 100 röstas det mesta av skyddet bort, med 60 håller det nästan alltid, vilken sort det än är. I vår modell vänjer sig människor vid pengar men inte vid regler. Sveriges koldioxidskatt, som funnits kvar sedan 1991, talar emot det.'
+				en: 'It depends on how many want it from the start, and on whether people get used to it. With 50 of 100 for it, it lasts in 87 societies of 100 if they do and in 13 if they do not. Congestion charges and smoking bans suggest that they do, but how much is our guess.',
+				sv: 'Det beror på hur många som vill ha det från början, och på om människor vänjer sig. Med 50 av 100 för det håller det i 87 samhällen av 100 om de gör det och i 13 om de inte gör det. Trängselskatter och rökförbud tyder på att de gör det, men hur mycket är vår gissning.'
 			},
-			versions: ['v0.22']
+			versions: ['v0.22', 'v0.23']
+		},
+		{
+			kind: 'open',
+			claim: {
+				en: 'When nature is worn down, do the poorest lose the most health?',
+				sv: 'När naturen slits ut, är det de fattigaste som förlorar mest hälsa?'
+			},
+			why: {
+				en: 'Yes in our model: 2.2 more of 100 in poor health in the poorest fifth, 0.1 in the best-off tenth. A study of England found the same direction. But most research on nature and health only follows people, so we cannot be sure what causes what.',
+				sv: 'Ja i vår modell: 2,2 fler av 100 med dålig hälsa i den fattigaste femtedelen, 0,1 i den bäst ställda tiondelen. En studie av England visade åt samma håll. Men den mesta forskningen om natur och hälsa följer bara människor, så vi kan inte vara säkra på vad som orsakar vad.'
+			},
+			versions: ['v0.23']
+		},
+		{
+			kind: 'fell',
+			claim: {
+				en: 'We hoped that love of nature would be enough to save it.',
+				sv: 'Vi hoppades att kärleken till naturen skulle räcka för att rädda den.'
+			},
+			why: {
+				en: 'Love keeps nature where it thrives. Where it thins out, people care less for what they no longer meet, and nature is lost somewhat more often than without it. What helps there is that people notice what is disappearing. How strong either is in real people we do not know.',
+				sv: 'Kärleken håller naturen kvar där den mår bra. Där den glesnar bryr sig människor mindre om det de inte längre möter, och naturen går förlorad något oftare än utan den. Det som hjälper där är att människor märker vad som försvinner. Hur stark någon av dem är hos verkliga människor vet vi inte.'
+			},
+			versions: ['v0.23']
 		},
 		{
 			kind: 'open',

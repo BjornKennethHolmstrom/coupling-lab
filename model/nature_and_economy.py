@@ -139,8 +139,13 @@ def look(w, level):
             (w.tempted & ~w.keeps_rules).mean() if w.s.nature_rule != "none" else 0.0, level]
 
 
-def live(w, way, how, luck=0, seed=0, plain=None):
-    """Fifty years. `plain`: the tax on work each year where nothing protects nature."""
+def goods_of(w):
+    return [w.goods_each]
+
+
+def live(w, way, how, luck=0, seed=0, plain=None, look=look, by_group=goods_of):
+    """Fifty years. `plain`: the tax on work each year where nothing protects nature. `look` and
+    `by_group`: what to write down, for all and for each person."""
     still, votes, late = how.get("still"), how.get("votes"), how.get("late", 0)
     w.s = w.s.with_changes(nature=True)
     nature.start(w)
@@ -148,7 +153,7 @@ def live(w, way, how, luck=0, seed=0, plain=None):
     if votes:
         voters = KINDS[how.get("kind", "habit")](w, seed=1000 * seed + luck, **{
             k: how[k] for k in ("begins",) if k in how})
-        for k in ("back", "users", "sees", "looks_back"):
+        for k in ("back", "users", "sees", "looks_back", "rule_habit", "loves", "only_nature"):
             if k in how:
                 setattr(voters, k, how[k])
     level, going, falls = 0.0, 1 if way else 0, 0.0
@@ -163,21 +168,22 @@ def live(w, way, how, luck=0, seed=0, plain=None):
             who_pays.change(w, {**BOTH, **MILD}, year)
         if way:
             step(w, way, level)
-        seen, goods = np.zeros(len(SEEN) - len(ASKED)), np.zeros(w.n)
+        seen, each = 0.0, 0.0
         for _ in range(12):
             w.one_month()
             if still:
                 w.alive = start.copy()
-            seen += look(w, level)
-            goods += w.goods_each / 12
+            seen = seen + np.array(look(w, level), float)
+            each = each + np.array(by_group(w), float) / 12
             if votes:
                 voters.tax = plain[year]     # what the tax would have been anyway
                 voters.month(w)
-        rows.append([*(seen / 12), *asked(w, goods)])
+        rows.append([*(seen / 12), *(x for k in each for x in asked(w, k))])
         if not votes:
             continue
         voters.year_ends(w)
         voters.looks(w)
+        voters.lives_with_it(w, level)
         if (year + 1) % TERM:
             continue
         gone, voters.level = level == 0.0, level

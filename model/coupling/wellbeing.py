@@ -1,7 +1,7 @@
 """Health and capacity: where money and housing problems turn into life problems, and back."""
 import numpy as np
 
-from . import care, together
+from . import care, nature, together
 from . import people as p
 from .changeover import apply, by_rules
 
@@ -40,11 +40,18 @@ def health(w):
     stress = stress + together.worry(
         w, s.stress_jobless * unwillingly_jobless + s.stress_sanction * (w.sanctioned > 0))
     healing = np.where(w.has_care, s.heal_with_care, s.heal_without)
+    if s.nature and s.nature_heals > 0:      # compared with how nature was when this began
+        better = s.nature_heals * (nature.near_home(w) - w.alive_usual)
+        healing, stress = healing * at_least(1 + better), stress * at_least(1 - better)
     healing = healing * (1 - s.illness_lock * w.locked) * (1 - s.ill_at_work * w.works_ill)
     harm = s.stress_harm * stress
     if s.health_wears_slower:            # otherwise lasting stress takes health all the way to zero
         harm = harm * w.health
     w.health = np.clip(w.health + healing * (w.best_health - w.health) - harm, 0, 1)
+
+
+def at_least(x, least=0.1):
+    return np.maximum(least, x)
 
 
 def capacity(w):

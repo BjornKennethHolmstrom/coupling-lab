@@ -8,8 +8,8 @@ authors:
     website: https://www.bjornkennethholmstrom.org
 repository-code: https://github.com/BjornKennethHolmstrom/coupling-lab
 url: https://bjornkennethholmstrom.github.io/coupling-lab/
-version: v0.22
-date-released: 2026-12-27
+version: v0.23
+date-released: 2026-12-29
 license: AGPL-3.0-or-later
 abstract: >-
   Small simulated societies that show how different rules pass hardship on or stop it. Built in

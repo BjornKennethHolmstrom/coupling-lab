@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.23',
+		kind: 'discovery',
+		title: {
+			en: 'What we no longer meet',
+			sv: 'Det vi inte längre möter'
+		},
+		text: {
+			en: 'I had hopes for love. If people who are often in a living forest want to protect it, I thought, then nature might in the end protect itself, and I would have a beautiful sentence to write. It is true where the forest is well. But where it thins out people go there less, and those who go there less miss it less, and in my numbers love quietly became a reason to let go. I knew that researchers have a name for this. It was still different to see it happen to people I had made. What helped was something that I had thought of as less noble: that someone notices what is disappearing and is troubled by it. I no longer think that one is finer than the other. Perhaps they are the same thing, seen from a forest that lives and from one that is dying. There was also a question that I asked wrongly twice, about a basic income. The first answer pleased me, and I found the fault. The second displeased me, and I found that fault much faster.',
+			sv: 'Jag hade hoppats på kärleken. Om människor som ofta är i en levande skog vill skydda den, tänkte jag, så kanske naturen till slut skyddar sig själv, och då skulle jag ha en vacker mening att skriva. Det stämmer där skogen mår bra. Men där den glesnar går människor dit mindre, och den som går dit mindre saknar den mindre, och i mina siffror blev kärleken i tysthet ett skäl att släppa taget. Jag visste att forskare har ett namn på det här. Det var ändå något annat att se det hända människor som jag själv hade gjort. Det som hjälpte var något jag hade tänkt på som mindre ädelt: att någon lägger märke till det som försvinner och oroas av det. Jag tror inte längre att det ena är finare än det andra. Kanske är de samma sak, sedd från en skog som lever och från en som dör. Det fanns också en fråga som jag ställde fel två gånger, om en basinkomst. Det första svaret gladde mig, och jag hittade felet. Det andra gladde mig inte, och det felet hittade jag mycket snabbare.'
+		}
+	},
+	{
 		when: 'v0.22',
 		kind: 'mistake',
 		title: {

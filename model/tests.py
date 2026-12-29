@@ -236,6 +236,35 @@ class Tests(unittest.TestCase):
         self.assertEqual(used["nobody abroad"], 0)
         self.assertTrue(0 < used["border"] < used["some"])
 
+    def test_living_nature_and_people(self):
+        """A worn nature near home means more poor health and less joy. People get used to a rule
+        while it is there, and those who love nature want less protection when it is gone."""
+        numbers, ill, joy = nature_and_economy.fitting(3)[0], [], []
+        for alive in (0.2, 0.8):
+            w = World(slumps.build({**numbers, "nature_heals": 0.5}, slumps.SWEDISH,
+                                   **nature_and_economy.WHOLE), 1000, 3)
+            for _ in range(24):
+                w.one_month()
+            w.s = w.s.with_changes(nature=True)
+            nature_and_economy.nature.start(w)
+            voters = nature_and_economy.KINDS["habit"](w)
+            voters.loves, voters.rule_habit = 0.625, 0.10
+            voters.lives_with_it(w, 1.0)
+            for _ in range(60):
+                w.alive[:] = alive
+                w.one_month()
+            ill.append(w.health.mean())
+            joy.append(nature_and_economy.nature.joy(w).mean())
+            voters.liked = voters.idea = 0.0
+            voters.lives_with_it(w, 1.0)
+            joy.append(voters.idea.mean())
+        self.assertLess(ill[0], ill[1])
+        self.assertLess(joy[0], joy[2])
+        self.assertLess(joy[1], joy[3])
+        self.assertAlmostEqual(voters.rule_used, 0.64)
+        voters.lives_with_it(w, 0.0)
+        self.assertLess(voters.rule_used, 0.64)
+
     def test_measure_finds_what_we_put_in(self):
         """The measure of coupling gives back couplings that we have made up"""
         luck = np.random.default_rng(4)

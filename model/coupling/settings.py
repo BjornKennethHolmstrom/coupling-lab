@@ -262,6 +262,9 @@ NUMBERS = {
     "restore_gain":       (0.1, "how much faster nature grows back with 1% of output spent on it"),
     # --- nature and the whole economy (v0.22), only used with `nature_whole` ------------------
     "nature_leaks":       (0.2, "part of what is spared here that is taken in other countries"),
+    # --- nature and people (v0.23), 0 = as before --------------------------------------------
+    "nature_heals":       (0.0, "how much a living nature near home eases stress and speeds "
+                                "recovery"),
 }
 
 CHOICES = {

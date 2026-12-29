@@ -13,7 +13,7 @@ from statistics import NormalDist
 
 import numpy as np
 
-from . import ownership
+from . import nature, ownership
 
 PURSE = 4.5         # a promise worth 8% of the income moved 14 of 100 votes (Elinder et al. 2015)
 MOST = 0.8          # but few votes are only for sale: at most about 29 of 100
@@ -22,6 +22,7 @@ HABIT = 0.0276      # a year. Alaska's dividend: 29 of 100 would rather pay tax 
 LAST_YEAR = 2.5     # 1% more to buy than the year before: 1 more vote of 100
 OTHERS = 2.5        # 1 of 100 more people with secure basics: 1 more vote of 100
 CHANCE = 0.075      # all that nobody can foresee: about 3 votes of 100 up or down
+GETS_USED = 2.5     # years. Most of the change in what people think of a new rule comes early
 VOTE = 2.5          # near the middle, 0.025 on the scale of what people think is 1 vote of 100
 
 ENOUGH = 0.5        # (rivals) how differently people think about how much there should be
@@ -70,11 +71,13 @@ class Voters:
         few = max(1 - w.all_own - w.workers_own, 0.05)
         profits = w.profits * ((1 - self.profit_tax) / (1 - s.profit_tax) / few - 1)
         if s.nature:
-            nature = self.nature(w)
-            gets += self.back * w.shared_back
+            spared = self.nature(w)
+            if self.only_nature:             # what else is there came long before
+                gets, high, land, profits = np.zeros(w.n), 0.0, 0.0, 0.0
+            gets = gets + self.back * w.shared_back
         self.net += gets - (w.tax - self.tax) * pay - s.top_tax * high - land - profits
         if s.nature:
-            self.net += nature
+            self.net += spared
         self.gets += gets
         self.income += np.maximum(w.earnings + w.support + w.other_income, w.price)
         self.goods += w.goods_each
@@ -83,6 +86,10 @@ class Voters:
     back = 0.5                               # how much people notice of a charge that they get back
     users = 1.0                              # how much users of nature mind what they may not take
     sees, looks_back = 0.0, None             # do people notice how nature is? (see `looks`)
+    only_nature = False                      # is protection of nature all that they vote on?
+    rule_habit = 0.0                         # votes that come when people get used to a rule ...
+    rule_used = 0.0                          # ... and how far they have come (0 to 1)
+    loves = 0.0                              # 10% less joy in nature: 4 x `loves` fewer votes
 
     def nature(self, w):
         """The charge makes everything dearer. Users of nature mind what they are not allowed to
@@ -98,6 +105,15 @@ class Voters:
         self.liked = getattr(self, "liked", self.idea)
         then = 0 if self.looks_back is None else max(0, len(self.alive) - 1 - self.looks_back)
         self.idea = self.liked + VOTE * self.sees * (self.alive[then] - self.alive[-1])
+
+    def lives_with_it(self, w, level):
+        """Once a year. People get used to a rule in a few years, whatever it gives them. And those
+        who are often in a living nature want to protect it more than others do. (v0.23)"""
+        self.rule_used += ((level > 0) - self.rule_used) / GETS_USED
+        if self.loves > 0:
+            joy = nature.joy(w)
+            self.joy_before = getattr(self, "joy_before", joy.mean())
+            self.idea = self.idea + self.loves * (joy / self.joy_before - 1)
 
     def year_ends(self, w):
         """Call it after twelve months. Keeps the year, and starts a new one."""
@@ -131,9 +147,10 @@ class Voters:
             growth, before = growth - knows.growth, knows.secure
         rich = np.argsort(np.argsort(at_home(w, ownership.net_wealth(w)))) >= 0.9 * w.n
         hurt = float(np.clip(-self.share[rich].mean() / 0.10, 0, 1))
+        used = max(min(self.used, 1.0), VOTE * self.rule_habit * self.rule_used)
         return x, [LAST_YEAR * growth, OTHERS * (self.secure - before),
                    -VOTE * self.money * hurt, CHANCE * self.chance.normal(),
-                   min(self.used, 1.0) if self.habit else 0.0]
+                   used if self.habit else 0.0]
 
 
 class NotTheirOwn(Voters):

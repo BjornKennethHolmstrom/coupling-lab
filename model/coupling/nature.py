@@ -34,6 +34,7 @@ def start(w):
     w.nature_began = w.month
     w.alive = np.clip(r.normal(s.nature_now, 0.10, shape), 0.10, 0.95)
     w.alive_at_start = w.alive.mean(axis=1)
+    w.alive_usual = float(w.alive.mean())    # what people are used to: see wellbeing.health
     w.speed = np.array([s.nature_quick, s.nature_slow])[:, None] / 12
     # at its best, nature gives `nature_room` times what is taken from it today
     today = w.made_lately / w.n if s.nature_whole and w.made_lately > 0 else TODAY
@@ -91,6 +92,18 @@ def month(w):
         w.auto_prices *= passed_on
         if not s.border:                     # ... which those who make goods abroad do not pay
             w.dearer_here *= passed_on
+
+
+def near_home(w):
+    """How alive is nature where each person lives?"""
+    return w.alive.mean(axis=0)[w.region]
+
+
+def joy(w):
+    """A living nature near home, and the energy and the time to be in it. (0 to 1)"""
+    time = np.where(w.employed, 0.15 + 0.85 * (1 - w.hours * w.auto_hours), 1.0)
+    time = np.maximum(0, np.where(w.in_jg, 0.36, time) - w.care_load)
+    return near_home(w) * np.minimum(1, w.capacity / 0.6) * (0.5 + 0.5 * time)
 
 
 def made_abroad(w):
