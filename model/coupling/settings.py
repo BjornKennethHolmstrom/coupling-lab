@@ -165,6 +165,9 @@ NUMBERS = {
                                 "higher, in points"),
     "would_own":          (0.7, "share of people who would buy a home if they could"),
     "buy_rate":           (0.02, "chance per month that tenants who can afford it buy their home"),
+    "owners_move":        (0.0, "part of the owners who sell and buy another home each year"),
+    "land_locks":         (0.0, "how much less often they move, if a land tax that takes all would "
+                                "start for them then"),
     "stress_debt":        (0.2, "stress from debts that are enforced"),
 
     # --- companies and slumps (v0.14), only used if `companies` or `sticky` is on -----------------
@@ -335,6 +338,13 @@ CHOICES = {
     "home_follows": 0.0,          # 0: all homes are worth alike; 1: as much more as the pay is more
     "land_tax": 0.0,              # share of what places earn that goes to everyone
     "land_to_all": 1.0,           # ... shared out alike, or kept by the state (0)
+    "land_spares": "",            # the tax starts for each home with its next owner: spares the
+                                  # "owners" of today, or also their "heirs" (v0.24)
+    "land_spares_lets": True,     # ... and also landlords, not only those who own their home
+    "land_free": 0.0,             # the part of an average place that is free of tax in every home
+                                  # where the owner lives, so that cheap homes are hardly taxed
+    "land_cap": 0.0,              # the most that the tax may take of what a household has to live
+                                  # on, for the home where they live (0 = no limit)
     "relief_chance": 0.002,       # chance per month of debt relief, for debts enforced for a year
     "relief_months": 60,          # months on a minimum before the rest is written off
     "inheritance": "children",    # savings go to one's "children", or to "all" who turn 20

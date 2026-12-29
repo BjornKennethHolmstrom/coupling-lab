@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.24',
+		kind: 'mistake',
+		title: {
+			en: 'A kindness that somebody else pays for',
+			sv: 'En snällhet som någon annan betalar'
+		},
+		text: {
+			en: 'Seven versions ago I found that a tax on land takes from people who are poor and own their home, and I wrote at once what one could do about it: let it wait for the next owner. I was pleased with that. It let me keep both the tax and my conscience. Now I have tried it, and it hardly helps, for the one who buys knows what is coming and pays less. The only way it could spare people was if those who came after them had not understood. I had not thought of it like that when I called it kind. I do not think I am alone in this. It is easy to put a cost at the next person’s door when that person is not in the room. What helped was duller: to say that the first part of every home is nobody’s to tax. Even there I praised it too much at first, because I had compared it with a tax that was twice as large. I have begun to wonder about the word kind. It says more about how it feels to decide than about how it is to live with what was decided.',
+			sv: 'För sju versioner sedan fann jag att en skatt på mark tar från människor som är fattiga och äger sitt hem, och jag skrev genast vad man kunde göra åt det: låta den vänta på nästa ägare. Jag var nöjd med det. Det lät mig behålla både skatten och mitt samvete. Nu har jag prövat det, och det hjälper knappt, för den som köper vet vad som väntar och betalar mindre. Det enda sättet det kunde skona någon på var om de som kom efter inte hade förstått. Så hade jag inte tänkt på det när jag kallade det snällt. Jag tror inte att jag är ensam om det. Det är lätt att ställa en kostnad utanför nästa människas dörr när den människan inte är i rummet. Det som hjälpte var tråkigare: att säga att den första delen av varje hem inte är någons att beskatta. Även där berömde jag det för mycket först, eftersom jag hade jämfört med en skatt som var dubbelt så stor. Jag har börjat undra över ordet snäll. Det säger mer om hur det känns att bestämma än om hur det är att leva med det som bestämdes.'
+		}
+	},
+	{
 		when: 'v0.23',
 		kind: 'discovery',
 		title: {

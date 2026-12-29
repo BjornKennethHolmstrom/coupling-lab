@@ -392,10 +392,22 @@ export const findings = {
 				sv: 'Drabbar en skatt på mark de fattigaste?'
 			},
 			why: {
-				en: 'In v0.17 we said yes: many of them own their home, and it got cheaper the day the tax was decided. But that rests on buyers who think of the tax at once. If they do not, a tax on land is as good for the poorest as a tax on work. When Sweden cut its property tax in 2008, the prices of [most houses did not move](https://ifn.se/media/1ypfa304/wp1029.pdf).',
-				sv: 'I v0.17 sa vi ja: många av dem äger sitt hem, och det blev billigare den dag skatten bestämdes. Men det bygger på att köpare tänker på skatten direkt. Om de inte gör det är en skatt på mark lika bra för de fattigaste som en skatt på arbete. När Sverige sänkte fastighetsskatten 2008 rörde sig priserna på [de flesta hus inte](https://ifn.se/media/1ypfa304/wp1029.pdf).'
+				en: 'In v0.17 we said yes: many of them own their home, and it got cheaper the day the tax was decided. But that rests on buyers who think of the tax at once. If they do not, a tax on land is as good for the poorest as a tax on work. When Sweden cut its property tax in 2008, the prices of [most houses did not move](https://ifn.se/media/1ypfa304/wp1029.pdf). It helps the poor who own their home if the first part of the land under every home is free of tax.',
+				sv: 'I v0.17 sa vi ja: många av dem äger sitt hem, och det blev billigare den dag skatten bestämdes. Men det bygger på att köpare tänker på skatten direkt. Om de inte gör det är en skatt på mark lika bra för de fattigaste som en skatt på arbete. När Sverige sänkte fastighetsskatten 2008 rörde sig priserna på [de flesta hus inte](https://ifn.se/media/1ypfa304/wp1029.pdf). För de fattiga som äger sitt hem hjälper det om den första delen av marken under varje hem är fri från skatt.'
 			},
-			versions: ['v0.17', 'v0.18', 'v0.19']
+			versions: ['v0.17', 'v0.18', 'v0.19', 'v0.24']
+		},
+		{
+			kind: 'fell',
+			claim: {
+				en: 'We believed that a land tax would be kinder if it waited for the next owner.',
+				sv: 'Vi trodde att en markskatt skulle bli snällare om den väntade på nästa ägare.'
+			},
+			why: {
+				en: 'Buyers know that the tax is coming and pay less, so homes lose as much value as if everyone were taxed at once. It only spares the owners of today if the buyers have not understood, and then the buyers pay twice.',
+				sv: 'Köpare vet att skatten kommer och betalar mindre, så hemmen förlorar lika mycket i värde som om alla beskattades direkt. Dagens ägare slipper bara undan om köparna inte har förstått, och då betalar köparna två gånger.'
+			},
+			versions: ['v0.24']
 		}
 	],
 	change: [

@@ -53,7 +53,7 @@ export const themes = [
 			en: 'Homes, debts, companies and taxes: if we share more, who gains, who loses and who can leave?',
 			sv: 'Hem, skulder, företag och skatter: om vi delar mer, vem vinner, vem förlorar och vem kan lämna landet?'
 		},
-		versions: ['v0.17.1', 'v0.17', 'v0.16', 'v0.15', 'v0.14', 'v0.13']
+		versions: ['v0.24', 'v0.17.1', 'v0.17', 'v0.16', 'v0.15', 'v0.14', 'v0.13']
 	},
 	{
 		key: 'change',

@@ -99,10 +99,16 @@ def step(w, way, level, before):
     w.tax = max(0.0, w.tax - raised + lost)
 
 
-def live(w, way, how, luck=0, others=None, seed=0, years=YEARS):
+FEELS = ("rule_habit", "minds_price", "minds_bill")          # see coupling/voting.py
+
+
+def live(w, way, how, luck=0, others=None, seed=0, years=YEARS, see=see_more):
     """Fifty years with elections. As in who_pays.live, and what people answered."""
     voters = KINDS[how.get("kind", "habit")](w, seed=1000 * seed + luck,
                                              **{k: how[k] for k in VOTERS if k in how})
+    for k in FEELS:
+        if k in how:
+            setattr(voters, k, how[k])
     pace, patience = how.get("pace", 1.0) / GROWS, how.get("patience", 1)
     votes, level, going, noes = [], 0.0, 1 if way else 0, 0
     rows, each, seen_by = [], np.zeros((4, years, w.n)), []
@@ -127,9 +133,10 @@ def live(w, way, how, luck=0, others=None, seed=0, years=YEARS):
             each[:3, year] += w.goods_each, w.hours + w.s.jg_hours * w.in_jg, ~w.secure()
             owns = ownership.net_wealth(w)
             seen.append(way_there.look(w, left_now(w), owns, w.employed | w.in_jg)
-                        + see_more(w) + [level, going])
+                        + see(w) + [level, going])
         each[3, year] = owns
         voters.year_ends(w)
+        voters.lives_with_it(w, level)
         seen_by.append(copy.copy(voters))
         rows.append(np.nanmean(seen, axis=0))
         if (year + 1) % TERM or not way:

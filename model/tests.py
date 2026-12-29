@@ -117,6 +117,8 @@ CHANGES = {
     **{f"v0.18 votes: {kind}": (lambda kind=kind: change(MILD, {"kind": kind})) for kind in KINDS},
     "v0.19 low pay rises": lambda: change(BOTH, base_moves_pay=0.39),
     "v0.19 landlords": lambda: change(BOTH, rents_take=1 / 3),
+    "v0.24 land tax, next owner": lambda: change(
+        {**BOTH, **who_pays.LAND, "land_spares": "owners"}, {}, owners_move=0.03, land_locks=0.5),
     "v0.19 forgotten land tax": lambda: change({**BOTH, **who_pays.LAND}, land_noticed=0.0),
 }
 
@@ -235,6 +237,37 @@ class Tests(unittest.TestCase):
                 self.assertLess(error, 1e-9)
         self.assertEqual(used["nobody abroad"], 0)
         self.assertTrue(0 < used["border"] < used["some"])
+
+    def test_a_land_tax_for_the_next_owner(self):
+        """Those who own a home when it starts pay nothing, but it is worth less. The others pay."""
+        def lived(years=6, **more):
+            w = World(world(4, **{**other_countries.MOVES, "owners_move": 0.05, **more}), PEOPLE, 8)
+            for _ in range(24):
+                w.one_month()
+            price = w.land_value
+            w.s = w.s.with_changes(land_tax=0.5, land_to_all=0.0)
+            for _ in range(12 * years):
+                w.one_month()
+            self.assertLess(w.money_error, 1e-9)
+            self.assertLess(w.books_error, 1e-9)
+            return w, w.land_value / price
+        at_once, cheaper = lived()
+        kinder, as_cheap = lived(land_spares="owners")
+        old = kinder.from_before & kinder.owns_home
+        self.assertTrue(0 < old.sum() < kinder.owns_home.sum())
+        self.assertEqual(kinder.land_bill[old].max(), 0)
+        self.assertGreater(kinder.land_bill[kinder.owns_home & ~old].min(), 0)
+        self.assertGreater(at_once.land_bill[at_once.owns_home].min(), 0)
+        self.assertLess(max(cheaper, as_cheap), 0.7)
+        locked, _ = lived(land_spares="owners", land_locks=1.0)
+        self.assertGreater(locked.moves_missed, 0)
+        self.assertGreater((locked.from_before & locked.owns_home).sum(), old.sum())
+        capped, _ = lived(land_cap=0.03)
+        has = capped.earnings + capped.support + capped.other_income
+        self.assertLess(capped.land_bill.sum(), at_once.land_bill.sum())
+        self.assertLess(capped.land_bill.sum(), 0.05 * has.sum())
+        unaware, as_dear = lived(land_noticed=0.0)
+        self.assertGreater(as_dear, 0.7)
 
     def test_living_nature_and_people(self):
         """A worn nature near home means more poor health and less joy. People get used to a rule

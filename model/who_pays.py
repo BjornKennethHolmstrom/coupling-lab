@@ -98,7 +98,8 @@ def brings_in(w, taxes, way):
     more = {k: taxes[k] - getattr(s, k) for k in taxes}
     pay = w.wage * w.auto_wages * w.wage_level * w.hours
     total += more.get("top_tax", 0) * high(w, pay, way.get("top_from", s.top_from))
-    total += more.get("land_tax", 0) * s.place_rent * w.rent_level * w.price * land(w)
+    kept = 1 - way.get("land_to_all", 0.0)           # what is shared out cannot pay for the base
+    total += more.get("land_tax", 0) * s.place_rent * w.rent_level * w.price * land(w) * kept
     total += more.get("estate_tax", 0) * w.estates * w.price
     # a fund that pays for the base gets less when profits are taxed more
     lost = w.all_own if way.get("fund_pays") else 0.0
@@ -107,8 +108,7 @@ def brings_in(w, taxes, way):
 
 
 def land(w):
-    """How many average places are taxed? Public homes already belong to everyone."""
-    return float(w.plot[w.owns_home].sum()) + ownership.private_homes(w) * w.plot_let
+    return ownership.taxed_land(w)
 
 
 def high(w, pay, limit):
@@ -151,7 +151,7 @@ def live(w, way, years, change=change, more=None):
                                         w.earnings - pay + top, -top, -w.home_cost,
                                         w.other_income]) / w.price
         each[3, year] = owns
-        purse[-1, year] = ((w.owns_home * w.plot + w.lets * w.plot_let) * w.land_value
+        purse[-1, year] = ((w.owns_home * w.worth + w.lets * w.plot_let) * w.land_value
                            - w.mortgage) / w.price
         rows.append(np.nanmean(seen, axis=0))
     return np.array(rows), each, purse

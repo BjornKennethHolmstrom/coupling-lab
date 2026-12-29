@@ -62,12 +62,15 @@ class Voters:
         gets = w.basic + np.zeros(w.n)       # with a fund that pays, this is all that people see
         if self.dividend and not s.fund_pays:
             gets += w.for_all
+        gets = gets + w.land_share_out       # if a tax on land is shared out alike
         # a tax on land is felt at once, as cheaper homes; not only when it is paid
         felt = s.land_tax
         if self.prices:
-            felt = ownership.land_tax(w, max(0.01, s.home_yield + 0.5 * w.rate_gap_long))
+            felt = max(felt, ownership.land_tax(w, max(0.01, s.home_yield + 0.5 * w.rate_gap_long)))
         land = felt * s.place_rent * w.rent_level * w.price * (
             w.owns_home * w.plot + w.lets * w.plot_let)
+        if s.land_tax > 0 and (s.land_spares or s.land_cap > 0 or s.land_free > 0):
+            land = self.kinder(w)
         few = max(1 - w.all_own - w.workers_own, 0.05)
         profits = w.profits * ((1 - self.profit_tax) / (1 - s.profit_tax) / few - 1)
         if s.nature:
@@ -90,6 +93,26 @@ class Voters:
     rule_habit = 0.0                         # votes that come when people get used to a rule ...
     rule_used = 0.0                          # ... and how far they have come (0 to 1)
     loves = 0.0                              # 10% less joy in nature: 4 x `loves` fewer votes
+
+    minds_price = 0.5                        # what a cheaper home means to those who are spared
+    minds_bill = 1.0                         # ... and the tax to those who bought knowing of it
+
+    def kinder(self, w):
+        """What owners feel if the tax spares them until they sell, or is capped. They do not pay
+        it, or not all of it, but their home is worth less the day that they sell. And if the first
+        part of each place is free, both are less for homes in cheap places. (v0.24)"""
+        s = w.s
+        free, part = ownership.spared(w)
+        place = s.place_rent * w.rent_level * w.price
+        home, cheaper = place * ownership.taxable(w), 0.0
+        if self.prices:
+            cheaper = ownership.land_tax(w, max(0.01, s.home_yield + 0.5 * w.rate_gap_long))
+        full = max(s.land_tax, cheaper)      # what other owners feel
+        less = np.maximum(w.land_bill, self.minds_price * cheaper * home)
+        home = np.where(free | (w.land_capped & (s.land_cap > 0)), less,
+                        self.minds_bill * full * home)
+        lets = part * self.minds_price * cheaper + (1 - part) * full
+        return w.owns_home * home + w.lets * w.plot_let * place * lets
 
     def nature(self, w):
         """The charge makes everything dearer. Users of nature mind what they are not allowed to

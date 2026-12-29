@@ -3,6 +3,52 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.24',
+		question: {
+			en: 'Is a land tax kinder if it waits for the next owner?',
+			sv: 'Blir en markskatt snällare om den väntar på nästa ägare?'
+		},
+		finding: {
+			en: 'A tax on land hurt many of the poorest in our model, because they own their home and it lost value. So we tried to be kinder: nobody who owns a home today has to pay, only whoever takes over after them. It hardly helped. Those who buy know that the tax is coming, so they offer less, and homes become as much cheaper as if everyone had paid from the first day. The bill goes to the next owner, but the loss stays with the one who owns the home now. It would only spare them if buyers did not think of the tax, and then the buyers pay twice. Those who rent and those who are young get a little less, since the tax on work can be lowered more slowly. What did help was to leave the first part of the land under every home free of tax, so that simple homes keep their value. Whether such a tax survives an election turned out to depend on something else: whether people see their home as something with a price, or as a place to live.',
+			sv: 'En skatt på mark drabbade många av de fattigaste i vår modell, eftersom de äger sitt hem och det förlorade i värde. Så vi försökte vara snällare: ingen som äger ett hem i dag behöver betala, bara den som tar över efter dem. Det hjälpte knappt. De som köper vet att skatten kommer, så de bjuder mindre, och hemmen blir lika mycket billigare som om alla hade betalat från första dagen. Räkningen går till nästa ägare, men förlusten stannar hos den som äger hemmet nu. De skulle bara slippa undan om köparna inte tänkte på skatten, och då betalar köparna två gånger. De som hyr och de som är unga får lite mindre, eftersom skatten på arbete kan sänkas långsammare. Det som hjälpte var att låta den första delen av marken under varje hem vara fri från skatt, så att enkla hem behåller sitt värde. Om en sådan skatt överlever ett val visade sig bero på något annat: om människor ser sitt hem som något med ett pris, eller som en plats att bo på.'
+		},
+		details: {
+			en: [
+				'Everything else is as in v0.18: a base income for all, a fund that comes to own half of the companies, and a tax on land that grows for 25 years and lowers the tax on work.',
+				'Homes get 46% cheaper the day the tax is decided, whichever way it starts. Compared with when work pays for everything, home owners lose 11.7 points if it starts at once and 10.7 if it waits for the next owner. For the poorest tenth it is 8.1 and 8.6.',
+				'Most of that is the price of the home. In what they can buy, the poorest tenth gain with every one of these taxes. And someone who stays, or changes one home for another, loses less from a lower price than we count.',
+				'A Danish study found that [the whole loss falls on whoever owns the home when the tax is announced](https://econpapers.repec.org/RePEc:wly:fistud:v:39:y:2018:i:2:p:365-380). A [later draft](https://ckwroblewski.github.io/research/LVT_draft.pdf) on the same change finds a smaller effect on prices.',
+				'If buyers do not think of the tax, the owners of today lose nothing by it. In Michigan the tax on a home rises when it is sold, and many buyers [paid as if it would stay low](https://lebow.drexel.edu/news/tax-salience-and-consumer-behavior).',
+				'With 70% of the land under an average home free of tax, the poor who own their home do 11 points better than with a tax at once. But that tax also brings in less than half as much. Compared with one that is just as small and taxes all land, they do 2.6 points better.',
+				'With 50 of 100 for the idea, the tax is still there after fifty years in 9 societies of 100 if it starts at once, in 29 if it waits for the next owner, in 52 with a free first part and in 76 with both.',
+				'But that rests on a guess: that those who are spared mind the lower price of their home half as much as others. If they mind it fully, 4 of 100 last. If nobody minds it and only the bill counts, 95 and 97 last. So on equal terms the kinder tax lasts no better.',
+				'Someone who is spared may stay in a home that no longer suits them. In California owners [stayed about 10% longer](https://www.nber.org/digest/apr05/lock-effect-californias-proposition-13) when moving meant a higher tax. Owners can do so here, too, but we do not count what it costs them.',
+				'It looks different in the world. In Canberra everyone has paid more for their land [each year since 2012](https://www.revenue.act.gov.au/tax-reform), and those who began it have kept winning elections. In New South Wales a yearly tax for new buyers who chose it was [closed within half a year](https://www.revenue.nsw.gov.au/grants-schemes/previous-schemes/first-home-buyer-choice). In Denmark those who owned their home before 2024 [get a rebate until they sell](https://skat.dk/en-us/individuals/property/charging-property-tax/housing-tax-in-your-tax-assessment-notice). But those taxes are much smaller than ours.',
+				'On the way new owners voted as if they were spared. That was our error. We found it because two answers were exactly the same, and ran those cases again.',
+				'We wrote down twenty predictions, some of them after the first run. Eleven were right, four half right and four wrong. One we had not measured.',
+				'The weakest points: everyone in the model leaves at 66, and then the home is sold. The poor live in cheap places here, while in reality some have a dear home and little to live on. And what a land tax does to building is left out.'
+			],
+			sv: [
+				'Allt annat är som i v0.18: en basinkomst till alla, en fond som kommer att äga hälften av företagen, och en skatt på mark som växer i 25 år och sänker skatten på arbete.',
+				'Hemmen blir 46 % billigare den dag skatten bestäms, hur den än börjar. Jämfört med när arbete betalar allt förlorar de som äger sitt hem 11,7 procentenheter om den börjar direkt och 10,7 om den väntar på nästa ägare. För den fattigaste tiondelen är det 8,1 och 8,6.',
+				'Det mesta av det är hemmets pris. I det de kan köpa vinner den fattigaste tiondelen på varenda en av de här skatterna. Och den som bor kvar, eller byter ett hem mot ett annat, förlorar mindre på ett lägre pris än vi räknar med.',
+				'En dansk studie fann att [hela förlusten faller på den som äger hemmet när skatten meddelas](https://econpapers.repec.org/RePEc:wly:fistud:v:39:y:2018:i:2:p:365-380). Ett [senare utkast](https://ckwroblewski.github.io/research/LVT_draft.pdf) om samma förändring finner en mindre effekt på priserna.',
+				'Om köparna inte tänker på skatten förlorar dagens ägare ingenting på den. I Michigan höjs skatten på ett hem när det säljs, och många köpare [betalade som om den skulle förbli låg](https://lebow.drexel.edu/news/tax-salience-and-consumer-behavior).',
+				'Med 70 % av marken under ett genomsnittligt hem fri från skatt klarar sig de fattiga som äger sitt hem 11 procentenheter bättre än med en skatt direkt. Men den skatten ger också mindre än hälften så mycket. Jämfört med en som är lika liten och tas ut på all mark klarar de sig 2,6 procentenheter bättre.',
+				'Med 50 av 100 för tanken finns skatten kvar efter femtio år i 9 samhällen av 100 om den börjar direkt, i 29 om den väntar på nästa ägare, i 52 med en fri första del och i 76 med båda.',
+				'Men det bygger på en gissning: att de som slipper skatten bryr sig hälften så mycket som andra om att hemmet är värt mindre. Om de bryr sig fullt ut håller den i 4 av 100. Om ingen bryr sig om det, och bara räkningen spelar roll, håller den i 95 och 97. På lika villkor håller den snällare skatten alltså inte bättre.',
+				'Den som slipper skatten kan bli kvar i ett hem som inte längre passar. I Kalifornien [bodde ägare kvar ungefär 10 % längre](https://www.nber.org/digest/apr05/lock-effect-californias-proposition-13) när en flytt betydde högre skatt. Det får människor göra här, men vi räknar inte vad det kostar dem.',
+				'Det ser annorlunda ut i världen. I Canberra har alla betalat mer för sin mark [varje år sedan 2012](https://www.revenue.act.gov.au/tax-reform), och de som började med det har fortsatt att vinna val. I New South Wales [stängdes en årlig skatt för nya köpare som valde den inom ett halvår](https://www.revenue.nsw.gov.au/grants-schemes/previous-schemes/first-home-buyer-choice). I Danmark får de som ägde sitt hem före 2024 [en rabatt tills de säljer](https://skat.dk/en-us/individuals/property/charging-property-tax/housing-tax-in-your-tax-assessment-notice). Men de skatterna är mycket mindre än vår.',
+				'På vägen röstade nya ägare som om de slapp skatten. Det var vårt fel. Vi hittade det eftersom två svar var exakt lika, och körde om de fallen.',
+				'Vi skrev ner tjugo förutsägelser, några av dem efter den första körningen. Elva var rätt, fyra halvt rätt och fyra fel. En hade vi inte mätt.',
+				'De svagaste punkterna: alla i modellen lämnar den vid 66, och då säljs hemmet. De fattiga bor på billiga platser här, medan en del i verkligheten har ett dyrt hem och lite att leva på. Och vad en markskatt gör med byggandet är utelämnat.'
+			]
+		},
+		figure: 'v0.24/v024_land.png',
+		code: 'model/a_kinder_land_tax.py',
+		results: 'results/v0.24/v024_results.txt'
+	},
+	{
 		version: 'v0.23',
 		question: {
 			en: 'What does nature give us besides goods?',
