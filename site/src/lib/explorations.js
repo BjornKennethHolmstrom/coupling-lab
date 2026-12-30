@@ -3,6 +3,58 @@
 // `figure` is relative to results/ (copied to static/figures/ by scripts/sync-figures.mjs).
 export const explorations = [
 	{
+		version: 'v0.26',
+		question: {
+			en: 'When people get richer, when is it enough?',
+			sv: 'När människor blir rikare, när är det nog?'
+		},
+		finding: {
+			en: 'Nobody in our societies had wanted more than before. Now people make a little more in each hour every year, and can take it as goods or as time. What decides is what they think is enough. If that stays where it is, half of the gain becomes goods and the rest shorter working hours. But what is enough moves: people get used to what they have, look at others who have more, and are shown new things. If it moves as much as studies have found, 80% of the gain becomes goods. After 45 years people then have far more things, but are not much nearer to what they call enough, since that has moved most of the way with them. Nobody has to be greedy for this. It is enough that every generation begins with what is usual when it grows up. What we use of nature stops falling, though goods are made with less of it. And a limit on what we use gets harder to live with. People still have more than today, but a fifth less than they could have had. Many lose their work, too, unless it is shared. For when there may not be more goods, a gain can only become time: a little for everyone, or a lot for those without work. What helped most was to take part of the gain together, as a shorter week.',
+			sv: 'Ingen i våra samhällen hade velat ha mer än förut. Nu gör människor lite mer på varje timme för varje år, och kan ta ut det som varor eller som tid. Det som avgör är vad de tycker är nog. Om det stannar där det är blir hälften av vinsten varor och resten kortare arbetstid. Men det som är nog flyttar sig: människor vänjer sig vid det de har, ser på andra som har mer och får nya saker visade för sig. Om det flyttar sig så mycket som studier har funnit blir 80 % av vinsten varor. Efter 45 år har människor då mycket mer saker, men är inte mycket närmare det de kallar nog, eftersom det har flyttat sig med dem det mesta av vägen. Ingen behöver vara girig för det. Det räcker att varje generation börjar med det som är vanligt när den växer upp. Det vi använder av naturen slutar minska, fast varorna görs med mindre av den. Och en gräns för vad vi använder blir svårare att leva med. Människor har fortfarande mer än i dag, men en femtedel mindre än de kunde ha haft. Många förlorar också arbetet, om det inte delas. För när varorna inte får bli fler kan en vinst bara bli tid: lite till alla, eller mycket till dem som är utan arbete. Det som hjälpte mest var att ta ut en del av vinsten tillsammans, som en kortare arbetsvecka.'
+		},
+		details: {
+			en: [
+				'People make 1.5% more in each hour every year, almost twice as much after 45 years. Everyone has an amount of goods that is enough. Up to there goods are worth working for. Beyond it people work fewer hours instead, unless they like the work itself.',
+				'How much of the gain becomes goods: 52% if enough stays, 80% if it moves, and more than all of it if more is always better, since people then work longer hours, too.',
+				'Working hours fall by 12% in 45 years if enough moves, and by 25% if it stays. In history they have [fallen by a little less than half a percent a year](https://www.nber.org/papers/w22215) for 150 years. Ours is 0.3% a year when enough moves, and we had not fitted it to that.',
+				'From the start people have 65% of what they call enough. If it moves they have 76% of it after 45 years, and if it stays 84%, though they then have fewer goods.',
+				'How far enough moves comes from [a study in Switzerland](https://wwz.unibas.ch/fileadmin/user_upload/wwz/00_Professuren/Stutzer_Politische_Oekonomie/Publications/Stutzer_Aspiration.pdf). Those with 10% higher income wanted about 4% more, and where the neighbours had 10% more people wanted 2% more. In Germany [two thirds of the joy in a higher income](https://www.diw.de/de/diw_01.c.767002.de/s_4487.html) was gone after four years.',
+				'We took away one pull at a time. Getting used to things mattered most: 67% instead of 80%. Then what people are shown, 73%, and what others have, 75%. Feeling unsafe did nothing here, since few are unsafe for long. With no pull at all it was still 61%, because of new generations.',
+				'How much advertising does is uncertain. [One study of the USA](https://core.ac.uk/download/162129755.pdf) finds that people buy 7% more because of it, but it could be almost nothing or 17%. We guessed 5%.',
+				'What people use of nature, compared with the first year: 63% if nobody gets richer, 86% if enough stays, 100% if it moves and 113% if more is always better. In the world the use of materials has [grown from 30 to 106 billion tonnes a year](https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times) since 1970, also for each person.',
+				'A limit at half what we used costs 4.5% of the goods if enough stays, 21% if it moves and 30% if more is always better, compared with no limit. People still have 31 to 45% more than today. But in a fifth of our combinations of numbers they have less than today.',
+				'With the limit 68 of 100 are in work if enough moves, and 81 without it. If the work is shared it is 84.',
+				'If half of the gain is taken as a shorter week for everyone, 47% becomes goods. With a base for all, and without all that people are shown, 38%. Then the limit hardly costs anything. A base for all alone made little difference to what people want.',
+				'If a quarter or half of all people are content with what they have, less becomes goods, but hardly more than their own part. Others look at those who have most.',
+				'If a living nature makes people want less, as [some short studies](https://repository.essex.ac.uk/1609/) hint, there is a loop. Where nature is worn down people want more, and wear it down more. With the limit it turns the other way, but only a little.',
+				'With 50 of 100 for the limit from the start it lasts in 57 societies of 100 if nobody gets richer, 34 if enough stays, 28 if it moves and 18 if more is always better.',
+				'We wrote down seventeen predictions, three of them after a first look. Fifteen were right and two wrong. The limit cost more than we thought. And we had forgotten that free time gives less joy in nature if nature is worn.',
+				'The weakest points: people can choose how much they work, which most cannot. They cannot choose care, music or repairs instead of goods. If goods did not take less of nature by themselves every year the limit would cost almost half of them.'
+			],
+			sv: [
+				'Människor gör 1,5 % mer på varje timme för varje år, nästan dubbelt så mycket efter 45 år. Var och en har en mängd varor som är nog. Så långt är varor värda att arbeta för. Därefter arbetar människor färre timmar i stället, om de inte tycker om själva arbetet.',
+				'Så mycket av vinsten blir varor: 52 % om det som är nog stannar, 80 % om det flyttar sig, och mer än allt om mer alltid är bättre, eftersom människor då också arbetar längre.',
+				'Arbetstiden minskar med 12 % på 45 år om det som är nog flyttar sig, och med 25 % om det stannar. I historien har den [minskat med lite mindre än en halv procent om året](https://www.nber.org/papers/w22215) i 150 år. Vår är 0,3 % om året när det som är nog flyttar sig, och vi hade inte anpassat den till det.',
+				'Från början har människor 65 % av det de kallar nog. Om det flyttar sig har de 76 % av det efter 45 år, och om det stannar 84 %, fast de då har färre varor.',
+				'Hur långt det som är nog flyttar sig kommer från [en studie i Schweiz](https://wwz.unibas.ch/fileadmin/user_upload/wwz/00_Professuren/Stutzer_Politische_Oekonomie/Publications/Stutzer_Aspiration.pdf). De som hade 10 % högre inkomst ville ha ungefär 4 % mer, och där grannarna hade 10 % mer ville människor ha 2 % mer. I Tyskland var [två tredjedelar av glädjen över en högre inkomst](https://www.diw.de/de/diw_01.c.767002.de/s_4487.html) borta efter fyra år.',
+				'Vi tog bort en dragning i taget. Att vänja sig betydde mest: 67 % i stället för 80 %. Sedan det som människor får visat för sig, 73 %, och vad andra har, 75 %. Att känna sig otrygg gjorde ingenting här, eftersom få är otrygga länge. Utan någon dragning alls var det ändå 61 %, på grund av nya generationer.',
+				'Hur mycket reklam gör är osäkert. [En studie av USA](https://core.ac.uk/download/162129755.pdf) finner att människor köper 7 % mer på grund av den, men det kan vara nästan ingenting eller 17 %. Vi gissade på 5 %.',
+				'Det människor använder av naturen, jämfört med första året: 63 % om ingen blir rikare, 86 % om det som är nog stannar, 100 % om det flyttar sig och 113 % om mer alltid är bättre. I världen har användningen av material [vuxit från 30 till 106 miljarder ton om året](https://www.unep.org/news-and-stories/press-release/rich-countries-use-six-times-more-resources-generate-10-times) sedan 1970, också per person.',
+				'En gräns vid hälften av det vi använde kostar 4,5 % av varorna om det som är nog stannar, 21 % om det flyttar sig och 30 % om mer alltid är bättre, jämfört med ingen gräns. Människor har fortfarande 31 till 45 % mer än i dag. Men i en femtedel av våra kombinationer av siffror har de mindre än i dag.',
+				'Med gränsen har 68 av 100 ett arbete om det som är nog flyttar sig, och 81 utan den. Om arbetet delas är det 84.',
+				'Om hälften av vinsten tas ut som en kortare arbetsvecka för alla blir 47 % varor. Med en grund för alla, och utan allt det som människor får visat för sig, 38 %. Då kostar gränsen knappt något. Bara en grund för alla gjorde liten skillnad för vad människor vill ha.',
+				'Om en fjärdedel eller hälften av alla är nöjda med det de har blir mindre varor, men knappt mer än deras egen del. Andra ser på dem som har mest.',
+				'Om en levande natur får människor att vilja ha mindre, som [några korta studier](https://repository.essex.ac.uk/1609/) antyder, finns det en slinga. Där naturen slits ut vill människor ha mer, och sliter på den ännu mer. Med gränsen vänder den åt andra hållet, men bara lite.',
+				'Med 50 av 100 för gränsen från början håller den i 57 samhällen av 100 om ingen blir rikare, 34 om det som är nog stannar, 28 om det flyttar sig och 18 om mer alltid är bättre.',
+				'Vi skrev ner sjutton förutsägelser, tre av dem efter en första titt. Femton var rätt och två fel. Gränsen kostade mer än vi trodde. Och vi hade glömt att ledig tid ger mindre glädje i naturen om naturen är utsliten.',
+				'De svagaste punkterna: människor kan välja hur mycket de arbetar, vilket de flesta inte kan. De kan inte välja vård, musik eller lagning i stället för varor. Om varorna inte tog mindre av naturen av sig själva varje år skulle gränsen kosta nästan hälften av dem.'
+			]
+		},
+		figure: 'v0.26/v026_enough.png',
+		code: 'model/what_is_enough.py',
+		results: 'results/v0.26/v026_results.txt'
+	},
+	{
 		version: 'v0.25',
 		question: {
 			en: 'What if we limit what we use, and not only what we take here?',

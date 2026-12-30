@@ -35,7 +35,7 @@ export const themes = [
 			en: 'Forests, water, tools and gardens: what happens to what belongs to nobody or to all?',
 			sv: 'Skog, vatten, verktyg och trädgårdar: vad händer med det som tillhör ingen eller alla?'
 		},
-		versions: ['v0.25', 'v0.23', 'v0.22', 'v0.10.1', 'v0.10', 'v0.6.1', 'v0.5']
+		versions: ['v0.26', 'v0.25', 'v0.23', 'v0.22', 'v0.10.1', 'v0.10', 'v0.6.1', 'v0.5']
 	},
 	{
 		key: 'money',

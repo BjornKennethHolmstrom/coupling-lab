@@ -5,7 +5,7 @@ import numpy as np
 
 from . import abroad, automation, care, changeover, childhood, commons, companies, goods, \
     government, hearts, homes, judging, leaves, money, nature, ownership, people, shocks, \
-    sickness, together, trust, wellbeing, work
+    sickness, together, trust, wants, wellbeing, work
 from .rules import rules_for
 
 FAMILY_SIZE, FAMILIES_PER_REGION = 4, 25
@@ -57,6 +57,7 @@ class World:
         companies.start(self)
         abroad.start(self)
         ownership.start(self)
+        wants.start(self)
         self.rules = rules_for(s)
         # everyone starts in work, with a home and good health
         self.employed = np.ones(n, bool)
@@ -127,6 +128,7 @@ class World:
             commons.work(self)              # shared resources are maintained and built
         judging.give(self)                  # what people on a path of their own give others
         trust.month(self)                   # do people trust those who run the rules?
+        wants.month(self)                   # is what they have enough?
         childhood.after_month(self)         # what was this month like for the children?
 
     def draw_luck(self):

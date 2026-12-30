@@ -68,6 +68,8 @@ def pay_people(w):
     # owners (the best-paid tenth) receive the gains of automation, if they own them,
     # and half of any cash that firms hold
     w.auto_gain = w.auto_level * float((w.wage * w.hours).sum()) * w.wage_level
+    if s.gains > 0:                          # all of it is in the pay already
+        w.auto_gain = 0.0
     w.profits = np.zeros(n)
     dividend = np.zeros(n)
     if s.automation_to == "owners" and w.auto_gain > 0:

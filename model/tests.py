@@ -238,6 +238,38 @@ class Tests(unittest.TestCase):
         self.assertEqual(used["nobody abroad"], 0)
         self.assertTrue(0 < used["border"] < used["some"])
 
+    def test_what_is_enough(self):
+        """People make more each hour. If enough stays where it is they work less; if it moves they
+        make more goods. For those who are content it does not move."""
+        import more_than_goods
+        import nature_and_economy as economy
+        numbers = more_than_goods.fitting(5)[4]
+        w = World(slumps.build(numbers, slumps.SWEDISH, **economy.WHOLE), PEOPLE, 4)
+        for _ in range(60):
+            w.one_month()
+
+        def lived(years=20, **rules):
+            x = copy.deepcopy(w)
+            x.s = x.s.with_changes(nature=True, gains=0.02, **rules)
+            economy.nature.start(x)
+            for _ in range(12 * years):
+                x.one_month()
+            for error in (x.books_error, x.goods_error, x.money_error):
+                self.assertLess(error, 1e-9)
+            return x, x.output / x.n, x.hours[x.employed].mean() * x.auto_hours
+        always, most, long = lived()
+        self.assertAlmostEqual(always.richer, 1.02 ** (239 / 12), places=9)
+        moves, more, shorter = lived(wants="move")
+        stays, less, short = lived(wants="still")
+        self.assertTrue(less < more < most)
+        self.assertTrue(short < shorter < long)
+        self.assertGreater(moves.enough.mean(), stays.enough.mean())
+        content, _, _ = lived(wants="move", wants_still=1.0)
+        np.testing.assert_allclose(content.enough, stays.enough)
+        week, _, _ = lived(wants="move", gains_as_time=1.0)
+        self.assertAlmostEqual(week.richer, 1.0, places=9)
+        self.assertAlmostEqual(week.auto_hours, 1.02 ** (-239 / 12), places=9)
+
     def test_a_limit_on_what_we_use(self):
         """What was taken abroad counts, too. Basic needs come first, and rations are for all."""
         import a_fair_share

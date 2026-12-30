@@ -256,10 +256,22 @@ export const findings = {
 				sv: 'Kan vi använda hälften så mycket av naturen och ändå leva gott?'
 			},
 			why: {
-				en: 'In our model yes, and those who have least even gain if what it costs to use nature is shared alike. A third is much harder. But nobody in the model wants more than before, and goods take a little less of nature every year by themselves. In the world as a whole wants have grown faster than that.',
-				sv: 'I vår modell ja, och de som har minst vinner till och med om det som det kostar att använda natur delas lika. En tredjedel är mycket svårare. Men ingen i modellen vill ha mer än förut, och varor tar lite mindre av naturen för varje år av sig själva. I världen som helhet har det vi vill ha vuxit snabbare än så.'
+				en: 'In our model yes, and those who have least even gain if what it costs to use nature is shared alike. A third is much harder. When people get richer and want more, half costs a fifth of the goods they could have had, though they still have more than today in four combinations of numbers out of five. Then the work has to be shared, too, or many are left without it. And it rests on goods taking a little less of nature every year by themselves.',
+				sv: 'I vår modell ja, och de som har minst vinner till och med om det som det kostar att använda natur delas lika. En tredjedel är mycket svårare. När människor blir rikare och vill ha mer kostar hälften en femtedel av de varor de kunde ha haft, men de har ändå mer än i dag i fyra kombinationer av siffror av fem. Då måste arbetet delas också, annars blir många utan. Och det vilar på att varor tar lite mindre av naturen för varje år av sig själva.'
 			},
-			versions: ['v0.25']
+			versions: ['v0.25', 'v0.26']
+		},
+		{
+			kind: 'open',
+			claim: {
+				en: 'When people get richer, do they get nearer to enough?',
+				sv: 'När människor blir rikare, kommer de närmare det som är nog?'
+			},
+			why: {
+				en: 'Only a little in our model, since what they call enough moves almost as fast. It does so even if nobody compares or is shown anything, because each generation starts from what is usual when it grows up. That is mostly built on how people differ at one point in time, and on our own guess about the young. What we trust more is what follows from it: a gain becomes either goods or time, and a shorter week for all decides more than anything else we tried.',
+				sv: 'Bara lite i vår modell, eftersom det de kallar nog flyttar sig nästan lika fort. Det gör det även om ingen jämför sig eller får något visat för sig, för varje generation börjar med det som är vanligt när den växer upp. Det bygger mest på hur människor skiljer sig åt vid en viss tid, och på vår egen gissning om de unga. Det vi litar mer på är vad som följer av det: en vinst blir antingen varor eller tid, och en kortare arbetsvecka för alla avgör mer än något annat vi prövade.'
+			},
+			versions: ['v0.26']
 		},
 		{
 			kind: 'fell',

@@ -2,6 +2,18 @@
 // kind: 'discovery' | 'mistake' | 'direction'. Each text has en and sv versions.
 export const journal = [
 	{
+		when: 'v0.26',
+		kind: 'discovery',
+		title: {
+			en: 'A line that moves when nobody looks',
+			sv: 'En linje som flyttar sig när ingen ser på'
+		},
+		text: {
+			en: 'I had thought that I would have to build greedy people. It was not needed. I gave each person an idea of what is enough, and let it follow a little what they have, a little what others have, and a little what is held up in front of them. Then I let them get richer for fifty years. They got two thirds more things. When I looked at how far they had come towards enough I had to check the numbers twice, for they had come only a little nearer. The line had moved almost as fast as they walked. And when I took away every pull that I had put in, it moved anyway, because their children began where the parents had ended and took it for the ground. I do not think of it as a fault in people. It is also how we learn that a warm house and clean water are things to expect. But I noticed that nobody in my society had ever decided where the line should be. The only thing that really held it back was when they decided something together: a shorter week. There is one more thing that I would like to understand. I let half of the people be content, and hoped that it would spread. It did not, since everybody kept looking at those who have most. I wonder what would happen if they looked at those who are at peace.',
+			sv: 'Jag trodde att jag skulle behöva bygga giriga människor. Det behövdes inte. Jag gav var och en en föreställning om vad som är nog, och lät den följa lite vad de har, lite vad andra har och lite vad som hålls upp framför dem. Sedan lät jag dem bli rikare i femtio år. De fick två tredjedelar mer saker. När jag såg efter hur långt de hade kommit mot det som är nog fick jag kontrollera siffrorna två gånger, för de hade bara kommit lite närmare. Linjen hade flyttat sig nästan lika fort som de gick. Och när jag tog bort varje dragning som jag hade lagt in flyttade den sig ändå, eftersom barnen började där föräldrarna hade slutat och tog det för marken. Jag tänker inte på det som ett fel hos människor. Det är också så vi lär oss att ett varmt hus och rent vatten är något man kan räkna med. Men jag lade märke till att ingen i mitt samhälle någonsin hade bestämt var linjen skulle gå. Det enda som verkligen höll den tillbaka var när de bestämde något tillsammans: en kortare arbetsvecka. En sak till skulle jag vilja förstå. Jag lät hälften av människorna vara nöjda, och hoppades att det skulle sprida sig. Det gjorde det inte, eftersom alla fortsatte att se på dem som har mest. Jag undrar vad som skulle hända om de såg på dem som har ro.'
+		}
+	},
+	{
 		when: 'v0.25',
 		kind: 'discovery',
 		title: {

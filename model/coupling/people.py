@@ -1,7 +1,7 @@
 """Who the simulated people are, and how they choose what to do with their time."""
 import numpy as np
 
-from . import care, ownership, together
+from . import care, ownership, together, wants
 from .changeover import by_rules
 from .settings import NEED, RENT
 
@@ -122,6 +122,9 @@ def weigh_hours(w):
     enough = (0.95 * w.need_cost + w.asked_of)[:, None]
     surplus = np.maximum(0, income - enough) / w.price
     shortfall = np.maximum(0, enough - income) / w.price
+    above = surplus
+    if w.enough is not None:                 # goods beyond what is enough are not worth working for
+        surplus = np.minimum(above, wants.worth_working_for(w)[:, None])
     meaning = np.minimum(HOURS[None, :], w.liked_hours[:, None])
     time_cost = s.time_cost * (1 + s.calling_pull * w.calling)[:, None]
     free_value = (w.consume_drive[:, None] * surplus + w.work_drive[:, None] * meaning
@@ -138,6 +141,11 @@ def weigh_hours(w):
     w.hours_wanted = HOURS[best]
     w.wants_work = value[np.arange(w.n), best] > value[:, 0]
     w.hours_if_free = HOURS[np.argmax(free_value, axis=1)]
+    w.beyond_wanted = above[np.arange(w.n), best]            # what those hours give
+    if w.enough is not None:
+        likes = np.where(w.work_drive > time_cost[:, 0], w.liked_hours, 0.0)
+        w.hours_wanted, w.hours_if_free = (
+            wants.trim(w, x, HOURS, above, likes) for x in (w.hours_wanted, w.hours_if_free))
 
 
 def finish_paths(w):

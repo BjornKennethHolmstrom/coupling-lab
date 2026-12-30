@@ -8,7 +8,7 @@ crowded. 0 = nothing of this, 1 = as hard as it gets.
 At 20 the child takes over the place of someone who leaves working life."""
 import numpy as np
 
-from . import care, ownership
+from . import care, ownership, wants
 
 ADULT = 240                             # months of childhood
 PRIME = (168, 360)                      # parents aged 34 to 50, when their income is noted
@@ -136,6 +136,7 @@ def new_lives(w, leaves):
         old[who] = 0                                         # path 0 = looking for work
     w.homeless[who], w.housing[who] = False, 1.0
     w.trained[who] = False
+    wants.new_lives(w, who)
 
 
 def inherit(w, leaves):

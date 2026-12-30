@@ -1,7 +1,7 @@
 """Real goods: what is produced, and who gets it. Money cannot buy what was never made."""
 import numpy as np
 
-from . import abroad, companies, leaves, nature, ownership, shocks
+from . import abroad, companies, leaves, nature, ownership, shocks, wants
 from .settings import NEED
 
 
@@ -81,7 +81,8 @@ def share_out(w):
 
     received = _ration(w, want_essentials, essentials, met)
     w.shortfall = np.where(need > 0, 1 - received / np.maximum(need, 1e-12), 0.0)
-    w.goods_each = received + want_extras * extras_met       # goods, in months of basic needs
+    w.extra_goods = want_extras * extras_met
+    w.goods_each = received + w.extra_goods       # goods, in months of basic needs
     # money for goods that were not there goes back into savings
     w.savings += ((want_essentials - received) * w.auto_prices
                   + want_extras * (1 - extras_met) * w.auto_prices) * w.price
@@ -117,6 +118,8 @@ def _extra_spending(w):
     keeps = np.maximum(s.wealth_buffer * w.need_cost, ownership.saving_for(w))
     from_wealth = share * np.maximum(0, w.savings - keeps)
     w.savings -= from_wealth
+    if w.enough is not None:
+        return wants.spend(w, spending + from_wealth)
     return spending + from_wealth
 
 

@@ -474,6 +474,19 @@ CHOICES = {
     "automation": 0.0,            # productivity gain by the end of the run
     "automation_months": 120,     # months over which it arrives (after the first two years)
     "automation_to": "none",      # "owners", "wages", "prices", "dividend" or "hours"
+    # --- what is enough (v0.26) ------------------------------------------------------------------
+    "gains": 0.0,                 # how much more people make each hour, a year (0.015 = 1.5%)
+    "gains_as_time": 0.0,         # part of it that is taken as a shorter working week for all
+    "wants": "none",              # "still": enough stays where it was; "move": it follows, see
+                                  # wants.py; "none": more is always better, as before v0.26
+    "wants_used": 0.42,           # how much what is enough follows what one has ...
+    "wants_seen": 0.19,           # ... and what those nearby who have more have
+    "wants_shown": 0.05,          # how much more people want because of what they are shown ...
+    "wants_unsafe": 0.10,         # ... and when they have not been secure lately
+    "wants_filled": 0.0,          # how much less they want with twice as much joy in nature
+    "wants_still": 0.0,           # share of people for whom what is enough does not move
+    "wants_years": 4.0,           # years it takes to get used to more ...
+    "wants_let_go": 0.5,          # ... and how fast people get used to less, compared with more
     # --- how people respond to security ----------------------------------------------------------
     "character": "plural",        # "pessimistic", "plural" or "optimistic", see people.py
     "health_wears_slower": False, # stress does less harm the worse one's health already is

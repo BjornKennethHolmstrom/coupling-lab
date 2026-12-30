@@ -1,0 +1,194 @@
+Coupling model v0.26: what is enough?
+60 combinations of numbers; 2 draws of luck in the elections; 1000 people;
+50 years as today, then 50 years. Simulated. Medians, with the middle 90% in brackets.
+People make 1.5% more each hour every year, except where nobody gets richer. After fifty years that is twice
+as much. Half = a limit on what we use of nature: half of what was used at the start, reached in 25 years.
+
+CHECKS
+  same as v0.6.2                                  0.0e+00  PASS
+  doubling all prices changes nothing real        0.0e+00  PASS
+  the books balance                               5.1e-16  PASS
+  goods used never exceed goods made              1.1e-13  PASS
+  materials used never exceed materials bought    2.2e-16  PASS
+  a benefit without conditions is a guarantee     0.0e+00  PASS
+  misspelled settings are caught                  0.0e+00  PASS
+  in these societies: books balance to 4e-15, goods used beyond goods made 9e-13,
+  money that came from nowhere 1e-12
+
+GOODS OR TIME? Years 41-50, compared with the first year, %. `As goods`: how large a part of what people
+can make more they do make, compared with where nobody gets richer
+                                              goods made   hours, those in workas goods, % of the gain  what they call enough      have of enough, %
+  nobody gets richer                       -3 (-9 to +5)          -0 (-2 to +1)                      -                      -                      -
+  enough stays                          +39 (+26 to +52)       -25 (-33 to -20)          52 (42 to 65)         +6 (+3 to +10)          84 (81 to 86)
+  enough moves                          +68 (+46 to +83)        -12 (-17 to -6)          80 (71 to 91)      +82 (+55 to +107)          76 (71 to 79)
+  always more                          +96 (+71 to +127)          +4 (+1 to +9)        108 (89 to 122)                      -                      -
+  not used to it                        +55 (+38 to +70)       -20 (-24 to -12)          67 (58 to 81)       +49 (+30 to +68)          79 (76 to 82)
+  nobody looks                          +62 (+43 to +77)        -15 (-20 to -9)          75 (67 to 87)       +70 (+46 to +92)          78 (74 to 81)
+  shown nothing                         +61 (+41 to +77)        -15 (-21 to -8)          73 (64 to 87)       +68 (+41 to +92)          78 (74 to 81)
+  never unsafe                          +68 (+46 to +83)        -12 (-17 to -6)          80 (71 to 91)      +82 (+55 to +107)          76 (71 to 79)
+  only the young                        +49 (+33 to +65)       -22 (-29 to -15)          61 (52 to 76)       +33 (+16 to +48)          81 (78 to 83)
+  the pull is full                      +75 (+54 to +97)         -6 (-10 to -2)          90 (78 to 99)     +114 (+78 to +140)          70 (64 to 73)
+  a quarter content                     +59 (+40 to +73)       -16 (-22 to -10)          71 (63 to 84)       +59 (+39 to +78)          78 (75 to 81)
+  half content                          +51 (+35 to +65)       -20 (-27 to -14)          64 (56 to 77)       +39 (+24 to +52)          80 (78 to 83)
+  time and nature fill                  +75 (+57 to +89)         -5 (-17 to -1)         86 (78 to 102)     +116 (+69 to +150)          69 (61 to 79)
+  half as time                          +33 (+18 to +44)       -31 (-33 to -28)          47 (39 to 53)       +46 (+24 to +63)          72 (68 to 76)
+  a base for all                        +62 (+42 to +76)        -14 (-21 to -8)          75 (66 to 88)       +71 (+45 to +93)          78 (74 to 81)
+  all three                             +26 (+12 to +38)       -34 (-38 to -31)          38 (29 to 50)        +28 (+9 to +47)          77 (74 to 80)
+  slow, stays                            +15 (+6 to +25)       -15 (-20 to -11)          48 (38 to 67)          +5 (+2 to +9)          76 (71 to 78)
+  slow, moves                           +26 (+11 to +37)         -7 (-11 to -3)          77 (62 to 92)       +37 (+15 to +57)          69 (66 to 73)
+  fast, stays                           +67 (+44 to +99)       -35 (-49 to -31)          52 (37 to 63)         +7 (+5 to +12)          87 (85 to 90)
+  fast, moves                         +131 (+97 to +152)       -20 (-27 to -11)          78 (67 to 87)    +147 (+104 to +185)          80 (76 to 84)
+  no thrift: moves                      +63 (+48 to +75)        -12 (-16 to -6)          76 (66 to 88)       +75 (+52 to +96)          75 (70 to 79)
+  half: nobody gets richer                -5 (-30 to +3)          +1 (-2 to +2)                      -                      -                      -
+  half: enough stays                    +17 (-15 to +46)        -19 (-31 to -9)         28 (-18 to 57)          +5 (+2 to +9)          83 (57 to 89)
+  half: enough moves                    +24 (-16 to +64)         -8 (-18 to -2)         34 (-20 to 80)        +47 (-8 to +82)          70 (59 to 80)
+  half: always more                      +26 (-4 to +75)          +3 (+1 to +7)           38 (2 to 90)                      -                      -
+  half: half as time                    +17 (-21 to +39)       -29 (-34 to -26)         26 (-34 to 54)       +35 (-11 to +59)          72 (61 to 78)
+  half: share the work                  +26 (-17 to +66)        -15 (-38 to -5)         36 (-20 to 82)        +50 (-5 to +85)          72 (60 to 80)
+  half: time, base, shown less          +17 (-21 to +37)       -31 (-37 to -27)         26 (-35 to 48)       +24 (-16 to +42)          78 (67 to 84)
+  half: time and nature fill            +22 (-16 to +60)         -8 (-20 to -2)         33 (-19 to 84)      +38 (-13 to +112)          72 (57 to 83)
+  half: and limits here                 +28 (-11 to +69)         -7 (-18 to -2)         38 (-14 to 84)        +49 (-4 to +89)          70 (59 to 80)
+  half: no thrift                        -7 (-26 to +18)        -10 (-20 to -2)         -8 (-38 to 31)        -5 (-26 to +31)          59 (54 to 67)
+
+NATURE. We use: years 41-50, % of the first year. In all: years 1-50, compared with where nobody gets richer
+                                            we use 21-30           we use 41-50          we use in all         how alive here worn down here, of 100  permits (1 = doubled)      held back, of 100
+  nobody gets richer                       75 (63 to 95)          63 (44 to 91)          +0 (+0 to +0)           50 (5 to 73)                     33       0.0 (0.0 to 0.0)             0 (0 to 0)
+  enough stays                            89 (72 to 115)         86 (61 to 122)        +15 (+8 to +22)           27 (4 to 66)                     52       0.0 (0.0 to 0.0)             0 (0 to 0)
+  enough moves                            95 (77 to 127)        100 (70 to 138)       +27 (+14 to +34)           20 (4 to 60)                     58       0.0 (0.0 to 0.0)             0 (0 to 0)
+  always more                            109 (84 to 137)        113 (80 to 159)       +39 (+23 to +52)           18 (3 to 50)                     77       0.0 (0.0 to 0.0)             0 (0 to 0)
+  not used to it                          91 (73 to 120)         93 (66 to 130)       +21 (+11 to +28)           21 (4 to 64)                     55       0.0 (0.0 to 0.0)             0 (0 to 0)
+  nobody looks                            94 (76 to 125)         96 (68 to 135)       +25 (+13 to +32)           21 (4 to 62)                     55       0.0 (0.0 to 0.0)             0 (0 to 0)
+  shown nothing                           94 (76 to 124)         96 (68 to 135)       +24 (+12 to +32)           21 (4 to 62)                     55       0.0 (0.0 to 0.0)             0 (0 to 0)
+  never unsafe                            95 (77 to 127)        100 (70 to 138)       +27 (+14 to +34)           20 (4 to 60)                     58       0.0 (0.0 to 0.0)             0 (0 to 0)
+  only the young                          90 (72 to 117)         90 (64 to 127)        +18 (+9 to +25)           24 (4 to 65)                     53       0.0 (0.0 to 0.0)             0 (0 to 0)
+  the pull is full                        98 (79 to 129)        106 (73 to 144)       +31 (+17 to +38)           20 (4 to 58)                     58       0.0 (0.0 to 0.0)             0 (0 to 0)
+  a quarter content                       94 (75 to 123)         95 (67 to 133)       +24 (+12 to +30)           21 (4 to 62)                     55       0.0 (0.0 to 0.0)             0 (0 to 0)
+  half content                            92 (74 to 120)         91 (64 to 126)       +21 (+11 to +27)           21 (4 to 63)                     53       0.0 (0.0 to 0.0)             0 (0 to 0)
+  time and nature fill                    98 (79 to 129)        102 (71 to 148)       +30 (+18 to +36)           20 (4 to 60)                     58       0.0 (0.0 to 0.0)             0 (0 to 0)
+  half as time                            86 (71 to 112)         83 (58 to 123)        +14 (+7 to +18)           33 (4 to 66)                     48       0.0 (0.0 to 0.0)             0 (0 to 0)
+  a base for all                          94 (76 to 125)         96 (68 to 133)       +24 (+13 to +30)           21 (4 to 62)                     55       0.0 (0.0 to 0.0)             0 (0 to 0)
+  all three                               84 (69 to 110)         79 (55 to 120)         +9 (+5 to +15)           37 (5 to 69)                     47       0.0 (0.0 to 0.0)             0 (0 to 0)
+  slow, stays                             81 (67 to 102)         75 (52 to 110)         +6 (+3 to +10)           44 (5 to 70)                     38       0.0 (0.0 to 0.0)             0 (0 to 0)
+  slow, moves                             84 (70 to 109)         79 (56 to 117)        +11 (+6 to +15)           37 (4 to 68)                     47       0.0 (0.0 to 0.0)             0 (0 to 0)
+  fast, stays                             97 (78 to 129)         99 (66 to 137)       +26 (+13 to +38)           20 (4 to 61)                     58       0.0 (0.0 to 0.0)             0 (0 to 0)
+  fast, moves                            110 (88 to 141)        130 (88 to 185)       +45 (+27 to +59)           17 (3 to 49)                     78       0.0 (0.0 to 0.0)             0 (0 to 0)
+  no thrift: moves                       121 (95 to 135)       133 (110 to 163)       +50 (+21 to +88)           15 (3 to 37)                     93       0.0 (0.0 to 0.0)             0 (0 to 0)
+  half: nobody gets richer                 53 (52 to 53)          50 (43 to 51)        -19 (-34 to -7)          63 (13 to 77)                     10       0.7 (0.0 to 4.0)           31 (0 to 99)
+  half: enough stays                       53 (52 to 54)          50 (49 to 51)        -19 (-34 to -4)           60 (9 to 75)                     13       2.2 (0.4 to 4.0)          95 (11 to 99)
+  half: enough moves                       53 (52 to 54)          50 (49 to 51)        -19 (-34 to -4)           59 (9 to 74)                     15       2.8 (0.4 to 4.0)          96 (87 to 99)
+  half: always more                        53 (52 to 54)          50 (49 to 51)        -19 (-34 to -4)           59 (8 to 74)                     17       2.8 (0.4 to 4.0)          96 (89 to 99)
+  half: half as time                       53 (52 to 54)          50 (50 to 51)        -19 (-34 to -4)          61 (10 to 75)                     12       2.3 (0.3 to 4.0)          96 (16 to 99)
+  half: share the work                     53 (52 to 54)          50 (50 to 51)        -19 (-34 to -4)           59 (8 to 74)                     15       2.8 (0.4 to 4.0)          98 (94 to 99)
+  half: time, base, shown less             53 (52 to 54)          50 (49 to 51)        -19 (-34 to -4)          61 (11 to 75)                     10       2.0 (0.3 to 4.0)         98 (15 to 100)
+  half: time and nature fill               53 (52 to 54)          50 (50 to 51)        -19 (-34 to -4)           60 (9 to 74)                     15       2.8 (0.4 to 4.0)          96 (87 to 99)
+  half: and limits here                    53 (52 to 54)          50 (50 to 51)        -19 (-34 to -5)          62 (45 to 74)                      0       2.8 (0.4 to 4.0)          96 (89 to 99)
+  half: no thrift                          53 (52 to 54)          51 (50 to 52)        -19 (-34 to -3)           57 (5 to 72)                     18       2.8 (0.4 to 4.0)          93 (88 to 97)
+
+PEOPLE, years 41-50, of 100
+                                                 in work                 secure            poor health      ... poorest fifthjoy in nature, % of now
+  nobody gets richer                 83.0 (78.6 to 86.3)    98.6 (97.1 to 99.3)       3.0 (2.1 to 4.0)      6.3 (3.8 to 10.4)         97 (13 to 137)
+  enough stays                       81.8 (77.4 to 86.0)    99.3 (99.0 to 99.6)       2.6 (2.0 to 3.3)       5.5 (3.6 to 8.2)         64 (11 to 141)
+  enough moves                       81.4 (77.4 to 85.8)    99.3 (98.8 to 99.7)       2.7 (2.1 to 3.4)       6.3 (4.4 to 8.6)          45 (9 to 113)
+  always more                        80.2 (76.9 to 85.6)    99.1 (98.0 to 99.7)       2.8 (2.0 to 3.6)       6.9 (4.4 to 9.4)           36 (8 to 83)
+  not used to it                     81.6 (77.2 to 85.7)    99.4 (98.9 to 99.7)       2.7 (1.8 to 3.3)       5.6 (3.8 to 8.3)         50 (10 to 128)
+  nobody looks                       81.7 (77.3 to 85.6)    99.3 (98.9 to 99.6)       2.7 (1.9 to 3.4)       6.0 (4.0 to 8.6)         47 (10 to 118)
+  shown nothing                      81.7 (77.3 to 85.7)    99.4 (98.8 to 99.7)       2.6 (1.9 to 3.4)       6.1 (3.9 to 8.8)         48 (10 to 122)
+  never unsafe                       81.3 (77.5 to 85.8)    99.3 (98.9 to 99.7)       2.7 (2.1 to 3.4)       6.1 (4.2 to 8.6)          45 (9 to 113)
+  only the young                     81.7 (77.2 to 85.7)    99.4 (99.0 to 99.6)       2.6 (1.9 to 3.2)       5.4 (3.4 to 8.1)         58 (11 to 136)
+  the pull is full                   80.7 (77.2 to 85.6)    99.3 (98.6 to 99.6)       2.7 (2.1 to 3.4)       6.6 (4.4 to 9.2)          44 (9 to 103)
+  a quarter content                  81.5 (77.6 to 85.8)    99.3 (99.0 to 99.7)       2.7 (1.9 to 3.3)       5.6 (4.1 to 8.4)         47 (10 to 121)
+  half content                       81.7 (77.3 to 85.9)    99.4 (98.9 to 99.6)       2.7 (1.8 to 3.3)       5.8 (3.5 to 8.3)         52 (10 to 128)
+  time and nature fill               80.3 (77.1 to 85.7)    99.3 (98.7 to 99.7)       2.7 (2.1 to 3.4)       6.5 (4.4 to 8.6)          44 (9 to 113)
+  half as time                       82.4 (78.0 to 86.1)    99.2 (98.7 to 99.6)       2.7 (1.9 to 3.3)       5.8 (3.7 to 8.3)         75 (13 to 138)
+  a base for all                     80.1 (76.1 to 83.7)    99.8 (99.5 to 99.9)       2.2 (1.4 to 2.7)       4.0 (2.1 to 6.1)         49 (11 to 120)
+  all three                          80.8 (77.2 to 84.3)    99.8 (99.5 to 99.9)       2.1 (1.3 to 2.6)       3.3 (1.6 to 4.8)         90 (16 to 152)
+  slow, stays                        82.6 (77.5 to 86.1)    99.1 (98.7 to 99.5)       2.7 (1.9 to 3.4)       5.7 (3.7 to 8.8)         92 (14 to 146)
+  slow, moves                        82.6 (78.0 to 85.8)    99.1 (98.6 to 99.5)       2.7 (2.0 to 3.4)       5.9 (3.8 to 8.7)         76 (13 to 132)
+  fast, stays                        79.7 (75.8 to 85.8)    99.4 (98.8 to 99.7)       2.6 (1.9 to 3.2)       5.7 (3.5 to 7.6)         50 (10 to 132)
+  fast, moves                        79.4 (76.3 to 85.3)    99.4 (98.9 to 99.7)       2.7 (2.0 to 3.3)       6.7 (4.5 to 9.1)           38 (8 to 92)
+  no thrift: moves                   81.1 (76.8 to 85.6)    99.2 (98.8 to 99.7)       2.8 (2.1 to 3.6)      6.5 (4.6 to 10.0)           33 (9 to 60)
+  half: nobody gets richer           80.2 (70.3 to 86.1)    99.2 (98.1 to 99.8)       2.4 (1.7 to 3.3)       4.3 (1.7 to 7.0)        124 (32 to 156)
+  half: enough stays                 73.4 (55.9 to 84.8)    99.5 (97.7 to 99.8)       2.4 (1.8 to 3.4)       3.9 (1.7 to 7.4)        129 (27 to 168)
+  half: enough moves                 68.1 (55.4 to 82.3)    99.4 (97.9 to 99.8)       2.5 (1.7 to 3.5)       4.2 (1.6 to 7.4)        125 (25 to 162)
+  half: always more                  65.2 (52.6 to 78.3)    99.2 (98.1 to 99.8)       2.6 (1.7 to 3.7)       4.2 (1.6 to 7.4)        121 (22 to 155)
+  half: half as time                 77.2 (59.5 to 84.9)    99.5 (98.3 to 99.9)       2.3 (1.7 to 3.1)       4.1 (1.8 to 7.6)        134 (32 to 170)
+  half: share the work               84.0 (77.7 to 87.2)   99.8 (99.6 to 100.0)       2.1 (1.6 to 2.7)       3.9 (1.7 to 6.2)        121 (23 to 157)
+  half: time, base, shown less       76.4 (60.1 to 84.1)  100.0 (99.6 to 100.0)       2.0 (1.4 to 2.5)       2.4 (0.6 to 4.5)        137 (36 to 177)
+  half: time and nature fill         67.6 (54.2 to 80.8)    99.4 (97.7 to 99.8)       2.4 (1.8 to 3.8)       4.1 (1.5 to 7.6)        126 (24 to 164)
+  half: and limits here              68.0 (53.9 to 82.4)    99.4 (97.9 to 99.8)       2.4 (1.6 to 3.2)       4.0 (1.6 to 6.9)       138 (105 to 181)
+  half: no thrift                    57.7 (51.0 to 67.6)    98.8 (97.5 to 99.8)       2.8 (2.1 to 3.9)       3.2 (0.9 to 6.7)        125 (17 to 163)
+
+WHO HAS MORE? Goods, years 41-50, compared with the first year, %; and how much of what they call enough they have
+                                            poorest fifth              the middle          best-off tenth   enough: poorest fifth  enough: best-off tenth
+  nobody gets richer                       +1 (-10 to +8)          -1 (-13 to +7)         -3 (-19 to +12)                       -                       -
+  enough stays                           +47 (+37 to +61)        +30 (+19 to +48)        +39 (+13 to +71)           63 (56 to 68)           94 (92 to 95)
+  enough moves                           +68 (+54 to +89)        +68 (+48 to +88)       +65 (+33 to +101)           52 (46 to 58)           88 (85 to 91)
+  always more                           +89 (+62 to +120)      +103 (+79 to +133)       +96 (+66 to +134)                       -                       -
+  not used to it                         +65 (+49 to +83)        +52 (+34 to +74)        +54 (+23 to +88)           55 (50 to 61)           90 (87 to 91)
+  nobody looks                           +63 (+48 to +83)        +61 (+42 to +80)        +63 (+32 to +98)           54 (49 to 60)           88 (85 to 91)
+  shown nothing                          +65 (+49 to +85)        +61 (+41 to +83)        +60 (+28 to +96)           54 (48 to 59)           89 (87 to 92)
+  never unsafe                           +68 (+53 to +90)        +69 (+47 to +88)       +65 (+34 to +100)           52 (46 to 57)           88 (85 to 91)
+  only the young                         +56 (+43 to +73)        +42 (+25 to +66)        +49 (+21 to +83)           59 (53 to 64)           90 (88 to 92)
+  the pull is full                       +69 (+47 to +96)        +81 (+58 to +98)       +75 (+42 to +106)           48 (41 to 52)           81 (77 to 85)
+  a quarter content                      +60 (+48 to +78)        +56 (+39 to +77)        +59 (+29 to +92)           56 (51 to 60)           90 (87 to 93)
+  half content                           +55 (+42 to +71)        +46 (+30 to +66)        +51 (+23 to +84)           59 (53 to 64)           91 (89 to 93)
+  time and nature fill                   +71 (+46 to +92)        +78 (+59 to +97)       +79 (+48 to +112)           45 (39 to 58)           82 (74 to 90)
+  half as time                           +38 (+23 to +52)        +35 (+21 to +49)         +27 (+5 to +48)           48 (42 to 53)           85 (81 to 88)
+  a base for all                         +79 (+51 to +99)        +67 (+45 to +89)        +37 (+16 to +61)           57 (52 to 62)           85 (81 to 89)
+  all three                              +45 (+30 to +60)        +33 (+13 to +52)         +1 (-14 to +18)           56 (52 to 61)           83 (80 to 87)
+  slow, stays                            +24 (+13 to +33)         +15 (+5 to +25)         +11 (-5 to +34)           49 (40 to 56)           88 (85 to 91)
+  slow, moves                            +28 (+15 to +43)        +29 (+15 to +43)         +23 (+2 to +45)           44 (39 to 48)           85 (82 to 88)
+  fast, stays                            +65 (+50 to +84)        +58 (+28 to +85)       +87 (+43 to +134)           67 (61 to 72)           98 (96 to 99)
+  fast, moves                          +132 (+91 to +166)      +130 (+95 to +162)      +141 (+92 to +195)           57 (50 to 65)           91 (88 to 94)
+  no thrift: moves                       +63 (+46 to +85)        +61 (+45 to +79)        +62 (+33 to +90)           50 (45 to 56)           88 (84 to 91)
+  half: nobody gets richer                 +6 (-6 to +22)         -2 (-13 to +10)         -8 (-28 to +14)                       -                       -
+  half: enough stays                      +54 (+9 to +84)         +28 (-9 to +51)        +16 (-33 to +56)           62 (35 to 73)           88 (62 to 94)
+  half: enough moves                      +62 (+6 to +94)        +42 (-10 to +79)        +21 (-29 to +67)           49 (35 to 57)           84 (71 to 89)
+  half: always more                      +59 (+11 to +94)         +50 (-6 to +95)        +27 (-30 to +78)                       -                       -
+  half: half as time                      +43 (+1 to +70)        +32 (-10 to +52)         +9 (-31 to +48)           50 (36 to 58)           83 (73 to 88)
+  half: share the work                  +79 (+22 to +109)         +44 (-8 to +80)        +16 (-36 to +66)           57 (46 to 63)           80 (64 to 88)
+  half: time, base, shown less            +52 (+6 to +74)         +34 (-8 to +54)         -8 (-43 to +15)           58 (47 to 67)           82 (73 to 87)
+  half: time and nature fill              +61 (+3 to +92)        +40 (-10 to +80)        +21 (-27 to +66)           51 (35 to 63)           83 (72 to 91)
+  half: and limits here                  +60 (+10 to +98)         +44 (-8 to +82)        +21 (-25 to +68)           49 (35 to 58)           84 (72 to 89)
+  half: no thrift                         +23 (-0 to +52)         -9 (-24 to +24)         -26 (-43 to +2)           40 (34 to 47)           73 (65 to 85)
+
+WHAT THE LIMIT COSTS: with it compared with without it, %
+                                      goods, years 21-30     goods, years 41-50      ... poorest fifth     we use, years 1-50    inflation, % a year        in work, of 100
+  half: nobody gets richer          -2.2 (-17.0 to +2.2)   +0.5 (-13.3 to +6.4)   +4.5 (-1.3 to +21.1)        -19 (-34 to -7)    +2.1 (-4.2 to +3.6)    -0.3 (-9.6 to +0.6)
+  half: enough stays                -9.3 (-30.1 to +4.1)   -4.5 (-38.1 to +6.4)  +5.8 (-22.0 to +21.8)       -32 (-45 to -15)    -3.1 (-9.3 to +2.3)   -8.0 (-27.5 to +0.2)
+  half: enough moves               -17.3 (-37.5 to +1.3)  -20.6 (-48.5 to +3.3)  -7.1 (-32.8 to +13.6)       -37 (-49 to -22)    -4.8 (-9.3 to +0.4)  -13.7 (-27.9 to -0.2)
+  half: always more                -24.0 (-39.2 to -3.6)  -30.0 (-54.8 to -9.3)  -17.0 (-36.1 to +4.9)       -43 (-52 to -27)    -6.9 (-9.3 to -0.0)  -16.7 (-27.6 to -2.2)
+  half: half as time                -9.8 (-30.0 to +3.4)   -4.6 (-33.2 to +8.9)  +3.8 (-19.0 to +20.6)       -30 (-44 to -13)    -1.4 (-8.9 to +2.5)   -4.6 (-21.8 to +0.4)
+  half: share the work             -17.1 (-37.1 to +1.9)  -20.2 (-48.2 to +4.1)  +2.8 (-26.3 to +25.7)       -37 (-49 to -22)    -6.0 (-9.3 to +0.3)    +0.7 (-0.2 to +3.3)
+  half: time, base, shown less      -5.8 (-27.3 to +4.0)  -0.4 (-31.3 to +12.3)  +2.5 (-19.8 to +21.0)       -27 (-43 to -11)    -1.0 (-8.9 to +2.7)   -3.2 (-21.4 to +1.0)
+  half: time and nature fill       -17.6 (-38.4 to -0.1)  -23.2 (-51.8 to -1.2)   -8.6 (-33.0 to +9.4)       -38 (-50 to -23)    -4.9 (-9.3 to +0.8)  -13.5 (-26.5 to -1.1)
+  half: and limits here            -16.8 (-35.1 to +4.1)  -20.4 (-47.8 to +4.8)  -7.9 (-31.5 to +19.5)       -37 (-49 to -23)    -4.8 (-9.3 to +1.2)  -13.5 (-27.7 to -0.1)
+  half: no thrift                  -32.8 (-41.5 to -6.6) -45.3 (-54.3 to -22.5)  -27.0 (-39.1 to -3.4)       -48 (-54 to -40)    -8.9 (-9.3 to -3.0) -24.0 (-30.8 to -12.6)
+
+DOES THE LIMIT LAST? Of 100 societies with elections, and why.
+Reasons: votes of 100, in the first election and after 24 years
+                             after 8  after 24  after 50 |  last year     others   campaign     chance      habit  own purse |  last year     others   campaign     chance      habit  own purse
+  nobody gets richer              98        79        57 |       -0.2        0.2       -0.4       -0.3        8.7       -0.7 |       -0.4        0.6       -1.6       -0.1       12.8       -4.2
+  enough stays                    99        57        34 |        1.2        0.3       -0.5       -0.3        8.7       -1.1 |       -0.4        1.0       -1.8       -0.1       10.4       -4.8
+  enough moves                    99        42        28 |        1.4        0.3       -0.6       -0.3        8.7       -1.2 |        0.6        1.0       -1.2       -0.1        8.7       -3.3
+  always more                     98        31        18 |        1.5        0.4       -0.8       -0.3        8.7       -1.6 |        0.9        0.9       -1.1       -0.1        7.2       -3.1
+  half as time                    99        57        38 |        0.8        0.3       -0.4       -0.3        8.7       -0.9 |       -0.1        1.0       -1.6       -0.1       10.4       -4.5
+
+PREDICTIONS (see PREDICTIONS_v026.md)
+  1 as goods: stays 52, moves 80, always 108 (30 to 60, 75 to 95, over 100)
+  2 hours when enough moves -12%, stays -25% (-8 to -20, -25 to -45)
+  3 we use, % of now: nobody richer 63, stays 86, moves 100, always 113
+  4 one pull less, as goods: not used to it -13, nobody looks -5, shown nothing -6, never unsafe -0, only the young -18 (from stays to moves +28)
+  5 have of enough: enough stays 84, enough moves 76, the pull is full 70 (stays most, full least)
+  6 content: a quarter -8, half -16
+  7 half as time -33, a base -4, time and nature fill +6, all three -42
+  8 half costs, % of goods: nobody gets richer +0.5, enough stays -4.5, enough moves -20.6, always more -30.0
+  9 goods with half, compared with now: nobody gets richer -2, enough stays +31, enough moves +38, always more +45
+ 10 no thrift, half costs -45.3
+ 11 lasts: nobody gets richer 57, enough stays 34, enough moves 28, always more 18, half as time 38
+ 12 poor health: nobody gets richer 3.0, enough stays 2.6, enough moves 2.7, always more 2.8
+ 13 joy in nature, % of now: nobody gets richer 97, enough stays 64, enough moves 45, always more 36
+ 14 slow and fast, we use: slow, stays 75, slow, moves 79, fast, stays 99, fast, moves 130
+ 15 half, in work of 100: nobody gets richer 80, enough stays 73, enough moves 68, always more 65, half as time 77, share the work 84, time, base, shown less 76, time and nature fill 68, and limits here 68, no thrift 58
+ 16 what they call enough if time and nature fill, compared with if not: +19, with half -4
+ 17 half costs, % of goods: all three -0.4, enough moves -20.6

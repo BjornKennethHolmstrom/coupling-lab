@@ -76,7 +76,7 @@ def make_more(w):
 def pay_gap(w):
     """How far is pay from what it can be, with the machines there are?"""
     made = make_more(w) / (1 + w.s.machines_add) if w.s.companies else 1.0
-    return w.s.pay_follows * np.log(made) - np.log(w.wage_level / w.price)
+    return w.s.pay_follows * np.log(made) - np.log(w.wage_level / (w.price * w.richer))
 
 
 def plan(w, output):
