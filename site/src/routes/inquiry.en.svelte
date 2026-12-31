@@ -110,6 +110,14 @@
 	</figcaption>
 </figure>
 
+<h2>Sister project</h2>
+<p>
+	<a href="https://svensksubsidiaritet.se">Swedish Subsidiarity</a> (Svensk Subsidiaritet, in Swedish
+	and English) looks at how decisions, knowledge and responsibility are shared out in Swedish governance.
+	There the question is at which level decisions should be made. Here it is what the rules do to people's
+	lives once they are in place.
+</p>
+
 <p>
 	<a href={resolve('/try')}>Try it yourself: choose the rules for two societies →</a><br />
 	<a href={resolve('/explorations')}>See what we've found so far →</a><br />

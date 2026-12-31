@@ -112,6 +112,13 @@
 	</figcaption>
 </figure>
 
+<h2>Systerprojekt</h2>
+<p>
+	<a href="https://svensksubsidiaritet.se">Svensk Subsidiaritet</a> undersöker hur beslut, kunskap och
+	ansvar fördelas i svensk styrning. Där är frågan på vilken nivå beslut bör fattas. Här är frågan vad
+	reglerna gör med människors liv när de väl gäller.
+</p>
+
 <p>
 	<a href={resolve('/try')}>Prova själv: välj reglerna för två samhällen →</a><br />
 	<a href={resolve('/explorations')}>Se vad vi har hittat hittills →</a><br />
