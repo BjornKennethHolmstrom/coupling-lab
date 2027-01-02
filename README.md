@@ -35,6 +35,10 @@ python3 run.py --jobs 16      # which conclusions survive if our numbers are wro
 
 `tests.py` also runs `check.py`, which compares the model with v0.6.2 in `archive/`, so keep that folder. Outputs are written next to the script; move the ones you want to keep into `results/<version>/`.
 
+## Sister project: Polarity Lab
+
+[Polarity Lab](https://github.com/BjornKennethHolmstrom/polarity-lab) studies small synthetic mechanisms of competing needs and productive interdependence. [CP-01 — Shared conceptual foundations](https://github.com/BjornKennethHolmstrom/polarity-lab/blob/main/research/CP-01.md) compares the labs and proposes common methods for distinguishing structural constraints, avoidable allocation losses and transferred burdens. The two projects keep their separate models and research histories.
+
 ## Contributing
 
 Challenges to assumptions are the most valuable contribution. Open an issue naming the assumption (each has an ID in `model/DESIGN_LOG.md`, e.g. A54) and what evidence or reasoning would change it.
